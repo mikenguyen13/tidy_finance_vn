@@ -2028,10 +2028,80 @@ combined_long = combined_cum.melt(
 
 6.  **Investment Factor Construction.** Construct a Vietnamese investment factor (CMA, "Conservative Minus Aggressive") following the @FamaFrench2015 methodology. Sort firms into 2×3 portfolios on size and asset growth, compute value-weighted returns, and form the long-short factor. Test whether the factor is priced in the cross-section using Fama-MacBeth regressions and whether it subsumes the asset growth anomaly documented in this chapter. Compare the factor's performance with the profitability factor (RMW). -->
 
+## Exposure Designs Around Sector Shocks {#sec-cf-exposure-designs}
+
+Many questions in corporate finance ask how a shock to one sector, or to one kind of risk, travels into security prices and credit. The standard design measures each unit's exposure before the shock, freezes it, and interacts it with a post-shock indicator. Exposure might be a firm's carbon footprint or a bank's loans to one industry. Two recent papers in the *Journal of Financial Economics* use this design on the two sides of corporate debt. @seltzer2026climate study how bond markets and rating agencies price a rise in climate regulatory risk. @agarwal2026related study how banks with concentrated loans to a sector respond when that sector suddenly becomes distressed. Read together, they show what makes an exposure design credible and where it is likely to mislead.
+
+### Climate Regulatory Risk in Corporate Bond Prices
+
+@seltzer2026climate examine bonds issued by U.S. public non-financial firms over 2009–2017, using Mergent FISD and TRACE. They measure each issuer's environmental profile in three ways: the Sustainalytics environmental score, Scope 1 carbon emissions reported to CDP, and carbon intensity (emissions per dollar of revenue). Their key addition is a firm-level measure of *regulatory* exposure. In the United States the EPA writes the rules, but states do most of the enforcing, and enforcement intensity varies a lot across states. The authors count Clean Air Act, Clean Water Act, and RCRA enforcement actions per thousand EPA-registered facilities in each state and year. They then weight the state measures by where each firm earns its revenue, using establishment-level data:
+
+$$
+\text{RegStringency}_{j,t} = \sum_{s} \frac{\text{StateRevenue}_{j,s}}{\text{TotalRevenue}_j} \times \text{EPAEnforcement}_{s,t}.
+$$ {#eq-cf-reg-stringency}
+
+Two firms with the same emissions can therefore face different regulatory risk, depending on where their plants are.
+
+In the cross-section of new issues, firms with weaker environmental profiles have lower ratings and higher offering spreads. The gap is larger when the firm's plants are in states that enforce more strictly. Environmental profile and plant location are both choices, though. To get closer to causality, the authors use the Paris Agreement of 12 December 2015 as a shock to expected climate regulation. Treated bonds come from issuers that, before the agreement, were in the top quartile of emissions or carbon intensity, in one of the 15 highest-emitting industries, or below the median environmental score. The sample is bonds issued by December 2014 and observed from December 2014 to November 2016. The spread regression compares each treated bond with a Mahalanobis-matched control bond, matched on rating, principal, maturity, and the issuer's equity beta to oil returns:
+
+$$
+\text{Spread}_{it} = \beta \, \text{EnvProf}_j \times \text{AfterParis}_t + \alpha_i + \gamma_{pt} + \varepsilon_{it},
+$$
+
+where $\gamma_{pt}$ are matched-pair-by-month fixed effects. The oil-beta match matters: oil prices were collapsing over the same months, and high-carbon issuers are exactly the firms whose bonds would move with oil.
+
+The main results are as follows. All figures come from the March 2025 working-paper version.
+
+-   **Ratings fall.** After the agreement, treated bonds lose about 0.55 to 0.63 notch relative to other bonds for three of the four treatment definitions. The high-emitting-industry indicator alone shows no significant change.
+-   **Spreads rise.** Treated spreads rise by 30 to 39 basis points relative to matched controls. At a weekly frequency, treated bonds earn abnormal returns of about −70 to −110 basis points during the two weeks of the COP21 talks, and a further −40 to −120 basis points after the agreement is announced.
+-   **The regulatory channel.** A triple difference adds an indicator for top-quartile `RegStringency`. Rating declines are concentrated among treated firms in high-enforcement states, which lose roughly an extra 1.0 to 1.4 notches. For spreads, the triple difference is weaker in the matched sample but positive and significant in a panel with size-by-value-by-cash-by-rating-by-month fixed effects.
+-   **Spreads reverse, ratings do not.** The spread effect starts to unwind in February 2016, when the Supreme Court stayed the Clean Power Plan, and has disappeared by the November 2016 election. Ratings stay lower. Rating agencies revise slowly, and they had begun to build carbon-transition scenarios into their methods.
+-   **Owners rotate.** Insurers, who hold bonds for the long term, cut their holdings of treated bonds by about one percentage point of the amount outstanding. Mutual funds hold theirs steady or increase them.
+
+The most useful methodological step uses a structural credit model. In the @merton1974pricing model, equity is a call option on the firm's assets and debt is riskless debt minus a put. If asset value and asset volatility had not changed, the observed fall in treated firms' equity prices would imply only a small rise in spreads, far smaller than the rise actually observed. The authors therefore solve, issuer by issuer and month by month, for the asset value $V$ and asset volatility $\sigma$ that match both the post-agreement equity value and the credit component of the post-agreement spread. Implied asset values fall by about 3% to 6% at three months, then recover fully by six months. Implied asset volatility rises by 10 to 20 percentage points and is still elevated at six months. For top-quartile emitters, the model-implied default probability rises by about 2 percentage points relative to controls, mostly among high-yield bonds. In a counterfactual that holds volatility at its pre-agreement level, almost none of that rise remains.
+
+The economic lesson is that regulatory uncertainty is mainly a shock to the *second moment* of firm value. Equity, which is long a call, gains from higher volatility as well as losing from lower value, so equity event studies understate the shock. Debt, which is short a put, loses on both counts. This explains why earlier equity studies of the Paris Agreement found small, short-lived effects while bond spreads moved sharply.
+
+### Banks Holding Related Exposures to a Distressed Sector
+
+@agarwal2026related turn to the lender's side. Their setting is Mexico during the 2014 oil-price collapse, when the price of Mexican crude fell about 40% between September and December. Three features make the setting useful. First, the shock originated abroad. Second, retail prices of gasoline, diesel, gas, and electricity were set by the government and did not move, so the shock did not pass directly to the costs or credit demand of non-energy firms. Third, Mexico's credit registry records *every* commercial loan, with no minimum size. A bank's treatment intensity is its loans to energy-sector borrowers as a share of Tier-1 capital in September 2014, the same scaling the Basel large-exposure framework uses. The loan-level specification is
+
+$$
+y_{f,b,m} = \beta \, \text{Energy}_{b,\text{Sep14}} \times \text{Post}_m + X_{b,m}'\delta + \gamma_{f,b} + \gamma_{f,m} + \varepsilon_{f,b,m},
+$$ {#eq-cf-related-exposure}
+
+where firm-by-month fixed effects $\gamma_{f,m}$ compare the same firm's loans from banks with different exposures in the same month. This is the within-firm estimator of @khwaja2008tracking, and it absorbs any change in the firm's own demand for credit.
+
+For a one-standard-deviation increase in a bank's ex-ante energy exposure, the results are as follows (figures from the May 2025 working-paper version).
+
+-   **Market stress, but no capital shortfall.** The bank's CDS spread rises by 10.4% and its stock price falls by 3.2%. Its delinquencies and risk-weighted assets rise. Its capital ratio rises too, because it rebuilds Tier-1 capital by retaining earnings (cutting dividends and buybacks), not by issuing equity.
+-   **Lending *into* the distressed sector.** More exposed banks raise the energy share of their loan books. Energy firms receive working-capital loans that are 17% larger, at interest rates 1.5% lower and with maturities 6% longer. The looser terms go only to energy firms that already borrowed from the bank, and most of all to those with larger balances and worse ratings. This looks like evergreening to postpone loss recognition, not like relationship lending based on better information.
+-   **Rationing elsewhere.** The same banks cut investment loans to non-energy firms by 10.6%, mostly to small, bank-dependent firms. In municipalities served by more exposed banks, non-energy firms' liabilities fall by 5% and their revenues by 6.7%.
+
+The authors find these patterns after the extreme 2014 shock, not after milder oil-price declines. This non-linearity matters for stress testing. A sectoral concentration that looks harmless across ordinary downturns can change bank behavior in a once-a-decade shock, and the cost then falls on borrowers outside the shocked sector.
+
+### What the Two Designs Have in Common
+
+Both papers follow the same five rules, and each rule addresses a specific threat to identification.
+
+1.  **Fix exposure before the shock.** Carbon quartiles from 2014 and energy loans over Tier-1 in September 2014 cannot respond to the shock. Exposure measured after the shock would mix treatment with the response to it.
+2.  **Separate the channel from the exposure.** A high-carbon firm is affected by many things besides regulation. Interacting exposure with enforcement stringency (@eq-cf-reg-stringency), or with whether the energy borrower had an existing loan from the bank, tests the proposed mechanism rather than only the reduced form.
+3.  **Absorb demand and common shocks with the finest fixed effects the data allow.** Matched-pair-by-month effects in the bond study and firm-by-month effects in the loan study (@eq-cf-related-exposure) compare units that face the same aggregate conditions.
+4.  **Control for the obvious confounding shock.** In both papers it is the oil price. The bond study matches on oil beta. The loan study relies on retail price controls and checks that its non-energy results do not come from exporters losing competitiveness.
+5.  **Follow the effect over time.** The bond-spread reversal and the persistence of the rating cut are informative in themselves. A pooled post-period coefficient would hide both.
+
+### Research Designs for Vietnam
+
+Both designs can be applied in Vietnam, though the data constraints differ.
+
+**Climate regulatory risk.** Vietnam has its own announcement-type shocks: the pledge at COP26 in November 2021 to reach net zero by 2050, the Just Energy Transition Partnership agreed in December 2022, and Decree 06/2022/ND-CP, which set the legal basis for greenhouse-gas inventories and a domestic carbon market. The government's list of sectors and facilities required to report greenhouse-gas inventories gives a firm-level exposure measure that does not rely on self-reported emissions: does the listed firm own a facility on the list? Provinces differ in enforcement as much as U.S. states do, so a provincial measure such as VCCI's Provincial Green Index, weighted by where a firm's plants are, can play the role of @eq-cf-reg-stringency. The bond leg of the design transplants poorly. Most Vietnamese corporate bonds are privately placed, secondary trading is thin, and rated issues are few. The structural leg transplants well. Equity prices and balance sheets in DataCore are enough to back out Merton asset values and volatilities, and the main lesson of @seltzer2026climate is to test for a change in implied asset volatility, not only for an equity CAR. Confounding events are close in time. Within months of COP26, the corporate bond crackdown of early 2022 and the arrests of several large issuers' executives hit real estate and other heavy bond issuers. An event window around COP26 should therefore be short, and treated firms should be compared with same-sector firms that have no facility on the list.
+
+**Related exposures and evergreening.** The 2022–2023 real estate and corporate bond stress is Vietnam's counterpart to the Mexican oil shock, with real estate in place of energy. A bank's exposure can be measured at end-2021 as real estate loans plus holdings of corporate bonds, scaled by equity. Banks disclose loans by industry in the notes to their financial statements. Circular 02/2023/TT-NHNN let banks restructure repayment schedules while keeping a loan's debt classification, which formalized the evergreening channel that @agarwal2026related identify. Credit Information Center registry data are not public, so the firm-by-month estimator is not available. Listed borrowers, however, disclose their borrowings by lender in their own financial-statement notes. That allows an annual within-firm comparison across banks with different real estate exposure, in the spirit of @khwaja2008tracking. Two confounds are specific to Vietnam. The State Bank allocates credit-growth quotas bank by bank, and those quotas move lending supply for reasons unrelated to exposure. State-owned commercial banks may also face directed-lending pressure. Bank-year quota changes, where they can be recovered from announcements, and separate estimates for state-owned and joint-stock banks address both.
+
 ## Summary
 
 This chapter implemented the core econometric toolkit of empirical corporate finance for Vietnamese listed firms. The estimators span four interconnected domains: investment decisions (investment-$Q$ regressions and their measurement-error-corrected variants), financing decisions (capital structure determinants, pecking order tests, and market timing measures), payout policy (Lintner smoothing, repurchase models, and dividend signaling tests), and agency costs (ownership-value relationships, free cash flow measures, and governance variables).
 
 Several findings deserve emphasis. The investment-$Q$ relationship in Vietnam is attenuated relative to developed-market benchmarks, reflecting both the severity of measurement error in $Q$ (thin trading, price limits, volatile inflation) and the prevalence of non-market-driven investment by SOEs. Cash flow remains a significant predictor of investment across constraint classifications, though the FHP-KZ debate about interpretation applies with full force. Capital structure is strongly predicted by profitability (negatively, consistent with the pecking order) and tangibility (positively, consistent with trade-off theory). Dividend smoothing is pronounced, but the smoothing parameter differs systematically between SOEs and private firms, reflecting the distinct institutional forces governing each group's payout policy.
 
-The chapter also linked corporate decisions to asset returns through portfolio sorts on asset growth and net stock issuance. Whether these anomalies survive risk adjustment and persist out of sample in Vietnamese markets is an important open question for future research.
+The chapter also linked corporate decisions to asset returns through portfolio sorts on asset growth and net stock issuance. Whether these anomalies survive risk adjustment and persist out of sample in Vietnamese markets is an important open question for future research. Finally, the exposure designs in @sec-cf-exposure-designs show how to trace a sector shock, whether a change in climate regulation or a collapse in commodity prices, into bond prices and bank lending, and which parts of those designs Vietnamese data can support.
