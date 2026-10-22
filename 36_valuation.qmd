@@ -2202,6 +2202,71 @@ The ITT lands far below the true effect because most nominally treated firms nev
 
 The template is what transfers. Given a Vietnamese threshold rule, a case-level or firm-level panel that records the running variable as the rule measures it, and a defensible argument that firms could not position themselves around the cutoff, the same chunks deliver a first stage, a LATE, a bandwidth path, and the two validity checks that decide whether any of it means anything.
 
+## Rights Offerings: A Market Answer to the Valuation Dispute {#sec-valuation-rights-offerings}
+
+Subchapter V lowers the conditional-loss factor in @eq-loss-decomposition by changing the procedure. For large firms, a second route has grown up inside ordinary Chapter 11 without any statutory change: the plan raises new money through a *rights offering* to one or more creditor classes. @seth2026rights is the first systematic study of it, and its central claim is that the device lowers losses by taking the valuation dispute out of the bargaining.
+
+### The Friction
+
+The hard part of a reorganization is not the priority ranking, which the code lays out, but the *value of the reorganized firm*, which determines where in that ranking the money runs out and who becomes the residual claimant. Court-confirmed plan values are noisy and are exposed to the same agency conflicts as the bargaining: @gilson2000valuation document large errors in the cash-flow valuations underlying confirmed plans, and @demiroglu2022market show that misvaluation moves wealth between classes and is smaller when market prices of the claims are available. Valuation disputes also keep firms in court longer [@dou2021dissecting]. In the language of property rights, the residual claimant is undefined until the value is agreed, so Coasean bargaining over the pie has nothing to anchor on.
+
+@bebchuk1988new proposed an options-based fix: cancel all claims, give the new equity to the senior class, and give each junior class the option to buy it out at the face value of the claims above it. No one needs to agree on the value, because each class's exercise decision reveals whether it thinks the firm is worth more than the strike.
+
+### How a Chapter 11 Rights Offering Works
+
+A rights offering is the version of this that practitioners actually use. In the stylized framework of @seth2026rights, the senior class is owed $S$ and the junior class is owed $U$, spread across $N_u$ creditors. A backstop party, typically a hedge fund or private equity firm that holds part of the junior debt [@jiang2012hedge], commits to underwrite an offering that sells the entire reorganized equity for $V$, with $S < V \leq S + U$. Each junior creditor receives a right to buy one share at $v = V/N_u$. The proceeds pay the senior class in full, so a non-participating creditor receives $v - s$ in cash, where $s = S/N_u$. A participating creditor whose own valuation of a share is $\tilde v_i$ gets the share plus its slice of the excess cash minus the price,
+
+$$
+\underbrace{\tilde v_i + (v - s) - v}_{\text{participate}} \;=\; \tilde v_i - s
+\qquad\text{versus}\qquad
+\underbrace{v - s}_{\text{take cash}},
+$$ {#eq-rights-offering-choice}
+
+so the rule is to participate if and only if $\tilde v_i \geq v$. Two things follow. Disagreement *between* classes stops mattering, because the senior class is paid in cash at par whatever the firm is worth. Disagreement *within* the junior class is resolved by sorting rather than bargaining: optimists buy equity, pessimists take cash, and the backstop party absorbs the unsubscribed shares, which is how control moves to the investor willing to underwrite the valuation. In practice the shares are priced at a discount to plan value and the backstop party is paid a commitment premium, which @seth2026rights reports as typically 3--10% of the offering.
+
+### The Evidence
+
+The sample is hand-collected from court dockets for large U.S. public-company Chapter 11 cases filed between 2003 and 2020, excluding prepackaged cases. The numbers below are from the February 2024 working-paper version; the published abstract reports rights offerings financing 35% of large bankruptcies over the two decades, so individual magnitudes may differ slightly in the final version.
+
+| Quantity | Estimate |
+|:---|:---|
+| Cases using a rights offering | 99 of 396; 37% by assets; about \$42 billion raised |
+| Price relative to court equity value | 23% average discount |
+| First stage: S&P 500 return in the two-month book-building window | Kleibergen--Paap $F = 28.4$ |
+| Total creditor recovery (2SLS) | about $+31\%$ |
+| Time in Chapter 11 | about 3 months shorter |
+| Absolute-priority deviations | about 35% less frequent |
+| Post-emergence leverage | 44% versus 56% for other emerging firms |
+| Backstop investors after emergence | 43% of equity; 40% of board seats |
+| Section 363 asset sales by rights-offering firms | none |
+
+: Headline facts and estimates in @seth2026rights (working-paper version). {#tbl-rights-offerings}
+
+The mechanism reading is that the device does what @eq-rights-offering-choice says: shorter cases and fewer priority deviations are what one expects if the valuation fight is what it removes. The last row matters for the efficiency question. Firms financed by rights offerings never sell assets in a Section 363 sale, which @antill2022right shows destroys value, so part of the recovery gain is avoided fire sales.
+
+### The Identification Lesson
+
+Rights offerings are not randomly assigned, and the selection runs in an informative direction. They are used in bigger cases with more creditors and more fragmented classes, which have lower recoveries for reasons unrelated to financing. OLS is therefore biased *towards zero*, and the 2SLS estimates are indeed larger than OLS. This is the same sign of bias built into the simulation in @sec-valuation-rdd-implementation, where unobserved case complexity raises take-up and lowers the baseline outcome.
+
+The instrument borrows from @bernstein2015going: market returns during a short window in which the financing decision is being made. The relevance argument is limits to arbitrage. Backstop parties are capital-constrained specialists, so their willingness to underwrite depends on market conditions while the plan is being negotiated. The exclusion restriction is the delicate part, because market returns plausibly move recoveries directly through the value of the reorganized firm. The paper's defence is a template worth copying:
+
+1.  control for the market return over the *entire* case, so the instrument is the timing of the return rather than its level;
+2.  include filing-year, court, and industry fixed effects, so the comparison is between similar cases filed together that hit different market windows;
+3.  run placebo windows just after emergence and well before the plan, which should not predict outcomes and do not;
+4.  re-estimate on the subsample of firms that reorganize, so the instrument cannot work through the liquidate-or-continue decision.
+
+The resulting estimate is a LATE for cases whose financing choice is tipped by market conditions. That is the margin a policy that made rights offerings easier would move, but it is not the average effect across all large bankruptcies.
+
+### Transplanting the Idea to Vietnam
+
+Vietnam has the instrument but not the setting. Rights offerings to existing shareholders are among the most common forms of seasoned equity issuance on HOSE and HNX, are often priced at or near the VND 10,000 par value, and come with rights that can typically be transferred once before the subscription deadline. What is missing is the bankruptcy context: as discussed in @sec-valuation-resolution, distressed listed firms in Vietnam rarely pass through a court-supervised plan with classes of claims, so the specific mechanism in @seth2026rights has almost no Vietnamese observations. Three adaptations are more promising than a literal replication.
+
+**Rights issues by distressed listed firms.** The same sorting logic applies when a firm in the Z''-Score distress zone raises equity from its shareholders. Existing shareholders who value the firm above the offer price subscribe; the rest sell their rights or let them lapse, and under the offering rules the unsubscribed shares are typically redistributed by the board to other investors on terms no more favourable than those offered to shareholders. Who absorbs those shares is the Vietnamese analogue of the backstop party, and it can be measured from post-issue ownership disclosures (@sec-ownership-data). A natural question is whether control moves towards insiders, affiliated companies, or outside investors, and whether that predicts post-issue performance.
+
+**Out-of-court bond restructurings.** The closest Vietnamese counterpart to a multi-class bargaining problem is the 2022--2023 wave of private corporate bond defaults. Decree 08/2023/ND-CP allowed issuers, with bondholder consent, to extend maturities and to settle obligations with other assets. Those negotiations involved dispersed retail bondholders and real disagreement about the value of the assets being offered in place of cash, which is exactly the friction in @eq-rights-offering-choice. Restructuring announcements on the HNX corporate bond disclosure portal and issuers' own disclosures are the raw material; whether offers that let each holder choose between cash at a haircut and a claim on the asset resolved faster than take-it-or-leave-it swaps is an open, testable question.
+
+**The market-window instrument.** The instrument transfers more easily than the setting. For any Vietnamese financing decision with a well-defined approval window (the general-meeting record date, the State Securities Commission registration, the subscription period), the VN-Index return over that window can be tried as an instrument for completion. Two cautions apply. Relevance in Vietnam runs mainly through retail demand and margin lending rather than specialist capital constraints, so the economic argument has to be rewritten rather than borrowed; and because large issuers carry heavy index weights, the index should exclude the issuer and ideally its sector, or the exclusion restriction fails mechanically. The four checks listed above apply unchanged.
+
 # Practical Considerations and Limitations {#sec-valuation-limitations}
 
 ## Known Limitations of Tobin's Q in Vietnam
