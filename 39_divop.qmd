@@ -1904,6 +1904,30 @@ We tested the code on a synthetic panel of 250 tickers over ten years, with skew
 
 The lesson for this chapter is a change of procedure. Do not stop at whether a proxy predicts returns. Check each proxy against three tests that @goulding2026disagreement make explicit: does its predictive power hold across aggregate regimes, does it depend on frictions, and is it absorbed by a measure built from the theory? Any composite, including Application 3's principal component, should be compared with a model-implied alternative, not offered as the summary of disagreement by default.
 
+# Disagreement Within Conversations {#sec-divop-conversational}
+
+Every proxy in this chapter infers disagreement indirectly, from trading volume, volatility, spreads, or the spread of analyst forecasts. Investors' own words offer a more direct measure, and studies of investor social media have long used the tone of posts to gauge opinion [@chen2014wisdom]. Aggregating posts treats each one as an independent opinion. But much of what investors write online is a *reply*: someone posts a view, others answer it, and the answers draw further answers.
+
+@balasubramaniam2026conversational build their measure from that structure. Using Reddit's r/wallstreetbets, they have a large language model score each comment's disagreement *with the comment it replies to*, and aggregate the signed scores by ticker, day, and depth in the thread. Depth 1 is the first round of replies to a post, depth 2 the replies to those replies, and so on. Two findings stand out.
+
+**Discussion does not produce consensus.** Disagreement does not fall as threads deepen, and later rounds can stay highly polarized. In models with a common prior, investors who exchange views should move towards agreement; persistent disagreement after several rounds instead fits models in which investors interpret the same information differently [@harris1993differences; @kandel1995differential], the view behind the volume-based proxies in @sec-volume-based.
+
+**Only the first round matters for trading.** Disagreement among first-round replies predicts retail trading volume, most robustly for the meme stocks of the 2021 retail-trading episode, where the effect runs from the day of the post into the following trading days. In the broader cross-section of stocks discussed on the forum, the association is contemporaneous and fades at longer horizons. Disagreement deeper in the thread is unrelated to trading.
+
+The summary above is based on the paper's published abstract. For measurement, it suggests three changes to how text-based disagreement is built: take the reply-to-parent pair as the unit of observation rather than the message; keep depth as a separate dimension instead of pooling all comments; and validate the measure against volume, which ties it directly to the unexplained-volume proxies of @sec-dto and @sec-suv.
+
+**A Vietnamese version.** Vietnam's market is dominated by retail investors, who talk about stocks on investment forums, the social feeds of brokerage and data apps, and Facebook and Zalo groups. Forums and app feeds keep reply chains and ticker tags, which is what the design needs; Facebook and Zalo groups are larger but much harder to collect systematically. A study would proceed in four steps.
+
+1.  **Collect threads with their structure.** Keep each comment's parent, timestamp, and the tickers it mentions, so that depth can be reconstructed.
+
+2.  **Score each reply against its parent.** A Vietnamese-capable language model, prompted as in @sec-textual-llm, can classify whether a reply agrees, disagrees, or is neutral towards its parent. Vietnamese investor slang, abbreviations, and sarcasm make a hand-labelled validation sample essential before any score is used.
+
+3.  **Align with the trading day.** HOSE's continuous trading ends at 14:30 and the closing auction at 14:45, so comments posted after the close belong to the next trading day.
+
+4.  **Test against volume.** Relate depth-1 and deeper disagreement to the standardized unexplained volume of @sec-suv, and to a retail-volume proxy built as total volume minus the foreign and proprietary trading that the exchanges report. Account for limit-hit days, when volume is censored by the price limit rather than driven by opinion.
+
+Coordinated promotion groups, which push particular tickers on social media, are a specific hazard. They manufacture agreement in first-round replies, so a sudden collapse in depth-1 disagreement on a small stock can signal promotion rather than consensus, and such episodes should be identified and analysed separately.
+
 # Conclusion and Practical Recommendations
 
 This chapter has provided a comprehensive methodology for constructing seven distinct proxies for divergence of investor opinion adapted to the Vietnamese equity market. We conclude with practical recommendations:
