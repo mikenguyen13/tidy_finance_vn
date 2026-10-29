@@ -1445,6 +1445,67 @@ probit_results = pd.DataFrame({
 probit_results
 ```
 
+### Issues and Repurchases Are Not Mirror Images {#sec-cf-issue-repurchase-asymmetry}
+
+The probit in @eq-repurchase-probit treats the repurchase decision on its own, and the net stock issuance measure used later in this chapter (@eq-nsi) puts issues and repurchases on one signed scale, as if a repurchase were simply a negative issue. @bond2026share take that symmetry seriously and ask what happens when the firm knows more about its own value than investors do and chooses both *how much* to transact and *how*. The answer is that the two sides of the market behave very differently, and the difference is informative about which empirical regularities a signaling story can and cannot explain.
+
+**The model.** A firm has assets-in-place $a$ that only it observes [the friction of @myers1984corporate]. It chooses a signed transaction $i$ (with $i > 0$ an issue that funds investment and $i < 0$ a repurchase that pays out cash) and a method with efficiency $\theta \in [0, 1]$. The transaction creates surplus $S(i, \theta)$: for issues, the NPV of the project it funds; for repurchases, the tax or agency cost avoided by not keeping the cash inside the firm. Firm value after the transaction is
+
+$$
+V(a, i, \theta) = a + i + S(i, \theta),
+$$ {#eq-byz-firm-value}
+
+and with one share outstanding beforehand and a transaction price $p$, the value per original share that long-term holders keep is
+
+$$
+\ln \Pi(a, i, \theta, p) = \ln V(a, i, \theta) - \ln\left(1 + \frac{i}{p}\right).
+$$ {#eq-byz-payoff}
+
+Investors price competitively, $p = \mathbb{E}[a \mid i, \theta] + S(i, \theta)$, so a firm that is identified in equilibrium earns no trading profit. With full information every firm picks the surplus-maximizing size $I^*$ and $\theta = 1$.
+
+**Why the method can signal on one side only.** For a costly action to work as a signal, its cost must be proportionally smaller for the type that wants to separate. Lowering $\theta$ removes the same dollar amount of surplus from every firm, so in @eq-byz-payoff it is a smaller *percentage* of $V$ for better firms. In an issue, better firms want a higher price, and they are exactly the ones for whom a slow, inefficient method is cheap, so separation by method is possible. In a repurchase, it is the *worse* firms that want to be identified, because a lower price makes buying back cheaper. They would have to separate by using an inefficient method, but that method is proportionally more expensive for them, and better firms would happily mimic to buy at the lower price. Hence all repurchasing firms of a given size use the same method, and under the D1 refinement they all use the most efficient one.
+
+Size works on both sides, for a different reason. Shrinking a transaction lowers surplus but also changes $V$ directly through the $i$ term in @eq-byz-firm-value. A smaller repurchase leaves more cash in the firm, which is worth proportionally more to a low-$a$ firm, so worse firms separate by repurchasing less. A smaller issue means retaining more of a firm that is worth more, so better firms separate by issuing less, the retention signal of @leland1977informational. The equilibria in @tbl-byz-equilibria follow, with the size-based separation on the repurchase side extending @bond2016buying.
+
+| | Repurchases | Issues |
+|---|---|---|
+| Undistorted firm | Best firm repurchases $I^*$ | Worst firm issues $I^*$ |
+| Separation by size | Worse firms repurchase less | Better firms issue less |
+| Pooling | Worst firms pool at the minimum size | — |
+| Separation by method | Never: all use $\theta = 1$ | Best firms issue the minimum size with $\theta < 1$ |
+| Distortion relative to $I^*$ | Too little (long-term objective) | Too little |
+
+: Equilibrium transaction size and method under private information about assets-in-place [@bond2026share]. {#tbl-byz-equilibria}
+
+The model's own order of signals also matters: an issuing firm cuts size before it gives up efficiency, because scaling down an issue reduces $V$ by more than it reduces $S$, while lowering $\theta$ reduces both by the same amount.
+
+**Mapping efficiency to real methods.** To take the model to data, @bond2026share argue that a method is efficient when the timing of its cash flows matches the firm's operations. Investment is lumpy, so a one-off seasoned equity offering (SEO) is efficient and an at-the-market (ATM) program, in which a firm sells registered shares anonymously into the secondary market over many quarters [@billett2019at], is not. Earnings arrive smoothly, so an open-market repurchase program (OMR) that runs for years is efficient and a one-off tender offer, which builds up cash before it is paid out, is not. The predictions and the U.S. evidence the authors cite are:
+
+1. **More variety on the issue side.** Repurchases are overwhelmingly OMRs, with tender offers and Dutch auctions a small minority of cases and dollars, while ATMs ran at about 63% of SEO incidences and 26% of SEO proceeds by 2016 [@billett2019at].
+2. **SEOs are larger than ATMs.** Average proceeds are about \$256 million per SEO against \$92 million per ATM program, and the gap survives controls for firm size.
+3. **Better firms choose ATMs.** ATM issuers receive better subsequent analyst recommendation revisions, and in REIT samples ATM announcement returns are less negative than SEO returns.
+4. **ATMs where information asymmetry is high.** Unexplained current accruals, a proxy for opacity, predict the choice of ATM over SEO.
+
+The announcement-price implication is the familiar one: smaller issues and larger repurchases go with higher prices. Note what the model does *not* deliver. Every transaction is fairly priced given the signal, so it explains announcement-date reactions, not the post-issue and post-repurchase drift behind the net stock issuance anomaly of @pontiff2008share.
+
+**Short-termism and excessive buybacks.** Popular commentary claims firms repurchase too much to prop up the share price, but a fairly priced repurchase that destroys surplus should *lower* the price, so the claim needs a mechanism. @bond2026share supply one by letting the firm weight the short-term price directly,
+
+$$
+\Pi_\lambda = p^{\lambda} \left(\frac{V(a, i, \theta)}{1 + i/p}\right)^{1 - \lambda}, \qquad \lambda \in [0, 1).
+$$ {#eq-byz-short-term}
+
+When $\lambda$ is small, repurchases stay inefficiently small, as in the baseline. When $\lambda$ is large, the ranking flips: better firms separate by repurchasing *more* than $I^*$, because an oversized buyback is proportionally more costly for a worse firm to copy, and the information it conveys outweighs its direct cost to the price. Issues are too small for every $\lambda$. Firms therefore "issue too little but repurchase too much" exactly when management cares about the short-run price. The authors suggest the two regimes can be separated by the marginal value of capital after repurchases: the low-$\lambda$ case implies marginal $q < 1$, the high-$\lambda$ case $q > 1$, which is the quantity estimated in @sec-cf-marginal-q.
+
+A policy corollary follows from the issue-side equilibrium. Lowering the barriers to ATMs (U.S. reforms in 2005 and 2008) lets intermediate firms issue and invest more, but the best firms then signal with a slower, less efficient method, so total surplus can fall even as investment rises. The numbers above are taken from the March 2026 author version of the paper.
+
+**Research designs for Vietnam.** The menu of methods in Vietnam is different from the U.S. one, which makes it a useful out-of-sample test rather than a replication.
+
+- *Issue side.* Listed firms raise equity through rights offerings to existing shareholders, private placements, and public offerings, alongside bonus shares and ESOP issues that raise no cash. Each is a discrete event approved by shareholders and reported to the State Securities Commission, so there is no ATM-style gradual program. The efficiency dimension therefore has to be read from other features. Private placements under the 2019 Securities Law carry transfer restrictions of at least three years for strategic investors and one year for professional investors, and lock-ups are one of the efficiency choices @bond2026share list explicitly, although their sign is ambiguous. A first test of Predictions 2 to 4 is whether placements with longer lock-ups are smaller relative to market capitalization, come from firms with better subsequent earnings surprises, and are more common among opaque firms (high discretionary accruals as constructed in the [accruals chapter](33_accruals.qmd)).
+- *Repurchase side.* Treasury-share purchases by listed firms are typically executed through order matching on the exchange within a pre-announced window, which is an OMR in method but compressed in time. Prediction 1 transplants directly: tabulate, by year, the number of distinct methods used for raising equity and for buying it back, from exchange disclosures and the corporate-action records in DataCore.
+- *Size and announcement returns.* Measure registered transaction size as a fraction of shares outstanding and regress the announcement-window abnormal return from the [event-study chapter](60_event_studies.qmd) on it, separately for issues and repurchases. The model predicts opposite signs: negative for issue size, positive for repurchase size.
+- *Registered versus executed.* Vietnamese firms disclose how many shares they actually bought after the window closes, so the gap between registered and executed amounts can be measured. The model's equilibrium survives an option to under-complete, so the signal is the *registered* amount; a sharp negative reaction to low completion would point to the separate credibility channel that the model abstracts from.
+- *Who has a large $\lambda$?* Controlling shareholders who have pledged shares as loan collateral, and managers whose pay or tenure is tied to the share price, are natural candidates for a high weight on the short-term price. The high-$\lambda$ prediction is that their repurchases are larger relative to free cash flow and are followed by lower investment and a higher estimated marginal $q$ than repurchases by comparable firms.
+
 ### Agency and Signaling Interpretations
 
 Payout policy is interpreted through two competing lenses:
