@@ -33,7 +33,7 @@ The application of textual analysis to financial data has a rich history. @tetlo
 
 @hoberg2010product and @hoberg2016text pioneered the use of product descriptions from 10-K filings to construct text-based industry classifications (TNIC), demonstrating that these dynamic, firm-specific industry definitions outperform static SIC and NAICS codes in explaining firm behavior, including profitability, stock returns, and M&A activity. Subsequent work by @hoberg2018text extended this to assess competitive threats and product-market fluidity.
 
-More recent work has leveraged advances in deep learning. @huang2023finbert apply BERT-based models to earnings call transcripts and show that contextual embeddings capture information about future earnings that traditional bag-of-words measures miss. @jha2024chatgpt use GPT-based models for zero-shot financial text classification and demonstrate that LLMs can match or exceed purpose-built classifiers on standard benchmarks. Earnings calls are also read by regulators: @lerman2026earnings show that the SEC cites voluntary call disclosures in comment letters, mostly to show that the mandatory filing says too little, and that firms then change their filings (@sec-textual-call-sec-review).
+More recent work has leveraged advances in deep learning. @huang2023finbert apply BERT-based models to earnings call transcripts and show that contextual embeddings capture information about future earnings that traditional bag-of-words measures miss. @jha2024chatgpt use GPT-based models for zero-shot financial text classification and demonstrate that LLMs can match or exceed purpose-built classifiers on standard benchmarks. Earnings calls are also read by regulators: @lerman2026earnings show that the SEC cites voluntary call disclosures in comment letters, mostly to show that the mandatory filing says too little, and that firms then change their filings (@sec-textual-call-sec-review). Dictionary measures remain competitive with LLMs when the target is a well-defined construct: @bennett2026firm count Loughran-McDonald words that are both litigious and negative in a firm's 10-K. This count predicts next-year lawsuits of every type, does about as well as a GPT-3.5 score, and lines up with higher cash holdings and lower investment (@sec-textual-litigation-risk).
 
 Text can also measure the *uncertainty* investors face, not only its tone. @wei2026narrative extract a narrative-based ambiguity measure from economic news articles, distinct from survey- and return-based ambiguity proxies, and show that it predicts aggregate stock market returns both in and out of sample. Investors are on average ambiguity averse, but ambiguity tolerance emerges when the probability of loss is high, and aligning industry-specific narrative ambiguity (chiefly from consumption-, energy-, and technology-related news) yields a stronger market predictor. The predictability extends to international markets and other asset classes, which makes the approach a natural candidate for Vietnamese financial news.
 
@@ -2163,6 +2163,422 @@ Research designs that follow from this:
 -   **Who gets scrutinised.** In the US, call-referencing letters concentrate on firms with institutional and analyst following. In Vietnam, foreign institutional ownership is concentrated in large caps, while enforcement has targeted manipulation in retail-heavy small caps, as in the 2022 FLC and Tân Hoàng Minh cases. Expect a different determinant structure, and test it before assuming the US pattern.
 -   **Chilling effect on voluntary disclosure.** The paper's mixed information-environment result suggests testing whether firms (or industry peers) say less in AGM Q&A or IR materials after a sanction or a visible enforcement wave. Measure this with transcript length, the share of sentences with numbers, and the forward-looking word share. Compare with firms that were not exposed.
 -   **Bilingual consistency.** Larger listed firms publish both Vietnamese and English versions of their reports. Apply the same gap measure *across languages* with a multilingual encoder. Divergence between the two versions is a Vietnam-specific inconsistency that foreign investors may price.
+
+## Firm-Level Litigation Risk from Annual Report Text {#sec-textual-litigation-risk}
+
+Litigation risk is the chance that a firm is sued, fined or investigated, and the uncertainty about what that will cost. The literature measures it in two ways. The first uses legal shocks: universal demand laws, which make shareholder derivative suits harder to file, and Ninth Circuit rulings. These give clean identification, but only for the firms and periods a shock touches, and the universal-demand setting has itself been questioned [@donelson2022need]. The second uses proxies: membership in litigious industries such as biotech, computers, electronics and retail [@francis1994shareholder], a predicted probability of a securities class action from firm characteristics [@kim2012measuring], or the ideology of the federal judges in the firm's circuit [@huang2019federal]. Almost all of these proxies target *securities* litigation. Yet in Audit Analytics data for 2000–2022, US firms are named in a new non-securities suit (patent, contract, antitrust, injury, ERISA) in 9.7% of firm-years, more often than in a securities suit (7.3%).
+
+@bennett2026firm propose a measure that covers every type of suit and needs only the 10-K. They take the @loughran2011liability master dictionary and keep the words flagged as *both* litigious and negative:
+
+$$
+\text{LegalRisk}_{it} = \frac{\#\{\text{words in firm } i\text{'s 10-K for year } t \text{ that are LM-litigious and LM-negative}\}}{\text{10-K file size in kilobytes}}.
+$$ {#eq-textual-legal-risk}
+
+The design follows the template of @hassan2019firm for political risk (a transparent dictionary count, validated against realised outcomes, then used to revisit known effects), applied here to a filing instead of a call transcript. The main findings are:
+
+1.  **Connotation does the work.** A count of *all* litigious words does not predict future lawsuits once firm and circuit-by-year fixed effects and the @kim2012measuring controls are included (coefficient 0.006, $t = 0.9$). The negative subset does (0.138, $t = 4.2$). Entered together, the negative subset is positive and the non-negative subset is significantly *negative*. In the 2018 LM master dictionary, 154 of the 904 litigious words are also negative. The most frequent are "litigation", "breach", "claims", "defendants" and "alleged". The non-negative remainder is dominated by drafting vocabulary such as "shall", "amended", "herein", "contract" and "court". A firm that writes a lot of this boilerplate is, holding negative legal language fixed, a less likely defendant. The split is not always intuitive: "lawsuit" itself is flagged litigious but not negative.
+2.  **The signal is spread across the whole filing.** Only 15% of the negative legal words come from Item 3 (Legal Proceedings). 46% come from Item 1 and 1A (Business and Risk Factors), 25% from the financial statements and exhibits (Items 8 and 15), and 10% from MD&A. A measure built only from Item 3 would miss most of it.
+3.  **It predicts new lawsuits.** The share of firms hit by a *new* suit the following year rises monotonically from 7.8% in the bottom quintile of $\text{LegalRisk}$ to 22.9% in the top. The gradient survives within each stratum of the existing proxies: litigious versus other industries, high versus low Kim–Skinner predicted risk, and more versus less liberal circuits. In a linear probability model with firm fixed effects and controls for this year's lawsuits, a one-standard-deviation increase raises the probability of a new suit by about 1.2 percentage points, 8% of the 15.1% base rate. The coefficient is much larger for non-securities suits (0.156, $t = 5.6$) than for securities suits (0.042, $t = 1.7$). The measure also predicts settlement payments and government fines (from Violation Tracker) over the following years.
+4.  **A cheap count is as good as GPT-3.5.** The authors ask GPT-3.5 Turbo to score Items 1A and 3 separately for legal risk on a 0–100 scale and keep the larger of the two scores. The two measures correlate at only 0.20, and both stay significant when entered together. Standardised, the word count moves next-year lawsuit probability by 1.1 points and the LLM score by 0.4 points (difference significant at 5%). The authors stress the LLM's handicaps: it saw only two sections because of the 4,096-token limit, used a generic prompt, and was not calibrated.
+5.  **Litigation risk lines up with liquidity hoarding.** With firm and circuit-by-year fixed effects, a one-standard-deviation increase in $\text{LegalRisk}$ is followed by 0.4 percentage points more cash to assets (about \$2.6 million for the average firm with \$677 million of assets). It is also followed by less capital expenditure (−9 bp), R&D (−16 bp) and acquisition spending (−12 bp), about \$2.1 million in total, which is close to the extra cash. This matches the securities-litigation evidence in @arena2015effects. The authors split the measure into the fitted value from a firm-level regression on a current-lawsuit dummy ("current") and the residual ("future"). Settlements and fines load on both parts, but cash and investment load only on the forward-looking residual.
+
+For a textual-analysis chapter, the paper teaches four things.
+
+-   **A validation protocol for any dictionary measure.** Predict a realised outcome that is *new* (lawsuits filed next year, not ongoing ones). Control for the current state of that outcome. Show the gradient *within* strata of the existing proxies, not just in the pooled sample. Then add firm fixed effects so that the identifying variation is within-firm changes in disclosure, not persistent differences in writing style. The same four steps apply to the sentiment measures in @sec-textual-dict-sentiment.
+-   **Intersect categories instead of using one list.** The LM categories overlap, and the intersection (litigious ∩ negative) separates a firm's *exposure* from the legal vocabulary every filing carries. The non-negative remainder works as a built-in placebo, and here it even has the opposite sign.
+-   **Benchmark LLM scores against a transparent baseline.** A correlation of 0.20 says the two measures capture different things. Before reading an LLM score as better or worse, check whether it adds information beyond a dictionary count, as in point 4. A further concern, which is ours and not the paper's: a model trained on text through 2021 may already "know" which firms were later sued. Its scores for in-sample years can then contain look-ahead information that no investor had at the filing date. A clean comparison uses a model whose training cutoff precedes the filing year, or evaluates only on filings after the cutoff.
+-   **Read the policy regressions as associations.** Fixed effects remove level differences, but disclosure is a choice. A management team that already plans to hoard cash and cut investment may also write a more cautious 10-K. The "current versus future" split is useful, but it also has a generated regressor and inherits the same endogeneity. For causal claims, combine the text measure with the shock-based designs above.
+
+### Replication on Simulated Filings {#sec-textual-litigation-risk-sim}
+
+The cells below rebuild the paper's main tests on simulated data, where the truth is known. The first step is the count itself. The word lists here are small subsets of the 2018 LM categories, for illustration. A US application would load the full lists from the master dictionary, and the Vietnamese application in @sec-textual-litigation-risk-app uses its own lexicon.
+
+```{python}
+#| label: litrisk-count
+#| code-summary: "Counting negative and non-negative litigious words"
+
+import re
+from collections import Counter
+
+# Illustrative subsets of the LM master dictionary (2018 version). The full
+# lists have 154 negative-litigious and 750 non-negative litigious words;
+# the application below loads them from the master dictionary CSV.
+NEG_LITIGIOUS = {
+    'litigation', 'breach', 'breaches', 'claims', 'defendant', 'defendants',
+    'plaintiff', 'plaintiffs', 'alleged', 'alleging', 'alleges', 'allegations',
+    'criminal', 'injunction', 'unlawful', 'indicted', 'convicted',
+}
+NONNEG_LITIGIOUS = {
+    'shall', 'amended', 'amendment', 'herein', 'hereof', 'hereby', 'thereof',
+    'law', 'laws', 'legal', 'contract', 'contracts', 'court', 'regulatory',
+    'regulations', 'lawsuit', 'whereas', 'statute', 'ruling', 'jurisdiction',
+}
+
+
+def legal_word_counts(text: str) -> dict:
+    """Count negative and non-negative litigious words in one document."""
+    tokens = re.findall(r"[a-z]+", text.lower())
+    c = Counter(tokens)
+    neg = sum(c[w] for w in NEG_LITIGIOUS)
+    nonneg = sum(c[w] for w in NONNEG_LITIGIOUS)
+    return {'n_words': len(tokens), 'neg_legal': neg,
+            'nonneg_legal': nonneg, 'all_legal': neg + nonneg}
+
+
+# Two stylised (invented) passages: one describes a live dispute, the other
+# is contract boilerplate with no adverse content.
+passages = {
+    'dispute': (
+        "Plaintiffs in two actions have alleged that our product caused injury "
+        "and seek damages. We believe the claims are without merit, but the "
+        "outcome of this litigation is uncertain, and an adverse ruling or an "
+        "injunction could result in penalties that are material."
+    ),
+    'boilerplate': (
+        "The credit agreement, as amended, shall be governed by the laws of the "
+        "State of New York. Each party hereby submits to the jurisdiction of the "
+        "court named herein, and any amendment thereof shall comply with "
+        "applicable law and regulations."
+    ),
+}
+counts = pd.DataFrame({k: legal_word_counts(v) for k, v in passages.items()}).T
+print(counts)
+```
+
+The boilerplate passage contains twice as many litigious words as the passage that describes a live dispute. A measure built from *all* litigious words would rank the contract clause as the riskier text. Only the negative subset ranks the two passages correctly.
+
+The simulated panel has 2,000 firms over 15 years. Two latent states drive each 10-K. The first is litigation risk $r_{it}$, a permanent part plus a persistent AR(1) part. The second is drafting style $s_{it}$, how much legal language the firm's writers use whatever the risk. Negative legal words rise with risk, with an ongoing suit, and with style. Non-negative legal words rise with style only. A new suit next year depends on this year's risk and on whether a suit is already under way. Cash and investment next year respond to risk, and settlements respond to suits. Nothing in the data-generating process lets boilerplate *reduce* the chance of a suit.
+
+```{python}
+#| label: litrisk-simulate
+#| code-summary: "Simulate firms, filings, lawsuits and policies"
+
+rng = np.random.default_rng(2026)
+N_FIRMS, N_YEARS = 2000, 16           # first year is a burn-in for lags
+RHO = 0.6                             # persistence of litigation risk
+
+# Latent states ------------------------------------------------------------
+a = rng.normal(size=N_FIRMS)          # permanent litigation exposure
+b = rng.normal(size=N_FIRMS)          # permanent legal-drafting style
+x = np.zeros((N_FIRMS, N_YEARS))
+x[:, 0] = rng.normal(scale=0.8, size=N_FIRMS)
+for t in range(1, N_YEARS):
+    x[:, t] = RHO * x[:, t - 1] + rng.normal(scale=0.8 * np.sqrt(1 - RHO**2),
+                                             size=N_FIRMS)
+risk = 0.5 * a[:, None] + x                                   # r_it
+style = 0.7 * b[:, None] + rng.normal(scale=0.7, size=(N_FIRMS, N_YEARS))
+
+def logistic(z):
+    return 1 / (1 + np.exp(-z))
+
+# A new suit filed in year t depends on risk at the end of year t-1, and an
+# ongoing dispute makes follow-on suits more likely
+suit = np.zeros((N_FIRMS, N_YEARS), dtype=int)
+suit[:, 0] = rng.random(N_FIRMS) < logistic(-2.2 + 0.9 * risk[:, 0])
+for t in range(1, N_YEARS):
+    p = logistic(-2.2 + 0.9 * risk[:, t - 1] + 0.8 * suit[:, t - 1])
+    suit[:, t] = rng.random(N_FIRMS) < p
+
+# The 10-K for year t ----------------------------------------------------------
+# Words per filing, and word rates per 1,000 words. Negative legal words rise
+# with risk, with an ongoing suit, and with a lawyerly drafting style; the
+# non-negative legal words (boilerplate) rise only with drafting style.
+n_words = np.exp(rng.normal(np.log(60_000), 0.35, size=(N_FIRMS, N_YEARS)))
+neg_rate = np.exp(np.log(1.2) + 0.15 * risk + 0.30 * style + 0.40 * suit)
+nonneg_rate = np.exp(np.log(10.0) + 0.45 * style)
+neg_cnt = rng.poisson(n_words / 1000 * neg_rate)
+nonneg_cnt = rng.poisson(n_words / 1000 * nonneg_rate)
+
+# Policies in year t+1 respond to risk at t; settlements to suits -------------
+cash_next = 0.20 + 0.03 * a[:, None] + 0.010 * risk + rng.normal(scale=0.03, size=risk.shape)
+capex_next = 0.05 - 0.004 * risk + rng.normal(scale=0.02, size=risk.shape)
+suit_next = np.column_stack([suit[:, 1:], np.full(N_FIRMS, -1)])
+settl_next = 0.004 * suit + 0.004 * np.clip(suit_next, 0, 1) + rng.normal(scale=0.002, size=risk.shape)
+
+firm_id = np.repeat(np.arange(N_FIRMS), N_YEARS)
+year = np.tile(np.arange(2000, 2000 + N_YEARS), N_FIRMS)
+panel = pd.DataFrame({
+    'firm': firm_id, 'year': year,
+    'risk': risk.ravel(), 'n_words': n_words.ravel(),
+    'neg_cnt': neg_cnt.ravel(), 'nonneg_cnt': nonneg_cnt.ravel(),
+    'suit': suit.ravel(), 'suit_next': suit_next.ravel(),
+    'cash_next': cash_next.ravel(), 'capex_next': capex_next.ravel(),
+    'settl_next': settl_next.ravel(),
+})
+# Equation (eq-textual-legal-risk), scaled per 1,000 words in place of file size
+panel['neg_legal'] = panel.neg_cnt / panel.n_words * 1000
+panel['nonneg_legal'] = panel.nonneg_cnt / panel.n_words * 1000
+panel['all_legal'] = panel.neg_legal + panel.nonneg_legal
+panel = panel[(panel.year > 2000) & (panel.suit_next >= 0)].copy()  # drop burn-in and last year
+
+print(f"Firm-years: {len(panel):,}")
+print(f"New-suit rate next year: {panel.suit_next.mean():.3f}")
+print(panel[['neg_legal', 'nonneg_legal', 'all_legal']].describe().round(2).T[['mean', 'std', '25%', '50%', '75%']])
+```
+
+We now estimate the paper's Table 2: a linear probability model of a new suit in $t+1$ on each candidate measure, with firm and year fixed effects, controlling for a suit in year $t$, and with standard errors clustered by firm.
+
+```{python}
+#| label: litrisk-table2
+#| code-summary: "Which word list predicts next-year lawsuits?"
+
+from linearmodels.panel import PanelOLS
+
+def lpm(df, y, xs, entity=True):
+    """Linear model with firm and year fixed effects, SEs clustered by firm."""
+    d = df.set_index(['firm', 'year'])
+    res = PanelOLS(d[y], d[xs], entity_effects=entity, time_effects=True,
+                   drop_absorbed=True).fit(cov_type='clustered', cluster_entity=True)
+    return res
+
+# Table 2 of the paper: which word list predicts a new suit next year?
+specs = {
+    '(1) All': ['all_legal', 'suit'],
+    '(2) Neg': ['neg_legal', 'suit'],
+    '(3) Non-neg': ['nonneg_legal', 'suit'],
+    '(4) Both': ['neg_legal', 'nonneg_legal', 'suit'],
+}
+rows = {}
+for name, xs in specs.items():
+    r = lpm(panel, 'suit_next', xs)
+    rows[name] = {v: f"{r.params[v]:.4f} ({r.tstats[v]:.1f})" for v in xs}
+table2 = pd.DataFrame(rows).reindex(['all_legal', 'neg_legal', 'nonneg_legal', 'suit']).fillna('')
+print("Next-year new suit on candidate measures; coefficient (t)")
+print(table2.to_string())
+
+# Economic size of the Neg Legal coefficient (column 2)
+r2 = lpm(panel, 'suit_next', specs['(2) Neg'])
+sd = panel.neg_legal.std()
+print(f"\n1-s.d. increase in Neg Legal -> {100 * r2.params['neg_legal'] * sd:.2f} pp "
+      f"higher suit probability (base rate {100 * panel.suit_next.mean():.1f}%)")
+```
+
+The simulation reproduces the paper's sign pattern. All litigious words together have no predictive power, because boilerplate dominates the count and boilerplate carries only style. The negative subset predicts suits strongly. The non-negative subset alone has a coefficient of about zero. Entered together, the negative coefficient more than doubles, and the non-negative coefficient becomes significantly negative.
+
+Here the negative coefficient on boilerplate cannot mean that boilerplate deters lawsuits, because the simulation has no such channel. It is a *suppressor* effect. Non-negative words measure drafting style, and once they are in the regression they remove the style component from the negative count. What remains is a cleaner measure of risk, so its coefficient rises, and the style variable takes a negative sign to offset the style part of the negative count. The same reading fits the paper's column 4. In practice, the non-negative count is a useful control even though it is not itself a risk measure. The one-standard-deviation effect here is larger than the paper's 1.2 points because the simulated filings have no other sources of noise. The data-generating process was built to match signs, not magnitudes. In column 4 the current-suit coefficient also turns negative, because an ongoing suit already raises the negative count, and with style removed the count absorbs that part of the effect.
+
+```{python}
+#| label: fig-litrisk-quintiles
+#| fig-cap: "Next-year lawsuit rate by within-year quintile of three candidate measures, simulated filings. Only the negative-litigious count sorts firms by risk."
+#| code-summary: "Univariate sort, as in the paper's Table 3"
+
+labels = {'neg_legal': 'Negative legal words', 'nonneg_legal': 'Non-negative legal words',
+          'all_legal': 'All legal words'}
+q = {}
+for v in labels:
+    qv = panel.groupby('year')[v].transform(lambda s: pd.qcut(s, 5, labels=False) + 1)
+    q[v] = panel.groupby(qv)['suit_next'].mean()
+quint = pd.DataFrame(q)
+
+fig, ax = plt.subplots(figsize=(8, 4.5))
+for v, lab in labels.items():
+    ax.plot(quint.index, 100 * quint[v], marker='o', label=lab)
+ax.set_xticks(range(1, 6))
+ax.set_xlabel('Within-year quintile of the measure (1 = lowest)')
+ax.set_ylabel('New suit next year (% of firm-years)')
+ax.legend(frameon=False)
+plt.tight_layout()
+plt.show()
+print((100 * quint).round(1).to_string())
+```
+
+Finally, the paper's split of the measure into a part explained by a current suit and a residual.
+
+```{python}
+#| label: litrisk-decompose
+#| code-summary: "Current versus forward-looking components"
+
+def split_current_future(df, measure='neg_legal', current='suit'):
+    """Firm-by-firm regression of the measure on the current-suit dummy.
+
+    Fitted value = 'current' component, residual = 'future' component.
+    Firms with no variation in the dummy get the firm mean as the fitted value.
+    """
+    out = df.copy()
+    g = out.groupby('firm')
+    m_bar, d_bar = g[measure].transform('mean'), g[current].transform('mean')
+    dm, dd = out[measure] - m_bar, out[current] - d_bar
+    cov = (dm * dd).groupby(out.firm).transform('sum')
+    var = (dd ** 2).groupby(out.firm).transform('sum')
+    slope = np.where(var > 0, cov / var.replace(0, np.nan), 0.0)
+    out['lr_current'] = m_bar + slope * dd
+    out['lr_future'] = out[measure] - out['lr_current']
+    return out
+
+panel = split_current_future(panel)
+rows = {}
+for y in ['settl_next', 'cash_next', 'capex_next']:
+    r = lpm(panel, y, ['lr_current', 'lr_future'])
+    rows[y] = {v: f"{r.params[v]:.5f} ({r.tstats[v]:.1f})" for v in ['lr_current', 'lr_future']}
+print("Outcomes in t+1 on the two components; coefficient (t)")
+print(pd.DataFrame(rows).to_string())
+```
+
+Settlements load mostly on the current component, as they should, since in the simulation they are driven by suits. Cash and capex load more heavily on the forward-looking component. But the current component is also significant for cash and capex, even though in the simulation these respond *only* to risk. The reason is that an ongoing suit signals persistently high risk, so the fitted "current" part carries forward-looking information too. In the paper the current component is insignificant for cash and investment. That is an empirical finding about US firms, not something the decomposition guarantees. Treat it with the same care as any generated regressor.
+
+### Vietnam-Specific Research Design {#sec-textual-litigation-risk-vn}
+
+The *measurement* half of the design transplants well. The *validation* half needs new outcome data. Vietnamese listed firms publish an annual report (*báo cáo thường niên*) whose required content under Circular 96/2020/TT-BTC includes a section on risks. Their audited financial statements disclose provisions and contingent liabilities under VAS 18, and auditors add emphasis-of-matter paragraphs for unresolved disputes. Vietnam has nothing like Audit Analytics' lawsuit database, and private securities class actions are essentially absent. The legal risk that matters comes mostly from the state: tax back-assessments (*truy thu*), administrative sanctions by the SSC and line ministries, criminal prosecution of the firm or its insiders (*khởi tố*), and contract and land disputes. The measure here is therefore closer to "legal and enforcement risk" than to shareholder litigation risk. The US finding that the measure works best for non-securities suits is reassuring on this point.
+
+Possible outcome variables, each datable:
+
+1.  **Court judgments.** The Supreme People's Court publishes judgments on its portal (*congbobanan.toaan.gov.vn*). Match the parties to listed firms by registered name and tax code.
+2.  **Extraordinary disclosures.** Listed firms must make event-driven disclosures (*công bố thông tin bất thường*) on the HOSE and HNX portals for events that include court rulings and prosecution decisions involving the firm or its insiders. These texts can be classified with the LLM tools in @sec-textual-llm.
+3.  **Enforcement records.** SSC sanction decisions and tax-authority back-assessments disclosed by firms. The 2022–2023 enforcement wave (FLC, Tân Hoàng Minh, Vạn Thịnh Phát) and the corporate-bond restructurings after Decree 65/2022 give a concentrated cluster of events with clean timing.
+
+Research designs that follow from this:
+
+-   **A Vietnamese legal-risk lexicon.** Start from the *Litigious* rows of @tbl-sentiment-lexicon and split them as the paper does. Negative-connotation terms include *tranh_chấp* (dispute), *khởi_kiện* (sue), *vi_phạm* (violation), *xử_phạt* (sanction), *truy_thu* (back-collection), *khởi_tố* (prosecute) and *bồi_thường* (compensation). Non-negative boilerplate includes *hợp_đồng* (contract), *điều_khoản* (clause), *quy_định* (regulation) and *pháp_luật* (law). The split is a judgment call: LM does not flag "lawsuit" as negative, but we would flag *khởi_kiện*. So pre-register the split and report results under the alternative. Word segmentation (@sec-textual-segmentation) is essential here, because *khởi kiện* split into two syllables is not a litigious term. Scale by token count, not file size, since many reports are scanned PDFs whose file size reflects images, not text.
+-   **Reproduce the validation steps.** Sort firms into quintiles of the Vietnamese $\text{LegalRisk}$ and tabulate next-year *new* court judgments, sanctions or prosecution disclosures. Repeat within strata of the obvious proxies: real estate and construction versus other sectors, SOE versus private, and large versus small. Then run the linear probability model with firm and year fixed effects, controlling for this year's events. Check where the words sit (risk section, notes on contingencies, auditor's report) to see whether the US finding that most of the signal lies outside the legal-proceedings section holds here.
+-   **Did the 2021 reports foresee 2022–2023?** Fix $\text{LegalRisk}$ from fiscal-2021 annual reports, published before the enforcement wave and the bond-market freeze, and test whether it predicts which firms were prosecuted, sanctioned or forced to restructure bonds. Because the cutoff is fixed, there is no look-ahead in the measure. This is also the cleanest setting to compare the dictionary count with an LLM score, provided the LLM's training data end before 2022.
+-   **Who writes candidly.** Disclosure incentives differ by owner. State-owned firms may face less enforcement risk or may disclose it less, and firms with high foreign ownership may write for foreign investors (see the bilingual-consistency design above). Interact $\text{LegalRisk}$ with ownership type in the outcome regressions. A weak link between text and outcomes in one group points to under-disclosure there, not to low risk.
+-   **Cash and investment.** Re-run the paper's policy regressions in the investment framework of @sec-cf-marginal-q, with cash to assets, capex, and acquisition spending as outcomes. In Vietnam, pending land and licensing disputes can block a specific project outright, so the investment response may be lumpier and more project-specific than in the US. Use the decomposition into current and forward-looking components to tell an active dispute apart from general legal exposure.
+
+### Application to Vietnamese Annual Reports {#sec-textual-litigation-risk-app}
+
+The code below carries the design over to DataCore. The first cell builds the measure from the full annual report. It segments the text, normalises Unicode, and counts terms from a pre-registered Vietnamese split of legal vocabulary. It then reports where the negative terms sit across report sections.
+
+```{python}
+#| label: litrisk-vn-measure
+#| eval: false
+#| code-summary: "Vietnamese LegalRisk from full annual reports"
+
+from underthesea import word_tokenize
+
+# Vietnamese legal vocabulary, already in segmented (underscore) form. The
+# negative/non-negative split is a judgment call: pre-register it and report
+# results with contested terms (e.g. khởi_kiện) moved to the other list.
+VN_NEG_LEGAL = {
+    'tranh_chấp', 'khởi_kiện', 'bị_kiện', 'vi_phạm', 'xử_phạt', 'truy_thu',
+    'khởi_tố', 'bị_can', 'bị_cáo', 'bồi_thường', 'khiếu_nại', 'phong_tỏa',
+    'cưỡng_chế', 'đình_chỉ', 'điều_tra', 'tố_tụng', 'kê_biên',
+}
+VN_NONNEG_LEGAL = {
+    'hợp_đồng', 'điều_khoản', 'quy_định', 'pháp_luật', 'luật', 'nghị_định',
+    'thông_tư', 'điều_lệ', 'tòa_án', 'trọng_tài', 'pháp_lý', 'thẩm_quyền',
+    'phụ_lục', 'sửa_đổi', 'hiệu_lực',
+}
+SECTIONS = ['business_overview', 'risk_factors', 'mda',
+            'financial_statement_notes', 'auditor_report']
+
+def tokenize_vi(text: str) -> list:
+    """Segment, lower-case and keep word tokens (compounds joined by '_').
+
+    NFC normalisation first: text extracted from PDFs often stores diacritics
+    as combining marks (NFD), and then no lexicon entry would ever match.
+    """
+    text = unicodedata.normalize('NFC', text)
+    seg = word_tokenize(text, format='text').lower()
+    return [w for w in re.findall(r'\w+', seg) if w.replace('_', '').isalpha()]
+
+def section_counts(text: str) -> pd.Series:
+    toks = tokenize_vi(text)
+    return pd.Series({'n_tokens': len(toks),
+                      'neg_cnt': sum(w in VN_NEG_LEGAL for w in toks),
+                      'nonneg_cnt': sum(w in VN_NONNEG_LEGAL for w in toks)})
+
+# Full annual reports, one row per ticker x year x section
+reports = dc.get_annual_report_text(
+    tickers=universe.ticker.tolist(), years=range(2012, 2025),
+    sections=SECTIONS, language='vi'
+)
+sec = pd.concat([reports[['ticker', 'year', 'section']],
+                 reports.text.apply(section_counts)], axis=1)
+
+# Where do the negative legal words sit? (US: only 15% in Legal Proceedings)
+share = sec.groupby('section').neg_cnt.sum() / sec.neg_cnt.sum()
+print('Share of negative legal words by section:')
+print(share.sort_values(ascending=False).round(3).to_string())
+
+# Firm-year measure over the whole report, per 1,000 tokens (file size is
+# meaningless for scanned PDFs)
+legal = (sec.groupby(['ticker', 'year'])[['n_tokens', 'neg_cnt', 'nonneg_cnt']]
+            .sum().reset_index())
+legal = legal[legal.n_tokens >= 5_000]                # drop failed extractions
+legal['neg_legal'] = legal.neg_cnt / legal.n_tokens * 1000
+legal['nonneg_legal'] = legal.nonneg_cnt / legal.n_tokens * 1000
+legal['all_legal'] = legal.neg_legal + legal.nonneg_legal
+print(legal[['neg_legal', 'nonneg_legal', 'all_legal']].describe().round(2))
+```
+
+The second cell validates the measure against next-year legal and enforcement events and reruns the paper's tests. It reuses `lpm()` and `split_current_future()` from the simulation above. It ends with the fiscal-2021 test from the research designs: did the language of 2021 reports predict which firms were hit in 2022–2023, and is the link weaker for state-owned firms?
+
+```{python}
+#| label: litrisk-vn-validate
+#| eval: false
+#| code-summary: "Validation, policy regressions and the 2021 test"
+
+import statsmodels.formula.api as smf
+
+# Legal and enforcement events: court judgments, lawsuits disclosed by the
+# firm, prosecution decisions, SSC and tax sanctions (one row per event)
+events = dc.get_corporate_events(
+    event_type=['lawsuit', 'court_judgment', 'prosecution',
+                'administrative_sanction', 'tax_penalty'],
+    start='2012-01-01', end='2025-12-31'
+)
+events['year'] = pd.to_datetime(events.event_date).dt.year
+ev = (events.groupby(['ticker', 'year']).size().gt(0).astype(int)
+            .rename('event').reset_index())
+
+fund = dc.get_fundamentals(
+    ['total_assets', 'cash', 'capex', 'cfo', 'total_debt',
+     'state_ownership', 'icb_industry'], frequency='annual'
+)
+
+df = (legal.merge(fund, on=['ticker', 'year'], how='inner')
+           .merge(ev, on=['ticker', 'year'], how='left'))
+df['event'] = df.event.fillna(0).astype(int)
+df = df.sort_values(['ticker', 'year'])
+g = df.groupby('ticker')
+df['event_next'] = g.event.shift(-1)
+df['cash_next'] = g.cash.shift(-1) / df.total_assets
+df['capex_next'] = g.capex.shift(-1) / df.total_assets
+df['log_assets'] = np.log(df.total_assets)
+df['leverage'] = df.total_debt / df.total_assets
+df['cfo_at'] = df.cfo / df.total_assets
+df['soe'] = (df.state_ownership >= 0.5).astype(int)
+df = df.rename(columns={'ticker': 'firm'})            # names used by lpm()
+
+# 1. Next-year event rate by within-year quintile of each measure
+est = df.dropna(subset=['event_next']).copy()
+for v in ['neg_legal', 'nonneg_legal', 'all_legal']:
+    est[f'q_{v}'] = est.groupby('year')[v].transform(
+        lambda s: pd.qcut(s.rank(method='first'), 5, labels=False) + 1)
+print((100 * est.groupby('q_neg_legal').event_next.mean()).round(1))
+
+# ... and within strata of the obvious proxies
+est['re_constr'] = est.icb_industry.isin(['Real Estate', 'Construction & Materials']).astype(int)
+for s in ['re_constr', 'soe']:
+    print((100 * est.pivot_table('event_next', 'q_neg_legal', s)).round(1))
+
+# 2. Table 2 analogue: firm and year FE, current event as control
+ctrl = ['event', 'log_assets', 'leverage', 'cfo_at']
+for xs in (['all_legal'], ['neg_legal'], ['nonneg_legal'], ['neg_legal', 'nonneg_legal']):
+    r = lpm(est.dropna(subset=ctrl), 'event_next', xs + ctrl)
+    print(xs, r.params[xs].round(4).to_dict(), r.tstats[xs].round(2).to_dict())
+
+# 3. Cash and investment on the current and forward-looking components
+pol = split_current_future(est.dropna(subset=ctrl + ['cash_next', 'capex_next']),
+                           measure='neg_legal', current='event')
+for y in ['cash_next', 'capex_next']:
+    r = lpm(pol, y, ['lr_current', 'lr_future', 'log_assets', 'leverage', 'cfo_at'])
+    print(y, r.params[['lr_current', 'lr_future']].round(4).to_dict(),
+          r.tstats[['lr_current', 'lr_future']].round(2).to_dict())
+
+# 4. Did fiscal-2021 reports foresee the 2022-2023 enforcement wave?
+ev_2223 = (events[events.year.isin([2022, 2023])].ticker.unique())
+x21 = df[df.year == 2021].copy()
+x21['hit_2223'] = x21.firm.isin(ev_2223).astype(int)
+x21['z_neg'] = (x21.neg_legal - x21.neg_legal.mean()) / x21.neg_legal.std()
+m = smf.ols('hit_2223 ~ z_neg * soe + event + log_assets + leverage + C(icb_industry)',
+            data=x21).fit(cov_type='HC1')
+print(m.params[['z_neg', 'soe', 'z_neg:soe']].round(4))
+print(m.tvalues[['z_neg', 'soe', 'z_neg:soe']].round(2))
+```
+
+Both cells were test-run on synthetic data shaped like DataCore output, with planted effects and with 30% of the reports stored in decomposed Unicode. They recover the planted section shares, the quintile gradient, the sign pattern of Table 2, and the policy loadings. Without the NFC step, the decomposed reports match no lexicon term at all. Three choices matter most with real data. First, the event definition: decide in advance whether a sanction for late filing counts. Second, the treatment of firms that never disclose any legal matter: they may be low-risk, or they may be silent. Third, how stable the results are when contested terms such as *khởi_kiện* move between the two lists.
+
 
 # Method Comparison and Best Practices {#sec-textual-comparison}
 
