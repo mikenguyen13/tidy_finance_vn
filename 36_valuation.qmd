@@ -2267,6 +2267,464 @@ Vietnam has the instrument but not the setting. Rights offerings to existing sha
 
 **The market-window instrument.** The instrument transfers more easily than the setting. For any Vietnamese financing decision with a well-defined approval window (the general-meeting record date, the State Securities Commission registration, the subscription period), the VN-Index return over that window can be tried as an instrument for completion. Two cautions apply. Relevance in Vietnam runs mainly through retail demand and margin lending rather than specialist capital constraints, so the economic argument has to be rewritten rather than borrowed; and because large issuers carry heavy index weights, the index should exclude the issuer and ideally its sector, or the exclusion restriction fails mechanically. The four checks listed above apply unchanged.
 
+# Relative Valuation: Multiples, Comparable Firms, and Machine Learning {#sec-valuation-multiples}
+
+Tobin's Q asks how the market values a listed firm relative to its assets. A practitioner more often faces the reverse problem: a firm without a reliable market price has to be valued from the prices of firms that do trade. In Vietnam the cases are common. State-owned enterprises are valued before equitization auctions and strategic-investor sales, unlisted companies raise capital in private placements, family firms change hands, and many UPCoM stocks trade so rarely that their last price says little. The discounted cash flow chapter values a firm from its own forecast cash flows. Relative valuation values it by analogy, and this section treats the analogy as a prediction problem: given what we observe about a target firm, what multiple would the market most likely assign to it, and how uncertain is that number?
+
+## The Multiples Method {#sec-valuation-multiples-method}
+
+A multiples valuation writes the value of target firm $i$ as
+
+$$
+\widehat{V}_i = \widehat{m}_i \times X_i ,
+$$ {#eq-multiples-basic}
+
+where $X_i$ is a value driver observed for the target (sales, EBITDA, earnings, or book equity) and $\widehat{m}_i$ is an estimate of the ratio of value to that driver. When $X_i$ is an operating quantity such as sales or EBITDA, $V$ is enterprise value and equity value follows by subtracting net debt. When $X_i$ is earnings or book equity, $V$ is equity value directly. Three choices determine the result: the value driver, the set of comparable firms, and the way their multiples are averaged into $\widehat{m}_i$.
+
+The evidence on the first choice is consistent. @liu2002equity compare value drivers for U.S. firms and find that multiples based on forward earnings forecasts perform best, historical earnings come next, cash flow and book value tie for third, and sales perform worst. The ranking holds in almost every industry. @kim1999valuing reach a similar conclusion for IPOs: multiples of comparable firms based on trailing accounting numbers have only modest predictive ability for young firms, and forecast earnings improve accuracy substantially. On the second choice, @alford1992effect shows that industry membership is an effective way to select comparables for the price-earnings method, which is why the industry median multiple became the default. On the number of comparables, @cooper2023optimal find that about ten firms chosen for similar growth perform as well as the entire industry, and that adding dissimilar firms mainly adds noise.
+
+The Vietnamese setting pushes in an awkward direction. Forward earnings would be the preferred driver, but broker coverage is concentrated in the largest listed stocks (@sec-mlef), and the targets of a private valuation have no coverage at all. Many targets also report losses or volatile earnings, which makes an earnings multiple meaningless. The drivers that are always available, sales and to a lesser extent EBITDA, are exactly the ones the U.S. evidence ranks lowest. The natural response is to keep the driver that is available and to make the multiple depend on the fundamentals that explain why firms with the same sales are worth different amounts.
+
+## From Industry Peers to Warranted Multiples {#sec-valuation-warranted}
+
+@bhojraj2002who formalize this idea. Valuation theory says a firm's multiple should rise with profitability and growth and fall with risk, so they regress observed multiples on these determinants and call the fitted value the *warranted multiple*. Peers are then the firms with the closest warranted multiples rather than the firms with the same industry code, and these peers predict future enterprise value to sales and price to book ratios better than peers chosen by industry or size. @bartram2018agnostic push the regression approach further. They estimate a peer-implied fair value for each stock from a cross-sectional regression of market values on a broad set of accounting items, and the gap between that fair value and the market price predicts returns, with a convergence trade earning risk-adjusted returns of up to 10% per year.
+
+A separate line of work redefines who a peer is. @lee2015search identify peers from investors' co-searches of company filings, and @hoberg2016text construct industries from the similarity of firms' product descriptions. Both produce a network of firms rather than a fixed partition. That network is the natural input for graph-based learners, which pass information along links so that a firm's predicted multiple borrows from its neighbors. Such models are only as good as the links. A graph built from genuine economic proximity can add information, whereas a graph drawn at random within an industry adds nothing that an industry indicator does not already contain.
+
+## Machine-Learned Multiples {#sec-valuation-ml-multiples}
+
+The warranted multiple is a regression of the log multiple on fundamentals,
+
+$$
+\log m_i = f(\mathbf{z}_i) + \varepsilon_i , \qquad \widehat{V}_i = \exp\!\big(\widehat{f}(\mathbf{z}_i)\big)\, X_i ,
+$$ {#eq-warranted-multiple}
+
+and the only question is how flexible $f$ should be. Working in logs is deliberate. Multiples are bounded below by zero and strongly right-skewed, and valuation errors are naturally proportional, so the error measure used throughout this section is the log valuation error $e_i = \log(\widehat{V}_i / V_i)$. A value of $0.10$ means the estimate is about 10% too high.
+
+@geertsema2023relative let a gradient boosting machine learn $f$ from a large set of accounting ratios. Out of sample, their machine-learned multiples are more accurate than the traditional industry and regression benchmarks, and the advantage persists over time and across firm types. The most important inputs are profitability, growth, and efficiency ratios, which is what discounted cash flow logic predicts. Stocks that the model labels overvalued tend to fall in the following month, and undervalued stocks tend to rise. Their most useful result for practice is that a boosted multiple can be written as a weighted average of the multiples of training firms, with the weights measuring comparability. The machine therefore still produces a peer group, and that peer group can be inspected and argued about. For unlisted targets specifically, @jagric2024private use self-organizing maps to learn peer groups for private firm valuation and report lower valuation errors than a linear regression benchmark. This is the same machinery as the machine-learning asset pricing literature [@gu2020empirical], with valuation levels in place of returns as the target.
+
+## Valuation Ranges with Conformal Prediction {#sec-valuation-conformal}
+
+A single number is a poor answer to a valuation question. Negotiations, fairness opinions, and impairment tests all need a range, and the range should be honest about how much the comparables can and cannot tell us about the target.
+
+Quantile regression [@koenker1978regression] provides the building block. Fitting $f$ at the quantiles $\alpha/2$ and $1-\alpha/2$ gives an interval $[\widehat{q}_{\alpha/2}(\mathbf{z}), \widehat{q}_{1-\alpha/2}(\mathbf{z})]$ that adapts its width to the target, wider for firms whose fundamentals are less informative about value. A flexible learner, however, fits its training data too closely, so its in-sample quantiles are too narrow and the interval covers the truth less often than the nominal $1-\alpha$.
+
+Conformalized quantile regression [@romano2019conformalized] repairs this with a held-out calibration sample, in the spirit of split conformal prediction [@lei2018distribution]. Fit the quantile models on one part of the comparables, and on the remaining calibration firms compute the conformity score
+
+$$
+E_j = \max\!\Big\{\widehat{q}_{\alpha/2}(\mathbf{z}_j) - y_j ,\; y_j - \widehat{q}_{1-\alpha/2}(\mathbf{z}_j)\Big\},
+$$ {#eq-cqr-score}
+
+where $y_j$ is the observed log multiple. Let $\widehat{Q}$ be the $\lceil (n+1)(1-\alpha) \rceil / n$ empirical quantile of the $n$ calibration scores. The conformalized interval for a target is
+
+$$
+\Big[\widehat{q}_{\alpha/2}(\mathbf{z}_i) - \widehat{Q} ,\; \widehat{q}_{1-\alpha/2}(\mathbf{z}_i) + \widehat{Q}\Big] .
+$$ {#eq-cqr-interval}
+
+If the calibration firms and the target are exchangeable, the interval covers the target's true log multiple with probability at least $1-\alpha$ in finite samples, whatever the learner. Two qualifications matter for valuation. The guarantee is marginal, averaged over targets, and says nothing about coverage for a particular kind of firm. And exchangeability between listed comparables and an unlisted target is an assumption, not a fact. Unlisted firms are typically smaller, younger, and less transparent than the listed firms used to fit the model, and when the target lies outside the region the comparables cover, no calibration step can rescue the interval.
+
+## From Enterprise Value to a Private Stake {#sec-valuation-private-adjustments}
+
+A multiple estimated from listed firms values the target as if it were listed and traded in minority lots. Two adjustments are customary when the stake being valued differs from that benchmark. A discount for lack of marketability (DLOM) reflects that an unlisted stake cannot be sold quickly at a quoted price, and a control premium applies when the buyer acquires a controlling block whereas the comparables' prices reflect minority trades. Applied to the equity value,
+
+$$
+\widehat{E}^{\,\text{private}}_i = \big(\widehat{V}_i - \text{ND}_i\big) \times (1 - d) \times (1 + c) ,
+$$ {#eq-private-adjustment}
+
+where $\text{ND}_i$ is net debt, $d$ is the marketability discount, and $c$ is the control premium.
+
+The size of $d$ is an empirical question with a contested answer. @officer2007price documents average acquisition discounts of 15% to 30% for stand-alone private firms and subsidiaries relative to acquisition multiples for comparable listed targets, with larger discounts when debt financing is expensive. @koeplin2000private find that private companies are acquired at lower earnings multiples than comparable public companies, with larger discounts for targets outside the United States, but find no significant difference in revenue multiples. The size of the discount therefore depends on which multiple it is applied to. @jaffe2019unlisted revisit the question, correct for one-sided sample truncation and for the bias that arises from averaging ratios (Jensen's inequality), and find no evidence that unlisted targets sell at discounts. The defensible practice is to treat $d$ and $c$ as scenario parameters reported alongside the result, not as constants buried inside it, and to apply $c$ only when the comparables are minority prices and the stake is a controlling one.
+
+Vietnam adds three specific concerns. First, a listed comparable close to its foreign ownership limit can trade at a premium that a domestic buyer of an unlisted firm would not pay [@vo2015foreign], so comparables at or near the foreign room cap should be flagged. Second, listing does not imply liquidity. Many UPCoM and some HNX stocks trade so thinly that their market capitalization is a stale quote, and comparables should be screened on turnover before their multiples are used. Third, state ownership and the equitization history of a firm change both its fundamentals and the governance discount investors apply, so state ownership belongs among the features $\mathbf{z}_i$.
+
+## A Simulation with Known Values {#sec-valuation-multiples-sim}
+
+A Vietnamese panel of unlisted firm transaction prices does not exist in a form we can use here, so we simulate firms whose true values are known by construction. Every number in this subsection is synthetic. The data-generating process prices each firm through a Gordon-style value driver, a cash margin times one plus growth divided by the spread between a risk-adjusted discount rate and long-run growth. Sectors differ both in their average valuation level and in how strongly they price the driver, smaller firms carry noisier valuations, and state ownership lowers the multiple. Thirty percent of the firms are held out and play the role of valuation targets. Because their true multiples are known, each method can be scored against the truth, which is impossible with genuinely private firms.
+
+```{python}
+#| label: mult-simulate
+#| code-summary: "Simulate listed comparables and valuation targets (synthetic data)"
+
+from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import cross_val_predict
+
+rng_m = np.random.default_rng(54)
+N_FIRMS, N_IND = 1500, 12
+
+ind = rng_m.integers(0, N_IND, N_FIRMS)
+ind_level = rng_m.normal(0.0, 0.35, N_IND)    # sector-wide valuation level
+ind_margin = rng_m.normal(0.12, 0.04, N_IND)  # sector-typical EBITDA margin
+ind_slope = rng_m.uniform(0.4, 1.6, N_IND)    # how strongly each sector prices the driver
+
+firms = pd.DataFrame({
+    "industry": ind,
+    "log_sales": rng_m.normal(13.5, 1.6, N_FIRMS),   # log revenue, VND million
+    "margin": np.clip(ind_margin[ind] + rng_m.normal(0, 0.07, N_FIRMS), -0.20, 0.60),
+    "growth": np.clip(rng_m.normal(0.08, 0.12, N_FIRMS), -0.40, 0.60),
+    "leverage": rng_m.beta(2, 3, N_FIRMS),
+    "beta": np.clip(rng_m.normal(1.0, 0.30, N_FIRMS), 0.2, 2.2),
+    "state_own": rng_m.beta(1, 3, N_FIRMS),
+})
+
+# Gordon-style value driver: cash margin x (1 + growth) / (r - g).
+cash_margin = 0.02 + np.log1p(np.exp(10 * firms["margin"])) / 10   # smooth and positive
+r_disc = 0.11 + 0.05 * (firms["beta"] - 1) + 0.03 * firms["leverage"]
+g_long = np.clip(0.4 * firms["growth"], -0.02, 0.06)
+driver = cash_margin * (1 + firms["growth"]) / (r_disc - g_long)
+
+size_z = (firms["log_sales"] - 13.5) / 1.6
+noise_sd = 0.22 * np.exp(-0.25 * size_z)                          # small firms are noisier
+firms["log_ev_sales"] = (ind_slope[ind] * np.log(driver) + ind_level[ind]
+                         + 0.10 * size_z - 0.30 * firms["state_own"]
+                         + rng_m.normal(0, 1, N_FIRMS) * noise_sd)
+firms["sales"] = np.exp(firms["log_sales"])
+firms["ev"] = np.exp(firms["log_ev_sales"]) * firms["sales"]
+firms["net_debt"] = firms["leverage"] * 0.6 * firms["sales"]
+
+is_target = rng_m.random(N_FIRMS) < 0.30
+comps, targets = firms[~is_target].copy(), firms[is_target].copy()
+print(f"Listed comparables: {len(comps):,}   Valuation targets: {len(targets):,}")
+```
+
+Five estimators of the target's log EV/Sales multiple are compared. The first two are the industry median and the industry harmonic mean of the comparables' multiples. The third is a linear warranted multiple in the spirit of @bhojraj2002who, with industry indicators and the fundamentals entered linearly. The fourth is a gradient boosting machine on the same inputs, in the spirit of @geertsema2023relative. The fifth turns the machine back into a peer group: it picks the ten comparables whose out-of-fold boosted multiple is closest to the target's and takes the median of their *actual* multiples, which is the @bhojraj2002who peer rule with a machine-learned warranted multiple and the peer count suggested by @cooper2023optimal.
+
+```{python}
+#| label: mult-methods
+#| code-summary: "Industry multiples, warranted multiples, gradient boosting, and ML-selected peers"
+
+FEATURES = ["industry", "log_sales", "margin", "growth", "leverage", "beta", "state_own"]
+IS_CAT = [f == "industry" for f in FEATURES]
+y_comps = comps["log_ev_sales"]
+
+# (1) and (2) Industry median and harmonic mean of EV/Sales.
+ind_stats = (comps.assign(m=np.exp(comps["log_ev_sales"]))
+             .groupby("industry")["m"]
+             .agg(median="median", harmonic=lambda m: 1 / np.mean(1 / m)))
+targets["v_median"] = np.log(targets["industry"].map(ind_stats["median"]))
+targets["v_harmonic"] = np.log(targets["industry"].map(ind_stats["harmonic"]))
+
+
+# (3) Linear warranted multiple.
+def linear_design(df):
+    X = pd.get_dummies(df["industry"], prefix="ind", dtype=float)
+    X = X.reindex(columns=[f"ind_{k}" for k in range(N_IND)], fill_value=0.0)
+    return pd.concat([X, df[FEATURES[1:]]], axis=1)
+
+
+ols_m = LinearRegression().fit(linear_design(comps), y_comps)
+targets["v_ols"] = ols_m.predict(linear_design(targets))
+
+# (4) Gradient boosting on the same fundamentals.
+GBM_PARAMS = dict(max_iter=500, learning_rate=0.05, max_leaf_nodes=15,
+                  min_samples_leaf=20, l2_regularization=1.0,
+                  categorical_features=IS_CAT, random_state=0)
+gbm_m = HistGradientBoostingRegressor(**GBM_PARAMS).fit(comps[FEATURES], y_comps)
+targets["v_gbm"] = gbm_m.predict(targets[FEATURES])
+
+# (5) ML-selected peers: comparables with the closest out-of-fold warranted
+# multiple, then the median of their actual multiples.
+K_PEERS = 10
+comps["warranted"] = cross_val_predict(
+    HistGradientBoostingRegressor(**GBM_PARAMS), comps[FEATURES], y_comps, cv=5)
+
+
+def ml_peer_value(target_warranted, pool, k=K_PEERS):
+    dist = np.abs(pool["warranted"].to_numpy()[None, :] - target_warranted[:, None])
+    idx = np.argsort(dist, axis=1)[:, :k]
+    return np.median(pool["log_ev_sales"].to_numpy()[idx], axis=1), idx
+
+
+targets["v_peers"], peer_idx = ml_peer_value(targets["v_gbm"].to_numpy(), comps)
+```
+
+```{python}
+#| label: tbl-mult-accuracy
+#| tbl-cap: "Out-of-sample accuracy of five multiple estimators on simulated valuation targets. Errors are log valuation errors, log(estimate / true value). 'Share within 15%' is the fraction of targets valued within 15% of their true value. Synthetic data."
+
+METHODS = {
+    "v_median": "Industry median",
+    "v_harmonic": "Industry harmonic mean",
+    "v_ols": "Linear warranted multiple",
+    "v_gbm": "Gradient boosting",
+    "v_peers": f"ML-selected peers (k = {K_PEERS})",
+}
+
+
+def valuation_accuracy(df, col):
+    e = df[col] - df["log_ev_sales"]
+    return pd.Series({
+        "Median |error|": np.median(np.abs(e)),
+        "Mean error": np.mean(e),
+        "Share within 15%": np.mean(np.abs(np.expm1(e)) <= 0.15),
+    })
+
+
+mult_acc = pd.DataFrame(
+    {name: valuation_accuracy(targets, col) for col, name in METHODS.items()}).T
+mult_acc.round(3)
+```
+
+@tbl-mult-accuracy reproduces the main pattern of the literature in miniature. The industry median leaves a median absolute log error of `{python} round(float(mult_acc.loc["Industry median", "Median |error|"]), 3)`, because it assigns the same multiple to a high-margin, fast-growing firm and a marginally profitable one in the same sector. Conditioning on fundamentals cuts the error to `{python} round(float(mult_acc.loc["Linear warranted multiple", "Median |error|"]), 3)` for the linear warranted multiple and `{python} round(float(mult_acc.loc["Gradient boosting", "Median |error|"]), 3)` for gradient boosting. Most of the gain comes from using the fundamentals at all. The additional gain from flexibility comes from the sector-specific slopes built into the simulation, which a linear model with industry intercepts cannot represent. The harmonic mean is pulled down by the comparables with the smallest multiples and shows the largest bias in this design, a reminder that the averaging rule that works for price-earnings ratios need not work for EV/Sales. The ML-selected peer group gives up little accuracy relative to the boosted point prediction while producing a list of named comparables that a reader can check.
+
+```{python}
+#| label: fig-mult-scatter
+#| fig-cap: "Predicted versus true log EV/Sales for simulated valuation targets. The left panel uses the industry median multiple, the right panel the gradient boosting warranted multiple. The dashed line marks a perfect valuation. Synthetic data."
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 5.5), sharex=True, sharey=True)
+lims = [targets["log_ev_sales"].min() - 0.2, targets["log_ev_sales"].max() + 0.2]
+for ax, col, c in zip(axes, ["v_median", "v_gbm"], [colors["secondary"], colors["primary"]]):
+    ax.scatter(targets["log_ev_sales"], targets[col], s=12, alpha=0.5,
+               color=c, edgecolor="white", linewidth=0.3)
+    ax.plot(lims, lims, "k--", lw=1, alpha=0.5)
+    ax.set_xlim(lims)
+    ax.set_ylim(lims)
+    ax.set_xlabel("True log EV/Sales")
+    ax.set_title(METHODS[col])
+axes[0].set_ylabel("Estimated log EV/Sales")
+plt.tight_layout()
+plt.show()
+```
+
+The industry median produces horizontal stripes in @fig-mult-scatter, one per sector, because every target in a sector receives the same estimate. The boosted multiple spreads the targets along the diagonal.
+
+Accuracy also depends on the target. @tbl-mult-size splits the targets into size terciles. The methods that condition on fundamentals value small firms least accurately, because small-firm valuations are noisier relative to fundamentals, and this is the segment where unlisted targets are concentrated.
+
+```{python}
+#| label: tbl-mult-size
+#| tbl-cap: "Median absolute log valuation error by target size tercile. Synthetic data."
+
+targets["size_tercile"] = pd.qcut(targets["log_sales"], 3, labels=["Small", "Mid", "Large"])
+mult_by_size = pd.DataFrame({
+    name: (targets[col] - targets["log_ev_sales"]).abs()
+          .groupby(targets["size_tercile"], observed=True).median()
+    for col, name in METHODS.items()
+})
+mult_by_size.round(3)
+```
+
+The peer group behind an ML-selected valuation can be printed and audited. For one target, @tbl-mult-peers lists the target, its ten comparables, and their warranted and actual multiples. The median of the peers' actual multiples is the ML-selected peer estimate. The peers are not restricted to the target's sector. They are the firms the model regards as economically closest, and a valuer can drop any peer that is clearly inappropriate and recompute the median.
+
+```{python}
+#| label: tbl-mult-peers
+#| tbl-cap: "The ten ML-selected peers for one simulated target, with their warranted and actual log EV/Sales multiples. Synthetic data."
+
+PEER_COLS = ["industry", "margin", "growth", "warranted", "log_ev_sales"]
+j = 0
+target_row = (targets.iloc[[j]].rename(columns={"v_gbm": "warranted"})[PEER_COLS]
+              .set_axis(["Target"]))
+peer_rows = comps.iloc[peer_idx[j]][PEER_COLS].set_axis(
+    [f"Peer {k + 1}" for k in range(K_PEERS)])
+pd.concat([target_row, peer_rows]).round(3)
+```
+
+Next we attach a range to each estimate. The comparables are split into a fitting sample and a calibration sample, quantile boosting models are fitted at the 10th and 90th percentiles, and the calibration step of @eq-cqr-interval widens the intervals by the amount needed to reach 80% coverage on the calibration firms.
+
+```{python}
+#| label: tbl-mult-cqr
+#| tbl-cap: "Coverage of nominal 80% valuation intervals for simulated targets, before and after conformal calibration, with the median ratio of the upper to the lower bound of the conformalized interval. Synthetic data."
+
+ALPHA = 0.20
+fit_mask = rng_m.random(len(comps)) < 0.70
+comps_fit, comps_cal = comps[fit_mask], comps[~fit_mask]
+
+
+def quantile_gbm(q):
+    params = {**GBM_PARAMS, "loss": "quantile", "quantile": q}
+    return HistGradientBoostingRegressor(**params).fit(
+        comps_fit[FEATURES], comps_fit["log_ev_sales"])
+
+
+q_lo, q_hi = quantile_gbm(ALPHA / 2), quantile_gbm(1 - ALPHA / 2)
+
+# Conformity scores on the calibration firms and the finite-sample quantile.
+cqr_scores = np.maximum(q_lo.predict(comps_cal[FEATURES]) - comps_cal["log_ev_sales"],
+                        comps_cal["log_ev_sales"] - q_hi.predict(comps_cal[FEATURES]))
+n_cal = len(comps_cal)
+cqr_level = min(1.0, np.ceil((n_cal + 1) * (1 - ALPHA)) / n_cal)
+q_hat = np.quantile(cqr_scores, cqr_level, method="higher")
+
+targets["raw_lo"] = q_lo.predict(targets[FEATURES])
+targets["raw_hi"] = q_hi.predict(targets[FEATURES])
+targets["cqr_lo"], targets["cqr_hi"] = targets["raw_lo"] - q_hat, targets["raw_hi"] + q_hat
+
+
+def interval_summary(d):
+    inside = lambda lo, hi: np.mean((d["log_ev_sales"] >= d[lo]) & (d["log_ev_sales"] <= d[hi]))
+    return pd.Series({
+        "Coverage, quantile GBM": inside("raw_lo", "raw_hi"),
+        "Coverage, conformalized": inside("cqr_lo", "cqr_hi"),
+        "Median high/low ratio": np.median(np.exp(d["cqr_hi"] - d["cqr_lo"])),
+    })
+
+
+cqr_table = pd.concat(
+    [interval_summary(targets).rename("All targets")]
+    + [interval_summary(d).rename(k)
+       for k, d in targets.groupby("size_tercile", observed=True)],
+    axis=1).T
+cqr_table.round(3)
+```
+
+@tbl-mult-cqr shows why the calibration step is not optional. The uncalibrated quantile intervals cover the true multiple for only `{python} round(100 * float(cqr_table.loc["All targets", "Coverage, quantile GBM"]))`% of targets against a nominal 80%, because the boosted quantiles were fitted to, and partly memorized, the same comparables. After conformal calibration the coverage is `{python} round(100 * float(cqr_table.loc["All targets", "Coverage, conformalized"]))`%. The size rows show that coverage varies across subgroups. The guarantee is marginal, so nothing ensures that each subgroup reaches 80%, and a sharper difference between comparables and targets than this simulation builds in would open larger gaps. The width column is also informative. A median ratio of `{python} round(float(cqr_table.loc["All targets", "Median high/low ratio"]), 2)` between the top and bottom of an 80% interval is a sober statement of how much a set of comparables can pin down the value of a firm whose price is not observed.
+
+Finally, the enterprise value range is converted into an equity range for a private stake using @eq-private-adjustment. The marketability discount is varied over zero and the lower and upper ends of the range documented by @officer2007price, and the control premium is set to zero because the stake in this example is a minority one.
+
+```{python}
+#| label: tbl-mult-private
+#| tbl-cap: "Equity value ranges for three simulated targets, in VND billion, under alternative discounts for lack of marketability. Low and high are the bounds of the conformalized 80% interval. Synthetic data."
+
+
+def private_equity_value(ev, net_debt, dlom=0.0, control=0.0):
+    """Equity value of a private stake from enterprise value, as in the equation above.
+    Equity is floored at zero, which ignores the option value of limited liability."""
+    return np.maximum(ev - net_debt, 0.0) * (1 - dlom) * (1 + control)
+
+
+solvent = targets[np.exp(targets["v_gbm"]) * targets["sales"] > targets["net_debt"]]
+examples = solvent.groupby("size_tercile", observed=True).sample(1, random_state=1)
+
+rows = []
+for idx, f in examples.iterrows():
+    ev = {k: np.exp(f[c]) * f["sales"]
+          for k, c in [("Low", "cqr_lo"), ("Point", "v_gbm"), ("High", "cqr_hi")]}
+    for dlom in [0.0, 0.15, 0.30]:
+        rows.append({"Target": f"{f['size_tercile']} firm {idx}", "DLOM": dlom}
+                    | {k: private_equity_value(v, f["net_debt"], dlom) / 1e3
+                       for k, v in ev.items()})
+
+pd.DataFrame(rows).set_index(["Target", "DLOM"]).round(1)
+```
+
+The discount moves every bound proportionally, so on a log scale it shifts the interval without widening it. That is precisely why it should be reported as a separate, visible assumption. The statistical uncertainty in the multiple is typically larger than the difference between a 15% and a 30% discount, and a valuation that reports only a point estimate after a discount hides both.
+
+## Implementation with DataCore {#sec-valuation-multiples-datacore}
+
+The cell below applies the same pipeline to Vietnamese listed firms. It builds a firm-year panel of log EV/Sales measured at the end of April of the following year, when audited annual statements are public, screens comparables on turnover, cross-fits the industry median and the boosted multiple within each year so that no firm's own price is used to value it, and provides a function that values unlisted targets with conformalized ranges. DataCore method and field names follow the conventions used elsewhere in the book. Check them, and the units of market capitalization and accounting items, against your DataCore schema. The code was test-run on synthetic data with the same columns before being included here.
+
+```{python}
+#| label: mult-vn
+#| eval: false
+#| code-summary: "Machine-learned EV/Sales multiples and conformal valuation ranges for Vietnamese firms"
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.model_selection import KFold
+from datacore import DataCoreClient
+
+client = DataCoreClient()
+EXCH = ["HOSE", "HNX", "UPCoM"]
+
+# 1. Inputs ---------------------------------------------------------------
+fund = client.get_fundamentals(
+    exchanges=EXCH, start_date="2010-01-01", end_date="2024-12-31",
+    frequency="annual", include_delisted=True,
+    fields=["ticker", "fiscal_year", "revenue", "ebitda", "net_income",
+            "total_assets", "total_debt", "cash_and_equivalents", "capex"])
+info = client.get_firm_info(
+    exchanges=EXCH, fields=["ticker", "icb_industry", "state_ownership_pct"])
+monthly = client.get_monthly_returns(
+    exchanges=EXCH, start_date="2011-01-01", end_date="2025-12-31",
+    fields=["ticker", "month", "market_cap", "turnover"])
+
+IND_CODES = {k: i for i, k in enumerate(sorted(info["icb_industry"].dropna().unique()))}
+FEATURES = ["industry", "log_sales", "ebitda_margin", "ni_margin", "sales_growth",
+            "roa", "leverage", "capex_intensity", "state_own"]
+
+
+# 2. Valuation panel --------------------------------------------------------
+def build_panel(fund, info, monthly, min_turnover=0.002):
+    """Firm-year panel of log EV/Sales measured at end-April of year t+1,
+    when audited statements for fiscal year t are public."""
+    f = fund.sort_values(["ticker", "fiscal_year"]).copy()
+    f["sales_growth"] = f.groupby("ticker")["revenue"].pct_change(fill_method=None)
+    m = monthly.assign(month=pd.to_datetime(monthly["month"]).dt.to_period("M"))
+    liq = (m.assign(fiscal_year=m["month"].dt.year - 1)          # turnover over the prior year
+             .groupby(["ticker", "fiscal_year"])["turnover"].median().rename("turnover"))
+    april = m[m["month"].dt.month == 4].assign(fiscal_year=lambda d: d["month"].dt.year - 1)
+    p = (f.merge(april[["ticker", "fiscal_year", "market_cap"]], on=["ticker", "fiscal_year"])
+          .merge(liq.reset_index(), on=["ticker", "fiscal_year"], how="left")
+          .merge(info, on="ticker", how="left"))
+    p["ev"] = p["market_cap"] + p["total_debt"] - p["cash_and_equivalents"]
+    p = p[(p["ev"] > 0) & (p["revenue"] > 0) & (p["turnover"] >= min_turnover)].copy()
+    p["log_ev_sales"] = np.log(p["ev"] / p["revenue"])
+    p["log_sales"] = np.log(p["revenue"])
+    p["ebitda_margin"] = p["ebitda"] / p["revenue"]
+    p["ni_margin"] = p["net_income"] / p["revenue"]
+    p["roa"] = p["net_income"] / p["total_assets"]
+    p["leverage"] = p["total_debt"] / p["total_assets"]
+    p["capex_intensity"] = p["capex"].abs() / p["revenue"]
+    p["state_own"] = p["state_ownership_pct"] / 100
+    p["industry"] = p["icb_industry"].map(IND_CODES)
+    num = FEATURES[1:] + ["log_ev_sales"]
+    lo = p.groupby("fiscal_year")[num].transform(lambda s: s.quantile(0.01))
+    hi = p.groupby("fiscal_year")[num].transform(lambda s: s.quantile(0.99))
+    p[num] = p[num].clip(lo, hi)
+    return p.dropna(subset=["log_ev_sales"])
+
+
+GBM = dict(max_iter=500, learning_rate=0.05, max_leaf_nodes=15,
+           min_samples_leaf=20, l2_regularization=1.0, random_state=0)
+
+
+def gbm(**extra):
+    return HistGradientBoostingRegressor(
+        categorical_features=[f == "industry" for f in FEATURES], **GBM, **extra)
+
+
+# 3. Cross-fitted accuracy, year by year ------------------------------------
+def crossfit_year(d, n_splits=5):
+    """No firm's own price is used to value it: industry medians and the GBM
+    are estimated on the other folds of the same year's cross-section."""
+    d = d.copy()
+    for tr, te in KFold(n_splits, shuffle=True, random_state=0).split(d):
+        a, b = d.iloc[tr], d.iloc[te]
+        med = a.groupby("industry")["log_ev_sales"].median()
+        d.loc[b.index, "v_median"] = b["industry"].map(med).fillna(a["log_ev_sales"].median())
+        d.loc[b.index, "v_gbm"] = gbm().fit(a[FEATURES], a["log_ev_sales"]).predict(b[FEATURES])
+    return d
+
+
+panel = build_panel(fund, info, monthly)
+cf = pd.concat([crossfit_year(d) for _, d in panel.groupby("fiscal_year")])
+err = pd.DataFrame({
+    c: (cf[c] - cf["log_ev_sales"]).abs().groupby(cf["fiscal_year"]).median()
+    for c in ["v_median", "v_gbm"]})
+print(err.round(3))
+
+
+# 4. Valuing unlisted targets with conformalized ranges ----------------------
+def value_targets(listed, targets, alpha=0.20, seed=0):
+    """listed: one year of the panel. targets: unlisted firms with the same
+    feature columns plus 'revenue' and 'net_debt' (from audited statements)."""
+    rng = np.random.default_rng(seed)
+    fit_mask = rng.random(len(listed)) < 0.70
+    fit, cal = listed[fit_mask], listed[~fit_mask]
+    point = gbm().fit(listed[FEATURES], listed["log_ev_sales"])
+    q_lo = gbm(loss="quantile", quantile=alpha / 2).fit(fit[FEATURES], fit["log_ev_sales"])
+    q_hi = gbm(loss="quantile", quantile=1 - alpha / 2).fit(fit[FEATURES], fit["log_ev_sales"])
+    s = np.maximum(q_lo.predict(cal[FEATURES]) - cal["log_ev_sales"],
+                   cal["log_ev_sales"] - q_hi.predict(cal[FEATURES]))
+    level = min(1.0, np.ceil((len(cal) + 1) * (1 - alpha)) / len(cal))
+    q_hat = np.quantile(s, level, method="higher")
+    out = targets.copy()
+    for name, logm in [("ev_low", q_lo.predict(targets[FEATURES]) - q_hat),
+                       ("ev_point", point.predict(targets[FEATURES])),
+                       ("ev_high", q_hi.predict(targets[FEATURES]) + q_hat)]:
+        out[name] = np.exp(logm) * out["revenue"]
+        out[name.replace("ev", "equity")] = out[name] - out["net_debt"]
+    return out
+
+
+# Example: value unlisted targets against the latest listed cross-section.
+# `targets` must be built by the user from the firms' own audited statements,
+# with targets["industry"] = targets["icb_industry"].map(IND_CODES).
+# latest = panel[panel["fiscal_year"] == panel["fiscal_year"].max()]
+# ranges = value_targets(latest, targets)
+```
+
+Three checks should accompany any real application. First, compare the cross-fitted errors of the boosted multiple with those of the industry median year by year. If the machine does not beat the median on listed firms, it will not beat it on unlisted ones. Second, compare the distribution of each target's features with that of the comparables. A target with revenue, margins, or leverage outside the range of listed firms is an extrapolation, and its interval carries no coverage guarantee. Third, report the marketability discount and any control premium as separate lines, with the source of each, rather than folding them into a single number.
+
 # Practical Considerations and Limitations {#sec-valuation-limitations}
 
 ## Known Limitations of Tobin's Q in Vietnam
@@ -2303,6 +2761,7 @@ Based on our analysis, we offer the following recommendations for researchers wo
 6.  **Exclude financial firms** from Z-Score analysis.
 7.  **Account for state ownership** as a moderating variable in valuation and distress studies.
 8.  **Do not read the Z-Score as a recovery forecast.** It scores the probability of distress, not what the legal system does with a distressed firm; see @sec-valuation-resolution.
+9.  **Value unlisted firms with conditioned multiples and report ranges.** Condition the multiple on fundamentals rather than taking an industry median, attach a conformalized interval, and state marketability discounts and control premiums as separate assumptions (@sec-valuation-multiples).
 
 # Summary {#sec-valuation-summary}
 
@@ -2317,3 +2776,5 @@ Key findings from our analysis of Vietnamese listed firms include:
 3.  **Company age** in Vietnam requires careful treatment due to the equitization of SOEs, which creates large gaps between founding age and listing age. This distinction is substantively important for understanding the relationship between maturity, valuation, and financial stability.
 
 4.  **Distress resolution** is a separate question from distress prediction, and the Z-Score speaks only to the latter. @hotchkiss2026can show that a change in insolvency procedure alone more than doubled the probability that a small U.S. business reorganized rather than liquidated, without harming creditor recoveries. Because Vietnamese exits are dominated by involuntary delisting rather than court-supervised reorganization, a Vietnamese Z''-Score in the distress zone maps to a materially different outcome distribution than the same score in the sample the coefficients were fitted to. @sec-valuation-resolution develops this point and implements the fuzzy regression discontinuity and difference-in-differences designs that eligibility thresholds make available.
+
+5.  **Relative valuation** of firms without a reliable market price works best when the multiple is predicted from fundamentals rather than read off an industry median. Machine-learned multiples [@geertsema2023relative] and the peer groups they imply can be audited like any comparable set, conformal calibration [@romano2019conformalized] turns them into valuation ranges with a coverage guarantee, and the marketability discount for a private stake is contested enough [@officer2007price; @jaffe2019unlisted] that it belongs in the report as a scenario rather than a constant. @sec-valuation-multiples implements the full pipeline on simulated data and provides DataCore code for Vietnamese firms.
