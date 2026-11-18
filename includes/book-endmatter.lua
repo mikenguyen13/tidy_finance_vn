@@ -1,13 +1,32 @@
 -- Appends the end-of-page boxes to every HTML page of the book (one filter,
 -- no per-chapter edits). Registered under `filters:` in _quarto.yml; the PDF
--- is left untouched.
+-- is left untouched. In page order:
 --
+--   * "Related in other books": up to three chapters of the author's other
+--     books that match this one (includes/related-books.json), plus this
+--     chapter in the Vietnamese edition. Plain URLs, never UTM tags: links
+--     between the book sites are counted as referrals by host.
+--   * "Cite this section": APA and BibTeX for the chapter (the book on the home
+--     page), from the book's entry in research-methods-mcp/sources.yml.
 --   * "Use this book with your AI assistant": the Research Methods Library MCP
 --     endpoint tagged ?src=book-tidy-finance-vn, a copy button, and Cursor and
 --     VS Code install buttons.
 --
--- The box sits at the very end of the page so it never pushes chapter content
+-- The boxes sit at the very end of the page so they never push chapter content
 -- down on phones. Styles are in styles.css (.book-endmatter).
+
+local SITE = "https://mikenguyen13.github.io/tidy_finance_vn/"
+local BOOK_TITLE = "Applying Tidy Finance with Python to Vietnam"
+local BOOK_KEY = "Nguyen2026TidyFinanceVN"
+local AUTHOR_APA = "Nguyen, M."
+local AUTHOR_BIB = "Nguyen, Mike"
+local YEAR = "2026"
+
+local VI_SITE = "https://mikenguyen13.github.io/tidy_finance_vn_vi/"
+local VI_TITLE = "Tài Chính Ứng Dụng với Python"
+-- Chapters the Vietnamese edition has not published yet (keep in step with
+-- ONLY_HERE in post-render-seo.R).
+local VI_MISSING = { ["40_ml_earnings_forecasts"] = true }
 
 local ENDPOINT = "https://research-methods-mcp.vercel.app/mcp?src=book-tidy-finance-vn"
 local SERVER_SITE = "https://research-methods-mcp.vercel.app/"
@@ -26,6 +45,103 @@ local function page_stem()
   local path = quarto.doc.input_file or ""
   local name = path:match("([^/\\]+)$") or path
   return (name:gsub("%.qmd$", ""))
+end
+
+local function page_url(base, stem)
+  if stem == "index" then return base end
+  return base .. stem .. ".html"
+end
+
+local function esc(s)
+  return (s:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"):gsub('"', "&quot;"))
+end
+
+local function bib_esc(s)
+  return (s:gsub("([&%%#_])", "\\%1"))
+end
+
+-- Chapter title: the YAML title if there is one, else the first level-1 heading,
+-- without the chapter number Quarto puts in front ("16&nbsp; The Capital ...").
+local function strip_number(s)
+  s = s:gsub("^[%d%.]+\xC2\xA0%s*", "")
+  return (s:gsub("^%s+", ""):gsub("%s+$", ""))
+end
+
+local function chapter_title(doc)
+  if doc.meta.title then return strip_number(pandoc.utils.stringify(doc.meta.title)) end
+  for _, b in ipairs(doc.blocks) do
+    if b.t == "Header" and b.level == 1 then return strip_number(pandoc.utils.stringify(b.content)) end
+  end
+  return nil
+end
+
+local related_cache
+local function related_for(stem)
+  if related_cache == nil then
+    related_cache = {}
+    local dir = pandoc.path.directory(PANDOC_SCRIPT_FILE)
+    local fh = io.open(pandoc.path.join({ dir, "related-books.json" }), "r")
+    if fh then
+      related_cache = quarto.json.decode(fh:read("a"))
+      fh:close()
+    end
+  end
+  return related_cache[stem] or {}
+end
+
+local function related_box(stem)
+  local items = {}
+  for i, r in ipairs(related_for(stem)) do
+    if i > 3 then break end
+    table.insert(items, '<li><a href="' .. esc(r.url) .. '">' .. esc(r.title) .. '</a>, <em>'
+      .. esc(r.book) .. '</em></li>')
+  end
+  local vi = nil
+  if not VI_MISSING[stem] then
+    local label = stem == "index" and "Vietnamese edition" or "This chapter in Vietnamese"
+    vi = '<p class="book-related-vi">' .. label .. ': <a href="' .. page_url(VI_SITE, stem)
+      .. '" hreflang="vi"><span lang="vi">' .. VI_TITLE .. '</span></a></p>'
+  end
+  if #items == 0 and vi == nil then return nil end
+  local out = { '<div class="book-related" role="navigation" aria-label="Related in other books">',
+    '<p class="book-endmatter-title">Related in other books</p>' }
+  if #items > 0 then table.insert(out, '<ul>' .. table.concat(items) .. '</ul>') end
+  if vi then table.insert(out, vi) end
+  table.insert(out, '</div>')
+  return table.concat(out, "\n")
+end
+
+local function cite_box(stem, title)
+  local url = page_url(SITE, stem)
+  local heading, apa, bib
+  if stem == "index" or title == nil then
+    heading = "Cite this book"
+    apa = AUTHOR_APA .. " (" .. YEAR .. "). <em>" .. esc(BOOK_TITLE) .. "</em>. "
+      .. '<a href="' .. SITE .. '">' .. SITE .. '</a>'
+    bib = "@book{" .. BOOK_KEY .. ",\n"
+      .. "  author = {" .. AUTHOR_BIB .. "},\n"
+      .. "  title  = {" .. bib_esc(BOOK_TITLE) .. "},\n"
+      .. "  year   = {" .. YEAR .. "},\n"
+      .. "  url    = {" .. SITE .. "}\n}"
+  else
+    heading = "Cite this section"
+    local key = BOOK_KEY .. "_" .. (stem:gsub("^%d+_", ""))
+    apa = AUTHOR_APA .. " (" .. YEAR .. "). " .. esc(title) .. ". In <em>" .. esc(BOOK_TITLE)
+      .. "</em>. " .. '<a href="' .. url .. '">' .. url .. '</a>'
+    bib = "@inbook{" .. key .. ",\n"
+      .. "  author  = {" .. AUTHOR_BIB .. "},\n"
+      .. "  title   = {" .. bib_esc(BOOK_TITLE) .. "},\n"
+      .. "  chapter = {" .. bib_esc(title) .. "},\n"
+      .. "  year    = {" .. YEAR .. "},\n"
+      .. "  url     = {" .. url .. "}\n}"
+  end
+  return table.concat({
+    '<div class="book-cite" role="region" aria-label="' .. heading .. '">',
+    '<p class="book-endmatter-title">' .. heading .. '</p>',
+    '<p class="book-cite-apa">' .. apa .. '</p>',
+    '<details><summary>BibTeX</summary><pre class="book-cite-bibtex">' .. esc(bib) .. '</pre></details>',
+    '</div>',
+  }, "\n")
 end
 
 local function ai_box()
@@ -59,6 +175,9 @@ function Pandoc(doc)
   if SKIP[stem] then return nil end
 
   local parts = {}
+  local related = related_box(stem)
+  if related then table.insert(parts, related) end
+  table.insert(parts, cite_box(stem, chapter_title(doc)))
   table.insert(parts, ai_box())
 
   doc.blocks:insert(pandoc.RawBlock("html",
