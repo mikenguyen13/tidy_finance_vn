@@ -7,6 +7,9 @@
 # being served to the right audience. Run automatically via the
 # `project: post-render:` key in _quarto.yml, and safe to re-run by hand:
 #   Rscript post-render-seo.R
+#
+# It also points the sitemap's home page entry at the canonical root URL
+# (Quarto lists it as .../index.html, which the canonical link does not name).
 
 SELF  <- "https://mikenguyen13.github.io/tidy_finance_vn/"
 OTHER <- "https://mikenguyen13.github.io/tidy_finance_vn_vi/"
@@ -14,6 +17,13 @@ SELF_LANG  <- "en"
 OTHER_LANG <- "vi"
 XDEFAULT   <- SELF # English edition is the default for unmatched locales
 OUT <- "docs"
+
+# Pages with no counterpart in the Vietnamese edition yet. They get a canonical
+# link but no hreflang pair, which would otherwise point at a missing page.
+# Remove a file from this list once the Vietnamese edition publishes it.
+ONLY_HERE <- c(
+  "40_ml_earnings_forecasts.html"
+)
 
 page_url <- function(base, file) {
   if (identical(file, "index.html")) base else paste0(base, file)
@@ -32,7 +42,7 @@ for (f in files) {
 
   # Only pair pages that actually exist in both editions.
   tags <- sprintf('<link rel="canonical" href="%s">', self_url)
-  if (file %in% basename(files)) {
+  if (!(file %in% ONLY_HERE)) {
     tags <- c(
       tags,
       sprintf('<link rel="alternate" hreflang="%s" href="%s">', SELF_LANG, self_url),
@@ -53,3 +63,13 @@ for (f in files) {
 }
 
 cat(sprintf("post-render-seo: canonical + hreflang written to %d pages\n", changed))
+
+# Sitemap: list the home page under its canonical URL.
+sitemap <- file.path(OUT, "sitemap.xml")
+if (file.exists(sitemap)) {
+  xml <- paste(readLines(sitemap, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+  xml <- gsub(sprintf("<loc>%sindex.html</loc>", SELF), sprintf("<loc>%s</loc>", SELF),
+              xml, fixed = TRUE)
+  writeLines(xml, sitemap, useBytes = TRUE)
+  cat("post-render-seo: sitemap home page entry set to the canonical URL\n")
+}
