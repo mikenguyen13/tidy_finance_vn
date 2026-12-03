@@ -9,8 +9,8 @@
 --   * "Cite this section": APA and BibTeX for the chapter (the book on the home
 --     page), from the book's entry in research-methods-mcp/sources.yml.
 --   * "Use this book with your AI assistant": the Research Methods Library MCP
---     endpoint tagged ?src=book-tidy-finance-vn, a copy button, and Cursor and
---     VS Code install buttons.
+--     endpoint tagged ?src=book-tidy-finance-vn, a copy button, Cursor and
+--     VS Code install buttons, and collapsed steps for the other assistants.
 --
 -- The boxes sit at the very end of the page so they never push chapter content
 -- down on phones. Styles are in styles.css (.book-endmatter).
@@ -28,7 +28,8 @@ local VI_TITLE = "Tài Chính Ứng Dụng với Python"
 -- ONLY_HERE in post-render-seo.R).
 local VI_MISSING = { ["40_ml_earnings_forecasts"] = true }
 
-local ENDPOINT = "https://research-methods-mcp.vercel.app/mcp?src=book-tidy-finance-vn"
+local SRC_ID = "book-tidy-finance-vn"
+local ENDPOINT = "https://research-methods-mcp.vercel.app/mcp?src=" .. SRC_ID
 local SERVER_SITE = "https://research-methods-mcp.vercel.app/"
 -- Install links in the format of the research-methods-mcp README, with this
 -- book's tagged endpoint: Cursor takes base64 JSON, VS Code URL-encoded JSON.
@@ -148,13 +149,25 @@ local function ai_box()
   return table.concat({
     '<div class="book-ai-box" role="complementary" aria-label="Use this book with your AI assistant">',
     '<p class="book-endmatter-title">Use this book with your AI assistant</p>',
-    '<p>Ask questions about this book in Claude, Cursor, VS Code, or ChatGPT, with answers that cite the section.</p>',
+    '<p>Ask questions about this book in Claude, ChatGPT, Gemini, Copilot, Cursor, or any assistant that supports MCP, with answers that cite the section.</p>',
     '<p class="book-ai-endpoint"><code>' .. ENDPOINT .. '</code> '
       .. '<button type="button" class="book-ai-copy" data-copy="' .. ENDPOINT .. '">Copy</button></p>',
     '<p class="book-ai-install">'
       .. '<a href="' .. CURSOR_INSTALL .. '"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add to Cursor" height="24" loading="lazy"></a> '
-      .. '<a href="' .. VSCODE_INSTALL .. '"><img src="https://img.shields.io/badge/VS_Code-Install_server-0098FF?logo=visualstudiocode&amp;logoColor=white" alt="Install in VS Code" height="24" loading="lazy"></a> '
-      .. '<a href="' .. SERVER_SITE .. '">Setup for other assistants</a></p>',
+      .. '<a href="' .. VSCODE_INSTALL .. '"><img src="https://img.shields.io/badge/VS_Code-Install_server-0098FF?logo=visualstudiocode&amp;logoColor=white" alt="Install in VS Code" height="24" loading="lazy"></a></p>',
+    -- Steps for the other assistants, collapsed so the box stays small.
+    '<details class="book-ai-more"><summary>Set up in Claude, ChatGPT, Gemini, and others</summary>',
+    '<ul>',
+    '<li><strong>Claude</strong> (web, desktop, mobile): Settings → Connectors → Add custom connector; paste the address above.</li>',
+    '<li><strong>ChatGPT</strong> (web, paid plans): Settings → Apps → Advanced: turn on developer mode, then create a connector with the address above and no authentication.</li>',
+    '<li><strong>Gemini</strong> (gemini.google.com): Settings → Connectors → Custom; paste the address above.</li>',
+    '<li><strong>Le Chat, Perplexity, Copilot Studio</strong>: add a custom MCP connector with the address above and no authentication.</li>',
+    '<li><strong>Claude Code</strong>: <code>claude mcp add --transport http research-methods ' .. ENDPOINT .. '</code></li>',
+    '<li><strong>Gemini CLI</strong>: <code>gemini mcp add --transport http research-methods ' .. ENDPOINT .. '</code></li>',
+    '<li><strong>Codex</strong>: <code>codex mcp add research-methods --url ' .. ENDPOINT .. '</code></li>',
+    '</ul>',
+    '<p><a href="' .. SERVER_SITE .. '?src=' .. SRC_ID .. '#setup">Windsurf, Zed, and every other assistant</a></p>',
+    '</details>',
     '</div>',
     '<script>',
     'document.addEventListener("click", function (e) {',
