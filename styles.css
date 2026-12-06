@@ -67,3 +67,81 @@ img, .cell-output-display img, figure img {
   width: auto;
   vertical-align: middle;
 }
+
+/* Interactive portfolio sort explorer (Observable JS, chapter 11).
+   The global rule above stretches every output SVG to 90% width, which would
+   also blow up Observable Plot's legend swatches; let Plot size its own SVGs. */
+.portfolio-explorer .cell-output-display svg {
+  max-width: 100% !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+/* Observable Plot tooltips and Observable Inputs read these variables; map
+   them to the Bootstrap theme so both stay readable in light and dark mode. */
+body [class*="plot-"] {
+  --plot-background: var(--bs-body-bg, #fff);
+}
+
+.portfolio-explorer {
+  --theme-foreground: var(--bs-body-color);
+  --theme-foreground-focus: var(--bs-primary);
+  --theme-background: var(--bs-body-bg);
+  --theme-background-a: var(--bs-body-bg);
+  --theme-background-b: var(--bs-body-bg);
+  --theme-foreground-faint: var(--bs-border-color);
+  --theme-foreground-faintest: var(--bs-tertiary-bg, var(--bs-border-color));
+}
+
+.portfolio-explorer form table thead th,
+.portfolio-explorer form table thead td {
+  background: var(--bs-body-bg);
+}
+
+.explorer-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+
+.explorer-stats > div {
+  flex: 1 1 10rem;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.explorer-stat-label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.explorer-stat-value {
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.explorer-note {
+  font-size: 0.875rem;
+}
+
+/* ITables (DataTables) in dark mode: its default row hover and stripe colors
+   are black overlays, and form controls assume a white page. */
+body.quarto-dark {
+  --dt-row-hover: 255, 255, 255;
+  --dt-row-stripe: 255, 255, 255;
+  --dt-html-background: var(--bs-body-bg);
+}
+
+body.quarto-dark .dt-container {
+  color: var(--bs-body-color);
+}
+
+body.quarto-dark .dt-container input,
+body.quarto-dark .dt-container select {
+  background-color: transparent;
+  color: inherit;
+  border-color: var(--bs-border-color);
+}
