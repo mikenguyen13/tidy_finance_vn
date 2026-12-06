@@ -185,8 +185,42 @@ beta_portfolios_summary = (beta_portfolios
   )
   .reset_index()
 )
+```
+
+::: {.content-visible when-format="html"}
+The table below reports the summary statistics in percent per month. It is interactive: click a column header to sort the portfolios by that statistic, or type in the search box to filter rows.
+
+```{python}
+from itables import show
+
+show(
+  beta_portfolios_summary
+    .assign(
+      alpha=lambda x: (100 * x["alpha"]).round(3),
+      beta=lambda x: x["beta"].round(3),
+      ret=lambda x: (100 * x["ret"]).round(3)
+    )
+    .rename(columns={
+      "portfolio": "Portfolio",
+      "alpha": "CAPM alpha (%)",
+      "beta": "CAPM beta",
+      "ret": "Mean excess return (%)"
+    }),
+  connected=True,
+  showIndex=False,
+  paging=False,
+  layout={"topStart": None, "topEnd": "search", "bottomStart": "info", "bottomEnd": None},
+  classes="display compact",
+  caption="Summary statistics of beta-sorted decile portfolios (monthly, value-weighted)"
+)
+```
+:::
+
+::: {.content-visible unless-format="html"}
+```{python}
 beta_portfolios_summary
 ```
+:::
 
 @fig-701 illustrates the CAPM alphas of beta-sorted portfolios.
 
@@ -330,6 +364,207 @@ beta_longshort_figure.show()
 ```
 
 The high-beta portfolio and low-beta portfolio both exhibit substantial year-to-year variation. The long-short portfolio, which goes long high-beta stocks and short low-beta stocks, shows no consistent pattern of positive returns. This erratic performance reinforces our earlier finding that the beta-return relationship in the Vietnamese market does not conform to theoretical CAPM predictions during our sample period. The high volatility of annual long-short returns highlights the substantial risk inherent in such a strategy, particularly in an emerging market context with a limited sample period.
+
+## Interactive Portfolio Sort Explorer {#sec-sort-explorer}
+
+Every portfolio sort rests on a few design choices: the sorting variable, the number of portfolios, and the weighting scheme. The analysis above fixes one combination (lagged beta, ten portfolios, value weights), but the conclusions can depend on these choices [@Hasler2021; @Soebhag2022; @Walter2022].
+
+::: {.content-visible when-format="html"}
+The explorer below repeats the sort of this chapter for every combination of three choices, so you can see how fragile or robust the results are. You can sort on lagged market beta, as above, or on lagged market capitalization, which anticipates Size Sorts. Both sorts use the same stocks, those with a lagged beta estimate, so any difference comes from the sorting variable alone. The breakpoints come from the `assign_portfolio()` function defined earlier.
+
+- The **bar chart** shows each portfolio's average monthly excess return. The whiskers mark a 95% confidence interval based on @Newey1987 standard errors with six lags.
+- The **high-minus-low spread** buys the top portfolio and shorts the bottom one. A $t$-statistic above 1.96 in absolute value rejects a zero average return at the 5% level.
+- The **cumulative returns** chart shows the growth of one unit invested in each portfolio's excess return, on a log scale.
+
+The explorer runs in your browser, so it uses precomputed portfolio-level returns, not the stock-level data, which are licensed. The script `interactive/build_portfolio_sorts.py` in the book repository builds these aggregates from the same database we use in this chapter. To keep every portfolio a genuine portfolio, it drops any month in which a portfolio holds fewer than ten stocks. For this reason, the sample of a configuration can start later than the full sample, and the 10-portfolio value-weighted beta sort can differ slightly from the table above.
+
+::: {.portfolio-explorer}
+
+```{ojs}
+//| echo: false
+sorts = {
+  try {
+    return await FileAttachment("interactive/portfolio_sorts.json").json();
+  } catch (error) {
+    return null;
+  }
+}
+
+notice = () => html`<div class="callout callout-style-simple callout-note"><div class="callout-body">
+  The precomputed portfolio returns for this explorer are not available yet.
+  Run <code>python interactive/build_portfolio_sorts.py</code> with the book's database and re-render this chapter.
+</div></div>`
+
+months = sorts ? sorts.months.map((m) => new Date(`${m}-01T00:00:00Z`)) : []
+
+pct = (value, digits = 2) => `${(100 * value).toFixed(digits)}%`
+
+monthLabel = (date) => date.toISOString().slice(0, 7)
+```
+
+```{ojs}
+//| echo: false
+//| layout-ncol: 3
+viewof sortVariable = Inputs.radio(
+  new Map([["Market beta", "beta_lag"], ["Market capitalization", "mktcap_lag"]]),
+  {label: "Sort on", value: "beta_lag"}
+)
+
+viewof nPortfolios = Inputs.radio([3, 5, 10], {label: "Portfolios", value: 10})
+
+viewof weighting = Inputs.radio(
+  new Map([["Value-weighted", "vw"], ["Equal-weighted", "ew"]]),
+  {label: "Weighting", value: "vw"}
+)
+```
+
+```{ojs}
+//| echo: false
+config = sorts ? sorts.configs[`${sortVariable}-${nPortfolios}-${weighting}`] : null
+
+sortLabel = sortVariable === "beta_lag" ? "beta" : "size"
+
+portfolioColors = d3.quantize(d3.interpolateHcl("#3b7dd8", "#e4572e"), nPortfolios)
+
+{
+  if (!config) return notice();
+  const hml = config.hml;
+  const first = months[config.start];
+  const last = months[config.start + hml.ret.length - 1];
+  const verdict = Math.abs(hml.t) >= 1.96
+    ? "statistically different from zero at the 5% level"
+    : "not statistically different from zero at the 5% level";
+  return html`<div class="explorer-stats">
+    <div><div class="explorer-stat-label">High minus low (portfolio ${nPortfolios} − 1)</div>
+      <div class="explorer-stat-value">${pct(hml.mean)} per month</div></div>
+    <div><div class="explorer-stat-label">Newey-West <i>t</i>-statistic</div>
+      <div class="explorer-stat-value">${hml.t.toFixed(2)}</div></div>
+    <div><div class="explorer-stat-label">Months</div>
+      <div class="explorer-stat-value">${config.n_months}</div></div>
+  </div>
+  <p class="explorer-note">The average spread is ${verdict}.
+  Sample: ${monthLabel(first)} to ${monthLabel(last)}.</p>`;
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  if (!config) return html``;
+  const bars = config.portfolios.map((d) => ({
+    portfolio: d.p,
+    mean: 100 * d.mean,
+    lower: 100 * (d.mean - 1.96 * d.se),
+    upper: 100 * (d.mean + 1.96 * d.se),
+    t: d.t,
+    stocks: d.avg_n
+  }));
+  return Plot.plot({
+    width,
+    height: 320,
+    marginLeft: 56,
+    caption: "Average monthly excess return by portfolio with 95% Newey-West confidence intervals. Portfolio 1 holds the stocks with the lowest values of the sorting variable.",
+    x: {label: `Portfolio (sorted on ${sortLabel}, 1 = lowest)`, type: "band"},
+    y: {label: "Mean excess return (% per month)", grid: true},
+    color: {type: "ordinal", domain: bars.map((d) => d.portfolio), range: portfolioColors},
+    marks: [
+      Plot.barY(bars, {x: "portfolio", y: "mean", fill: "portfolio", fillOpacity: 0.85}),
+      Plot.ruleX(bars, {x: "portfolio", y1: "lower", y2: "upper", stroke: "currentColor", strokeWidth: 1.5}),
+      Plot.ruleY([0], {stroke: "currentColor"}),
+      Plot.tip(bars, Plot.pointerX({
+        x: "portfolio",
+        y: "mean",
+        channels: {
+          "t-statistic": "t",
+          "Average stocks": "stocks"
+        },
+        format: {x: true, y: (v) => `${v.toFixed(2)}%`}
+      }))
+    ]
+  });
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  if (!config) return html``;
+  const series = [
+    ...config.portfolios.map((d) => ({name: `P${d.p}`, ret: d.ret})),
+    {name: "High − low", ret: config.hml.ret}
+  ];
+  const points = [];
+  for (const {name, ret} of series) {
+    let wealth = 1;
+    ret.forEach((r, i) => {
+      if (r === null || wealth <= 0) return;
+      wealth *= 1 + r;
+      if (wealth > 0) points.push({name, date: months[config.start + i], wealth});
+    });
+  }
+  const portfolioNames = config.portfolios.map((d) => `P${d.p}`);
+  return Plot.plot({
+    width,
+    height: 360,
+    marginLeft: 56,
+    caption: "Growth of one unit invested in each portfolio's excess return (log scale). The dashed line is the high-minus-low spread.",
+    x: {label: null},
+    y: {type: "log", label: "Growth of 1 (log scale)", grid: true},
+    color: {domain: portfolioNames, range: portfolioColors, legend: true},
+    marks: [
+      Plot.ruleY([1], {stroke: "currentColor", strokeOpacity: 0.5}),
+      Plot.lineY(points.filter((d) => d.name !== "High − low"),
+        {x: "date", y: "wealth", stroke: "name", strokeWidth: 1.5}),
+      Plot.lineY(points.filter((d) => d.name === "High − low"),
+        {x: "date", y: "wealth", stroke: "currentColor", strokeWidth: 2, strokeDasharray: "6,4"}),
+      Plot.tip(points, Plot.pointer({
+        x: "date",
+        y: "wealth",
+        title: (d) => `${d.name}\n${monthLabel(d.date)}\nGrowth of 1: ${d.wealth.toFixed(2)}`
+      }))
+    ]
+  });
+}
+```
+
+Finally, the table compares the high-minus-low spread across all twelve configurations. Click a column header to sort.
+
+```{ojs}
+//| echo: false
+allConfigs = sorts
+  ? Object.entries(sorts.configs).map(([key, c]) => {
+      const [variable, n, w] = key.split("-");
+      return {
+        "Sort on": variable === "beta_lag" ? "Market beta" : "Market capitalization",
+        "Portfolios": Number(n),
+        "Weighting": w === "vw" ? "Value" : "Equal",
+        "Spread (% per month)": 100 * c.hml.mean,
+        "t-statistic": c.hml.t,
+        "Months": c.n_months
+      };
+    })
+  : []
+
+sorts
+  ? Inputs.table(allConfigs, {
+      format: {
+        "Spread (% per month)": (v) => v.toFixed(2),
+        "t-statistic": (v) => v.toFixed(2)
+      },
+      sort: "t-statistic",
+      reverse: true,
+      rows: 13
+    })
+  : html``
+```
+
+:::
+
+:::
+
+::: {.content-visible unless-format="html"}
+The online edition of this book includes an interactive explorer at this point. It lets readers change the sorting variable (beta or market capitalization), the number of portfolios (3, 5, or 10), and the weighting scheme (value or equal weights). For each choice, it shows the average return by portfolio, the high-minus-low spread with its Newey-West $t$-statistic, and cumulative returns. See <https://mikenguyen13.github.io/tidy_finance_vn/11_univariate_portfolio_sort.html#sec-sort-explorer>.
+:::
 
 ## Key Takeaways
 
