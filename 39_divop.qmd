@@ -75,6 +75,30 @@ The distinction between these theories hinges critically on the market microstru
 
 @scheinkman2003overconfidence introduce an additional dimension by noting that when investors are overconfident about their private signals *and* short-sale constraints bind, stock prices contain a "speculative bubble" component that reflects the option value of reselling the asset to a future investor who may be even more optimistic. This model predicts that both high trading volume and high price volatility should be associated with overpricing, providing a theoretical basis for using volume-based and volatility-based DIVOP proxies.
 
+## Where Disagreement Comes From {#sec-divop-belief-origins}
+
+All four models take the dispersion of beliefs as given. Household finance asks where it comes from, and part of the answer lies in traits investors bring with them. @sias2026dna measure one such trait with a polygenic score (PGS) for neuroticism, which summarizes the genetic variants associated with a tendency towards anxiety and negative emotion. A genotype is fixed at conception, so the score cannot be a response to market experience, losses, or wealth, and it avoids the reporting problems of questionnaire measures of personality. The neuroticism PGS predicts differences in risk aversion, in beliefs about stock returns, and in whether people hold stocks at all. Risk aversion and return beliefs explain part of the link to participation, but not all of it. The score also predicts demographic and behavioral characteristics already known to shape financial choices, and these act as further channels.
+
+Traits are one source. Lived experience is another. @malmendier2016learning show that people form inflation expectations by weighting the inflation they have seen over their own lifetimes, with extra weight on recent years, so cohorts disagree in predictable ways. @malmendier2026human looks inside that channel. A retrospective survey elicits each person's own inflation history, and an experimental intervention makes participants reexperience past inflation episodes. Physiological, emotional, and cognitive markers of stress predict higher inflation expectations and sharper recall, and the same experiences shape the economic narratives people tell about their own past. A genotype is fixed at conception and varies within a cohort, while experience accumulates over a lifetime and is shared within a cohort, so the two sources leave different fingerprints in the data. The paper also points to a policy lever: experiences designed to provide predictability and control may soften the scars that crises leave.
+
+The summaries of @sias2026dna and @malmendier2026human above are based on the papers' published abstracts. Three implications for this chapter follow. The second and third go beyond what the papers test.
+
+**Some disagreement is persistent.** Miller's argument needs beliefs only to be dispersed and constrained, not news-driven. If part of the dispersion reflects who the investors are and what they have lived through, rather than what they have just learned, the DIVOP proxies contain a slow-moving component tied to the composition of each stock's investor base, alongside the news-driven component that earnings announcements resolve. This is one reason to expect DIVOP to be persistent within firms, and a reason to separate the two components where the data allow.
+
+**Participation selects on beliefs.** If the trait that lowers return beliefs also keeps people out of the market, the people who would be the most pessimistic investors never become investors. Like a short-sale ban, non-participation keeps pessimistic views out of prices, so the investor who sets the price is more optimistic than the population as a whole. Low participation therefore strengthens the conditions Miller's model needs.
+
+**Experience ties disagreement to age.** If memories of past crises raise expectations of future ones, investors from different cohorts read the same news through different histories. Disagreement then depends on the age mix of a stock's investor base, and it should widen when current events resemble an episode that only some cohorts remember. Both papers study inflation expectations, so extending the argument to beliefs about stock returns is our inference.
+
+**A Vietnamese angle.** No Vietnamese dataset links genotypes to brokerage accounts, so the PGS design does not carry over. Questionnaire measures of personality are available in surveys but bring back the reverse-causality problem the PGS avoids. What carries over is the logic. Experience is easier to measure than genotype, and Vietnam's inflation history differs sharply across cohorts.
+
+1.  **Separate persistent from news-driven disagreement.** With anonymized account-level data from a broker, estimate investor fixed effects in trading and portfolio choices, and test whether stocks held by investors with more dispersed fixed effects show persistently higher DTO and SUV (@sec-dto, @sec-suv) outside announcement windows.
+
+2.  **Use entry waves.** Account openings in Vietnam come in waves during booms, most visibly in 2021. If entrants are selected on optimism, overpricing of high-DIVOP stocks should be stronger after heavy entry. Monthly new-account counts from the Vietnam Securities Depository can be interacted with the DIVOP proxies in the return regressions of @sec-applications.
+
+3.  **Treat participation as part of the constraint.** When comparing the DIVOP-return relation before and after short selling was introduced in 2025, remember that the investor base changed over the same period; a weaker relation after 2025 could reflect broader participation as well as the relaxed short-sale constraint.
+
+4.  **Build cohort inflation experience.** Investors old enough to remember the late 1980s lived through inflation in the hundreds of percent a year, while younger investors know at most the spikes near 20 percent in 2008 and 2011. Following @malmendier2016learning, compute each birth cohort's lifetime-weighted inflation experience from a long annual CPI series, merge it with birth year in anonymized account data, and test whether stocks whose investors differ more in experienced inflation show higher DTO and SUV, especially in months with large inflation surprises.
+
 ## Relevance to the Vietnamese Market
 
 The Vietnamese equity market provides an unusually clean setting for testing the Miller hypothesis. Vietnam's equity market operated without any short-selling mechanism from its inception in 2000 through January 2025, which was a full quarter-century in which the first necessary condition of Miller's model (binding short-sale constraints) was satisfied by regulation rather than by market frictions. Even after the introduction of covered short selling in 2025, the mechanism remains restricted to securities meeting specific liquidity and market capitalization thresholds, and the regulatory environment imposes borrowing requirements that significantly raise the cost of shorting relative to developed markets.
@@ -1100,7 +1124,7 @@ With typical coverage of 5--10 analysts per firm in Vietnam (versus 15--25 in th
 
 # Cross-Sectional Correlations Among DIVOP Proxies {#sec-correlation}
 
-An important empirical question is the degree to which the various DIVOP proxies capture the same underlying construct. If divergence of opinion is a well-defined latent variable, we expect positive correlations among all proxies, though correlations need not be high since each captures a different facet of disagreement.
+An important empirical question is the degree to which the various DIVOP proxies capture the same underlying construct. If divergence of opinion is a well-defined latent variable, we expect positive correlations among all proxies, though correlations need not be high since each captures a different facet of disagreement. This expectation assumes that each proxy loads linearly on the latent variable. @sec-divop-ghk shows that when equilibrium combines the proxies nonlinearly, near-zero correlations are fully compatible with a single latent variable.
 
 ```{python}
 #| label: correlation-analysis
@@ -1444,7 +1468,7 @@ def divop_earnings_event(merged_df, ea_dates_df,
 
 ## Application 3: Composite DIVOP Index via PCA
 
-When a single summary measure of disagreement is needed, PCA on the battery of standardized proxies extracts the common "disagreement factor."
+When a single summary measure of disagreement is needed, PCA on the battery of standardized proxies extracts the common "disagreement factor." Treat it as a baseline, not the answer: in US data, @goulding2026disagreement find that a first principal component of AFD, IVOL and SIR has no predictive power once their model-implied composite is included (@sec-divop-ghk).
 
 ```{python}
 #| label: pca-composite
@@ -1486,6 +1510,448 @@ def composite_divop_pca(merged_df, proxies=None):
     return data[['ticker','date','divop_composite']], loadings
 ```
 
+# The Disagreement of Disagreement {#sec-divop-ghk}
+
+The chapter so far treats the proxies as a battery. Each one gets its own construction, @sec-correlation asks how much they agree, and Application 3 compresses them into a first principal component. @goulding2026disagreement argue that this workflow cannot settle what disagreement does to prices, because the headline proxies barely agree with each other at all. Their US sample covers common stocks with at least two analysts, January 1994 to December 2022. In it, the pooled correlations between analyst forecast dispersion (AFD), idiosyncratic volatility (IVOL), and the short-interest ratio (SIR) run from 0.07 to 0.14. If three proxies for one latent variable share almost none of their variation, a result reached with one of them can contradict a result reached with another without either being wrong. They call this the *disagreement of disagreement* problem.
+
+Their answer is not another proxy. It is a model that says how all three should relate to the latent variable, which they then invert to get a composite they call DIS. The headline results (from the April 2026 NBER working-paper version) are these:
+
+-   A value-weighted DIS decile spread earns annualized alphas of 21.3% (CAPM, $t = 4.95$), 20.3% (FF3), and 17.0% (Carhart), mostly from the short leg. All three $t$-statistics clear the multiple-testing threshold of 3.0 from @harvey2016and. On the same sample, the DIS spread beats the IVOL spread by 6.1 points and the SIR spread by 13.1 points.
+-   In Fama-MacBeth regressions DIS has $t \approx -4$. When it enters together with IVOL, IVOL becomes insignificant, including in the smallest-size subsamples where IVOL's own predictive power is strongest. The authors present this as a disagreement-based account of the @ang2006cross IVOL puzzle.
+-   DIS is significant in both the high and the low state of eight aggregate indicators (VIX, CATFIN, three uncertainty indices, a sentiment index, and others): 16 of 16 states. IVOL is significant in 8 of 16, and almost only in calm states. SIR is significant in 7 of 16.
+-   Following @nagel2005short, institutional ownership (IO) proxies for the cost of shorting. DIS keeps a significant slope as IO approaches 100%, and its interaction with $1-\text{IO}$ is zero. IVOL and SIR show the reverse pattern: they predict returns only where shorting is costly. The authors read this as two separate channels, one that works without frictions and the @miller1977risk channel that needs them.
+-   Linear composites built from the same information add nothing once DIS is included. These are the equal-weighted decile-rank average and the first principal component (PCA), each tried with three inputs and with seven. The PCA version is exactly what Application 3 above builds.
+
+The rest of this section works through the model, reproduces its two key mechanisms in simulation, checks what the composite actually loads on, and adapts the construction to Vietnamese data.
+
+## Overpricing Without Short-Sale Constraints
+
+The model has a single risky asset with payoff mean $\mu$, volatility $\sigma$, and skewness $s$. A continuum of expected-utility investors share a common utility function, with absolute risk aversion $A$ and absolute prudence $P = -u'''/u''$. They also share the payoff's shape. They disagree only about its location: an investor of type $i$ believes the mean is $\mu + D\varepsilon_i$, where $\varepsilon_i$ has mean zero and unit variance and $D$ scales the disagreement. Net supply is zero, and nobody faces a short-sale constraint. A second-order expansion of the first-order condition gives each type's demand:
+
+$$
+x_i(p) \approx \frac{\mu_i - p}{A\sigma^2} + \frac{P}{2A^2}\,\frac{s}{\sigma^3}\,(\mu_i - p)^2 .
+$$ {#eq-divop-ghk-demand}
+
+With $s > 0$, demand is convex in price. An optimist facing a price below their valuation buys more than a pessimist facing an equally distant price above their valuation sells short. The reason is that a short position in a positively skewed asset is a long position in a negatively skewed one, and prudent investors dislike negative skewness. Market clearing then pushes the price above the consensus mean:
+
+$$
+p(D) \approx \mu + \frac{1}{2}\,\frac{P}{A}\,\frac{s}{\sigma}\,D^2,
+\qquad
+\mathbb{E}[r] \approx -\frac{1}{2}\,\frac{P}{A}\,\frac{s}{\sigma_r}\,d^2,
+$$ {#eq-divop-ghk-er}
+
+where $d = D/p$ and $\sigma_r = \sigma/p$. The usual sign prediction of @miller1977risk, more disagreement and lower expected returns, comes out here without any friction. Three features set it apart from Miller. First, it needs positive skewness, which almost every stock has. Second, it reverses sign for negatively skewed payoffs. Third, its strength is set by the ratio of prudence to risk aversion. Under CRRA utility at unit wealth, $A = \gamma$ and $P/A = 1 + 1/\gamma$.
+
+The cell below checks @eq-divop-ghk-er against the exact equilibrium. Investors have CRRA utility with $\gamma = 2$. The payoff has mean 1 and volatility 0.2 and is lognormal, which gives a skewness of 0.61; the figures in @goulding2026disagreement use 0.6. Two types sit at $\mu \pm D$. Expectations are computed by Gauss-Hermite quadrature, each type's demand is solved from its exact first-order condition, and the price is found by root-finding on market clearing. We also run a symmetric payoff and a mirror-image, negatively skewed payoff.
+
+```{python}
+#| label: divop-ghk-equilibrium
+#| code-summary: "Exact CRRA equilibrium vs the second-order disagreement premium"
+from scipy import optimize
+
+GHK_GAMMA, GHK_W0, GHK_MU, GHK_SIG = 2.0, 1.0, 1.0, 0.2
+GHK_A, GHK_P = GHK_GAMMA / GHK_W0, (1 + GHK_GAMMA) / GHK_W0
+gh_nodes, gh_wts = np.polynomial.hermite_e.hermegauss(10)
+gh_wts = gh_wts / gh_wts.sum()
+
+
+def ghk_payoff(shape):
+    """Quadrature nodes for a payoff with mean 1, sd 0.2 and a given skew sign."""
+    if shape == "symmetric":
+        return GHK_MU + GHK_SIG * gh_nodes
+    sl = np.sqrt(np.log(1 + (GHK_SIG / GHK_MU) ** 2))
+    ln = GHK_MU * np.exp(sl * gh_nodes - sl ** 2 / 2)
+    return ln if shape == "right-skewed" else 2 * GHK_MU - ln
+
+
+def ghk_demand(p, y):
+    """Exact CRRA demand: root of E[u'(w0 + x(y - p)) (y - p)] = 0 over
+    positions that keep wealth positive at every node."""
+    foc = lambda x: np.sum(gh_wts * (GHK_W0 + x * (y - p)) ** (-GHK_GAMMA) * (y - p))
+    lo = -GHK_W0 / (y.max() - p) * (1 - 1e-9)
+    hi = GHK_W0 / (p - y.min()) * (1 - 1e-9)
+    return optimize.brentq(foc, lo, hi)
+
+
+def ghk_price(D, y):
+    net = lambda p: 0.5 * ghk_demand(p, y + D) + 0.5 * ghk_demand(p, y - D)
+    return optimize.brentq(net, GHK_MU - 0.1, GHK_MU + 0.1, xtol=1e-14)
+
+
+rows_eq = []
+for shape in ["right-skewed", "symmetric", "left-skewed"]:
+    y = ghk_payoff(shape)
+    s = np.sum(gh_wts * (y - GHK_MU) ** 3) / GHK_SIG ** 3
+    for D in [0.01, 0.02, 0.03, 0.05]:
+        p = ghk_price(D, y)
+        rows_eq.append({
+            "payoff": shape, "skew": round(s, 3), "D": D,
+            "premium exact (bp)": 1e4 * (p - GHK_MU),
+            "premium eq. approx (bp)": 1e4 * 0.5 * (GHK_P / GHK_A) * s / GHK_SIG * D ** 2,
+            "optimist long": ghk_demand(GHK_MU, y + D),
+            "pessimist short": -ghk_demand(GHK_MU, y - D),
+        })
+print(pd.DataFrame(rows_eq).round(3).to_string(index=False))
+```
+
+The table bears out the model's three predictions.
+
+**The premium has the sign of skewness and scales with $D^2$.** With the right-skewed payoff, the exact premium is 2.3 bp at $D = 0.01$ and 9.2 bp at $D = 0.02$, and the second-order formula gives 2.3 and 9.1. The symmetric payoff has no premium at any $D$: when demand is linear, longs and shorts offset at the consensus mean however wide the disagreement. The left-skewed payoff mirrors the right-skewed one with an *underpricing* of the same size.
+
+**The mechanism is in the demand columns.** At the consensus price, the optimist's long position exceeds the pessimist's short position, so the price has to rise to clear the market. Nobody is prevented from shorting. The pessimists short less because the position they would be taking is negatively skewed.
+
+**The approximation is a small-$D$ result.** By $D = 0.05$ the exact premium (62.6 bp) is about 10% above the formula (57.0 bp). The gap opens because CRRA investors also have to keep wealth positive in the payoff's upper tail, and that caps how far a pessimist will short. Larger disagreement therefore produces more overpricing than @eq-divop-ghk-er predicts, not less. The size of this tail effect depends on how far the payoff's support extends, so we read only its direction from the table.
+
+The same asymmetry explains why the mispricing persists. An unconstrained arbitrageur who shorts a high-disagreement, positively skewed stock also ends up holding a negatively skewed position. @goulding2026disagreement call this a *preference-based* limit to arbitrage, to set it apart from the cost-based limits in the literature.
+
+## From the Model to a Measure
+
+The model's equilibrium volume, and hence short interest (in the model short interest is exactly half of volume), rises with $D$. @goulding2026disagreement add a simple model of analyst forecasts. In it, $m$ analysts each observe the true mean with noise of variance $\sigma_a^2$, and the scale of disagreement per unit of volatility equals the posterior variance of the mean given their forecasts. They substitute this into the volume equation, replace an awkward $[1-g]^{-1}$ term with $e^{g}$ so it stays well defined, and solve for $d$:
+
+$$
+d = A\,\sigma_r^2\,v\cdot\exp\!\left(\frac{1}{2}\frac{P^2}{A^2}\,
+\frac{s^2}{m/\sigma_a^2 + 1/\sigma_\mu^2}\right),
+\qquad
+\text{DIS} = \ln(1 + d).
+$$ {#eq-divop-dis}
+
+Each symbol has an empirical counterpart. $\sigma_r$ is IVOL in percent (daily Fama-French three-factor residuals). $v$ is $1 + \text{SIR}$. $s$ is the expected idiosyncratic skewness of @boyer2010expected. $\sigma_a$ is AFD in percent, the dispersion measure of @diether2002differences. $m$ is the number of analysts divided by its cross-sectional mean. $\sigma_\mu$ is one-month total return volatility in percent. The paper sets $\gamma = 2$ and reports that results are stable for $\gamma$ from 0.5 to 8.
+
+The denominator inside the exponential is the posterior *precision* of the mean payoff given the analysts' forecasts, so the exponent is
+
+$$
+g = \tfrac{1}{2}\left(\tfrac{P}{A}\right)^2 s^2 \times \text{posterior variance of the mean}.
+$$
+
+Taking logs, $\text{DIS} \approx \ln\gamma + 2\ln\text{IVOL} + \ln v + g$. DIS is therefore a volatility term plus a *skewness × residual-uncertainty* term. Analyst forecasts can only shrink that second term: a tight consensus among many analysts lowers the posterior variance. Neither of these readings appears in the paper's text, but the paper's own numbers confirm the second. Its top DIS decile averages $\text{DIS} = 67.7$ with mean IVOL 4.13 and SIR 0.07. The volatility term at those values is $\ln(2 \times 4.13^2 \times 1.07) \approx 3.6$, which leaves $g \approx 64$. Among the stocks that DIS ranks highest, nearly all of the score comes from the exponential term.
+
+The cell below draws a cross-section of observables and lets the model determine latent disagreement from them. The components (IVOL, SIR, AFD, expected skewness, coverage, total volatility) are drawn **independently**, with medians and dispersions set near those in the paper's Table 1. Latent DIS is @eq-divop-dis applied to their true values. The econometrician sees each input with measurement error. Next-month returns load on latent DIS and nothing else. In half the months an aggregate shock inflates every firm's IVOL, total volatility and short interest by an amount that varies across firms but has nothing to do with disagreement. This is the contamination that @goulding2026disagreement attribute to stress periods.
+
+```{python}
+#| label: divop-ghk-latent
+#| code-summary: "One latent variable, uncorrelated proxies, and what DIS recovers"
+rng_ghk = np.random.default_rng(35049)
+
+
+def dis_score(ivol, v, iskew, afd, m_adj, rvol, gamma=2.0):
+    """DIS = ln(1 + d) from @eq-divop-dis. ivol, afd, rvol in percent;
+    m_adj = 0 switches the analyst channel off."""
+    prec = m_adj / afd ** 2 + 1 / rvol ** 2
+    g = 0.5 * (1 + 1 / gamma) ** 2 * iskew ** 2 / prec
+    return np.logaddexp(0, np.log(gamma) + 2 * np.log(ivol) + np.log(v) + g)
+
+
+def ghk_cross_section(n, contam=0.0):
+    ivol = np.exp(rng_ghk.normal(np.log(1.7), 0.45, n))
+    iskew = rng_ghk.normal(0.8, 0.55, n)
+    afd = np.exp(rng_ghk.normal(np.log(3.6), 1.0, n))
+    m_adj = np.exp(rng_ghk.normal(-0.15, 0.55, n))
+    rvol = ivol * np.exp(rng_ghk.normal(0.15, 0.10, n))
+    sir = np.exp(rng_ghk.normal(np.log(0.03), 0.9, n))
+    latent = dis_score(ivol, 1 + sir, iskew, afd, m_adj, rvol)
+
+    load = rng_ghk.normal(0, 1, n)            # firm exposure to aggregate stress
+    noise = lambda sd: np.exp(sd * rng_ghk.normal(0, 1, n))
+    obs = pd.DataFrame({
+        "IVOL": ivol * noise(0.15) * np.exp(contam * load),
+        "SIR": sir * noise(0.30) * np.exp(contam * load),
+        "AFD": afd * noise(0.30),
+        "ISKEW": iskew + 0.25 * rng_ghk.normal(0, 1, n),
+        "m_adj": m_adj,
+        "RVOL": rvol * noise(0.15) * np.exp(contam * load),
+    })
+    obs["DIS"] = dis_score(obs.IVOL, 1 + obs.SIR, obs.ISKEW, obs.AFD, obs.m_adj, obs.RVOL)
+    return latent, obs
+
+
+def zscore_rank(x):
+    return scipy_stats.norm.ppf(scipy_stats.rankdata(x) / (len(x) + 1))
+
+
+def linear_composites(obs):
+    """GHK's DEW (mean decile rank) and DPCA (first PC) of AFD, IVOL, SIR."""
+    Z = np.column_stack([zscore_rank(obs[c]) for c in ("IVOL", "SIR", "AFD")])
+    dew = np.column_stack([np.ceil(10 * scipy_stats.rankdata(obs[c]) / len(obs))
+                           for c in ("IVOL", "SIR", "AFD")]).mean(1)
+    pc1 = Z @ np.linalg.eigh(np.corrcoef(Z, rowvar=False))[1][:, -1]
+    return dew, pc1 * np.sign(np.corrcoef(pc1, Z[:, 0])[0, 1])
+
+
+sp = lambda a, b: scipy_stats.spearmanr(a, b).statistic
+
+# (a) One large cross-section
+latent, obs = ghk_cross_section(20000)
+obs["DEW"], obs["DPCA"] = linear_composites(obs)
+print("Pairwise Spearman, headline proxies:")
+print(obs[["AFD", "IVOL", "SIR"]].corr("spearman").round(3).to_string())
+print("\nSpearman with observed DIS: ",
+      {c: round(sp(obs.DIS, obs[c]), 2) for c in ["IVOL", "ISKEW", "AFD", "SIR"]})
+print("Fidelity to latent DIS:     ",
+      {c: round(sp(latent, obs[c]), 2)
+       for c in ["IVOL", "ISKEW", "AFD", "SIR", "DEW", "DPCA", "DIS"]})
+
+g_obs = 0.5 * 2.25 * obs.ISKEW ** 2 / (obs.m_adj / obs.AFD ** 2 + 1 / obs.RVOL ** 2)
+log_d = np.log(2) + 2 * np.log(obs.IVOL) + np.log1p(obs.SIR) + g_obs
+print(f"\nShare of var(log d): g-term {np.cov(g_obs, log_d)[0, 1] / log_d.var():.2f}, "
+      f"ln(1+SIR) {np.cov(np.log1p(obs.SIR), log_d)[0, 1] / log_d.var():.3f}")
+print(f"Observed DIS percentiles 10/50/90: "
+      f"{obs.DIS.quantile(.1):.2f} / {obs.DIS.median():.2f} / {obs.DIS.quantile(.9):.2f}")
+dis_decimal = dis_score(obs.IVOL / 100, 1 + obs.SIR, obs.ISKEW, obs.AFD / 100,
+                        obs.m_adj, obs.RVOL / 100)
+print(f"Decimal instead of percent units: Spearman with IVOL {sp(dis_decimal, obs.IVOL):.3f}, "
+      f"fidelity {sp(dis_decimal, latent):.2f}")
+dis_no_analyst = dis_score(obs.IVOL, 1 + obs.SIR, obs.ISKEW, obs.AFD, 0 * obs.m_adj, obs.RVOL)
+print(f"Analyst channel switched off (m = 0): fidelity {sp(dis_no_analyst, latent):.2f}")
+
+# (b) A world where the model is wrong: one linear factor behind every proxy
+n = 20000
+f = rng_ghk.normal(0, 1, n)
+lin = lambda med, sd: np.exp(np.log(med) + sd * (0.6 * f + 0.8 * rng_ghk.normal(0, 1, n)))
+wrong = pd.DataFrame({"IVOL": lin(1.7, 0.45), "SIR": lin(0.03, 0.9), "AFD": lin(3.6, 1.0)})
+wrong["DEW"], wrong["DPCA"] = linear_composites(wrong)
+wrong["DIS"] = dis_score(wrong.IVOL, 1 + wrong.SIR, rng_ghk.normal(0.8, 0.55, n), wrong.AFD,
+                         np.exp(rng_ghk.normal(-0.15, 0.55, n)),
+                         wrong.IVOL * np.exp(rng_ghk.normal(0.15, 0.10, n)))
+print("\nLinear-factor world, fidelity to the factor:",
+      {c: round(sp(f, wrong[c]), 2) for c in wrong})
+
+# (c) Fama-MacBeth: returns depend on latent DIS only
+T_FM, N_FM = 240, 1500
+stress_months = set(rng_ghk.choice(T_FM, T_FM // 2, replace=False))
+fm_rows = []
+for t in range(T_FM):
+    latent, d = ghk_cross_section(N_FM, contam=0.5 if t in stress_months else 0.0)
+    d["DEW"], d["DPCA"] = linear_composites(d)
+    ret = -0.004 * zscore_rank(latent) + rng_ghk.normal(0, 0.10, N_FM)
+    z = {k: zscore_rank(d[k]) for k in ["IVOL", "SIR", "AFD", "DEW", "DPCA", "DIS"]}
+    row = {"stress": t in stress_months}
+    row.update({k: np.polyfit(x, ret, 1)[0] for k, x in z.items()})
+    for other in ["IVOL", "DPCA"]:
+        X = np.column_stack([np.ones(N_FM), z["DIS"], z[other]])
+        b = np.linalg.lstsq(X, ret, rcond=None)[0]
+        row[f"DIS | {other}"], row[f"{other} | DIS"] = b[1], b[2]
+    fm_rows.append(row)
+fm_ghk = pd.DataFrame(fm_rows)
+
+t_of = lambda x: x.mean() / (x.std(ddof=1) / np.sqrt(len(x)))
+cols = ["IVOL", "SIR", "AFD", "DEW", "DPCA", "DIS",
+        "DIS | IVOL", "IVOL | DIS", "DIS | DPCA", "DPCA | DIS"]
+print("\nFama-MacBeth, rank-normal regressors (slope in bp per sd):")
+print(pd.DataFrame({
+    "slope": fm_ghk[cols].mean() * 1e4,
+    "t all": fm_ghk[cols].apply(t_of),
+    "t calm": fm_ghk.loc[~fm_ghk.stress, cols].apply(t_of),
+    "t stress": fm_ghk.loc[fm_ghk.stress, cols].apply(t_of),
+}).round(2).to_string())
+```
+
+The printout gives seven findings. Each bears on how this chapter's proxies should be used.
+
+**1. Near-zero proxy correlations are compatible with a single latent variable.** The headline proxies are uncorrelated here by construction, yet each is a projection of one latent disagreement variable and each predicts returns with the right sign. Low correlations alone do not show that the proxies measure different things. The sentence at the start of @sec-correlation expects positive correlations if divergence of opinion is "well-defined". That expectation holds when the proxies load linearly on the latent variable, but not when equilibrium combines them nonlinearly.
+
+**2. The simulated DIS reproduces the paper's correlation pattern.** Its Spearman correlations with the components are about 0.64 for IVOL, 0.60 for ISKEW, 0.26 for AFD and 0.02 for SIR. The paper's Table 2 reports 0.47, 0.51, 0.10 and 0.12. The levels differ, but the order is the same: volatility and skewness dominate, and dispersion and short interest are minor.
+
+**3. Short interest barely enters the formula.** The $g$-term accounts for 95% of the variance of $\log d$ and $\ln(1+\text{SIR})$ for essentially none. With $v = 1 + \text{SIR}$ and SIR at a few percent, $\ln v$ varies by about 0.05 across firms, against a spread of several units in $g$. The model makes short interest a proxy for disagreement through Proposition 3, but the composite assigns it almost no weight. The median simulated DIS (3.3) is close to the paper's 3.48, so the calibration is at the right scale.
+
+**4. The units define the measure.** If IVOL, AFD and total volatility enter in decimals instead of percent, $g$ shrinks by a factor of $10^4$. DIS then collapses to a monotone transform of IVOL (Spearman 0.999), and its fidelity falls from 0.92 to 0.63. @eq-divop-dis is not unit-free. The percent convention is part of the measure's definition, and a replication that changes it measures something else.
+
+**5. The linear composites recover less of the latent variable.** Fidelity is 0.50 for both the mean-rank composite and the first principal component, against 0.92 for DIS built from the same noisy inputs. In the Fama-MacBeth panel, the PCA composite adds nothing once DIS is included: its slope is insignificant in calm months and turns positive in stress months. DIS already captures the part of it that is correlated with the latent variable, and what remains is noise and contamination.
+
+**6. DIS absorbs IVOL, but it is not insulated from aggregate shocks.** In calm months the IVOL slope is insignificant once DIS is included, as in the paper. Both measures weaken in stress months, IVOL by more (its $t$ falls by about a third, against about a quarter for DIS). But DIS is contaminated too, because IVOL and total volatility are among its inputs and the shock reaches them both. In stress months IVOL's joint coefficient turns *positive*: it is now acting as a control for the contamination that DIS has picked up. The paper finds DIS significant in all 16 regimes and credits the multiplicative structure and AFD's insensitivity to market-wide volatility. That is an empirical finding about US data. The formula does not guarantee it, and it has to be tested in any new market.
+
+**7. The structure helps only when it is right.** In a world where all three proxies load on one linear factor, DIS is the *worst* of the measures (fidelity 0.52, against 0.78 for the principal component). The paper supports its structure with nonlinearity tests, but the simulation shows that this is a bet on the model: when the model is wrong, the structure costs accuracy.
+
+## Vietnamese Implementation
+
+The construction needs a monthly panel of five inputs, and Vietnam departs from the US setting in each.
+
+1.  **No short-interest series.** Short selling is unavailable or tightly restricted over most of the sample (see the chapter introduction), so there is no SIR to use. The model offers a substitute: in equilibrium short interest is half of volume, so $v = 1 + \tfrac{1}{2}\,\text{turnover}$ satisfies the model's own identity. Finding 3 shows that this choice barely matters numerically. In Vietnam DIS is, in practice, a measure built from IVOL, expected skewness, residual uncertainty and analyst coverage.
+2.  **Thin analyst coverage.** The paper restricts its sample to firms with two or more analysts. Applied here, that filter would drop much of UPCoM and many HNX firms, and it would condition the sample on the information environment, which is the thing the measure is meant to capture. The model has a principled fallback: with $m = 0$ the analyst term drops out and $g$ uses only the fundamental uncertainty $\sigma_\mu$. In the simulation this costs some fidelity (0.86 against 0.92). Report results with and without the no-coverage firms and keep a flag for them. The US dispersion floor (mean absolute forecast $\geq$ \$0.10) has no exact VND equivalent. Pick a floor, state it, and vary it.
+3.  **Expected skewness under price limits.** Daily limits of $\pm$ 7% (HOSE) and $\pm$ 10% (HNX) cut off both tails of the daily return distribution. That pushes realized skewness toward zero and removes the lottery-like upside that the model prices. Because $s$ enters $g$ squared, an error in skewness carries straight into DIS. Build the forecast in the spirit of @boyer2010expected, by regressing *future* realized idiosyncratic skewness on current characteristics. Include the share of limit-hit days as a characteristic, and treat the result as a forecast of *observed* skewness inside the limits. @sec-price-limit-distortion discusses the truncation in more detail.
+4.  **A channel test for a market where shorting is restricted for everyone.** The IO interaction in @goulding2026disagreement separates the two channels by comparing stocks that are cheap to short with stocks that are expensive to short. Where short selling is restricted across the board, IO does not provide that contrast. @eq-divop-ghk-er offers a different one, based on the sign of skewness. Under the frictionless channel, disagreement *raises* expected returns for negatively skewed stocks. Under the @miller1977risk channel, it lowers them whatever the skew. Interact a disagreement proxy that does not itself use skewness (DISP or DTO, not DIS, whose $s^2$ hides the sign) with expected skewness. A negative interaction with a level effect near zero points to the frictionless channel. A negative level effect with no interaction points to Miller. This test is our design, not the paper's (the paper drops negative-skew stocks from its sorts), and it depends on measuring skewness well. Once short selling opens for an eligible list of securities, the Miller channel gets its own difference-in-differences.
+5.  **The regime diagnostic applies to every proxy in this chapter.** The paper's logic is general. A proxy for a firm-specific characteristic whose predictive power switches on and off with aggregate conditions is contaminated by aggregate variation. Split the sample at the median of VN-Index realized volatility, the market-wide share of limit-hit days, or value-weighted aggregate IVOL, and report each proxy's Fama-MacBeth slope in both halves. Finding 6 says DIS should be held to the same test, not excused from it.
+6.  **Read significance against the multiple-testing bar.** Five inputs, several unit and filter choices, three regime splits and two channel tests make a large garden of forking paths. Report the full grid and judge $t$-statistics against the thresholds in @sec-factor-zoo-multiple-testing, not against 1.96.
+
+```{python}
+#| label: divop-ghk-vietnam
+#| eval: false
+#| code-summary: "Construct DIS for Vietnamese stocks and run the GHK-style tests"
+def monthly_vol_skew(daily, mkt, min_days=15):
+    """
+    Monthly IVOL and RVOL (percent, daily units) and realized idiosyncratic
+    skewness from a daily panel [ticker, date, ret, turnover, limit_hit]
+    and a market series [date, mkt_ret], using within-month market-model
+    residuals (@eq-market-model). Swap in Vietnamese FF3 factors where
+    available, as the paper does.
+    """
+    df = daily.merge(mkt, on="date", how="inner").dropna(subset=["ret", "mkt_ret"])
+    df["ym"] = df["date"].dt.to_period("M")
+
+    def _one(g):
+        if len(g) < min_days:
+            return None
+        X = np.column_stack([np.ones(len(g)), g["mkt_ret"].values])
+        e = g["ret"].values - X @ np.linalg.lstsq(X, g["ret"].values, rcond=None)[0]
+        return pd.Series({
+            "ivol": 100 * e.std(ddof=1),
+            "rvol": 100 * g["ret"].std(ddof=1),
+            "iskew_real": scipy_stats.skew(e, bias=False),
+            "turnover_m": g["turnover"].sum(),
+            "limit_share": g["limit_hit"].mean(),
+            "n_days": len(g),
+        })
+
+    return df.groupby(["ticker", "ym"]).apply(_one).dropna(how="all").reset_index()
+
+
+def expected_iskew(panel, horizon=12,
+                   chars=("iskew_real", "ivol", "log_mktcap", "turnover_m",
+                          "mom", "limit_share")):
+    """
+    Expected idiosyncratic skewness in the spirit of @boyer2010expected:
+    regress realized skewness over the next `horizon` months on month-t
+    characteristics, fitting only on windows that have fully elapsed by t,
+    then apply the coefficients to month-t characteristics. A 12-month
+    horizon (vs. 60 in the US) suits Vietnam's shorter histories.
+    """
+    p = panel.sort_values(["ticker", "ym"]).copy()
+    p["fwd_skew"] = (p.groupby("ticker")["iskew_real"]
+                      .transform(lambda s: s[::-1]
+                                 .rolling(horizon, min_periods=horizon // 2)
+                                 .mean()[::-1].shift(-1)))
+    chars = [c for c in chars if c in p.columns]
+    preds = []
+    for t in sorted(p["ym"].unique()):
+        train = p[p["ym"] == t - horizon].dropna(subset=chars + ["fwd_skew"])
+        now = p[p["ym"] == t].dropna(subset=chars)
+        if len(train) < 50 or now.empty:
+            continue
+        X = np.column_stack([np.ones(len(train))] + [train[c] for c in chars])
+        b = np.linalg.lstsq(X, train["fwd_skew"].values, rcond=None)[0]
+        Xn = np.column_stack([np.ones(len(now))] + [now[c] for c in chars])
+        preds.append(pd.DataFrame({"ticker": now["ticker"], "ym": t, "iskew": Xn @ b}))
+    return pd.concat(preds, ignore_index=True) if preds else pd.DataFrame()
+
+
+def build_dis(panel, analyst, gamma=2.0, eps_floor=500.0):
+    """
+    DIS (@eq-divop-dis) from the monthly panel above plus the output of
+    `construct_analyst_dispersion` (ticker, month, n_analysts, mean_fcst,
+    disp1). `eps_floor` is the VND floor on |mean forecast|. Firms without
+    two usable forecasts enter with m_adj = 0 and are flagged.
+    """
+    a = analyst.rename(columns={"month": "ym"})[
+        ["ticker", "ym", "n_analysts", "mean_fcst", "disp1"]].copy()
+    a = a[(a["n_analysts"] >= 2) & (a["mean_fcst"].abs() >= eps_floor) & (a["disp1"] > 0)]
+    a["m_adj"] = a["n_analysts"] / a.groupby("ym")["n_analysts"].transform("mean")
+    a["afd"] = 100 * a["disp1"]
+
+    df = panel.merge(a[["ticker", "ym", "m_adj", "afd"]], on=["ticker", "ym"], how="left")
+    df["no_analyst"] = df["m_adj"].isna()
+    df["m_adj"] = df["m_adj"].fillna(0.0)
+    df["afd"] = df["afd"].fillna(1.0)          # irrelevant when m_adj = 0
+
+    v = 1 + 0.5 * df["turnover_m"]             # short interest = volume / 2
+    prec = df["m_adj"] / df["afd"] ** 2 + 1 / df["rvol"] ** 2
+    df["g_term"] = 0.5 * (1 + 1 / gamma) ** 2 * df["iskew"] ** 2 / prec
+    log_d = np.log(gamma) + 2 * np.log(df["ivol"]) + np.log(v) + df["g_term"]
+    df["dis"] = np.logaddexp(0, log_d)
+
+    print(f"DIS built for {len(df):,} stock-months; "
+          f"{100 * df['no_analyst'].mean():.1f}% without two usable forecasts")
+    print(f"  median DIS {df['dis'].median():.2f}, p90 {df['dis'].quantile(.9):.2f}; "
+          f"g-term share of var(log d) "
+          f"{np.cov(df['g_term'], log_d)[0, 1] / log_d.var():.2f}")
+    return df
+
+
+def fm_nw(df, y, xs, lags=4, min_n=30):
+    """Monthly Fama-MacBeth with Newey-West t-statistics on the slope series."""
+    rows = []
+    for _, c in df.dropna(subset=[y] + xs).groupby("ym"):
+        if len(c) < min_n:
+            continue
+        X = np.column_stack([np.ones(len(c))] + [c[x] for x in xs])
+        rows.append(np.linalg.lstsq(X, c[y].values, rcond=None)[0][1:])
+    B = pd.DataFrame(rows, columns=xs)
+    out = {}
+    for x in xs:
+        b, T = B[x] - B[x].mean(), len(B)
+        s = (b ** 2).sum() / T
+        for L in range(1, lags + 1):
+            s += 2 * (1 - L / (lags + 1)) * (b[L:].values * b[:-L].values).sum() / T
+        out[x] = (B[x].mean(), B[x].mean() / np.sqrt(s / T))
+    return pd.DataFrame(out, index=["coef", "t"]).T
+
+
+def dis_tests(df, regime=None):
+    """
+    `df`: ym, ret_next (next-month excess return), dis, ivol, iskew, a
+    skew-free proxy (disp_proxy and/or dto) and controls. Regressors are
+    rank-normalised within month. `regime`: Series indexed by ym, True in
+    high-stress months (e.g. VN-Index realized vol above its median).
+    """
+    d = df.copy()
+    rk = lambda s: scipy_stats.norm.ppf(s.rank() / (s.count() + 1))
+    for c in ["dis", "ivol", "dto", "disp_proxy", "log_mktcap", "market_beta", "mom"]:
+        if c in d.columns:
+            d[f"z_{c}"] = d.groupby("ym")[c].transform(rk)
+    ctrl = [c for c in ["z_log_mktcap", "z_market_beta", "z_mom"] if c in d.columns]
+
+    res = {"DIS": fm_nw(d, "ret_next", ["z_dis"] + ctrl),
+           "DIS + IVOL": fm_nw(d, "ret_next", ["z_dis", "z_ivol"] + ctrl)}
+    if regime is not None:
+        stress = d["ym"].map(regime).astype(bool)
+        for lab, mask in [("calm", ~stress), ("stress", stress)]:
+            for x in ["z_dis", "z_ivol"]:
+                res[f"{x[2:].upper()} ({lab})"] = fm_nw(d[mask], "ret_next", [x] + ctrl)
+    # Skew-sign channel test (@eq-divop-ghk-er): frictionless channel ->
+    # negative raw x ISKEW interaction; Miller -> negative raw level effect.
+    raw = "z_disp_proxy" if "z_disp_proxy" in d.columns else "z_dto"
+    if raw in d.columns:
+        d["raw_x_iskew"] = d[raw] * d["iskew"]
+        res["raw x ISKEW"] = fm_nw(d, "ret_next", [raw, "iskew", "raw_x_iskew"] + ctrl)
+    for k, v in res.items():
+        print(f"\n--- {k} ---\n{v.round(4).to_string()}")
+    return res
+
+
+# Usage, with the daily panel and DISP output built earlier in the chapter:
+# panel = monthly_vol_skew(daily, mkt)            # + log_mktcap, mom
+# panel = panel.merge(expected_iskew(panel), on=["ticker", "ym"])
+# dis_df = build_dis(panel, disp_df)
+# res = dis_tests(dis_df.merge(next_month_returns, on=["ticker", "ym"]),
+#                 regime=vnindex_rv_month > vnindex_rv_month.median())
+```
+
+We tested the code on a synthetic panel of 250 tickers over ten years, with skewed and limit-clipped daily returns and patchy coverage (41% of stock-months without two forecasts). DIS recovered a planted negative return effect ($t = -4.7$), and IVOL was insignificant once DIS was included. The skew-sign test stayed silent when no interaction was planted. With a planted interaction, it found it ($t = -2.5$) and reported a level effect near zero.
+
+The lesson for this chapter is a change of procedure. Do not stop at whether a proxy predicts returns. Check each proxy against three tests that @goulding2026disagreement make explicit: does its predictive power hold across aggregate regimes, does it depend on frictions, and is it absorbed by a measure built from the theory? Any composite, including Application 3's principal component, should be compared with a model-implied alternative, not offered as the summary of disagreement by default.
+
+# Disagreement Within Conversations {#sec-divop-conversational}
+
+Every proxy in this chapter infers disagreement indirectly, from trading volume, volatility, spreads, or the spread of analyst forecasts. Investors' own words offer a more direct measure, and studies of investor social media have long used the tone of posts to gauge opinion [@chen2014wisdom]. Aggregating posts treats each one as an independent opinion. But much of what investors write online is a *reply*: someone posts a view, others answer it, and the answers draw further answers.
+
+@balasubramaniam2026conversational build their measure from that structure. Using Reddit's r/wallstreetbets, they have a large language model score each comment's disagreement *with the comment it replies to*, and aggregate the signed scores by ticker, day, and depth in the thread. Depth 1 is the first round of replies to a post, depth 2 the replies to those replies, and so on. Two findings stand out.
+
+**Discussion does not produce consensus.** Disagreement does not fall as threads deepen, and later rounds can stay highly polarized. In models with a common prior, investors who exchange views should move towards agreement; persistent disagreement after several rounds instead fits models in which investors interpret the same information differently [@harris1993differences; @kandel1995differential], the view behind the volume-based proxies in @sec-volume-based.
+
+**Only the first round matters for trading.** Disagreement among first-round replies predicts retail trading volume, most robustly for the meme stocks of the 2021 retail-trading episode, where the effect runs from the day of the post into the following trading days. In the broader cross-section of stocks discussed on the forum, the association is contemporaneous and fades at longer horizons. Disagreement deeper in the thread is unrelated to trading.
+
+The summary above is based on the paper's published abstract. For measurement, it suggests three changes to how text-based disagreement is built: take the reply-to-parent pair as the unit of observation rather than the message; keep depth as a separate dimension instead of pooling all comments; and validate the measure against volume, which ties it directly to the unexplained-volume proxies of @sec-dto and @sec-suv.
+
+**A Vietnamese version.** Vietnam's market is dominated by retail investors, who talk about stocks on investment forums, the social feeds of brokerage and data apps, and Facebook and Zalo groups. Forums and app feeds keep reply chains and ticker tags, which is what the design needs; Facebook and Zalo groups are larger but much harder to collect systematically. A study would proceed in four steps.
+
+1.  **Collect threads with their structure.** Keep each comment's parent, timestamp, and the tickers it mentions, so that depth can be reconstructed.
+
+2.  **Score each reply against its parent.** A Vietnamese-capable language model, prompted as in @sec-textual-llm, can classify whether a reply agrees, disagrees, or is neutral towards its parent. Vietnamese investor slang, abbreviations, and sarcasm make a hand-labelled validation sample essential before any score is used.
+
+3.  **Align with the trading day.** HOSE's continuous trading ends at 14:30 and the closing auction at 14:45, so comments posted after the close belong to the next trading day.
+
+4.  **Test against volume.** Relate depth-1 and deeper disagreement to the standardized unexplained volume of @sec-suv, and to a retail-volume proxy built as total volume minus the foreign and proprietary trading that the exchanges report. Account for limit-hit days, when volume is censored by the price limit rather than driven by opinion.
+
+Coordinated promotion groups, which push particular tickers on social media, are a specific hazard. They manufacture agreement in first-round replies, so a sudden collapse in depth-1 disagreement on a small stock can signal promotion rather than consensus, and such episodes should be identified and analysed separately.
+
 # Conclusion and Practical Recommendations
 
 This chapter has provided a comprehensive methodology for constructing seven distinct proxies for divergence of investor opinion adapted to the Vietnamese equity market. We conclude with practical recommendations:
@@ -1498,7 +1964,7 @@ This chapter has provided a comprehensive methodology for constructing seven dis
 
 **4. Control for analyst coverage when using DISP measures.** With typical coverage of 5--10 analysts per firm, forecast dispersion is estimated with greater noise than in developed markets. Always include the number of analysts as a control variable and conduct robustness checks with varying minimum-analyst thresholds.
 
-**5. Consider constructing a composite index.** When researchers need a single summary measure of disagreement, the PCA-based composite index described in @sec-applications provides a principled approach to aggregating information across the individual proxies. The first principal component typically explains 30-50% of the common variation in the battery of DIVOP measures.
+**5. Consider constructing a composite index.** When researchers need a single summary measure of disagreement, the PCA-based composite index described in @sec-applications provides a principled approach to aggregating information across the individual proxies. The first principal component typically explains 30-50% of the common variation in the battery of DIVOP measures. Run it next to the model-implied DIS of @sec-divop-ghk, because in US data a linear composite adds nothing once DIS is controlled for. Also apply the regime and friction diagnostics from that section to every proxy, not just to the composite.
 
 **6. Winsorize aggressively.** Several DIVOP proxies (particularly DISP1, Amihud ILLIQ, and SUV) exhibit extreme outliers in the Vietnamese data. Winsorization at the 1st and 99th percentiles (or even 2nd and 98th for DISP1) is essential for obtaining reliable regression results.
 

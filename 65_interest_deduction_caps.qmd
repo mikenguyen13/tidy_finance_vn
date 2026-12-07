@@ -1,0 +1,541 @@
+# Removing the Tax Benefits of Debt: Interest Deduction Caps {#sec-idc}
+
+The deduction of interest from taxable income is the textbook reason debt beats equity, and it sits at the centre of the trade-off theory of capital structure. Yet the evidence that taxes actually move leverage is mixed. Tax-rate changes alter many margins at once, so a firm's response to a rate cut mixes the value of the interest deduction with changes in default risk, investment incentives, and cash flow [@heider2015certain].
+
+@sanati2026removing find a cleaner experiment in the 2017 U.S. Tax Cuts and Jobs Act. The Act capped the interest a firm may deduct at 30% of EBITDA plus interest income, but exempted small businesses with average sales of \$25 million or less. Firms just above and just below that threshold faced the same tax rates, the same depreciation rules, and the same everything else, except whether their interest remained fully deductible. The paper's answer is that debt falls sharply, equity does not replace it, and investment and hiring fall. The proposed mechanism is the cost of capital: removing the tax subsidy makes debt more expensive, so the firm's cost of capital rises and projects that were worth doing no longer are.
+
+This chapter does three things with the paper:
+
+1.  @sec-idc-paper sets out the design, the results, and the mechanism tests.
+2.  @sec-idc-model writes the mechanism down as a small model, derives what it predicts, and feeds data simulated from it through the paper's estimator. The model reproduces every sign in the paper. It also shows that the paper's magnitudes are several times larger than a standard trade-off model can deliver, and that the design has little power at the paper's sample size.
+3.  @sec-idc-vietnam turns to Vietnam, which introduced an EBITDA-based interest cap of its own in 2017, and @sec-idc-application gives a pipeline for DataCore data.
+
+::: {.callout-note title="Sources used in this chapter"}
+The paper is @sanati2026removing, *Review of Financial Studies* 39(11), 3590--3635. The published version sits behind a bot check, so the design details and magnitudes below come from the October 2022 working paper (single-authored by Sanati, presented at the 2023 AEA meetings). The published abstract keeps the qualitative findings but reports them without the working paper's per-dollar magnitudes, and an earlier 2021 version reported a smaller debt response (\$0.36 per dollar of lost tax benefit), so the numbers below should be read as one version's estimates.
+:::
+
+```{python}
+#| label: idc-setup
+#| code-summary: "Packages"
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import statsmodels.formula.api as smf
+```
+
+## The Paper {#sec-idc-paper}
+
+### The Setting {#sec-idc-setting}
+
+Section 163(j) of the Internal Revenue Code, as rewritten by the TCJA, limits deductible business interest to the sum of 30% of adjusted taxable income (EBITDA until 2021, EBIT afterwards), interest income, and floor-plan financing interest. Disallowed interest can be carried forward indefinitely. The limit applies to tax years beginning in 2018. Firms whose average annual gross receipts over the previous three years are \$25 million or less are exempt, as are regulated utilities, real property businesses, and farms that elect out.
+
+Two features make this a good experiment. First, the shock is to *deductibility*, not to the tax rate, so it isolates the tax benefit of debt. Every other part of the TCJA, including the cut in the federal rate from 35% to 21%, hits firms on both sides of the \$25 million line alike. Second, the exemption threshold appeared only in the bill introduced on 2 November 2017, two months before the law took effect. A cap on interest had been discussed since 2016, but the discontinuity could not have been anticipated, and because eligibility depends on a three-year average of sales, firms could not quickly sort themselves below it.
+
+### Design {#sec-idc-design}
+
+The cap matters only for firms whose interest exceeds it. The paper calls them *high-interest* firms,
+
+$$
+\text{interest expense}_f > 0.3 \times \text{EBITDA}_f + \text{interest income}_f ,
+$$ {#eq-idc-high-interest}
+
+and restricts the main sample to them. Among high-interest firms, those just above the sales threshold lose part of their deduction and those just below keep it. The estimating equation is a local polynomial regression discontinuity with one observation per firm,
+
+$$
+\Delta Y_f = \alpha + \beta\, \text{Treated}_f + \sum_{m=1}^{2} b_m (s_f - \bar s)^m + \sum_{n=1}^{2} a_n\, \text{Treated}_f \times (s_f - \bar s)^n + \gamma' \Delta X_f + \epsilon_f ,
+$$ {#eq-idc-rdd}
+
+where $\Delta Y_f$ is the change in the firm's average policy from 2016--2017 to 2018--2019, $s_f$ is the log of three-year average sales, $\bar s = \log 25$, and $\Delta X_f$ are optional changes in size, market-to-book, profitability, and tangibility. Bandwidths are coverage-error-optimal [@calonico2014robust], and standard errors are clustered by three-digit SIC industry. The outcomes are long-term debt over non-financial assets (the debt ratio), common stock over non-financial assets, their sum (external financing), investment (capital expenditure plus acquisitions minus asset sales, over lagged non-financial assets), and hiring (the change in log employment).
+
+The sample is U.S.-headquartered Compustat firms from 2016 to 2019, excluding utilities, real estate, agriculture, motor vehicle dealers, and financials. Within a bandwidth of 1.25 log points, average sales run from \$7.2 million to \$87.3 million. These are small, highly levered, and mostly unprofitable firms: the average debt ratio is 0.44 and average profitability is $-0.27$. A McCrary test finds no bunching at the threshold (discontinuity 0.089, standard error 0.237), and pre-reform size, market-to-book, profitability, tangibility, leverage, investment, and hiring are all continuous through it.
+
+### Results {#sec-idc-results}
+
+| Outcome | Baseline | Most conservative |
+|:---|---:|---:|
+| Debt ratio | $-0.372$ | $-0.239$ |
+| Common stock ratio | not significant | not significant |
+| Debt reduction per dollar of lost tax benefit | \$1.29 | \$0.83 |
+| Investment rate | $-0.121$ | $-0.073$ |
+| Hiring rate | $-0.269$ | $-0.184$ |
+| Private firms: debt ratio / hiring rate | $-0.31$ / $-0.068$ | --- |
+| Elasticity of investment to the user cost of capital | $-2.52$ | $-1.52$ |
+| Elasticity of the debt ratio to the user cost of capital | $-15.6$ | $-10.0$ |
+
+: Treatment effects of losing full interest deductibility in @sanati2026removing (October 2022 working paper). "Most conservative" is the smallest estimate across the paper's specifications. {#tbl-idc-results}
+
+The per-dollar figure converts the debt-ratio estimate into dollars and divides by the change in the present value of tax benefits, treating allowed interest as a perpetuity discounted at the firm's interest rate:
+
+$$
+\Delta PV_{\text{tax}} = \frac{\tau_{\text{after}} \times \text{Allowed interest}_{\text{after}}}{\bar r_{\text{after}}} - \frac{\tau_{\text{before}} \times \text{Allowed interest}_{\text{before}}}{\bar r_{\text{before}}} .
+$$ {#eq-idc-pv}
+
+For the average treated firm this is \$13.5 million, against a debt reduction of \$11.2 to \$17.4 million.
+
+### The Mechanism {#sec-idc-mechanism}
+
+Three sets of tests point to the tax benefit itself and then to the cost of capital as the channel.
+
+**The effect is largest where the deduction is worth most.** Interest deductions shield current income only if there is income to shield. The debt response of high-profit firms is about twice that of others, the effect on all outcomes is concentrated in firms with positive pre-reform profits, and firms with small non-debt tax shields (depreciation and investment credits relative to gross profit), for which interest is the only shield available, cut debt more.
+
+**Firm characteristics do not diverge.** Market-to-book, profitability, and tangibility evolve the same way on both sides of the threshold after the reform, so the policy changes are not a by-product of treated firms becoming different firms.
+
+**Cash-constrained firms respond more.** The paper's interpretation follows the logic of a dynamic model in which removing the tax advantage of debt raises the cost of external finance: a higher cost of debt raises the cost of capital, which lowers the value of new projects, which reduces investment, hiring, and the demand for new financing. Equity does not step in because it was the more expensive source to begin with. If this is right, firms that depend on outside money should react most. Sorting on pre-reform retained earnings over capital, the bottom tercile ("constrained") cuts debt, hiring, and investment more than the rest, while neither group issues equity.
+
+Two further results are worth keeping in mind. Placebo regressions on *low-interest* firms near the same threshold, and on randomly drawn thresholds between \$100 and \$500 million, find nothing. And the obvious alternative design, a difference-in-differences comparison of all high-interest with all low-interest firms, finds *no* effect once controls and fixed effects are added. The paper attributes this to non-parallel trends: high-interest firms are closer to their debt capacity and differ in growth opportunities, which is why the regression discontinuity compares high-interest firms only with each other.
+
+Finally, the paper asks whether results from small firms say anything about large ones. Before the reform, about 68% of firms in the bottom three size deciles were high-interest against 17% in the top three, but the tax shield relative to income was *larger* for big firms (9.2% of EBIT versus 4.6%). Large firms would therefore have at least as much at stake if the cap were tightened.
+
+## The Mechanism as a Model {#sec-idc-model}
+
+The cost-of-capital story is intuitive, but it makes quantitative predictions, and it is worth seeing what they are. The model below is deliberately minimal: one period, constant returns to financing, and a quadratic cost of leverage standing in for expected distress costs.
+
+### Leverage and Investment with a Deduction Cap {#sec-idc-model-setup}
+
+A firm finances each unit of capital with a share $L$ of debt at rate $r_d$ and a share $1-L$ from a non-debt source at cost $r_a$. For a cash-constrained firm the non-debt source is outside equity, $r_a = r_e$; for a cash-rich firm it is internal funds, $r_a = r_i < r_e$. Interest is deductible at the effective rate $\tau_e$, but only up to the leverage $\bar L$ at which interest reaches the cap. The cost per unit of capital is
+
+$$
+c(L) = r_a (1 - L) + r_d L - \tau_e r_d \min(L, \bar L) + \tfrac{\phi}{2} L^2 ,
+\qquad
+\bar L = \frac{\text{cap} \times \text{EBITDA}}{r_d K},
+$$ {#eq-idc-cost}
+
+with $\bar L = \infty$ for exempt firms. Minimizing $c(L)$ gives the leverage the firm would choose with and without a deduction at the margin,
+
+$$
+L_u = \frac{r_a - r_d (1 - \tau_e)}{\phi}, \qquad L_0 = \frac{r_a - r_d}{\phi},
+$$ {#eq-idc-leverage}
+
+and the optimum $L^* = L_u$ if the cap is slack ($\bar L \ge L_u$), $L^* = L_0$ if it binds hard ($\bar L \le L_0$), and $L^* = \bar L$ in between: the firm stops borrowing exactly where interest stops being deductible. Capital is chosen where the marginal product, $\alpha K^{\alpha - 1}$, equals $c(L^*) + \delta$.
+
+Taxes enter through $\tau_e$. A firm with taxable income values a deduction at the statutory rate; a loss-making firm can only carry the deduction forward and values it at $\kappa\tau$, with $\kappa < 1$. EBITDA equals the normal average product of capital times a shock $\varepsilon$, so a firm becomes high-interest in a bad year, which is why the paper's high-interest firms have negative average profitability.
+
+Two predictions follow immediately from @eq-idc-leverage. The cap can lower leverage by at most $L_u - L_0 = \tau_e r_d / \phi$, which as a share of the initial leverage is
+
+$$
+\frac{L_u - L_0}{L_u} = \frac{\tau_e r_d}{r_a - r_d (1 - \tau_e)} .
+$$ {#eq-idc-bound}
+
+And the cap raises the cost of capital, so capital falls, by more for firms whose alternative source is expensive. @eq-idc-bound is the quantitative heart of the mechanism. If equity costs much more than debt, which is the paper's explanation for why firms do not issue equity, then debt has a large non-tax advantage, and losing the tax shield can only remove a small part of the reason to borrow.
+
+```{python}
+#| label: idc-model
+#| code-summary: "Optimal leverage, cost of capital, and capital under a deduction cap"
+US = dict(r_d=0.07, r_e=0.13, r_i=0.09, tau=0.21, phi=0.15, delta=0.08,
+          alpha=0.6, cap=0.30, kappa=0.5)
+
+
+def policy(r_alt, tau_e, L_cap, p):
+    """Optimal leverage, unit cost of capital and capital stock."""
+    r_d, phi = p["r_d"], p["phi"]
+    L_u = (r_alt - r_d + tau_e * r_d) / phi       # interest fully deductible
+    L_0 = (r_alt - r_d) / phi                     # no deduction at the margin
+    L = np.where(L_cap >= L_u, L_u, np.where(L_cap <= L_0, L_0, L_cap))
+    L = np.clip(L, 0.0, 0.95)
+    cost = (r_alt * (1 - L) + r_d * L - tau_e * r_d * np.minimum(L, L_cap)
+            + 0.5 * phi * L**2)
+    K = (p["alpha"] / (cost + p["delta"])) ** (1 / (1 - p["alpha"]))
+    return L, cost, K
+
+
+def firm_response(r_alt, eps, taxable, capped, p):
+    """Change in policies when the deduction cap is imposed.
+
+    r_alt   cost of the non-debt source (outside equity if constrained,
+            internal funds if cash-rich)
+    eps     current EBITDA relative to normal (eps < 1 in a bad year)
+    taxable whether the firm pays tax now; loss-makers value a deduction
+            at kappa * tau through the carry-forward
+    capped  whether the cap applies (False for exempt firms)
+    """
+    r_alt, eps, taxable, capped = np.broadcast_arrays(
+        *map(np.asarray, (r_alt, eps, taxable, capped)))
+    tau_e = np.where(taxable, p["tau"], p["kappa"] * p["tau"])
+    L_pre, c_pre, K_pre = policy(r_alt, tau_e, np.inf, p)
+    ebitda_yield = eps * (c_pre + p["delta"]) / p["alpha"]
+    L_cap = np.where(capped, p["cap"] * ebitda_yield / p["r_d"], np.inf)
+    L_post, c_post, K_post = policy(r_alt, tau_e, L_cap, p)
+    D_pre, D_post = L_pre * K_pre, L_post * K_post
+    # Present value of deductions as a perpetuity, as in the paper
+    pv_pre = tau_e * D_pre
+    pv_post = tau_e * np.minimum(L_post, L_cap) * K_post
+    return pd.DataFrame({
+        "int_ebitda": p["r_d"] * L_pre / ebitda_yield,
+        "d_debt_ratio": L_post - L_pre,
+        "d_log_capital": np.log(K_post / K_pre),
+        "d_debt": (D_post - D_pre) / K_pre,
+        "d_equity": ((1 - L_post) * K_post - (1 - L_pre) * K_pre) / K_pre,
+        "d_pv": (pv_post - pv_pre) / K_pre,
+    })
+```
+
+The parameters are illustrative: a 7% cost of debt, 13% for outside equity and 9% for internal funds, the post-TCJA federal rate of 21%, and a 30% cap. With them, an unconstrained firm with full deductibility chooses leverage of about 0.5, close to the paper's sample mean.
+
+@fig-idc-mechanism plots the effect of imposing the cap against the firm's interest-to-EBITDA ratio, for three kinds of firm.
+
+```{python}
+#| label: fig-idc-mechanism
+#| fig-cap: "Model-implied effect of the 30% interest cap against the firm's pre-reform interest-to-EBITDA ratio. Changes in debt and equity are in dollars per dollar of pre-reform capital. The dotted line marks the cap."
+#| fig-alt: "Three line charts side by side, each with interest-to-EBITDA from 0 to 1.5 on the horizontal axis and three lines for cash-constrained taxable, cash-rich taxable, and cash-constrained loss-making firms. All effects are zero below the 0.3 cap. In the left panel the debt ratio falls as the ratio rises past 0.3 and levels off near minus 0.1 for taxable firms and minus 0.05 for loss-making firms. In the middle panel log capital falls most for the constrained taxable firm, to about minus 0.07, and least for the cash-rich firm. In the right panel equity rises by up to about 0.09 of capital for taxable firms."
+eps = np.linspace(0.05, 1.0, 400)
+types = {"Cash-constrained, taxable": (US["r_e"], True),
+         "Cash-rich, taxable": (US["r_i"], True),
+         "Cash-constrained, loss-making": (US["r_e"], False)}
+grid = pd.concat([firm_response(r, eps, tx, True, US).assign(type=k)
+                  for k, (r, tx) in types.items()])
+
+panels = [("d_debt_ratio", "Change in debt ratio"),
+          ("d_log_capital", "Change in log capital"),
+          ("d_equity", "Change in equity (per unit of capital)")]
+fig, axes = plt.subplots(1, 3, figsize=(12, 3.8), sharex=True)
+for ax, (col, title) in zip(axes, panels):
+    for (k, g), style in zip(grid.groupby("type", sort=False), ["-", "--", ":"]):
+        g = g.sort_values("int_ebitda")
+        ax.plot(g["int_ebitda"], g[col], style, label=k)
+    ax.axvline(US["cap"], color="grey", lw=0.8, ls=":")
+    ax.axhline(0, color="black", lw=0.5)
+    ax.set_xlim(0, 1.5)
+    ax.set_title(title, fontsize=10)
+    ax.set_xlabel("Interest / EBITDA before the reform")
+axes[0].legend(fontsize=8, loc="lower left")
+plt.tight_layout()
+plt.show()
+```
+
+The model reproduces the paper's qualitative findings one by one:
+
+-   Nothing happens below the cap, which is why low-interest firms are a valid placebo.
+-   Debt falls, and by more for taxable firms than for loss-makers, the profitability heterogeneity in the paper.
+-   Capital falls, and falls most for cash-constrained firms. A cash-rich firm loses the same leverage but its marginal source of funds is cheap internal money, so its cost of capital barely moves.
+
+The equity panel is where the model and the paper part ways. In the model, the debt the firm no longer wants is partly replaced by equity: with leverage falling by about 0.1 and capital falling by a few percent, equity per unit of initial capital rises by up to 0.09. The paper finds no significant change in common stock. The model's scale effect (less capital means less financing of every kind) works in the paper's direction but is far too small to offset the substitution.
+
+The magnitudes are the larger gap. The chunk below computes the bound in @eq-idc-bound and the model's debt reduction per dollar of lost tax benefit, defined as in @eq-idc-pv.
+
+```{python}
+#| label: idc-magnitudes
+#| code-summary: "The largest leverage response the model allows, and debt per dollar of lost tax benefit"
+bound = US["tau"] * US["r_d"] / (US["r_e"] - US["r_d"] * (1 - US["tau"]))
+L_u = (US["r_e"] - US["r_d"] * (1 - US["tau"])) / US["phi"]
+hit = grid[(grid["type"] == "Cash-constrained, taxable") & (grid["d_pv"] < -1e-4)]
+ratio = hit["d_debt"] / hit["d_pv"]
+print(f"Leverage with full deductibility:         {L_u:.2f}")
+print(f"Largest fall in leverage (share of level): {bound:.2f}")
+print(f"Largest fall in the debt ratio:            {US['tau'] * US['r_d'] / US['phi']:.3f}")
+print(f"Debt cut per $1 of lost tax benefit:       {ratio.min():.2f} to {ratio.max():.2f}"
+      f" (median {ratio.median():.2f})")
+```
+
+A taxable, cash-constrained firm can cut its debt ratio by at most about 0.1, a fifth of its leverage. The paper's estimates, $-0.24$ to $-0.37$ on a mean of 0.44, are two to four times that. Raising the response in the model requires either a small gap between the costs of equity and debt, which undercuts the explanation for why firms do not issue equity, or frictions the model leaves out, such as collateral constraints that bind more tightly once debt is costlier. The per-dollar figures point the same way from the other side. In the model a firm cuts more than a dollar of debt for each dollar of lost tax benefit, because it stops at the cap only when the cap lies between $L_0$ and $L_u$; the paper's \$0.83 to \$1.29 sits at the low end of that range.
+
+None of this says the paper is wrong. It says that the cost-of-capital story, taken literally, predicts the right signs and too-small magnitudes, and that the size of the estimates is itself something to explain.
+
+### The Paper's Estimator on Model Data {#sec-idc-model-rdd}
+
+Next, we generate a cross-section of firms from the model, impose the cap on firms with log sales above $\log 25$, keep the high-interest firms, and run @eq-idc-rdd. A third of firms are cash-constrained, profitability shocks make some firms high-interest, and the chance of being taxable rises with profitability. Each outcome gets a smooth trend in size and noise. The sample is large, 20,000 firms before selection, so that the estimator's bias, not its variance, is on display.
+
+```{python}
+#| label: idc-rdd-functions
+#| code-summary: "Local polynomial regression discontinuity, Eq. (1)"
+def local_poly(df, y, x="x", h=1.25, order=2, extra=""):
+    """Separate polynomials on each side of the cutoff, uniform kernel within
+    bandwidth h, heteroskedasticity-robust standard errors."""
+    d = df[df[x].abs() <= h]
+    poly = " + ".join(f"I({x}**{k})" for k in range(1, order + 1))
+    return smf.ols(f"{y} ~ treated * ({poly}){extra}", data=d).fit(cov_type="HC1")
+```
+
+```{python}
+#| label: tbl-idc-rdd-sim
+#| tbl-cap: "Regression discontinuity estimates on data simulated from the model. The true effect is the average model-implied change for high-interest firms just above the cutoff. Robust standard errors in parentheses."
+rng = np.random.default_rng(163)
+N = 20000
+s = rng.uniform(np.log(7), np.log(90), N)                 # log average sales
+cons = rng.random(N) < 1 / 3
+eps_i = np.exp(rng.normal(np.log(0.45), 0.6, N))
+taxable = rng.random(N) < 1 / (1 + np.exp(-3 * (np.log(eps_i) - np.log(0.3))))
+treated = s > np.log(25)
+r_alt = np.where(cons, US["r_e"], US["r_i"])
+resp = firm_response(r_alt, eps_i, taxable, treated, US)
+pre = firm_response(r_alt, eps_i, taxable, False, US)
+
+sim = pd.DataFrame({
+    "x": s - np.log(25), "treated": treated.astype(float),
+    "constrained": cons.astype(float), "taxable": taxable.astype(float),
+    "high_interest": pre["int_ebitda"].to_numpy() > US["cap"]})
+for col, trend in [("d_debt_ratio", -0.02), ("d_equity", 0.01),
+                   ("d_log_capital", 0.02)]:
+    sim["true_" + col] = resp[col].to_numpy()
+    sim[col] = sim["true_" + col] + trend * sim["x"] + rng.normal(0, 0.10, N)
+
+high = sim[sim["high_interest"]]
+low = sim[~sim["high_interest"]]
+just_above = high[(high["x"] > 0) & (high["x"] < 0.25)]
+rows = {}
+for col, lab in [("d_debt_ratio", "Debt ratio"), ("d_equity", "Equity / capital"),
+                 ("d_log_capital", "Log capital")]:
+    m = local_poly(high, col)
+    p = local_poly(low, col)
+    rows[lab] = {"True effect": just_above["true_" + col].mean(),
+                 "RDD estimate": m.params["treated"], "(s.e.)": m.bse["treated"],
+                 "Placebo: low-interest": p.params["treated"],
+                 "(s.e.) ": p.bse["treated"]}
+print(f"High-interest firms within the bandwidth: {(high['x'].abs() <= 1.25).sum():,}")
+pd.DataFrame(rows).T.round(3)
+```
+
+With a large sample, @eq-idc-rdd recovers the model's effects at the cutoff, and the low-interest placebo is zero, as it should be. The heterogeneity tests also come out as in the paper: interacting treatment with the constrained and taxable indicators shows larger debt responses for both groups.
+
+```{python}
+#| label: idc-rdd-heterogeneity
+#| code-summary: "Heterogeneous treatment effects, as in the paper's mechanism tests"
+m = local_poly(high, "d_debt_ratio",
+               extra=" + constrained + treated:constrained + taxable + treated:taxable")
+print(m.params[["treated", "treated:constrained", "treated:taxable"]].round(3))
+print(m.bse[["treated", "treated:constrained", "treated:taxable"]].round(3))
+```
+
+### How Much Can the Design Detect? {#sec-idc-power}
+
+The simulation above uses 20,000 firms and small noise. The paper's baseline sample has about 200 high-interest firms within a bandwidth of 1.25, and the standard deviation of the change in the debt ratio is 0.43. The chunk below repeats @eq-idc-rdd a thousand times at that scale, for three true effects: the model's (about $-0.05$ at the cutoff) and the paper's two estimates.
+
+```{python}
+#| label: tbl-idc-power
+#| tbl-cap: "Rejection rates of a 5% test of no jump, 200 firms within the bandwidth, outcome standard deviation 0.43, local quadratic with robust standard errors. 1,000 simulated samples per row."
+def jump_ols(x, y, treated, order=2):
+    """Jump at the cutoff and its robust standard error, Eq. (1) in numpy."""
+    cols = [np.ones_like(x), treated]
+    for k in range(1, order + 1):
+        cols += [x**k, treated * x**k]
+    X = np.column_stack(cols)
+    XtX_inv = np.linalg.inv(X.T @ X)
+    b = XtX_inv @ X.T @ y
+    e = y - X @ b
+    n, k = X.shape
+    V = XtX_inv @ (X.T * e**2) @ X @ XtX_inv * n / (n - k)
+    return b[1], np.sqrt(V[1, 1])
+
+
+rng = np.random.default_rng(2017)
+power = {}
+for label, beta in [("Model-implied effect", -0.05),
+                    ("Paper, most conservative", -0.239),
+                    ("Paper, baseline", -0.372)]:
+    rej, ses = [], []
+    for _ in range(1000):
+        x = rng.uniform(-1.25, 1.25, 200)
+        tr = (x > 0).astype(float)
+        y = beta * tr - 0.02 * x + rng.normal(0, 0.43, 200)
+        b, se = jump_ols(x, y, tr)
+        rej.append(abs(b / se) > 1.96)
+        ses.append(se)
+    power[label] = {"True jump": beta, "Mean s.e.": np.mean(ses),
+                    "Power": np.mean(rej)}
+pd.DataFrame(power).T.round(3)
+```
+
+At this scale the standard error of the jump is close to 0.2, so the smallest effect the design detects with 80% power is about 0.5, larger than the sample's mean debt ratio. A model-sized effect would almost never be significant, and even the paper's baseline estimate would be detected only about half the time. This calculation is rough: controls improved precision in the paper, and the coverage-error-optimal bandwidths differ by outcome. But it carries a lesson that applies to any small-sample discontinuity design. When power is low, the estimates that clear the significance bar are, on average, larger than the true effect, so significant estimates from small regression discontinuity samples are best read as upper bounds on the size of the effect.
+
+## Vietnam's Interest Cap {#sec-idc-vietnam}
+
+Vietnam ran its own version of this experiment, and earlier. Decree 20/2017/ND-CP, effective 1 May 2017 and applying to tax year 2017, capped the deductible interest of firms with related-party transactions at 20% of EBITDA, defined as net operating profit plus interest expense plus depreciation. Interest above the cap was simply lost; there was no carry-forward. After sustained complaints from business, Decree 68/2020/ND-CP raised the cap to 30% and applied it to *net* interest (interest expense minus interest income) from tax year 2019, let firms refile 2017 and 2018 under the new cap, and introduced a five-year carry-forward from 2019. Decree 132/2020/ND-CP, applying from tax year 2020, consolidated these rules.
+
+The setting transfers in some ways and not in others.
+
+**The shock is larger.** The 20% cap was stricter than the U.S. 30%, and without a carry-forward a disallowed deduction was gone for good, so in the model's terms $\kappa = 0$ for 2017--2018. Loss-making firms are therefore a clean comparison group: they had nothing to lose from the cap.
+
+**There is no size exemption, so there is no discontinuity.** The rule applies to firms with related-party transactions, which in practice includes nearly every listed company, since they transact with subsidiaries, parents, or state shareholders. The U.S. design cannot be copied.
+
+**The cap itself creates a kink.** The deduction lost under a 20% cap is $\max(0, \text{interest} - 0.2 \times \text{EBITDA})$. Measured against the pre-reform interest-to-EBITDA ratio $x$, that loss is zero below $x = 0.2$ and rises linearly above it. The treatment intensity is continuous at the threshold but its slope jumps, which is the setting of a regression kink design [@card2015inference]. The model predicts that the response follows the same shape: no effect below 0.2, an effect that grows above it and levels off once the cap pushes leverage to $L_0$. Because firms' 2017--2019 earnings differ from their 2015--2016 earnings, the kink in the pre-reform ratio is blurred.
+
+**The comparison the paper warns against is tempting.** Comparing firms above and below 0.2 in a simple difference-in-differences is exactly the high- versus low-interest design that @sanati2026removing show fails parallel trends. Two designs avoid it. The regression kink compares firms just on either side of 0.2, using the change in slope rather than a jump. A triple difference compares taxable and loss-making firms *at the same interest-to-EBITDA ratio*: both are equally close to their debt capacity, but only taxable firms lose anything from the cap.
+
+**Vietnamese specifics complicate the measurement.** Real estate developers capitalize much of their interest into inventory, so reported interest expense understates the interest the cap applies to; they should be analysed separately or excluded. State-owned enterprises borrow from state-owned banks on terms that may not respond to tax incentives in the same way. And the 2020 relaxation, which might otherwise provide a reversal test, coincides with COVID-19.
+
+### Which Design Has Power? {#sec-idc-vietnam-power}
+
+The chunk below simulates the Vietnamese setting: a 20% cap, a 20% tax rate, no carry-forward, Vietnamese-level borrowing costs, and earnings in 2017--2019 that differ from those in 2015--2016. It first traces the model's response against the pre-reform ratio, then compares the power of the regression kink and the triple difference with 600 firms, roughly the number of non-financial listed firms with usable data, and with ten times as many.
+
+```{python}
+#| label: idc-vn-sim
+#| code-summary: "Simulate Decree 20/2017 and trace the response against the pre-reform ratio"
+VN = dict(r_d=0.09, r_e=0.15, r_i=0.11, tau=0.20, phi=0.173, delta=0.08,
+          alpha=0.6, cap=0.20, kappa=0.0)
+
+
+def vn_sample(n, rng):
+    cons = rng.random(n) < 0.5
+    r_alt = np.where(cons, VN["r_e"], VN["r_i"])
+    eps_pre = np.exp(rng.normal(np.log(0.8), 0.5, n))       # 2015-16 earnings
+    eps_post = eps_pre * np.exp(rng.normal(0, 0.3, n))      # 2017-19 earnings
+    taxable = rng.random(n) < 1 / (1 + np.exp(-3 * (np.log(eps_post) - np.log(0.35))))
+    pre = firm_response(r_alt, eps_pre, taxable, False, VN)
+    resp = firm_response(r_alt, eps_post, taxable, True, VN)
+    d = pd.DataFrame({"x_pre": pre["int_ebitda"], "taxable": taxable.astype(float),
+                      "true": resp["d_debt_ratio"]})
+    d["dy"] = d["true"] + 0.05 * d["x_pre"] + rng.normal(0, 0.08, n)
+    return d
+
+
+rng = np.random.default_rng(2020)
+big = vn_sample(200_000, rng)
+bins = pd.cut(big["x_pre"], np.arange(0, 0.61, 0.05))
+print(big.groupby(bins, observed=True)["true"].mean().round(3).to_string())
+```
+
+```{python}
+#| label: idc-designs
+#| code-summary: "Regression kink and triple-difference estimators"
+def kink(d, y="dy", x="x_pre", c=0.2, h=0.15):
+    """Sharp regression kink: change in slope at c, local linear, uniform
+    kernel, robust standard error."""
+    s = d[(d[x] - c).abs() <= h]
+    fit = smf.ols(f"{y} ~ I({x} - {c}) + I(({x} - {c}) * ({x} > {c}))",
+                  data=s).fit(cov_type="HC1")
+    name = fit.params.index[-1]
+    return fit.params[name], fit.bse[name], len(s)
+
+
+def dose_taxable(d, y="dy", x="x_pre", c=0.2, upper=0.6, extra=""):
+    """Dose max(0, x - c) interacted with taxable status: taxable and
+    loss-making firms at the same ratio differ only in what the cap costs."""
+    s = d[d[x] <= upper].assign(dose=lambda z: np.maximum(z[x] - c, 0))
+    fit = smf.ols(f"{y} ~ {x} + dose * taxable{extra}", data=s).fit(cov_type="HC1")
+    return fit.params["dose:taxable"], fit.bse["dose:taxable"], len(s)
+```
+
+```{python}
+#| label: tbl-idc-vn-power
+#| tbl-cap: "Rejection rates of 5% tests in simulated Vietnamese samples, 500 samples per row. The kink design uses firms within 0.15 of the 20% cap; the triple difference uses all firms with a pre-reform ratio up to 0.6."
+rows = {}
+for n in [600, 6000]:
+    r_k, r_d = [], []
+    for _ in range(500):
+        d = vn_sample(n, rng)
+        b, se, _ = kink(d)
+        r_k.append(abs(b / se) > 1.96)
+        b, se, _ = dose_taxable(d)
+        r_d.append(abs(b / se) > 1.96)
+    rows[f"{n:,} firms"] = {"Regression kink": np.mean(r_k),
+                            "Dose x taxable": np.mean(r_d)}
+pd.DataFrame(rows).T
+```
+
+Earnings noise turns the sharp kink at 0.2 into a ramp that starts before it, which flattens the slope change the kink design estimates. With a sample of Vietnamese size it rarely rejects. The triple difference uses the whole range of ratios and a comparison group that the cap leaves untouched, and it has much more power. That is the design to lead with, with the kink as a check on functional form and the low-ratio firms as a placebo.
+
+## Application to Vietnamese Data {#sec-idc-application}
+
+The pipeline below builds the Vietnamese version from DataCore annual fundamentals. Pre-reform policies are 2015--2016 averages, and post-reform policies are 2017--2019 averages, stopping before COVID-19. The running variable is the 2015--2016 ratio of interest expense to EBITDA as Decree 20 defines it. Taxable status is measured before the reform, from current tax expense, so that it is not itself an outcome. The design runs the triple difference and the kink for long-term and total debt, contributed equity, and investment, then the cash-constraint split and two placebos: a pre-period outcome change, and kinks at thresholds where there is no rule.
+
+::: {.callout-warning title="Data interface"}
+The field names below follow the `get_fundamentals` calls elsewhere in the book where they exist (`operating_profit`, `total_debt`, `retained_earnings`, `capex`, `depreciation`); the remaining ones (`interest_expense`, `long_term_debt`, `contributed_capital`, `current_tax_expense`, cash items) are assumptions to check against your DataCore subscription. The code was tested end to end on synthetic data with these shapes.
+:::
+
+```{python}
+#| label: idc-application
+#| eval: false
+#| code-summary: "Decree 20/2017 on DataCore data: triple difference, kink, and placebos"
+from datacore import DataCoreClient
+
+client = DataCoreClient()
+fund = client.get_fundamentals(
+    exchanges=["HOSE", "HNX", "UPCoM"],
+    start_date="2013-01-01", end_date="2019-12-31",
+    frequency="annual", include_delisted=True,
+    fields=["ticker", "fiscal_year", "total_assets", "cash_and_equivalents",
+            "short_term_investments", "long_term_debt", "total_debt",
+            "contributed_capital", "retained_earnings", "revenue",
+            "operating_profit", "interest_expense", "depreciation",
+            "capex", "current_tax_expense"],
+)
+info = client.get_firm_info(exchanges=["HOSE", "HNX", "UPCoM"],
+                            fields=["ticker", "icb_sector", "is_soe"])
+fund = fund.merge(info, on="ticker", how="left")
+# Banks, insurers and securities firms are outside the cap's logic; real
+# estate developers capitalize interest into inventory, so analyse separately
+fund = fund[~fund["icb_sector"].isin(["Banks", "Insurance", "Financial Services"])]
+
+fund = fund.sort_values(["ticker", "fiscal_year"])
+fund["capital"] = (fund["total_assets"] - fund["cash_and_equivalents"]
+                   - fund["short_term_investments"])
+fund = fund[fund["capital"] >= 10e9]
+fund["capital_lag"] = fund.groupby("ticker")["capital"].shift(1)
+# Decree 20 EBITDA: net operating profit + interest expense + depreciation
+fund["ebitda_tax"] = (fund["operating_profit"] + fund["interest_expense"]
+                      + fund["depreciation"])
+fund["lt_debt_ratio"] = fund["long_term_debt"] / fund["capital"]
+fund["debt_ratio"] = fund["total_debt"] / fund["capital"]
+fund["equity_ratio"] = fund["contributed_capital"] / fund["capital"]
+fund["inv_rate"] = fund["capex"] / fund["capital_lag"]
+OUTCOMES = ["lt_debt_ratio", "debt_ratio", "equity_ratio", "inv_rate"]
+
+
+def period_mean(df, years):
+    return df[df["fiscal_year"].isin(years)].groupby("ticker").mean(numeric_only=True)
+
+
+early = period_mean(fund, [2013, 2014])            # for the pre-trend placebo
+pre = period_mean(fund, [2015, 2016])
+post = period_mean(fund, [2017, 2018, 2019])
+firms = pre.join(post[OUTCOMES], rsuffix="_post", how="inner")
+firms = firms.join(early[OUTCOMES], rsuffix="_early")
+
+# Running variable and the groups the cap treats differently
+firms = firms[firms["ebitda_tax"] > 0]
+firms["x_pre"] = firms["interest_expense"] / firms["ebitda_tax"]
+firms["taxable"] = (firms["current_tax_expense"] > 0).astype(float)
+re_cap = firms["retained_earnings"] / firms["capital"]
+firms["constrained"] = (re_cap <= re_cap.quantile(1 / 3)).astype(float)
+firms = firms.join(info.set_index("ticker")[["icb_sector"]])
+for y in OUTCOMES:
+    firms["d_" + y] = firms[y + "_post"] - firms[y]
+    firms["d_" + y + "_placebo"] = firms[y] - firms[y + "_early"]
+    lo, hi = firms["d_" + y].quantile([0.01, 0.99])
+    firms["d_" + y] = firms["d_" + y].clip(lo, hi)
+
+print(f"{len(firms)} firms; share above the 20% cap: "
+      f"{(firms['x_pre'] > 0.2).mean():.2f}")
+print(firms.groupby(pd.qcut(firms["capital"], 3, labels=["small", "mid", "large"]))
+      ["x_pre"].apply(lambda v: (v > 0.2).mean()).round(2))
+
+# --- 1. Main estimates -----------------------------------------------------------
+main = firms[firms["icb_sector"] != "Real Estate"]
+res = {}
+for y in OUTCOMES:
+    b, se, n = dose_taxable(main, y="d_" + y, extra=" + C(icb_sector)")
+    bk, sek, nk = kink(main, y="d_" + y)
+    res[y] = {"dose x taxable": b, "s.e.": se, "n": n,
+              "kink": bk, "s.e. (kink)": sek, "n (kink)": nk}
+print(pd.DataFrame(res).T.round(3))
+
+# --- 2. Mechanism: cash-constrained versus other firms --------------------------
+for flag, grp in main.groupby("constrained"):
+    b, se, n = dose_taxable(grp, y="d_debt_ratio")
+    bi, sei, _ = dose_taxable(grp, y="d_inv_rate")
+    print(f"constrained={int(flag)}: debt {b:.3f} ({se:.3f}), "
+          f"investment {bi:.3f} ({sei:.3f}), n={n}")
+
+# --- 3. Placebos -------------------------------------------------------------------
+# (a) The same design on 2013-14 to 2015-16 changes, before the decree
+for y in ["lt_debt_ratio", "inv_rate"]:
+    b, se, n = dose_taxable(main.dropna(subset=[f"d_{y}_placebo"]),
+                            y=f"d_{y}_placebo", extra=" + C(icb_sector)")
+    print(f"pre-period placebo {y}: {b:.3f} ({se:.3f}), n={n}")
+# (b) Kinks where there is no rule
+for c in [0.10, 0.30, 0.40]:
+    b, se, n = kink(main, y="d_lt_debt_ratio", c=c, h=0.08)
+    if n < 50:                     # few firms carry high ratios
+        print(f"placebo kink at {c:.2f}: only {n} firms, skipped")
+        continue
+    print(f"placebo kink at {c:.2f}: {b:.3f} ({se:.3f}), n={n}")
+```
+
+Two extensions are natural. Employment, which listed firms report in their annual reports, gives the paper's hiring outcome. And since Decree 68/2020 let firms refile 2017 and 2018 under the 30% cap, firms with ratios between 0.2 and 0.3 received a retroactive refund; whether their 2020--2021 financing responded is a test of the mechanism in reverse, if the COVID-19 shock can be dealt with, for example by comparing them with firms just above 0.3 that received no relief.
+
+## Summary {#sec-idc-summary}
+
+@sanati2026removing use the small-business exemption from the 2017 U.S. cap on interest deductions to show that firms losing part of their interest deduction cut debt sharply, do not issue equity in its place, and invest and hire less, most of all when they are profitable and cash-constrained. The interpretation is a rise in the cost of capital.
+
+Writing that mechanism down as a trade-off model with a deduction cap reproduces every sign: no effect below the cap, larger debt cuts for taxable firms, larger investment cuts for constrained firms. It does not reproduce the magnitudes. If equity is expensive enough that firms will not issue it, the tax shield is only part of the reason to borrow, and losing it can lower leverage by about a fifth at most. Simulations at the paper's sample size add that the design detects only large effects, so significant estimates are best read as upper bounds.
+
+Vietnam's Decree 20/2017 imposed a stricter cap without a carry-forward or a size exemption. The U.S. discontinuity has no Vietnamese counterpart, but the cap itself creates a kink in the lost deduction, and loss-making firms, which had nothing to lose, provide a comparison group at every leverage level. With the few hundred listed firms available, a triple difference of dose by taxable status is the design with power, and the kink and the pre-period placebo are the checks on it.

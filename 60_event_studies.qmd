@@ -78,6 +78,21 @@ These results sit at the intersection of several literatures. On the health side
 
 For Vietnam, the shareholder side of this research program is directly implementable with the pipeline developed in this chapter: landmark transactions such as ThaiBev's 2017 acquisition of Sabeco, the wave of foreign strategic stakes in banking and consumer sectors, and the compulsory transfers of weak banks to healthier institutions in 2024--2025 all provide clean announcement dates for CAR estimation (subject to the price-limit caveats above). The stakeholder side is harder, but less out of reach than it first appears. Vietnam has no linkable health registry, so a Swedish-style design in the spirit of @bach2026mergers is not currently feasible. The Brazilian design of @lagaras2026mas, however, is a much closer template: it requires only matched employer-employee administrative records, and Vietnam Social Security maintains exactly this kind of longitudinal contribution data, recording employer identity and insured earnings for participating workers. A researcher who obtained access to those records (or to anonymized extracts) could replicate the core decomposition---separating displacement effects from reallocation effects, and identifying employer wage premiums from workers who switch firms---for Vietnamese deals, with the caveats that informal employment lies outside the system and that contribution earnings are capped and therefore censored at the top. Failing that, enterprise surveys, labor-force surveys, and firm-level employment and payroll disclosures offer coarser but usable windows onto post-merger employment and wage outcomes. That an emerging-market study is the methodological model here is not incidental: Brazil's combination of administrative data coverage and an active but less-regulated M&A market resembles Vietnam's trajectory far more than the Nordic or US settings do. The broader lesson of @bach2026mergers and @lagaras2026mas for any M&A event study is worth internalizing: a price-based CAR captures the market's estimate of shareholder value creation at announcement, not the deal's welfare consequences. And because employee distress predicts weak post-merger performance, even a shareholder-focused analyst has reason to track what happens to the workforce.
 
+### Policy Outcomes as Events: Corporate Money in Ballot Measure Campaigns {#sec-event-ballot}
+
+Elections are unusual events. The date is fixed far in advance, but the outcome is uncertain until the votes are counted, so the price reaction on election day measures only the *surprise* in the result, not the full value of what is at stake. The political-economy literature in finance has handled this in two ways. @snowberg2007partisan scale election-night returns by the change in prediction-market probabilities, which converts a partial price response into an estimate of the full value of the outcome. @akey2015valuing instead uses close congressional races, where the outcome is close to a coin flip, and shows that firms whose candidates win gain value relative to firms whose candidates lose. Both build on the finding of @cooper2010corporate that firms which support more candidates through their political action committees (PACs) earn higher future returns. All three papers study contributions to *candidates*, so the policy the firm wants is implicit.
+
+@fahlenbrach2026corporate study contributions to *policies*. In U.S. states with direct democracy, voters approve or reject specific ballot measures, so the policy at stake is written down and the industries it affects can be identified. Using new data on corporate contributions to state ballot measure campaigns, the authors show that firms give large amounts to committees supporting or opposing specific initiatives, and much more to business initiatives than to ideological ones. Corporate campaign spending is systematically associated with whether a measure passes; the current working-paper version identifies this link with instrumental-variable regressions. Contributing firms' sales growth changes after important measures pass, so the stakes are real rather than symbolic. Around the election, all firms in affected industries earn more positive cumulative abnormal returns when an initiative succeeds and more negative ones when it fails, and contributing firms show this pattern more strongly than their industry peers. In the 2021 working-paper version, which covered 2003--2018 and 26 states, contributors to successful initiatives earned CARs of roughly 0.32% and contributors to failed initiatives roughly −0.21%, and firms' ballot contributions exceeded their PAC contributions on average.
+
+The design shows four general lessons for event studies of policy outcomes.
+
+-   **Signed outcomes identify the effect.** Because the vote is anticipated, the expected CAR is the value at stake times the difference between the outcome and its prior probability. A positive reaction to passage paired with a negative reaction to failure is the signature of real value at stake; the magnitude of either reaction alone understates it unless it is scaled by a measure of surprise such as polls or prediction markets [@snowberg2007partisan].
+-   **Industry peers are the counterfactual.** Comparing contributors with non-contributing peers in the same affected industry removes the industry-wide news in the vote. What remains reflects the contributor's greater exposure to the policy, its influence on the outcome, or both. Separating exposure from influence requires a source of variation in the outcome that is unrelated to the firm's spending, which is why the instrument matters.
+-   **Events share dates.** All firms affected by a measure share the same election day, and many measures are voted on the same day, so abnormal returns are correlated across firms. Test statistics should use the cross-correlation adjustment of @kolari2010event, discussed later in this chapter, or be computed on industry or calendar-date portfolios.
+-   **Prices and real outcomes complement each other.** Sales growth after passage shows that the policy changed the firm's business. Without it, a significant CAR could reflect only a change in perceived political risk.
+
+Vietnam has no citizen ballot initiatives and no corporate campaign finance, so the contribution data have no direct counterpart. Policy is set by the National Assembly and the government, and firms influence it through other channels, mainly comments on draft laws submitted directly or through business associations such as VCCI during the mandatory public-consultation period. The event-study logic carries over, with one important change. Passage in the National Assembly is rarely in doubt, so the surprise lies in the *content* and *timing* of a law, not in whether it passes. The informative dates are when a revised draft changes a key provision, when a vote is postponed, or when an effective date is moved. The amended Land Law is a good example: its vote was postponed from the October–November 2023 session to an extraordinary session in January 2024, and its effective date was later moved forward to 1 August 2024. Each of these dates is a candidate event for listed real estate developers. Following @fahlenbrach2026corporate, a researcher would classify listed firms by their exposure to a law using its sector provisions, estimate CARs on content and timing news with the pipeline below (allowing for price limits as discussed above), compare firms that publicly commented on the draft with exposed firms that did not, and then examine revenue and investment over the following years. Comment records serve as a rough proxy for lobbying effort, but they measure participation, not spending, and the firms that comment are likely the most exposed. Treat the commenter–peer gap as an upper bound on influence, not an estimate of it.
+
 ## Mathematical Framework
 
 This section presents the complete mathematical specification of the event study methodology. We follow the notation conventions of @campbell1998econometrics and @kothari2007econometrics.
@@ -2023,6 +2038,293 @@ print(reversal.summary().tables[1])
 ```
 
 Read the output in two steps. In the reversal regression, a negative coefficient on the release-day return means release-day moves partly unwind over the following week, the signature of overreaction; a positive coefficient means they continue, the signature of underreaction. The compositional mechanism predicts a positive interaction: releases whose components conflict should show less reversal, or outright continuation, than releases whose components agree. With about a dozen GSO releases a year, statistical power is the binding constraint. Pooling them with State Bank decisions and the clustered quarterly earnings announcements of VN30 constituents raises the number of events, at the cost of mixing news types that the structural model would treat separately.
+
+## Does the Market Pay for a Sustainability Label? VNSI Inclusions {#sec-event-vnsi}
+
+Sustainable investing is often justified by appeal to investor demand, but measuring that demand is harder than asserting it. @laudi2026financial show how a stated taste for sustainability can be priced even when it is not well understood. In two pre-registered lab-in-the-field experiments, 415 professional financial advisors in the United States and Europe built portfolios and set fees for clients whose only randomized difference was a sustainable or a conventional mandate. Satisfying the sustainable mandate was trivial: advisors read a color-coded rating or counted "leaves" on a fund. Advisors nevertheless charged sustainable clients more, about 5 to 8 basis points on average and over 40 basis points among the clients who were charged a premium at all. They spent no more effort on these clients, and European advisors spent less. The premium went entirely to clients with low or unknown financial literacy; sustainable clients with high financial literacy paid none. (The figures are from the 2023 working-paper version.) The authors interpret this as price discrimination. The sustainability label tells the seller that the buyer will pay more, not that the service costs more.
+
+The experiment takes the investor's taste as given. Whether that taste exists, how much investors will pay for it, and what it rests on are separate questions, and the evidence on them is mixed. Investors hold sustainable funds mainly for social preferences and social signaling rather than for expected returns [@riedl2017investors], and pension-fund members vote for more sustainable policies even when told they may cost return [@bauer2021get]. But willingness to pay barely responds to how much impact an investment actually has [@heeb2023investors], which looks more like warm glow than like a demand for outcomes. And part of the money that followed Morningstar's sustainability ratings was chasing an expected outperformance that did not materialize [@hartzmark2019investors]. In equilibrium, assets that investors like for non-pecuniary reasons should have *lower* expected returns [@pastor2021sustainable]. When green assets have instead earned high realized returns, the cause has been unexpected increases in climate concern rather than high expected returns [@pastor2022dissecting].
+
+An event study offers a revealed-preference test that does not depend on what investors say. If investors value a sustainability label, a stock's price, turnover, or ownership should respond when the label is granted or withdrawn. The design descends from the index-inclusion literature, which uses changes in index membership that carry little news about fundamentals to show that demand curves for stocks slope down [@shleifer1986demand; @harris1986price]. Price effects are often asymmetric: additions earn more than deletions lose [@chen2004price]. Applied to sustainability indices, the evidence is weak. Over 17 years and 27 countries, additions to and deletions from the Dow Jones Sustainability Index had little effect on prices once firms were compared with similar firms outside the index; staying in the index may have come to matter more over time [@hawn2018investors].
+
+### The VNSI as a Natural Experiment
+
+The Ho Chi Minh Stock Exchange launched the Vietnam Sustainability Index (VNSI) in July 2017 together with GIZ and the State Securities Commission. It holds 20 stocks drawn from the VN100. Candidates must pass liquidity and free-float screens and must not operate in excluded industries such as tobacco and casinos. They are then ranked by a sustainability score that HOSE assigns each May and June from annual and sustainability reports and an ESG questionnaire. The new basket takes effect once a year in early August (on 7 August 2023 and 5 August 2024, for example). Three features make the index a useful laboratory, and three others make it a hard one.
+
+-   **A label with little mechanical demand.** For S&P 500 additions, much of the price effect comes from index funds that must buy the stock. The same holds for ESG indices: in the working-paper version of @vanderbeck2026flow, inclusions in a U.S. ESG index came with significantly higher returns when index-tracking funds bought heavily. Check which funds benchmark to VNSI over your sample period. If none track it, any price or flow response to an addition reflects discretionary demand: investors who want the label, or who learn something from it.
+-   **Announcement and effective dates are separate.** The two dates separate the information effect, which should appear at announcement, from the demand of anyone who rebalances only when the basket changes, which should appear at the effective date.
+-   **Foreign ownership limits create a built-in control.** Much of the explicit ESG mandate money in Vietnam is foreign. A stock whose foreign ownership is at its limit cannot absorb foreign buying, however much foreign investors want it (@sec-fol). If the inclusion effect comes from foreign ESG demand, it should be absent for those stocks.
+
+The difficulties are just as specific. First, *every change in a review shares the same event dates*, so abnormal returns are cross-sectionally correlated and the usual tests over-reject. The Kolari-Pynnönen adjustment in this chapter addresses the same problem [@kolari2010event]. Second, the sample is small: a handful of additions and deletions per year since 2017. Third, *VNSI changes take effect around the same time as HOSE's July reviews of the VN30 and VN100*. A stock entering VNSI may be entering the VN30 or VN100 at the same time, which brings mechanical buying from index-tracking funds. Fourth, inclusion is not a pure label. The score rewards disclosure and governance, so inclusion may also tell investors something about the firm's reporting quality, a channel unrelated to any taste for sustainability [@hawn2018investors].
+
+### Rules or Discretion? Who Decides Membership {#sec-event-vnsi-discretion}
+
+Index-inclusion studies usually treat the membership decision as information-free: the committee applies published rules, so a change in membership moves demand without saying anything about the firm. @li2026credit show that this assumption should be tested, not taken for granted, even for the most closely followed index in the world. They code every published S&P 500 addition criterion — size rank and the market-cap floor, the two liquidity screens, the two earnings-viability screens, public float, US domicile, sector balance, and the explicit exceptions — and ask how much of the committee's behavior the rules explain. Over 1980–2018 the rules explain about 63% of the variation in *membership* but only about 3% of *additions*; restricting to 2015–2018, when the rules are known most precisely, raises these to 71% and 7%. About a third of the 2015–2018 additions violated at least one published criterion, while 112 to 142 firms a year satisfied every criterion and were left out. For the Russell 1000, whose rules are close to mechanical, the same exercise explains 93% of membership and 75% of additions.
+
+The paper then asks whether the discretion is exercised in a way that favors firms buying services from the index provider. S&P also sells credit ratings, and Moody's, which sells ratings but has no stock index, provides the comparison. Three results point the same way.
+
+-   **Purchases predict additions.** Conditional on the published criteria and on buying any rating at all, a firm that bought an S&P rating in the previous four quarters is more likely to be added. In the working-paper estimates the increase is about 0.16 percentage points, roughly doubling the unconditional quarterly addition probability of 0.16%. Moody's purchases carry no such weight, and the effect is strongest among firms ranked 301–500 by market capitalization, the borderline group.
+-   **Firms buy more S&P ratings when a seat opens.** Mergers between two S&P 500 members create vacancies that outside firms do not control. In those quarters, firms ranked roughly 300–700 increase their purchases of S&P ratings more than their purchases of Moody's ratings, and more so when recent addition CARs have been high, that is, when a seat is worth more.
+-   **Purchases fall when the prize disappears.** In July 2002 S&P unexpectedly restricted the index to US-domiciled firms and removed seven foreign members. Relative to US firms, US-listed foreign firms cut their purchases of S&P ratings sharply (by 46% to 78% of the pre-period mean, depending on controls) with no comparable change in Moody's purchases, and the cut came mainly from large Canadian and European firms, the ones that had a realistic chance of entry.
+
+The working paper also splits additions into *rules-based* entrants and *discretionary* entrants, those added while a more qualified candidate was passed over. The post-inclusion decline in profitability documented elsewhere comes almost entirely from the discretionary group, which also invests more and earns lower subsequent returns than either rules-based entrants or the passed-over firms. The published abstract emphasizes the rating-purchase results and the governance concern rather than these performance comparisons, so treat them as working-paper evidence. (The figures above are from the 2021 NBER version.)
+
+Two lessons carry over to any inclusion study. First, if the committee exercises discretion, the "no information" assumption fails in a specific direction: the decision can reveal the committee's private view of the firm, or a relationship between the firm and the provider. Second, the share of additions that the published rules explain is itself a statistic worth reporting, because it tells the reader how close the design is to the mechanical-assignment ideal.
+
+**What transfers to Vietnam.** The rules-versus-discretion audit transfers directly; the rating-purchase test does not.
+
+1.  **Audit each index's rulebook before using it as an instrument.** Code HOSE's published VN30 and VN100 selection rules (capitalization rank, free-float and liquidity screens, and the buffer that protects incumbents) and estimate membership and addition regressions as above. Report the share of additions the rules explain, index by index. VN30 changes that the rules predict are close to mechanical and suit a demand-curve design; changes they do not predict should be dropped or analyzed separately. VNSI is discretionary by construction, since the sustainability score is assigned by HOSE itself, so for VNSI the open question is only how much of the score the observable disclosure inputs explain.
+2.  **Look for strategic behavior at the margin, not just at the top.** The S&P evidence comes from firms near the cutoff. The Vietnamese analog is the set of stocks ranked just outside the VN30 cutoff in the months before each review: check whether their free float, turnover, or disclosure changes in the data window that the review uses, relative to stocks further from the cutoff.
+3.  **Do not transplant the conflict-of-interest test without a paid service.** The identification rests on an observable fee-paying relationship with the index provider (S&P ratings) and a comparable relationship with a provider that has no index (Moody's). For HOSE indices there is no obvious counterpart, and for foreign providers that include Vietnamese stocks (FTSE, MarketVector) the relationship data are not public. A Vietnamese version needs that pair before it can say anything about conflicts.
+4.  **Use a rule change as the cleanest shock.** The 2002 domicile rule worked because it removed the prize for one group of firms overnight. Changes to HOSE index methodology, such as a new free-float or liquidity threshold, or a change in how foreign-ownership headroom enters a rule, play the same role for the firms they push out of eligibility.
+
+### How Much Power Does a VNSI Study Have?
+
+Before collecting the events, it is worth knowing which effects the design can detect. The simulation below generates three-day CARs for 8 annual reviews with 5 additions each. Each review also includes 75 VN100 stocks whose status did not change. Every VN100 stock shares a review-day shock with correlation $\rho$, the residual co-movement that the market model leaves behind. Three tests of the mean addition CAR are compared:
+
+-   the naive cross-sectional $t$-test over all 40 events;
+-   a calendar-time test over the 8 review-date averages;
+-   a cross-sectional test on CARs from which the same-day average CAR of the non-added VN100 stocks has been subtracted.
+
+```{python}
+#| label: vnsi-power
+#| code-summary: "Size and power of inclusion tests when events share dates"
+def simulate_vnsi_tests(effect, rho, n_reviews=8, n_added=5, n_control=75,
+                        sigma_daily=0.02, window_days=3, n_sims=4000, seed=0):
+    """
+    Rejection rates (two-sided, 5%) of three tests of the mean inclusion CAR
+    when all additions in a review share the same event date.
+
+    CARs follow a one-factor structure within each review r:
+        CAR_i = effect * added_i + s * (sqrt(rho) * f_r + sqrt(1 - rho) * e_i),
+    with s = sigma_daily * sqrt(window_days) and f_r a shock common to all
+    VN100 stocks on that review date.
+    """
+    rng = np.random.default_rng(seed)
+    s = sigma_daily * np.sqrt(window_days)
+    f = rng.standard_normal((n_sims, n_reviews, 1))
+    added = effect + s * (np.sqrt(rho) * f + np.sqrt(1 - rho)
+                          * rng.standard_normal((n_sims, n_reviews, n_added)))
+    control = s * (np.sqrt(rho) * f + np.sqrt(1 - rho)
+                   * rng.standard_normal((n_sims, n_reviews, n_control)))
+
+    def reject(x):                       # x has shape (n_sims, n_obs)
+        n = x.shape[1]
+        t = x.mean(1) / (x.std(1, ddof=1) / np.sqrt(n))
+        return np.mean(np.abs(t) > stats.t.ppf(0.975, n - 1))
+
+    adjusted = added - control.mean(2, keepdims=True)
+    return {"naive": reject(added.reshape(n_sims, -1)),
+            "review": reject(added.mean(2)),
+            "control": reject(adjusted.reshape(n_sims, -1))}
+
+
+size = pd.DataFrame({rho: simulate_vnsi_tests(0.0, rho)
+                     for rho in [0.0, 0.1, 0.2]}).T
+size.index.name = "rho"
+print("Rejection rate with no inclusion effect (nominal 5%)")
+print(size.round(3))
+
+effects = np.arange(0, 0.0301, 0.0025)
+power = pd.DataFrame([simulate_vnsi_tests(e, 0.1, seed=1) for e in effects],
+                     index=effects)
+```
+
+```{python}
+#| label: fig-vnsi-power
+#| fig-cap: "Rejection rates of three tests of the mean VNSI addition CAR over [-1, +1], for 8 reviews with 5 additions each and a residual review-day correlation of 0.1. Dotted lines mark 5% and 80%."
+#| fig-alt: "Line chart of rejection rate against the true mean inclusion CAR from 0 to 3 percent. The naive cross-sectional test starts near 10 percent at zero effect. The test on review-date averages starts at 5 percent and reaches 80 percent power only above 2 percent. The control-adjusted test starts at 5 percent and reaches 80 percent power at about 1.5 percent."
+fig, ax = plt.subplots(figsize=(9, 4.5))
+for col, color, lab in [("naive", "#C0392B", "Naive cross-sectional t"),
+                        ("review", "#5B8BD0", "Review-date averages (8 clusters)"),
+                        ("control", "#2E5090", "Minus non-added VN100 stocks")]:
+    ax.plot(power.index * 100, power[col], color=color, lw=2,
+            ls="--" if col == "naive" else "-", label=lab)
+ax.axhline(0.05, color="grey", lw=0.8, ls=":")
+ax.axhline(0.80, color="grey", lw=0.8, ls=":")
+ax.set_xlabel("True mean addition CAR over [-1, +1] (%)")
+ax.set_ylabel("Rejection rate")
+ax.set_ylim(0, 1)
+ax.legend(frameon=False, loc="lower right")
+plt.tight_layout()
+plt.show()
+```
+
+The table and @fig-vnsi-power give three results.
+
+-   **The naive test is not valid.** With no inclusion effect and a residual correlation of 0.1 among stocks on the same review day, it rejects about 10% of the time; at 0.2 it rejects about 14% of the time. It looks the most powerful only because its size is wrong.
+-   **The calendar-time test is valid but weak.** It treats each review as one observation, so it has only 8 data points. It reaches 80% power only when the true three-day effect is above 2%.
+-   **Same-day controls give both validity and power.** Subtracting the average CAR of VN100 stocks whose status did not change removes the common review-day shock. That restores close to nominal size without discarding the cross-section, and the effect needed for 80% power falls to about 1.5%.
+
+The detection threshold is the number to keep in mind. Historical S&P 500 addition effects were a few percent, while the price effect of sustainability-index membership elsewhere has been small. A VNSI study that finds nothing is therefore uninformative about effects below 1.5%. Outcomes with less noise than returns, such as turnover and net foreign buying, are where the design gains power.
+
+### Application to Vietnamese Data
+
+The code below runs the study on DataCore data with the pipeline from this chapter. HOSE publishes basket changes as notices rather than a dataset, so the list of additions and deletions, with announcement and effective dates, has to be compiled by hand. So does the list of VN30 and VN100 changes used to flag confounded events. Controls are the stocks in a VN100 proxy (the 100 largest HOSE stocks by market cap) whose VNSI status did not change at that review. Use HOSE's actual VN100 membership if you have it. The study is run twice: at the announcement date, the main test, and at the effective date, the placebo or rebalancing test. Three outcomes are measured, each control-adjusted:
+
+-   the three-day CAR;
+-   the CAR over the following month;
+-   cumulative abnormal net foreign buying, scaled by the stock's average daily volume.
+
+```{python}
+#| label: vnsi-event-study
+#| eval: false
+#| code-summary: "VNSI additions and deletions: control-adjusted CARs, foreign flows, and FOL headroom"
+import statsmodels.formula.api as smf
+from datacore import DataCoreClient
+
+client = DataCoreClient()
+
+# Basket changes compiled from HOSE notices: one row per ticker and review,
+# change = "add" or "drop", with the announcement and effective dates
+changes = pd.read_csv("data/vnsi_changes.csv",
+                      parse_dates=["announce_date", "effective_date"])
+# VN30 and VN100 changes over the same years, to flag confounded events
+other = pd.read_csv("data/hose_index_changes.csv", parse_dates=["effective_date"])
+
+daily = client.get_daily_prices(
+    exchanges=["HOSE"], start_date="2016-06-01", end_date="2025-12-31",
+    include_delisted=True,
+    fields=["ticker", "date", "adjusted_close", "volume", "market_cap",
+            "foreign_buy_volume", "foreign_sell_volume"])
+daily["date"] = pd.to_datetime(daily["date"])
+daily = (daily.rename(columns={"ticker": "symbol"})
+              .sort_values(["symbol", "date"]).reset_index(drop=True))
+daily["ret"] = daily.groupby("symbol")["adjusted_close"].pct_change()
+daily["nfb"] = daily["foreign_buy_volume"] - daily["foreign_sell_volume"]
+
+vn = client.get_index_returns("VNINDEX", frequency="daily",
+                              start_date="2016-06-01", end_date="2025-12-31")
+vn["date"] = pd.to_datetime(vn["date"])
+# Market model on raw returns; the intercept absorbs the risk-free rate
+factors = vn[["date"]].assign(mkt_excess=vn["return"])
+
+fol = client.get_foreign_ownership(
+    exchanges=["HOSE"],
+    fields=["ticker", "month_end", "foreign_pct", "foreign_limit_pct"])
+fol["month_end"] = pd.to_datetime(fol["month_end"])
+fol["headroom"] = fol["foreign_limit_pct"] - fol["foreign_pct"]
+fol = fol.rename(columns={"ticker": "symbol"}).sort_values("month_end")
+
+
+def vn100_proxy(daily, date, n=100):
+    """Largest n HOSE stocks by average market cap over the prior six months."""
+    win = daily[daily["date"].between(date - pd.DateOffset(months=6),
+                                      date - pd.Timedelta(days=1))]
+    return win.groupby("symbol")["market_cap"].mean().nlargest(n).index
+
+
+def build_events(changes, date_col):
+    """Added and dropped stocks plus same-date controls: VN100-proxy stocks
+    whose VNSI status did not change at that review."""
+    treated = changes.rename(columns={"ticker": "symbol", date_col: "event_date",
+                                      "change": "group"})
+    frames = [treated[["symbol", "event_date", "group"]]]
+    for d, grp in treated.groupby("event_date"):
+        ctrl = vn100_proxy(daily, d).difference(grp["symbol"])
+        frames.append(pd.DataFrame({"symbol": ctrl, "event_date": d,
+                                    "group": "control"}))
+    events = pd.concat(frames, ignore_index=True)
+    # Flag stocks that also entered or left VN30/VN100 within 30 days
+    near = events.merge(other.rename(columns={"ticker": "symbol"})
+                             [["symbol", "effective_date"]],
+                        on="symbol", how="left")
+    near["hit"] = (near["effective_date"] - near["event_date"]).dt.days.abs() <= 30
+    flag = near.groupby(["symbol", "event_date"])["hit"].any().rename("confounded")
+    return events.merge(flag.reset_index(), on=["symbol", "event_date"])
+
+
+def foreign_flow(by_symbol, sym, evtdate, lo=0, hi=20, est=(-170, -21)):
+    """Cumulative abnormal net foreign buying over [lo, hi], in units of the
+    stock's average daily volume over the estimation window."""
+    g = by_symbol.get(sym)
+    if g is None:
+        return np.nan
+    i = g.index.get_indexer([evtdate])[0]
+    if i < 0 or i + est[0] < 0 or i + hi >= len(g):
+        return np.nan
+    base = g.iloc[i + est[0]: i + est[1] + 1]
+    win = g.iloc[i + lo: i + hi + 1]
+    scale = base["volume"].mean()
+    return (win["nfb"] - base["nfb"].mean()).sum() / scale if scale > 0 else np.nan
+
+
+config = EventStudyConfig(estimation_window=150, gap=15,
+                          event_window_start=-5, event_window_end=20,
+                          min_estimation_obs=120,
+                          risk_model=RiskModel.MARKET_MODEL)
+by_symbol = {s: g.set_index("date") for s, g in daily.groupby("symbol")}
+outcomes = ["car_m1_p1", "car_0_p20", "flow_0_p20"]
+summaries, panels = [], {}
+
+for date_col in ["announce_date", "effective_date"]:
+    events = build_events(changes, date_col)
+    res = run_event_study(events[["symbol", "event_date", "group"]],
+                          daily[["symbol", "date", "ret"]], factors, config,
+                          verbose=False)
+    d = res["daily_ar"]
+    cars = pd.concat(
+        [d[d["evttime"].between(lo, hi)].groupby(["symbol", "evtdate", "group"])["AR"]
+         .sum().rename(name) for name, lo, hi in [("car_m1_p1", -1, 1),
+                                                  ("car_0_p20", 0, 20)]],
+        axis=1).reset_index()
+    cars["flow_0_p20"] = [foreign_flow(by_symbol, s, t)
+                          for s, t in zip(cars["symbol"], cars["evtdate"])]
+    # The pipeline moves event dates to the next trading day; recover each
+    # event's confound flag from the latest original date on or before it
+    cars = pd.merge_asof(cars.sort_values("evtdate"),
+                         events.sort_values("event_date")
+                               [["symbol", "event_date", "confounded"]],
+                         left_on="evtdate", right_on="event_date", by="symbol",
+                         direction="backward")
+
+    # Control adjustment: subtract the same-date average of control stocks
+    ctrl = cars[cars["group"] == "control"].groupby("evtdate")[outcomes].mean()
+    adj = cars[cars["group"] != "control"].copy()
+    adj[outcomes] = adj[outcomes].values - ctrl.reindex(adj["evtdate"]).values
+    adj = pd.merge_asof(adj.sort_values("evtdate"),
+                        fol[["symbol", "month_end", "headroom"]],
+                        left_on="evtdate", right_on="month_end", by="symbol",
+                        direction="backward")
+    panels[date_col] = adj
+
+    for sample, x in [("all", adj), ("unconfounded", adj[~adj["confounded"]])]:
+        for grp, y in x.groupby("group"):
+            for col in outcomes:
+                v = y[col].dropna()
+                rv = y.groupby("evtdate")[col].mean().dropna()
+                summaries.append({
+                    "event": date_col, "sample": sample, "group": grp,
+                    "outcome": col, "N": len(v), "reviews": len(rv),
+                    "mean": v.mean(),
+                    "t_event": stats.ttest_1samp(v, 0).statistic,
+                    "t_review": stats.ttest_1samp(rv, 0).statistic})
+
+summary = pd.DataFrame(summaries)
+print(summary.round(4).to_string(index=False))
+
+# Foreign-demand channel: additions with little room under the foreign
+# ownership limit cannot absorb foreign ESG demand
+adds = panels["announce_date"].query("group == 'add'").dropna(subset=["headroom"])
+adds = adds.assign(fol_tight=(adds["headroom"] < 5).astype(int))
+for y in ["car_m1_p1", "flow_0_p20"]:
+    sub = adds.dropna(subset=[y])
+    fit = smf.ols(f"{y} ~ fol_tight", data=sub).fit(
+        cov_type="cluster",
+        cov_kwds={"groups": sub["evtdate"].astype("category").cat.codes})
+    print(y, fit.params.round(4).to_dict(), fit.bse.round(4).to_dict())
+```
+
+We tested the code on synthetic data shaped like the DataCore tables, with a known 2% announcement-day effect planted in additions that had room under their foreign limit. The code recovered the day-0 abnormal return and the planted foreign buying. Deletions and effective-date windows came out near zero. Read the output in this order.
+
+1.  **Announcement-date additions.** A positive control-adjusted CAR that survives the `t_review` test and the `unconfounded` sample is evidence that the market pays for the label. Positive abnormal net foreign buying in the same window says who is paying.
+2.  **Deletions.** Under the asymmetry documented for other indices, losing the label may matter more than gaining it.
+3.  **Effective date.** If no fund tracks VNSI, effects here should be near zero. If they are not, look for funds that benchmark to the index or rebalance on the effective date.
+4.  **Foreign headroom.** A taste for sustainability that operates through foreign ESG mandates predicts a negative `fol_tight` coefficient for both price and flows. A positive price effect that does not depend on headroom points instead to domestic demand or to information about the firm.
+
+With roughly 8 reviews, cluster-robust standard errors are unreliable. Report the review-level $t$-statistics alongside them, or use a wild cluster bootstrap. If the announcement-day effect is indistinguishable from zero, keep the power analysis in mind: the study can rule out large effects but not small ones.
+
+Two extensions sharpen the identification. If HOSE's sustainability scores or rankings can be obtained, compare stocks just inside and just outside the top 20 in a regression-discontinuity design; that separates the label from the score. A text-based ESG measure built from the same reports (@sec-textual-esg) helps separate the second channel, information about disclosure quality, from a taste for sustainability. Finally, long-horizon performance of VNSI members against the VN100 does not answer the question of whether investors value sustainability. As @pastor2022dissecting show, realized returns on green assets mostly reflect unexpected changes in concern, not the expected-return discount that a genuine taste would imply.
 
 ## Practical Recommendations
 
