@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -10,10 +10,16 @@
 
 <title>37&nbsp; Return Gap: Measuring Unobserved Actions of Fund Managers – Applying Tidy Finance with Python to Vietnam</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -60,7 +66,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -86,23 +91,24 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./55_price_limits_and_volatility.html" rel="next">
+<link href="./59_esg_driven_flows.html" rel="next">
 <link href="./53_governance.html" rel="prev">
 <link href="./favicon.ico" rel="icon">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-bc185b5c5bdbcb35c2eb49d8a876ef70.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1776ed5e610a858552a3b6811fac5435.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5ee5e5a16e06a4aa31defda297eed821.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-1776ed5e610a858552a3b6811fac5435.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5ad3f0dc12840ecfd73dbe643b7b7aab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fc20c249b6966d7174585a5de817f1e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-5ad3f0dc12840ecfd73dbe643b7b7aab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -171,7 +177,7 @@ div.csl-indent {
 
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -184,7 +190,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -210,8 +216,6 @@ window.Quarto = {
 <meta name="twitter:title" content="37&nbsp; Return Gap: Measuring Unobserved Actions of Fund Managers – Applying Tidy Finance with Python to Vietnam">
 <meta name="twitter:description" content="An open-source, code-first guide to empirical finance on Vietnamese market data with Python: portfolio sorts, factor models, asset pricing tests, valuation, and machine learning.">
 <meta name="twitter:image" content="https://mikenguyen13.github.io/tidy_finance_vn/54_return_gaps_files/figure-html/fig-return-gap-distribution-output-1.png">
-<meta name="twitter:image-height" content="1451">
-<meta name="twitter:image-width" content="3552">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mikenguyen13.github.io/tidy_finance_vn/54_return_gaps.html">
 <link rel="alternate" hreflang="en" href="https://mikenguyen13.github.io/tidy_finance_vn/54_return_gaps.html">
@@ -219,7 +223,7 @@ window.Quarto = {
 <link rel="alternate" hreflang="x-default" href="https://mikenguyen13.github.io/tidy_finance_vn/54_return_gaps.html">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -242,6 +246,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -271,13 +276,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -371,6 +382,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -385,15 +397,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Applying Tidy Finance with Python to Vietnam</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -414,17 +425,18 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
     <a href="https://github.com/mikenguyen13/tidy_finance_vn" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./54_return_gaps.html"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Return Gap: Measuring Unobserved Actions of Fund Managers</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./54_return_gaps.html"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Return Gap: Measuring Unobserved Actions of Fund Managers</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -432,7 +444,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -443,13 +455,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Vietnam Financial Markets, Institutions, and Data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Vietnam Financial Markets, Institutions, and Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./00_institutional_background.html" class="sidebar-item-text sidebar-link">
@@ -496,13 +505,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Portfolio Construction, Risk, and Empirical Mechanics</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Portfolio Construction, Risk, and Empirical Mechanics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10_modern_portfolio_theory.html" class="sidebar-item-text sidebar-link">
@@ -555,13 +561,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Asset Pricing Models and Cross-Sectional Tests</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Asset Pricing Models and Cross-Sectional Tests</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./20_capm.html" class="sidebar-item-text sidebar-link">
@@ -608,13 +611,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Firm Fundamentals, Valuation, and Corporate Signals</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Firm Fundamentals, Valuation, and Corporate Signals</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./30_financial_statement_analysis.html" class="sidebar-item-text sidebar-link">
@@ -685,13 +685,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Ownership, Market Frictions, and International Exposure</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Ownership, Market Frictions, and International Exposure</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./50_institutional_ownership.html" class="sidebar-item-text sidebar-link">
@@ -718,96 +715,108 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./59_esg_driven_flows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">ESG Preferences Revealed by Fund Flows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./55_price_limits_and_volatility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span></a>
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./56_market_integration_and_segmentation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./57_exchange_rate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./58_deposit_franchise_branching.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Deposit Franchise and Bank Branch Restructuring</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Advanced Financial Modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Advanced Financial Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./60_event_studies.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Event Studies in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Event Studies in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./64_industrial_park_anchors.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Industrial Park Anchors and Developer Value</span></span></a>
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Industrial Park Anchors and Developer Value</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./61_tail_risk_extreme_events.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Tail Risk and Extreme Events</span></span></a>
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Tail Risk and Extreme Events</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./62_corporate_finance_estimators.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Corporate Finance Estimators and Identification</span></span></a>
+ <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Corporate Finance Estimators and Identification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./65_interest_deduction_caps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Removing the Tax Benefits of Debt: Interest Deduction Caps</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./63_structural_models_finance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">Alternative Data and AI for Finance</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Alternative Data and AI for Finance</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./70_textual.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./71_image.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./73_networks_graphs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">51</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./74_multimodel.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Multimodal Models in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">52</span>&nbsp; <span class="chapter-title">Multimodal Models in Finance</span></span></a>
   </div>
 </li>
       </ul>
@@ -815,7 +824,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./99_conclusion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+ <span class="menu-text"><span class="chapter-number">53</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -830,7 +839,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="-1">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="-1">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -925,10 +934,10 @@ window.Quarto = {
 <div class="toc-actions"><ul><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/edit/main/54_return_gaps.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./54_return_gaps.html"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Return Gap: Measuring Unobserved Actions of Fund Managers</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./54_return_gaps.html"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Return Gap: Measuring Unobserved Actions of Fund Managers</span></a></li></ol></nav>
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Return Gap: Measuring Unobserved Actions of Fund Managers</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
@@ -948,7 +957,7 @@ window.Quarto = {
 
 
 <p>Mutual fund managers possess considerable discretion in their investment decisions between mandatory portfolio disclosure dates. While regulatory frameworks require periodic disclosure of holdings, the actions taken between these disclosure dates (e.g., trading, market timing, securities lending, and strategic cash management) remain largely unobservable to investors. These <em>unobserved actions</em> can significantly affect fund performance, either positively through skilled interim trading or negatively through agency costs and hidden behavior.</p>
-<p><span class="citation" data-cites="kacperczyk2008unobserved">Kacperczyk, Sialm, and Zheng (<a href="references.html#ref-kacperczyk2008unobserved" role="doc-biblioref">2008</a>)</span> developed the <strong>Return Gap</strong> measure to capture the aggregate impact of these unobserved actions on fund returns. The Return Gap is defined as the difference between a fund’s actual reported return and the hypothetical return of a portfolio that mechanically invests in the fund’s most recently disclosed holdings. Formally:</p>
+<p><span class="citation" data-cites="kacperczyk2008unobserved">Kacperczyk et al. (<a href="references.html#ref-kacperczyk2008unobserved" role="doc-biblioref">2008</a>)</span> developed the <strong>Return Gap</strong> measure to capture the aggregate impact of these unobserved actions on fund returns. The Return Gap is defined as the difference between a fund’s actual reported return and the hypothetical return of a portfolio that mechanically invests in the fund’s most recently disclosed holdings. Formally:</p>
 <p><span id="eq-return-gap-basic"><span class="math display">\[
 \text{Return Gap}_{i,t} = R_{i,t}^{\text{Actual}} - R_{i,t}^{\text{Holdings}}
 \tag{37.1}\]</span></span></p>
@@ -958,7 +967,7 @@ window.Quarto = {
 <h2 data-number="37.1" class="anchored" data-anchor-id="why-return-gap-matters"><span class="header-section-number">37.1</span> Why Return Gap Matters</h2>
 <p>The Return Gap is economically significant for several reasons:</p>
 <ol type="1">
-<li><strong>Performance persistence</strong>: Funds in the highest Return Gap decile tend to outperform those in the lowest decile by 1-2% annually on a risk-adjusted basis, and this spread persists over time <span class="citation" data-cites="kacperczyk2008unobserved">(<a href="references.html#ref-kacperczyk2008unobserved" role="doc-biblioref">Kacperczyk, Sialm, and Zheng 2008</a>)</span>.</li>
+<li><strong>Performance persistence</strong>: Funds in the highest Return Gap decile tend to outperform those in the lowest decile by 1-2% annually on a risk-adjusted basis, and this spread persists over time <span class="citation" data-cites="kacperczyk2008unobserved">(<a href="references.html#ref-kacperczyk2008unobserved" role="doc-biblioref">Kacperczyk et al. 2008</a>)</span>.</li>
 <li><strong>Detecting agency problems</strong>: A persistently negative Return Gap can signal hidden costs such as excessive trading, market impact costs, soft-dollar arrangements, or stale-price exploitation.</li>
 <li><strong>Complementing traditional measures</strong>: Unlike alpha-based metrics that blend stock selection skill with interim trading skill, the Return Gap isolates the component of performance attributable to actions taken <em>between</em> disclosure dates.</li>
 <li><strong>Regulatory implications</strong>: In emerging markets like Vietnam, where disclosure frequency and regulatory oversight may differ from developed markets, the Return Gap can serve as an early warning system for investor protection.</li>
@@ -966,8 +975,8 @@ window.Quarto = {
 </section>
 <section id="sec-return-gap-revenue-sharing" class="level2" data-number="37.2">
 <h2 data-number="37.2" class="anchored" data-anchor-id="sec-return-gap-revenue-sharing"><span class="header-section-number">37.2</span> Hidden Payments: Revenue Sharing, Distribution, and Menu Design</h2>
-<p>The Return Gap quantifies the consequences of what managers <em>do</em> between disclosure dates. A complementary literature shows that investor outcomes are equally shaped by payments that flow between funds and their distributors, largely out of investors’ sight. <span class="citation" data-cites="pool2026mutual">Pool, Sialm, and Stefanescu (<a href="references.html#ref-pool2026mutual" role="doc-biblioref">2026</a>)</span> provide the sharpest evidence from US 401(k) plans, where the recordkeeper administering the plan is often compensated indirectly through revenue sharing: rebates paid by third-party mutual funds on the plan menu out of their expense ratios. These arrangements distort the menu itself: revenue-sharing funds are more likely to be added and less likely to be removed, and revenue-sharing plans are more expensive overall, with higher expense ratios that are offset neither by lower direct fees nor by better performance. Rebates also rise with the recordkeeper’s market power, consistent with funds sharing revenue to buy access to retirement assets.</p>
-<p>The result extends an older literature on distribution conflicts in delegated asset management. <span class="citation" data-cites="pool2016it">Pool, Sialm, and Stefanescu (<a href="references.html#ref-pool2016it" role="doc-biblioref">2016</a>)</span> show that mutual fund families acting as 401(k) plan trustees favor their own affiliated funds in menu decisions, particularly poorly performing ones, and that participants do not undo this favoritism. <span class="citation" data-cites="sialm2015defined">Sialm, Starks, and Zhang (<a href="references.html#ref-sialm2015defined" role="doc-biblioref">2015</a>)</span> find that defined-contribution plan flows respond strongly to performance, but largely because plan sponsors add and delete menu options, which concentrates influence in exactly the intermediaries whose incentives revenue sharing targets. Outside retirement plans, <span class="citation" data-cites="bergstresser2009assessing">Bergstresser, Chalmers, and Tufano (<a href="references.html#ref-bergstresser2009assessing" role="doc-biblioref">2009</a>)</span> document that broker-sold funds underperform direct-sold funds even before distribution fees, and <span class="citation" data-cites="christoffersen2013what">Christoffersen, Evans, and Musto (<a href="references.html#ref-christoffersen2013what" role="doc-biblioref">2013</a>)</span> show that payments to brokers predict fund flows and lower subsequent performance, indicating that intermediary compensation, not just investor demand, steers money.</p>
+<p>The Return Gap quantifies the consequences of what managers <em>do</em> between disclosure dates. A complementary literature shows that investor outcomes are equally shaped by payments that flow between funds and their distributors, largely out of investors’ sight. <span class="citation" data-cites="pool2026mutual">Pool et al. (<a href="references.html#ref-pool2026mutual" role="doc-biblioref">2026</a>)</span> provide the sharpest evidence from US 401(k) plans, where the recordkeeper administering the plan is often compensated indirectly through revenue sharing: rebates paid by third-party mutual funds on the plan menu out of their expense ratios. These arrangements distort the menu itself: revenue-sharing funds are more likely to be added and less likely to be removed, and revenue-sharing plans are more expensive overall, with higher expense ratios that are offset neither by lower direct fees nor by better performance. Rebates also rise with the recordkeeper’s market power, consistent with funds sharing revenue to buy access to retirement assets.</p>
+<p>The result extends an older literature on distribution conflicts in delegated asset management. <span class="citation" data-cites="pool2016it">Pool et al. (<a href="references.html#ref-pool2016it" role="doc-biblioref">2016</a>)</span> show that mutual fund families acting as 401(k) plan trustees favor their own affiliated funds in menu decisions, particularly poorly performing ones, and that participants do not undo this favoritism. <span class="citation" data-cites="sialm2015defined">Sialm et al. (<a href="references.html#ref-sialm2015defined" role="doc-biblioref">2015</a>)</span> find that defined-contribution plan flows respond strongly to performance, but largely because plan sponsors add and delete menu options, which concentrates influence in exactly the intermediaries whose incentives revenue sharing targets. Outside retirement plans, <span class="citation" data-cites="bergstresser2009assessing">Bergstresser et al. (<a href="references.html#ref-bergstresser2009assessing" role="doc-biblioref">2009</a>)</span> document that broker-sold funds underperform direct-sold funds even before distribution fees, and <span class="citation" data-cites="christoffersen2013what">Christoffersen et al. (<a href="references.html#ref-christoffersen2013what" role="doc-biblioref">2013</a>)</span> show that payments to brokers predict fund flows and lower subsequent performance, indicating that intermediary compensation, not just investor demand, steers money.</p>
 <p>These findings matter for Vietnam because its fund industry is distribution-driven: most open-ended fund assets are gathered through banks, securities brokers, and licensed fund platforms, voluntary supplementary pension schemes are still nascent, and the fee arrangements between fund managers and distributors are not systematically disclosed. As menu-style products spread through fund platforms, pension-linked insurance, and employer-sponsored savings arrangements, the US evidence suggests a clear research and regulatory agenda: measure not only what funds report and hold, but also who is paid for shelf space, because those payments predict both menu composition and investor costs. The Return Gap methodology developed in this chapter and fee-based diagnostics are complements in that agenda: one tracks hidden actions, the other hidden payments.</p>
 </section>
 <section id="sec-return-gap-human-capital" class="level2" data-number="37.3">
@@ -1009,7 +1018,7 @@ R_{i,t}^{\text{Holdings}} = \sum_{j=1}^{N_k} \tilde{w}_{j,t-1} \cdot r_{j,t}
 <h2 data-number="38.2" class="anchored" data-anchor-id="the-return-gap-measure"><span class="header-section-number">38.2</span> The Return Gap Measure</h2>
 <section id="gross-return-gap" class="level3" data-number="38.2.1">
 <h3 data-number="38.2.1" class="anchored" data-anchor-id="gross-return-gap"><span class="header-section-number">38.2.1</span> Gross Return Gap</h3>
-<p>The Return Gap as originally defined by <span class="citation" data-cites="kacperczyk2008unobserved">Kacperczyk, Sialm, and Zheng (<a href="references.html#ref-kacperczyk2008unobserved" role="doc-biblioref">2008</a>)</span> uses the <em>gross</em> (before-expense) return:</p>
+<p>The Return Gap as originally defined by <span class="citation" data-cites="kacperczyk2008unobserved">Kacperczyk et al. (<a href="references.html#ref-kacperczyk2008unobserved" role="doc-biblioref">2008</a>)</span> uses the <em>gross</em> (before-expense) return:</p>
 <p><span id="eq-return-gap-gross"><span class="math display">\[
 \text{RG}_{i,t} = R_{i,t}^{\text{Gross}} - R_{i,t}^{\text{Holdings}} = \left(R_{i,t}^{\text{Net}} + \frac{\text{Expense Ratio}_{i,t}}{12}\right) - R_{i,t}^{\text{Holdings}}
 \tag{38.4}\]</span></span></p>
@@ -1017,7 +1026,7 @@ R_{i,t}^{\text{Holdings}} = \sum_{j=1}^{N_k} \tilde{w}_{j,t-1} \cdot r_{j,t}
 </section>
 <section id="sources-of-return-gap" class="level3" data-number="38.2.2">
 <h3 data-number="38.2.2" class="anchored" data-anchor-id="sources-of-return-gap"><span class="header-section-number">38.2.2</span> Sources of Return Gap</h3>
-<p>The Return Gap captures several components <span class="citation" data-cites="kacperczyk2008unobserved elton2011holdings">(<a href="references.html#ref-kacperczyk2008unobserved" role="doc-biblioref">Kacperczyk, Sialm, and Zheng 2008</a>; <a href="references.html#ref-elton2011holdings" role="doc-biblioref">Elton, Gruber, and Blake 2011</a>)</span>:</p>
+<p>The Return Gap captures several components <span class="citation" data-cites="kacperczyk2008unobserved elton2011holdings">(<a href="references.html#ref-kacperczyk2008unobserved" role="doc-biblioref">Kacperczyk et al. 2008</a>; <a href="references.html#ref-elton2011holdings" role="doc-biblioref">Elton et al. 2011</a>)</span>:</p>
 <p><span id="eq-decompose-rg"><span class="math display">\[
 \text{RG}_{i,t} = \underbrace{\Delta_{\text{trade}}}_{\text{Interim trading}} + \underbrace{\Delta_{\text{cash}}}_{\text{Cash drag/return}} + \underbrace{\Delta_{\text{fees}}}_{\text{Hidden fees}} + \underbrace{\Delta_{\text{lend}}}_{\text{Securities lending}} + \underbrace{\varepsilon_t}_{\text{Noise}}
 \tag{38.5}\]</span></span></p>
@@ -1032,7 +1041,7 @@ R_{i,t}^{\text{Holdings}} = \sum_{j=1}^{N_k} \tilde{w}_{j,t-1} \cdot r_{j,t}
 </section>
 <section id="predictive-return-gap" class="level3" data-number="38.2.3">
 <h3 data-number="38.2.3" class="anchored" data-anchor-id="predictive-return-gap"><span class="header-section-number">38.2.3</span> Predictive Return Gap</h3>
-<p>To form tradeable portfolios and avoid look-ahead bias, <span class="citation" data-cites="kacperczyk2008unobserved">Kacperczyk, Sialm, and Zheng (<a href="references.html#ref-kacperczyk2008unobserved" role="doc-biblioref">2008</a>)</span> use the <em>trailing 12-month average</em> Return Gap, lagged by one quarter to account for the reporting delay:</p>
+<p>To form tradeable portfolios and avoid look-ahead bias, <span class="citation" data-cites="kacperczyk2008unobserved">Kacperczyk et al. (<a href="references.html#ref-kacperczyk2008unobserved" role="doc-biblioref">2008</a>)</span> use the <em>trailing 12-month average</em> Return Gap, lagged by one quarter to account for the reporting delay:</p>
 <p><span id="eq-trailing-rg"><span class="math display">\[
 \overline{\text{RG}}_{i,t}^{12} = \frac{1}{12} \sum_{s=1}^{12} \text{RG}_{i,t-s}
 \tag{38.6}\]</span></span></p>
@@ -1144,7 +1153,7 @@ Table&nbsp;39.1: Data sources for the Return Gap analysis in Vietnam
 <div id="setup-environment" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Import libraries and configure settings</summary>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
@@ -1171,7 +1180,7 @@ Table&nbsp;39.1: Data sources for the Return Gap analysis in Vietnam
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>})</span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>sns.set_style(<span class="st">"whitegrid"</span>)</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">42</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">42</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1181,7 +1190,7 @@ Table&nbsp;39.1: Data sources for the Return Gap analysis in Vietnam
 <div id="cell-load-stock-data" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Load stock prices and returns from DataCore</summary>
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================================</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================================</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># In production, replace with actual DataCore API calls:</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#   from datacore import DataCoreClient</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#   client = DataCoreClient(api_key="YOUR_KEY")</span></span>
@@ -1243,7 +1252,7 @@ Table&nbsp;39.1: Data sources for the Return Gap analysis in Vietnam
 <span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique stocks: </span><span class="sc">{</span>stock_data[<span class="st">'ticker'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Date range: </span><span class="sc">{</span>stock_data[<span class="st">'date'</span>]<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:</span><span class="op">%</span>Y<span class="op">-%</span>m<span class="sc">}</span><span class="ss"> to "</span></span>
 <span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>stock_data[<span class="st">'date'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:</span><span class="op">%</span>Y<span class="op">-%</span>m<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>stock_data.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>stock_data.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Stock data: 38,865 stock-months
@@ -1254,7 +1263,7 @@ Date range: 2012-01 to 2024-12</code></pre>
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1269,7 +1278,7 @@ Date range: 2012-01 to 2024-12</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
+<th data-quarto-table-cell-role="th">0</th>
 <td>VN0001</td>
 <td>2015-03-31</td>
 <td>45.035190</td>
@@ -1279,7 +1288,7 @@ Date range: 2012-01 to 2024-12</code></pre>
 <td>NaN</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
+<th data-quarto-table-cell-role="th">1</th>
 <td>VN0001</td>
 <td>2015-04-30</td>
 <td>50.017423</td>
@@ -1289,7 +1298,7 @@ Date range: 2012-01 to 2024-12</code></pre>
 <td>45.035190</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
+<th data-quarto-table-cell-role="th">2</th>
 <td>VN0001</td>
 <td>2015-05-31</td>
 <td>46.669311</td>
@@ -1299,7 +1308,7 @@ Date range: 2012-01 to 2024-12</code></pre>
 <td>50.017423</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
+<th data-quarto-table-cell-role="th">3</th>
 <td>VN0001</td>
 <td>2015-06-30</td>
 <td>48.863751</td>
@@ -1309,7 +1318,7 @@ Date range: 2012-01 to 2024-12</code></pre>
 <td>46.669311</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
+<th data-quarto-table-cell-role="th">4</th>
 <td>VN0001</td>
 <td>2015-07-31</td>
 <td>41.400073</td>
@@ -1319,7 +1328,7 @@ Date range: 2012-01 to 2024-12</code></pre>
 <td>48.863751</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">5</td>
+<th data-quarto-table-cell-role="th">5</th>
 <td>VN0001</td>
 <td>2015-08-31</td>
 <td>39.018788</td>
@@ -1329,7 +1338,7 @@ Date range: 2012-01 to 2024-12</code></pre>
 <td>41.400073</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">6</td>
+<th data-quarto-table-cell-role="th">6</th>
 <td>VN0001</td>
 <td>2015-09-30</td>
 <td>47.926227</td>
@@ -1339,7 +1348,7 @@ Date range: 2012-01 to 2024-12</code></pre>
 <td>39.018788</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">7</td>
+<th data-quarto-table-cell-role="th">7</th>
 <td>VN0001</td>
 <td>2015-10-31</td>
 <td>51.723515</td>
@@ -1349,7 +1358,7 @@ Date range: 2012-01 to 2024-12</code></pre>
 <td>47.926227</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">8</td>
+<th data-quarto-table-cell-role="th">8</th>
 <td>VN0001</td>
 <td>2015-11-30</td>
 <td>36.206461</td>
@@ -1359,7 +1368,7 @@ Date range: 2012-01 to 2024-12</code></pre>
 <td>51.723515</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">9</td>
+<th data-quarto-table-cell-role="th">9</th>
 <td>VN0001</td>
 <td>2015-12-31</td>
 <td>43.162239</td>
@@ -1380,7 +1389,7 @@ Date range: 2012-01 to 2024-12</code></pre>
 <div id="cell-load-holdings-data" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Load fund holdings from DataCore</summary>
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> generate_holdings_data(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> generate_holdings_data(</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    stock_data: pd.DataFrame,</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    n_funds: <span class="bu">int</span> <span class="op">=</span> <span class="dv">50</span>,</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    start_date: <span class="bu">str</span> <span class="op">=</span> <span class="st">"2012-06-30"</span>,</span>
@@ -1423,7 +1432,7 @@ Date range: 2012-01 to 2024-12</code></pre>
 <span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>holdings_raw <span class="op">=</span> generate_holdings_data(stock_data)</span>
 <span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Holdings records: </span><span class="sc">{</span>holdings_raw<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique funds: </span><span class="sc">{</span>holdings_raw[<span class="st">'fund_id'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>holdings_raw.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>holdings_raw.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Holdings records: 89,269
@@ -1433,7 +1442,7 @@ Unique funds: 50</code></pre>
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1446,7 +1455,7 @@ Unique funds: 50</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
+<th data-quarto-table-cell-role="th">0</th>
 <td>FUND001</td>
 <td>2012-11-30</td>
 <td>2012-12-30</td>
@@ -1454,7 +1463,7 @@ Unique funds: 50</code></pre>
 <td>4.918132e+06</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
+<th data-quarto-table-cell-role="th">1</th>
 <td>FUND001</td>
 <td>2012-11-30</td>
 <td>2012-12-30</td>
@@ -1462,7 +1471,7 @@ Unique funds: 50</code></pre>
 <td>4.322425e+05</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
+<th data-quarto-table-cell-role="th">2</th>
 <td>FUND001</td>
 <td>2012-11-30</td>
 <td>2012-12-30</td>
@@ -1470,7 +1479,7 @@ Unique funds: 50</code></pre>
 <td>2.383117e+05</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
+<th data-quarto-table-cell-role="th">3</th>
 <td>FUND001</td>
 <td>2012-11-30</td>
 <td>2012-12-30</td>
@@ -1478,7 +1487,7 @@ Unique funds: 50</code></pre>
 <td>1.140891e+06</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
+<th data-quarto-table-cell-role="th">4</th>
 <td>FUND001</td>
 <td>2012-11-30</td>
 <td>2012-12-30</td>
@@ -1486,7 +1495,7 @@ Unique funds: 50</code></pre>
 <td>1.104603e+06</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">5</td>
+<th data-quarto-table-cell-role="th">5</th>
 <td>FUND001</td>
 <td>2012-11-30</td>
 <td>2012-12-30</td>
@@ -1494,7 +1503,7 @@ Unique funds: 50</code></pre>
 <td>1.665416e+06</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">6</td>
+<th data-quarto-table-cell-role="th">6</th>
 <td>FUND001</td>
 <td>2012-11-30</td>
 <td>2012-12-30</td>
@@ -1502,7 +1511,7 @@ Unique funds: 50</code></pre>
 <td>4.625400e+06</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">7</td>
+<th data-quarto-table-cell-role="th">7</th>
 <td>FUND001</td>
 <td>2012-11-30</td>
 <td>2012-12-30</td>
@@ -1510,7 +1519,7 @@ Unique funds: 50</code></pre>
 <td>3.447053e+06</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">8</td>
+<th data-quarto-table-cell-role="th">8</th>
 <td>FUND001</td>
 <td>2012-11-30</td>
 <td>2012-12-30</td>
@@ -1518,7 +1527,7 @@ Unique funds: 50</code></pre>
 <td>1.525004e+05</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">9</td>
+<th data-quarto-table-cell-role="th">9</th>
 <td>FUND001</td>
 <td>2012-11-30</td>
 <td>2012-12-30</td>
@@ -1537,7 +1546,7 @@ Unique funds: 50</code></pre>
 <div id="cell-load-fund-returns" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Load fund NAV returns and expense data</summary>
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> generate_fund_returns(holdings, start_date<span class="op">=</span><span class="st">"2012-01-01"</span>, end_date<span class="op">=</span><span class="st">"2024-12-31"</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> generate_fund_returns(holdings, start_date<span class="op">=</span><span class="st">"2012-01-01"</span>, end_date<span class="op">=</span><span class="st">"2024-12-31"</span>):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Generate monthly fund-level net returns, TNA, and expense ratios."""</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    fund_ids <span class="op">=</span> holdings[<span class="st">"fund_id"</span>].unique()</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    dates <span class="op">=</span> pd.date_range(start_date, end_date, freq<span class="op">=</span><span class="st">"ME"</span>)</span>
@@ -1562,7 +1571,7 @@ Unique funds: 50</code></pre>
 <span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>fund_returns <span class="op">=</span> generate_fund_returns(holdings_raw)</span>
 <span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Fund-month observations: </span><span class="sc">{</span>fund_returns<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">:,}</span><span class="ss">"</span>)</span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>fund_returns.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>fund_returns.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Fund-month observations: 6,808</code></pre>
@@ -1571,7 +1580,7 @@ Unique funds: 50</code></pre>
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1584,7 +1593,7 @@ Unique funds: 50</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
+<th data-quarto-table-cell-role="th">0</th>
 <td>FUND001</td>
 <td>2012-08-31</td>
 <td>0.045634</td>
@@ -1592,7 +1601,7 @@ Unique funds: 50</code></pre>
 <td>0.022429</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
+<th data-quarto-table-cell-role="th">1</th>
 <td>FUND001</td>
 <td>2012-09-30</td>
 <td>0.106959</td>
@@ -1600,7 +1609,7 @@ Unique funds: 50</code></pre>
 <td>0.021461</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
+<th data-quarto-table-cell-role="th">2</th>
 <td>FUND001</td>
 <td>2012-10-31</td>
 <td>-0.063495</td>
@@ -1608,7 +1617,7 @@ Unique funds: 50</code></pre>
 <td>0.020634</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
+<th data-quarto-table-cell-role="th">3</th>
 <td>FUND001</td>
 <td>2012-11-30</td>
 <td>-0.087247</td>
@@ -1616,7 +1625,7 @@ Unique funds: 50</code></pre>
 <td>0.023795</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
+<th data-quarto-table-cell-role="th">4</th>
 <td>FUND001</td>
 <td>2012-12-31</td>
 <td>-0.006777</td>
@@ -1624,7 +1633,7 @@ Unique funds: 50</code></pre>
 <td>0.021886</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">5</td>
+<th data-quarto-table-cell-role="th">5</th>
 <td>FUND001</td>
 <td>2013-01-31</td>
 <td>-0.029553</td>
@@ -1632,7 +1641,7 @@ Unique funds: 50</code></pre>
 <td>0.021999</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">6</td>
+<th data-quarto-table-cell-role="th">6</th>
 <td>FUND001</td>
 <td>2013-02-28</td>
 <td>-0.002767</td>
@@ -1640,7 +1649,7 @@ Unique funds: 50</code></pre>
 <td>0.021567</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">7</td>
+<th data-quarto-table-cell-role="th">7</th>
 <td>FUND001</td>
 <td>2013-03-31</td>
 <td>-0.138187</td>
@@ -1648,7 +1657,7 @@ Unique funds: 50</code></pre>
 <td>0.022189</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">8</td>
+<th data-quarto-table-cell-role="th">8</th>
 <td>FUND001</td>
 <td>2013-04-30</td>
 <td>0.045137</td>
@@ -1656,7 +1665,7 @@ Unique funds: 50</code></pre>
 <td>0.022058</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">9</td>
+<th data-quarto-table-cell-role="th">9</th>
 <td>FUND001</td>
 <td>2013-05-31</td>
 <td>0.095518</td>
@@ -1672,11 +1681,11 @@ Unique funds: 50</code></pre>
 </section>
 <section id="sec-return-gapsample-selection" class="level2" data-number="39.6">
 <h2 data-number="39.6" class="anchored" data-anchor-id="sec-return-gapsample-selection"><span class="header-section-number">39.6</span> Sample Selection: Domestic Equity Funds</h2>
-<p>Following the approach of <span class="citation" data-cites="kacperczyk2008unobserved">Kacperczyk, Sialm, and Zheng (<a href="references.html#ref-kacperczyk2008unobserved" role="doc-biblioref">2008</a>)</span>, we restrict our sample to domestic equity funds.</p>
+<p>Following the approach of <span class="citation" data-cites="kacperczyk2008unobserved">Kacperczyk et al. (<a href="references.html#ref-kacperczyk2008unobserved" role="doc-biblioref">2008</a>)</span>, we restrict our sample to domestic equity funds.</p>
 <div id="sample-selection" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Filter to domestic equity funds</summary>
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>equity_objectives <span class="op">=</span> [</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>equity_objectives <span class="op">=</span> [</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"EQUITY_DOMESTIC"</span>, <span class="st">"EQUITY_GROWTH"</span>, <span class="st">"EQUITY_VALUE"</span>,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"EQUITY_BLEND"</span>, <span class="st">"EQUITY_LARGE_CAP"</span>, <span class="st">"EQUITY_MID_CAP"</span>,</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"EQUITY_SMALL_CAP"</span>,</span>
@@ -1699,7 +1708,7 @@ Unique funds: 50</code></pre>
 <span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Total funds: </span><span class="sc">{</span><span class="bu">len</span>(fund_ids)<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Equity funds: </span><span class="sc">{</span><span class="bu">len</span>(equity_fund_ids)<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span><span class="bu">len</span>(equity_fund_ids)<span class="op">/</span><span class="bu">len</span>(fund_ids)<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%)"</span>)</span>
 <span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Objective distribution:"</span>)</span>
-<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fund_master[<span class="st">"objective"</span>].value_counts().to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fund_master[<span class="st">"objective"</span>].value_counts().to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Total funds: 50
@@ -1729,7 +1738,7 @@ EQUITY_DOMESTIC     2</code></pre>
 <div id="cell-prepare-vintages" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Process holdings vintages and determine holding periods</summary>
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> prepare_holdings_vintages(holdings, max_holding_months<span class="op">=</span><span class="dv">6</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> prepare_holdings_vintages(holdings, max_holding_months<span class="op">=</span><span class="dv">6</span>):</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Process holdings vintages and compute next report dates."""</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    first_vintage <span class="op">=</span> (</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>        holdings.sort_values([<span class="st">"fund_id"</span>, <span class="st">"report_date"</span>, <span class="st">"filing_date"</span>])</span>
@@ -1751,7 +1760,7 @@ EQUITY_DOMESTIC     2</code></pre>
 <span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>sample_fund <span class="op">=</span> holdings_vintaged[<span class="st">"fund_id"</span>].iloc[<span class="dv">0</span>]</span>
 <span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>(holdings_vintaged.loc[holdings_vintaged[<span class="st">"fund_id"</span>] <span class="op">==</span> sample_fund]</span>
 <span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a> [[<span class="st">"fund_id"</span>, <span class="st">"report_date"</span>, <span class="st">"filing_date"</span>, <span class="st">"next_report_date"</span>]]</span>
-<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a> .drop_duplicates().head(<span class="dv">8</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a> .drop_duplicates().head(<span class="dv">8</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Holdings after vintage processing: 89,269 records</code></pre>
@@ -1760,7 +1769,7 @@ EQUITY_DOMESTIC     2</code></pre>
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1772,56 +1781,56 @@ EQUITY_DOMESTIC     2</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
+<th data-quarto-table-cell-role="th">0</th>
 <td>FUND001</td>
 <td>2012-11-30</td>
 <td>2012-12-30</td>
 <td>2013-02-28</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">52</td>
+<th data-quarto-table-cell-role="th">52</th>
 <td>FUND001</td>
 <td>2013-02-28</td>
 <td>2013-03-28</td>
 <td>2013-05-31</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">104</td>
+<th data-quarto-table-cell-role="th">104</th>
 <td>FUND001</td>
 <td>2013-05-31</td>
 <td>2013-08-31</td>
 <td>2013-08-31</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">156</td>
+<th data-quarto-table-cell-role="th">156</th>
 <td>FUND001</td>
 <td>2013-08-31</td>
 <td>2013-11-30</td>
 <td>2013-11-30</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">208</td>
+<th data-quarto-table-cell-role="th">208</th>
 <td>FUND001</td>
 <td>2013-11-30</td>
 <td>2014-02-28</td>
 <td>2014-02-28</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">260</td>
+<th data-quarto-table-cell-role="th">260</th>
 <td>FUND001</td>
 <td>2014-02-28</td>
 <td>2014-04-28</td>
 <td>2014-05-31</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">312</td>
+<th data-quarto-table-cell-role="th">312</th>
 <td>FUND001</td>
 <td>2014-05-31</td>
 <td>2014-08-31</td>
 <td>2014-08-31</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">364</td>
+<th data-quarto-table-cell-role="th">364</th>
 <td>FUND001</td>
 <td>2014-08-31</td>
 <td>2014-10-31</td>
@@ -1839,12 +1848,12 @@ EQUITY_DOMESTIC     2</code></pre>
 <div id="adjust-shares" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Adjust shares held for corporate actions</summary>
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> adjust_holdings_shares(holdings, stock_data):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> adjust_holdings_shares(holdings, stock_data):</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Adjust shares for splits, bonuses, rights. Simulated: factor=1."""</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    holdings[<span class="st">"shares_adj"</span>] <span class="op">=</span> holdings[<span class="st">"shares_held"</span>]</span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> holdings</span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>holdings_adj <span class="op">=</span> adjust_holdings_shares(holdings_vintaged, stock_data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>holdings_adj <span class="op">=</span> adjust_holdings_shares(holdings_vintaged, stock_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1854,7 +1863,7 @@ EQUITY_DOMESTIC     2</code></pre>
 <div id="compute-holdings-returns" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Compute value-weighted hypothetical portfolio returns</summary>
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_holdings_returns(holdings, stock_data, min_stocks<span class="op">=</span><span class="dv">10</span>, min_assets_bn<span class="op">=</span><span class="fl">5.0</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_holdings_returns(holdings, stock_data, min_stocks<span class="op">=</span><span class="dv">10</span>, min_assets_bn<span class="op">=</span><span class="fl">5.0</span>):</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Compute monthly hypothetical buy-and-hold portfolio returns."""</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    merged <span class="op">=</span> holdings.merge(stock_data, on<span class="op">=</span><span class="st">"ticker"</span>, how<span class="op">=</span><span class="st">"inner"</span>)</span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    mask <span class="op">=</span> (merged[<span class="st">"date"</span>] <span class="op">&gt;</span> merged[<span class="st">"report_date"</span>]) <span class="op">&amp;</span> (merged[<span class="st">"date"</span>] <span class="op">&lt;=</span> merged[<span class="st">"next_report_date"</span>])</span>
@@ -1883,7 +1892,7 @@ EQUITY_DOMESTIC     2</code></pre>
 <span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Fund-month observations (hypothetical returns): </span><span class="sc">{</span>holdings_returns<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique funds: </span><span class="sc">{</span>holdings_returns[<span class="st">'fund_id'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Summary:"</span>)</span>
-<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(holdings_returns[[<span class="st">"hret"</span>, <span class="st">"n_stocks"</span>, <span class="st">"assets_bn"</span>]].describe().<span class="bu">round</span>(<span class="dv">4</span>).to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(holdings_returns[[<span class="st">"hret"</span>, <span class="st">"n_stocks"</span>, <span class="st">"assets_bn"</span>]].describe().<span class="bu">round</span>(<span class="dv">4</span>).to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Fund-month observations (hypothetical returns): 6,170
@@ -1907,7 +1916,7 @@ max       0.2209    74.0000   167.3511</code></pre>
 <div id="compute-gross-returns" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Compute gross fund returns</summary>
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> prepare_fund_returns(fund_returns, equity_fund_ids):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> prepare_fund_returns(fund_returns, equity_fund_ids):</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Prepare fund-level gross returns."""</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> fund_returns.loc[fund_returns[<span class="st">"fund_id"</span>].isin(equity_fund_ids)].copy()</span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    df[<span class="st">"expense_ratio"</span>] <span class="op">=</span> df[<span class="st">"expense_ratio"</span>].fillna(df.groupby(<span class="st">"fund_id"</span>)[<span class="st">"expense_ratio"</span>].transform(<span class="st">"median"</span>))</span>
@@ -1917,7 +1926,7 @@ max       0.2209    74.0000   167.3511</code></pre>
 <span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> df</span>
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>fund_ret_clean <span class="op">=</span> prepare_fund_returns(fund_returns, equity_fund_ids)</span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Equity fund-months: </span><span class="sc">{</span>fund_ret_clean<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">:,}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Equity fund-months: </span><span class="sc">{</span>fund_ret_clean<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">:,}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Equity fund-months: 3,993</code></pre>
@@ -1929,7 +1938,7 @@ max       0.2209    74.0000   167.3511</code></pre>
 <div id="compute-return-gap" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Merge actual and hypothetical returns to compute Return Gap</summary>
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_return_gap(holdings_returns, fund_returns):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_return_gap(holdings_returns, fund_returns):</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Compute Return Gap and trailing averages."""</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    merged <span class="op">=</span> holdings_returns.merge(</span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>        fund_returns[[<span class="st">"fund_id"</span>, <span class="st">"date"</span>, <span class="st">"net_return"</span>, <span class="st">"gross_return"</span>, <span class="st">"expense_ratio"</span>, <span class="st">"tna"</span>]],</span>
@@ -1946,7 +1955,7 @@ max       0.2209    74.0000   167.3511</code></pre>
 <span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>return_gap_data <span class="op">=</span> compute_return_gap(holdings_returns, fund_ret_clean)</span>
 <span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Return Gap observations: </span><span class="sc">{</span>return_gap_data<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Summary:"</span>)</span>
-<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(return_gap_data[[<span class="st">"return_gap"</span>, <span class="st">"rg_12m"</span>, <span class="st">"rg_12m_lag4"</span>]].describe().<span class="bu">round</span>(<span class="dv">6</span>).to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(return_gap_data[[<span class="st">"return_gap"</span>, <span class="st">"rg_12m"</span>, <span class="st">"rg_12m_lag4"</span>]].describe().<span class="bu">round</span>(<span class="dv">6</span>).to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Return Gap observations: 3,592
@@ -1969,7 +1978,7 @@ max       0.277137     0.079589     0.079589</code></pre>
 <div id="cell-fig-return-gap-distribution" class="cell" data-fig-height="5" data-fig-width="12" data-execution_count="11">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">5</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">5</span>))</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>rg <span class="op">=</span> return_gap_data[<span class="st">"return_gap"</span>].dropna()</span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>rg_trimmed <span class="op">=</span> rg.clip(rg.quantile(<span class="fl">0.01</span>), rg.quantile(<span class="fl">0.99</span>))</span>
@@ -1991,7 +2000,7 @@ max       0.277137     0.079589     0.079589</code></pre>
 <span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"Panel B: 12-Month Average Return Gap"</span>)</span>
 <span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].legend(frameon<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="fig-return-gap-distribution" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2012,7 +2021,7 @@ Figure&nbsp;40.1: Distribution of monthly Return Gap across all fund-month obser
 <div id="cell-fig-return-gap-timeseries" class="cell" data-fig-height="5" data-fig-width="12" data-execution_count="12">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>ts_stats <span class="op">=</span> (</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>ts_stats <span class="op">=</span> (</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    return_gap_data.groupby(<span class="st">"date"</span>)[<span class="st">"return_gap"</span>]</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    .agg([<span class="st">"mean"</span>, <span class="st">"median"</span>, <span class="kw">lambda</span> x: x.quantile(<span class="fl">0.25</span>), <span class="kw">lambda</span> x: x.quantile(<span class="fl">0.75</span>)])</span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    .rename(columns<span class="op">=</span>{<span class="st">"&lt;lambda_0&gt;"</span>: <span class="st">"p25"</span>, <span class="st">"&lt;lambda_1&gt;"</span>: <span class="st">"p75"</span>}).reset_index()</span>
@@ -2028,7 +2037,7 @@ Figure&nbsp;40.1: Distribution of monthly Return Gap across all fund-month obser
 <span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Cross-Sectional Distribution of Return Gap Over Time"</span>)</span>
 <span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>ax.legend(frameon<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="fig-return-gap-timeseries" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2053,7 +2062,7 @@ Figure&nbsp;40.2: Time series of cross-sectional Return Gap statistics. Solid: m
 <div id="form-decile-portfolios" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Sort funds into decile portfolios</summary>
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> form_return_gap_portfolios(data, n_portfolios<span class="op">=</span><span class="dv">10</span>, sort_var<span class="op">=</span><span class="st">"rg_12m_lag4"</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> form_return_gap_portfolios(data, n_portfolios<span class="op">=</span><span class="dv">10</span>, sort_var<span class="op">=</span><span class="st">"rg_12m_lag4"</span>):</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Form portfolios by sorting funds into quantile groups."""</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> data.dropna(subset<span class="op">=</span>[sort_var]).copy()</span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    df[<span class="st">"portfolio"</span>] <span class="op">=</span> (</span>
@@ -2064,7 +2073,7 @@ Figure&nbsp;40.2: Time series of cross-sectional Return Gap statistics. Solid: m
 <span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>n_portfolios <span class="op">=</span> <span class="dv">10</span></span>
 <span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>portfolio_data <span class="op">=</span> form_return_gap_portfolios(return_gap_data, n_portfolios<span class="op">=</span>n_portfolios)</span>
-<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Observations with portfolio assignment: </span><span class="sc">{</span>portfolio_data<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">:,}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Observations with portfolio assignment: </span><span class="sc">{</span>portfolio_data<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">:,}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Observations with portfolio assignment: 3,273</code></pre>
@@ -2076,7 +2085,7 @@ Figure&nbsp;40.2: Time series of cross-sectional Return Gap statistics. Solid: m
 <div id="compute-portfolio-returns" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Compute EW and VW portfolio returns</summary>
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_portfolio_returns(data, n_portfolios<span class="op">=</span><span class="dv">10</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_portfolio_returns(data, n_portfolios<span class="op">=</span><span class="dv">10</span>):</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Compute equal- and value-weighted monthly returns."""</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    ew <span class="op">=</span> data.groupby([<span class="st">"date"</span>, <span class="st">"portfolio"</span>]).agg(</span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>        ew_ret<span class="op">=</span>(<span class="st">"net_return"</span>, <span class="st">"mean"</span>), n_funds<span class="op">=</span>(<span class="st">"fund_id"</span>, <span class="st">"count"</span>)).reset_index()</span>
@@ -2092,7 +2101,7 @@ Figure&nbsp;40.2: Time series of cross-sectional Return Gap statistics. Solid: m
 <span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>port_wide[(<span class="st">"vw_ret"</span>, <span class="st">"LS"</span>)] <span class="op">=</span> port_wide[(<span class="st">"vw_ret"</span>, n_portfolios)] <span class="op">-</span> port_wide[(<span class="st">"vw_ret"</span>, <span class="dv">1</span>)]</span>
 <span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"EW portfolio returns (annualized, %):"</span>)</span>
-<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((port_wide[<span class="st">"ew_ret"</span>].mean() <span class="op">*</span> <span class="dv">12</span> <span class="op">*</span> <span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">2</span>).to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((port_wide[<span class="st">"ew_ret"</span>].mean() <span class="op">*</span> <span class="dv">12</span> <span class="op">*</span> <span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">2</span>).to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>EW portfolio returns (annualized, %):
@@ -2115,7 +2124,7 @@ LS      10.77</code></pre>
 <h2 data-number="41.3" class="anchored" data-anchor-id="characteristics-of-return-gap-portfolios"><span class="header-section-number">41.3</span> Characteristics of Return Gap Portfolios</h2>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>chars <span class="op">=</span> portfolio_data.groupby(<span class="st">"portfolio"</span>).agg(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>chars <span class="op">=</span> portfolio_data.groupby(<span class="st">"portfolio"</span>).agg(</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    avg_rg<span class="op">=</span>(<span class="st">"return_gap"</span>, <span class="st">"mean"</span>), avg_rg12<span class="op">=</span>(<span class="st">"rg_12m_lag4"</span>, <span class="st">"mean"</span>),</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    avg_net_ret<span class="op">=</span>(<span class="st">"net_return"</span>, <span class="st">"mean"</span>), avg_gross_ret<span class="op">=</span>(<span class="st">"gross_return"</span>, <span class="st">"mean"</span>),</span>
 <span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    avg_hret<span class="op">=</span>(<span class="st">"hret"</span>, <span class="st">"mean"</span>), avg_expense<span class="op">=</span>(<span class="st">"expense_ratio"</span>, <span class="st">"mean"</span>),</span>
@@ -2127,7 +2136,7 @@ LS      10.77</code></pre>
 <span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>    dc[col] <span class="op">=</span> (dc[col] <span class="op">*</span> <span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">3</span>)</span>
 <span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>dc[<span class="st">"TNA(Bn)"</span>] <span class="op">=</span> dc[<span class="st">"TNA(Bn)"</span>].<span class="bu">round</span>(<span class="dv">1</span>)</span>
 <span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>dc[<span class="st">"#Stocks"</span>] <span class="op">=</span> dc[<span class="st">"#Stocks"</span>].<span class="bu">round</span>(<span class="dv">1</span>)</span>
-<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dc.to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dc.to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div id="tbl-portfolio-characteristics" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="15">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -2158,7 +2167,7 @@ portfolio
 <div id="cell-fig-cumulative-returns" class="cell" data-fig-height="6" data-fig-width="12" data-execution_count="16">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>cum_ret <span class="op">=</span> pd.DataFrame(index<span class="op">=</span>port_wide.index)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>cum_ret <span class="op">=</span> pd.DataFrame(index<span class="op">=</span>port_wide.index)</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>cum_ret[<span class="st">"P1 (Low RG)"</span>] <span class="op">=</span> (<span class="dv">1</span> <span class="op">+</span> port_wide[(<span class="st">"ew_ret"</span>, <span class="dv">1</span>)]).cumprod()</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>cum_ret[<span class="st">"P10 (High RG)"</span>] <span class="op">=</span> (<span class="dv">1</span> <span class="op">+</span> port_wide[(<span class="st">"ew_ret"</span>, n_portfolios)]).cumprod()</span>
 <span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>cum_ret[<span class="st">"L/S (P10-P1)"</span>] <span class="op">=</span> (<span class="dv">1</span> <span class="op">+</span> port_wide[(<span class="st">"ew_ret"</span>, <span class="st">"LS"</span>)]).cumprod()</span>
@@ -2175,7 +2184,7 @@ portfolio
 <span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>ax.legend(frameon<span class="op">=</span><span class="va">True</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
 <span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>ax.set_yscale(<span class="st">"log"</span>)</span>
 <span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="fig-cumulative-returns" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2199,7 +2208,7 @@ Figure&nbsp;41.1: Cumulative returns of Return Gap-sorted portfolios: P10 (highe
 <div id="construct-risk-factors" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Generate Vietnamese market factor returns</summary>
-<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> generate_factor_returns(start_date<span class="op">=</span><span class="st">"2012-01-01"</span>, end_date<span class="op">=</span><span class="st">"2024-12-31"</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> generate_factor_returns(start_date<span class="op">=</span><span class="st">"2012-01-01"</span>, end_date<span class="op">=</span><span class="st">"2024-12-31"</span>):</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Generate simulated Vietnamese market factor returns."""</span></span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    dates <span class="op">=</span> pd.date_range(start_date, end_date, freq<span class="op">=</span><span class="st">"ME"</span>)</span>
 <span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(dates)</span>
@@ -2216,7 +2225,7 @@ Figure&nbsp;41.1: Cumulative returns of Return Gap-sorted portfolios: P10 (highe
 <span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a>factors <span class="op">=</span> generate_factor_returns()</span>
 <span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Factor summary (monthly %):"</span>)</span>
-<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((factors.drop(columns<span class="op">=</span><span class="st">"date"</span>).describe() <span class="op">*</span> <span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">3</span>).to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((factors.drop(columns<span class="op">=</span><span class="st">"date"</span>).describe() <span class="op">*</span> <span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">3</span>).to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Factor summary (monthly %):
@@ -2237,7 +2246,7 @@ max        0.653     15.678      9.744      8.316     13.215      6.142      4.6
 <div id="estimate-alphas" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Estimate risk-adjusted alphas with Newey-West SEs</summary>
-<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> estimate_portfolio_alphas(port_returns, factors, n_portfolios<span class="op">=</span><span class="dv">10</span>, nw_lags<span class="op">=</span><span class="dv">6</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> estimate_portfolio_alphas(port_returns, factors, n_portfolios<span class="op">=</span><span class="dv">10</span>, nw_lags<span class="op">=</span><span class="dv">6</span>):</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Estimate alphas using multiple factor models."""</span></span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    ew_wide <span class="op">=</span> port_returns.pivot_table(index<span class="op">=</span><span class="st">"date"</span>, columns<span class="op">=</span><span class="st">"portfolio"</span>, values<span class="op">=</span><span class="st">"ew_ret"</span>)</span>
 <span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n_portfolios <span class="kw">in</span> ew_wide.columns <span class="kw">and</span> <span class="dv">1</span> <span class="kw">in</span> ew_wide.columns:</span>
@@ -2277,7 +2286,7 @@ max        0.653     15.678      9.744      8.316     13.215      6.142      4.6
 <span id="cb30-38"><a href="#cb30-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(results)</span>
 <span id="cb30-39"><a href="#cb30-39" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb30-40"><a href="#cb30-40" aria-hidden="true" tabindex="-1"></a>alpha_results <span class="op">=</span> estimate_portfolio_alphas(port_returns, factors, n_portfolios)</span>
-<span id="cb30-41"><a href="#cb30-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Alpha estimates: </span><span class="sc">{</span><span class="bu">len</span>(alpha_results)<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb30-41"><a href="#cb30-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Alpha estimates: </span><span class="sc">{</span><span class="bu">len</span>(alpha_results)<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Alpha estimates: 66</code></pre>
@@ -2288,7 +2297,7 @@ max        0.653     15.678      9.744      8.316     13.215      6.142      4.6
 <h2 data-number="42.3" class="anchored" data-anchor-id="alpha-table"><span class="header-section-number">42.3</span> Alpha Table</h2>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> stars(p):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> stars(p):</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> pd.isna(p): <span class="cf">return</span> <span class="st">""</span></span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> p <span class="op">&lt;</span> <span class="fl">0.01</span>: <span class="cf">return</span> <span class="st">"***"</span></span>
 <span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> p <span class="op">&lt;</span> <span class="fl">0.05</span>: <span class="cf">return</span> <span class="st">"**"</span></span>
@@ -2305,7 +2314,7 @@ max        0.653     15.678      9.744      8.316     13.215      6.142      4.6
 <span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"Alpha (%)"</span>: <span class="ss">f"</span><span class="sc">{</span>a<span class="sc">:.3f}{</span>stars(row[<span class="st">'p_value'</span>])<span class="sc">}</span><span class="ss">"</span>, <span class="st">"t-stat"</span>: <span class="ss">f"(</span><span class="sc">{</span>row[<span class="st">'t_stat'</span>]<span class="sc">:.2f}</span><span class="ss">)"</span>})</span>
 <span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a>pivot <span class="op">=</span> pd.DataFrame(rows).pivot_table(index<span class="op">=</span><span class="st">"Portfolio"</span>, columns<span class="op">=</span><span class="st">"Model"</span>, values<span class="op">=</span><span class="st">"Alpha (%)"</span>, aggfunc<span class="op">=</span><span class="st">"first"</span>)</span>
 <span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a>pivot <span class="op">=</span> pivot.reindex(columns<span class="op">=</span>models_list)</span>
-<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pivot.to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pivot.to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div id="tbl-alphas" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="19">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -2337,7 +2346,7 @@ LS            0.897        -0.289     0.492     0.398     0.567     0.392</code>
 <div id="cell-fig-alpha-plot" class="cell" data-fig-height="7" data-fig-width="12" data-execution_count="20">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>models_plot <span class="op">=</span> [<span class="st">"Excess Return"</span>, <span class="st">"CAPM"</span>, <span class="st">"FF3"</span>, <span class="st">"Carhart"</span>, <span class="st">"FF5"</span>]</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>models_plot <span class="op">=</span> [<span class="st">"Excess Return"</span>, <span class="st">"CAPM"</span>, <span class="st">"FF3"</span>, <span class="st">"Carhart"</span>, <span class="st">"FF5"</span>]</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>colors_m <span class="op">=</span> {<span class="st">"Excess Return"</span>: <span class="st">"#D32F2F"</span>, <span class="st">"CAPM"</span>: <span class="st">"#FF8F00"</span>, <span class="st">"FF3"</span>: <span class="st">"#1B5E20"</span>, <span class="st">"Carhart"</span>: <span class="st">"#1565C0"</span>, <span class="st">"FF5"</span>: <span class="st">"#6A1B9A"</span>}</span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">7</span>))</span>
@@ -2351,7 +2360,7 @@ LS            0.897        -0.289     0.492     0.398     0.567     0.392</code>
 <span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>ax.legend(frameon<span class="op">=</span><span class="va">True</span>, title<span class="op">=</span><span class="st">"Risk Model"</span>)</span>
 <span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">11</span>))</span>
 <span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="fig-alpha-plot" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2371,7 +2380,7 @@ Figure&nbsp;42.1: Risk-adjusted alphas of Return Gap-sorted decile portfolios un
 <h2 data-number="42.5" class="anchored" data-anchor-id="long-short-portfolio-analysis"><span class="header-section-number">42.5</span> Long-Short Portfolio Analysis</h2>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> long_short_analysis(port_returns, factors, n_portfolios<span class="op">=</span><span class="dv">10</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> long_short_analysis(port_returns, factors, n_portfolios<span class="op">=</span><span class="dv">10</span>):</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    wide <span class="op">=</span> port_returns.pivot_table(index<span class="op">=</span><span class="st">"date"</span>, columns<span class="op">=</span><span class="st">"portfolio"</span>, values<span class="op">=</span><span class="st">"ew_ret"</span>)</span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>    ls <span class="op">=</span> (wide[n_portfolios] <span class="op">-</span> wide[<span class="dv">1</span>]).dropna()</span>
 <span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>    merged <span class="op">=</span> pd.DataFrame({<span class="st">"ls_ret"</span>: ls}).merge(factors, on<span class="op">=</span><span class="st">"date"</span>, how<span class="op">=</span><span class="st">"inner"</span>)</span>
@@ -2389,7 +2398,7 @@ Figure&nbsp;42.1: Risk-adjusted alphas of Return Gap-sorted decile portfolios un
 <span id="cb35-16"><a href="#cb35-16" aria-hidden="true" tabindex="-1"></a>        sd[<span class="ss">f"</span><span class="sc">{</span>mn<span class="sc">}</span><span class="ss"> t-stat"</span>] <span class="op">=</span> reg.tvalues.iloc[<span class="dv">0</span>]</span>
 <span id="cb35-17"><a href="#cb35-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(<span class="bu">list</span>(sd.items()), columns<span class="op">=</span>[<span class="st">"Statistic"</span>, <span class="st">"Value"</span>]).<span class="bu">round</span>(<span class="dv">3</span>)</span>
 <span id="cb35-18"><a href="#cb35-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-19"><a href="#cb35-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(long_short_analysis(port_returns, factors).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb35-19"><a href="#cb35-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(long_short_analysis(port_returns, factors).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div id="tbl-long-short" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="21">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -2428,7 +2437,7 @@ Carhart Alpha (%ann.)   6.810
 <div id="fama-macbeth" class="cell" data-execution_count="22">
 <details class="code-fold">
 <summary>Fama-MacBeth cross-sectional regression</summary>
-<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fama_macbeth_regression(data, y_var, x_vars, nw_lags<span class="op">=</span><span class="dv">6</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fama_macbeth_regression(data, y_var, x_vars, nw_lags<span class="op">=</span><span class="dv">6</span>):</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Fama-MacBeth (1973) regression with Newey-West SEs."""</span></span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    dates <span class="op">=</span> <span class="bu">sorted</span>(data[<span class="st">"date"</span>].unique())</span>
 <span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>    all_coefs <span class="op">=</span> []</span>
@@ -2459,7 +2468,7 @@ Carhart Alpha (%ann.)   6.810
 <span id="cb37-29"><a href="#cb37-29" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb37-30"><a href="#cb37-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Fama-MacBeth: Determinants of Return Gap"</span>)</span>
 <span id="cb37-31"><a href="#cb37-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">60</span>)</span>
-<span id="cb37-32"><a href="#cb37-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fama_macbeth_regression(reg_data, <span class="st">"return_gap"</span>, [<span class="st">"log_tna"</span>,<span class="st">"expense_pct"</span>,<span class="st">"log_nstocks"</span>]).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb37-32"><a href="#cb37-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fama_macbeth_regression(reg_data, <span class="st">"return_gap"</span>, [<span class="st">"log_tna"</span>,<span class="st">"expense_pct"</span>,<span class="st">"log_nstocks"</span>]).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Fama-MacBeth: Determinants of Return Gap
@@ -2478,7 +2487,7 @@ log_nstocks -0.003203 0.003508 -0.913  0.3629</code></pre>
 <div id="cell-fig-transition-heatmap" class="cell" data-fig-height="6" data-fig-width="8" data-execution_count="23">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_transition_matrix(data, n_groups<span class="op">=</span><span class="dv">5</span>, sort_var<span class="op">=</span><span class="st">"rg_12m_lag4"</span>, horizon<span class="op">=</span><span class="dv">12</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_transition_matrix(data, n_groups<span class="op">=</span><span class="dv">5</span>, sort_var<span class="op">=</span><span class="st">"rg_12m_lag4"</span>, horizon<span class="op">=</span><span class="dv">12</span>):</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> data.dropna(subset<span class="op">=</span>[sort_var]).copy()</span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    df[<span class="st">"quintile"</span>] <span class="op">=</span> df.groupby(<span class="st">"date"</span>)[sort_var].transform(</span>
 <span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>        <span class="kw">lambda</span> x: pd.qcut(x, n_groups, labels<span class="op">=</span><span class="va">False</span>, duplicates<span class="op">=</span><span class="st">"drop"</span>) <span class="op">+</span> <span class="dv">1</span>)</span>
@@ -2497,7 +2506,7 @@ log_nstocks -0.003203 0.003508 -0.913  0.3629</code></pre>
 <span id="cb39-17"><a href="#cb39-17" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Future Quintile (t+12m)"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"Current Quintile (t)"</span>)</span>
 <span id="cb39-18"><a href="#cb39-18" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Return Gap Quintile Transition Probabilities"</span>)</span>
 <span id="cb39-19"><a href="#cb39-19" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb39-20"><a href="#cb39-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb39-20"><a href="#cb39-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="fig-transition-heatmap" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2519,7 +2528,7 @@ Figure&nbsp;44.1: Return Gap quintile transition probability matrix (12-month ho
 <h2 data-number="45.1" class="anchored" data-anchor-id="alternative-holding-periods"><span class="header-section-number">45.1</span> Alternative Holding Periods</h2>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>hp_results <span class="op">=</span> {}</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>hp_results <span class="op">=</span> {}</span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> hp <span class="kw">in</span> [<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">9</span>]:</span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>    hv <span class="op">=</span> prepare_holdings_vintages(holdings_raw, max_holding_months<span class="op">=</span>hp)</span>
 <span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>    ha <span class="op">=</span> adjust_holdings_shares(hv, stock_data)</span>
@@ -2533,7 +2542,7 @@ Figure&nbsp;44.1: Return Gap quintile transition probability matrix (12-month ho
 <span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>        hp_results[hp] <span class="op">=</span> {<span class="st">"Ann.Ret(%)"</span>: ls.mean()<span class="op">*</span><span class="dv">12</span><span class="op">*</span><span class="dv">100</span>,</span>
 <span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Sharpe"</span>: ls.mean()<span class="op">/</span>ls.std()<span class="op">*</span>np.sqrt(<span class="dv">12</span>) <span class="cf">if</span> ls.std()<span class="op">&gt;</span><span class="dv">0</span> <span class="cf">else</span> np.nan, <span class="st">"#Months"</span>: <span class="bu">len</span>(ls.dropna())}</span>
 <span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame(hp_results).T.<span class="bu">round</span>(<span class="dv">3</span>).to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame(hp_results).T.<span class="bu">round</span>(<span class="dv">3</span>).to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div id="tbl-robustness" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="24">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -2555,7 +2564,7 @@ Table&nbsp;45.1: Long-short strategy under different maximum holding periods.
 <h2 data-number="45.2" class="anchored" data-anchor-id="subperiod-analysis"><span class="header-section-number">45.2</span> Subperiod Analysis</h2>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>wide <span class="op">=</span> port_returns.pivot_table(index<span class="op">=</span><span class="st">"date"</span>, columns<span class="op">=</span><span class="st">"portfolio"</span>, values<span class="op">=</span><span class="st">"ew_ret"</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>wide <span class="op">=</span> port_returns.pivot_table(index<span class="op">=</span><span class="st">"date"</span>, columns<span class="op">=</span><span class="st">"portfolio"</span>, values<span class="op">=</span><span class="st">"ew_ret"</span>)</span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>ls <span class="op">=</span> (wide[n_portfolios] <span class="op">-</span> wide[<span class="dv">1</span>]).dropna()</span>
 <span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>ds <span class="op">=</span> <span class="bu">sorted</span>(ls.index)<span class="op">;</span> n <span class="op">=</span> <span class="bu">len</span>(ds)<span class="op">;</span> bp1 <span class="op">=</span> ds[n<span class="op">//</span><span class="dv">3</span>]<span class="op">;</span> bp2 <span class="op">=</span> ds[<span class="dv">2</span><span class="op">*</span>n<span class="op">//</span><span class="dv">3</span>]</span>
 <span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>periods <span class="op">=</span> {<span class="st">"Full"</span>: (ls.index.<span class="bu">min</span>(), ls.index.<span class="bu">max</span>()),</span>
@@ -2568,7 +2577,7 @@ Table&nbsp;45.1: Long-short strategy under different maximum holding periods.
 <span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(ss)<span class="op">&lt;</span><span class="dv">12</span>: <span class="cf">continue</span></span>
 <span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>    sub.append({<span class="st">"Period"</span>: pn, <span class="st">"Ann.Ret(%)"</span>: ss.mean()<span class="op">*</span><span class="dv">12</span><span class="op">*</span><span class="dv">100</span>, <span class="st">"Ann.Vol(%)"</span>: ss.std()<span class="op">*</span>np.sqrt(<span class="dv">12</span>)<span class="op">*</span><span class="dv">100</span>,</span>
 <span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a>                <span class="st">"Sharpe"</span>: ss.mean()<span class="op">/</span>ss.std()<span class="op">*</span>np.sqrt(<span class="dv">12</span>) <span class="cf">if</span> ss.std()<span class="op">&gt;</span><span class="dv">0</span> <span class="cf">else</span> np.nan, <span class="st">"#Mo"</span>: <span class="bu">len</span>(ss)})</span>
-<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame(sub).<span class="bu">round</span>(<span class="dv">3</span>).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame(sub).<span class="bu">round</span>(<span class="dv">3</span>).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div id="tbl-subperiod" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="25">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -2592,7 +2601,7 @@ Early-2018      19.756      24.313   0.813   42
 <div id="cell-fig-ew-vs-vw" class="cell" data-fig-height="5" data-fig-width="14" data-execution_count="26">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>ls_ew <span class="op">=</span> port_wide[(<span class="st">"ew_ret"</span>, n_portfolios)] <span class="op">-</span> port_wide[(<span class="st">"ew_ret"</span>, <span class="dv">1</span>)]</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>ls_ew <span class="op">=</span> port_wide[(<span class="st">"ew_ret"</span>, n_portfolios)] <span class="op">-</span> port_wide[(<span class="st">"ew_ret"</span>, <span class="dv">1</span>)]</span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>ls_vw <span class="op">=</span> port_wide[(<span class="st">"vw_ret"</span>, n_portfolios)] <span class="op">-</span> port_wide[(<span class="st">"vw_ret"</span>, <span class="dv">1</span>)]</span>
 <span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
@@ -2606,7 +2615,7 @@ Early-2018      19.756      24.313   0.813   42
 <span id="cb44-12"><a href="#cb44-12" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"black"</span>, linewidth<span class="op">=</span><span class="fl">0.5</span>)</span>
 <span id="cb44-13"><a href="#cb44-13" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"Rolling 12M Ann. L/S Returns (%)"</span>)<span class="op">;</span> axes[<span class="dv">1</span>].legend()</span>
 <span id="cb44-14"><a href="#cb44-14" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb44-15"><a href="#cb44-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb44-15"><a href="#cb44-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="fig-ew-vs-vw" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2627,13 +2636,13 @@ Figure&nbsp;45.1: Equal-weighted vs value-weighted Return Gap long-short strateg
 <h1 data-number="46"><span class="header-section-number">46</span> Extensions Beyond the Standard Framework</h1>
 <section id="extension-1-decomposing-return-gap-by-source" class="level2" data-number="46.1">
 <h2 data-number="46.1" class="anchored" data-anchor-id="extension-1-decomposing-return-gap-by-source"><span class="header-section-number">46.1</span> Extension 1: Decomposing Return Gap by Source</h2>
-<p>Following <span class="citation" data-cites="elton2011holdings">Elton, Gruber, and Blake (<a href="references.html#ref-elton2011holdings" role="doc-biblioref">2011</a>)</span>, we approximate cash-drag and trading components:</p>
+<p>Following <span class="citation" data-cites="elton2011holdings">Elton et al. (<a href="references.html#ref-elton2011holdings" role="doc-biblioref">2011</a>)</span>, we approximate cash-drag and trading components:</p>
 <p><span id="eq-decompose-detail"><span class="math display">\[
 \text{RG}_{i,t} \approx \underbrace{(1 - \omega_t^{\text{eq}}) \cdot (r_t^{\text{cash}} - R_{i,t}^{\text{Holdings}})}_{\text{Cash Effect}} + \underbrace{\omega_t^{\text{eq}} \cdot (R_{i,t}^{\text{Traded}} - R_{i,t}^{\text{Holdings}})}_{\text{Trading Effect}}
 \tag{46.1}\]</span></span></p>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>df_d <span class="op">=</span> return_gap_data.copy()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>df_d <span class="op">=</span> return_gap_data.copy()</span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>monthly_cash <span class="op">=</span> <span class="fl">0.05</span> <span class="op">/</span> <span class="dv">12</span></span>
 <span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>df_d[<span class="st">"equity_frac"</span>] <span class="op">=</span> (df_d[<span class="st">"assets_bn"</span>] <span class="op">/</span> df_d[<span class="st">"tna"</span>].clip(lower<span class="op">=</span><span class="dv">1</span>)).clip(<span class="dv">0</span>, <span class="dv">1</span>)</span>
 <span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>df_d[<span class="st">"cash_effect"</span>] <span class="op">=</span> (<span class="dv">1</span> <span class="op">-</span> df_d[<span class="st">"equity_frac"</span>]) <span class="op">*</span> (monthly_cash <span class="op">-</span> df_d[<span class="st">"hret"</span>])</span>
@@ -2643,7 +2652,7 @@ Figure&nbsp;45.1: Equal-weighted vs value-weighted Return Gap long-short strateg
 <span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>decomp <span class="op">=</span> (df_d.groupby(<span class="st">"quintile"</span>)[[<span class="st">"return_gap"</span>,<span class="st">"cash_effect"</span>,<span class="st">"trading_effect"</span>]].mean()<span class="op">*</span><span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">4</span>)</span>
 <span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>decomp.columns <span class="op">=</span> [<span class="st">"Return Gap (%)"</span>, <span class="st">"Cash Effect (%)"</span>, <span class="st">"Trading Effect (%)"</span>]</span>
-<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(decomp.to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(decomp.to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div id="tbl-decompose" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="27">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -2669,7 +2678,7 @@ quintile
 <div id="cell-fig-conditional" class="cell" data-fig-height="5" data-fig-width="12" data-execution_count="28">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>wide2 <span class="op">=</span> port_returns.pivot_table(index<span class="op">=</span><span class="st">"date"</span>, columns<span class="op">=</span><span class="st">"portfolio"</span>, values<span class="op">=</span><span class="st">"ew_ret"</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>wide2 <span class="op">=</span> port_returns.pivot_table(index<span class="op">=</span><span class="st">"date"</span>, columns<span class="op">=</span><span class="st">"portfolio"</span>, values<span class="op">=</span><span class="st">"ew_ret"</span>)</span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>ls2 <span class="op">=</span> (wide2[n_portfolios] <span class="op">-</span> wide2[<span class="dv">1</span>]).dropna()</span>
 <span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>cond <span class="op">=</span> pd.DataFrame({<span class="st">"ls"</span>: ls2}).merge(factors[[<span class="st">"date"</span>,<span class="st">"mkt_rf"</span>]], on<span class="op">=</span><span class="st">"date"</span>, how<span class="op">=</span><span class="st">"inner"</span>)</span>
 <span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>cond[<span class="st">"bull"</span>] <span class="op">=</span> cond[<span class="st">"mkt_rf"</span>] <span class="op">&gt;</span> <span class="dv">0</span></span>
@@ -2694,7 +2703,7 @@ quintile
 <span id="cb47-23"><a href="#cb47-23" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> b, v <span class="kw">in</span> <span class="bu">zip</span>(bars2, m_b):</span>
 <span id="cb47-24"><a href="#cb47-24" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">1</span>].text(b.get_x()<span class="op">+</span>b.get_width()<span class="op">/</span><span class="dv">2</span>, v, <span class="ss">f"</span><span class="sc">{</span>v<span class="sc">:.2f}</span><span class="ss">%"</span>, ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"bottom"</span> <span class="cf">if</span> v<span class="op">&gt;</span><span class="dv">0</span> <span class="cf">else</span> <span class="st">"top"</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>)</span>
 <span id="cb47-25"><a href="#cb47-25" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb47-26"><a href="#cb47-26" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb47-26"><a href="#cb47-26" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="fig-conditional" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2719,7 +2728,7 @@ Figure&nbsp;46.1: L/S performance in bull vs bear markets and volatility regimes
 <div id="flow-rg" class="cell" data-execution_count="29">
 <details class="code-fold">
 <summary>Return Gap and fund flows</summary>
-<div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>flow_data <span class="op">=</span> return_gap_data.sort_values([<span class="st">"fund_id"</span>,<span class="st">"date"</span>]).copy()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>flow_data <span class="op">=</span> return_gap_data.sort_values([<span class="st">"fund_id"</span>,<span class="st">"date"</span>]).copy()</span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>flow_data[<span class="st">"tna_lag"</span>] <span class="op">=</span> flow_data.groupby(<span class="st">"fund_id"</span>)[<span class="st">"tna"</span>].shift(<span class="dv">1</span>)</span>
 <span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>flow_data[<span class="st">"flow"</span>] <span class="op">=</span> ((flow_data[<span class="st">"tna"</span>] <span class="op">-</span> flow_data[<span class="st">"tna_lag"</span>]<span class="op">*</span>(<span class="dv">1</span><span class="op">+</span>flow_data[<span class="st">"net_return"</span>])) <span class="op">/</span> flow_data[<span class="st">"tna_lag"</span>])</span>
 <span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>flow_data[<span class="st">"flow"</span>] <span class="op">=</span> flow_data[<span class="st">"flow"</span>].clip(flow_data[<span class="st">"flow"</span>].quantile(<span class="fl">0.01</span>), flow_data[<span class="st">"flow"</span>].quantile(<span class="fl">0.99</span>))</span>
@@ -2731,7 +2740,7 @@ Figure&nbsp;46.1: L/S performance in bull vs bear markets and volatility regimes
 <span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fama_macbeth_regression(</span>
 <span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a>    flow_data.dropna(subset<span class="op">=</span>[<span class="st">"flow_lead"</span>,<span class="st">"rg_12m"</span>,<span class="st">"net_return"</span>]),</span>
 <span id="cb48-12"><a href="#cb48-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"flow_lead"</span>, [<span class="st">"rg_12m"</span>,<span class="st">"net_return"</span>,<span class="st">"log_tna"</span>]</span>
-<span id="cb48-13"><a href="#cb48-13" aria-hidden="true" tabindex="-1"></a>).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb48-13"><a href="#cb48-13" aria-hidden="true" tabindex="-1"></a>).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Fama-MacBeth: Return Gap and Future Fund Flows
@@ -2752,14 +2761,14 @@ net_return  0.007547 0.006567  1.149  0.2527
 \tag{46.3}\]</span></span></p>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>cs_data <span class="op">=</span> return_gap_data[[<span class="st">"fund_id"</span>,<span class="st">"date"</span>,<span class="st">"rg_12m_lag4"</span>]].dropna(subset<span class="op">=</span>[<span class="st">"rg_12m_lag4"</span>]).copy()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>cs_data <span class="op">=</span> return_gap_data[[<span class="st">"fund_id"</span>,<span class="st">"date"</span>,<span class="st">"rg_12m_lag4"</span>]].dropna(subset<span class="op">=</span>[<span class="st">"rg_12m_lag4"</span>]).copy()</span>
 <span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>cs_data[<span class="st">"cs_score"</span>] <span class="op">=</span> <span class="fl">0.3</span> <span class="op">*</span> cs_data[<span class="st">"rg_12m_lag4"</span>] <span class="op">+</span> np.random.normal(<span class="dv">0</span>, <span class="fl">0.005</span>, <span class="bu">len</span>(cs_data))</span>
 <span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>cs_data[<span class="st">"rg_q"</span>] <span class="op">=</span> cs_data.groupby(<span class="st">"date"</span>)[<span class="st">"rg_12m_lag4"</span>].transform(</span>
 <span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">lambda</span> x: pd.qcut(x, <span class="dv">5</span>, labels<span class="op">=</span><span class="va">False</span>, duplicates<span class="op">=</span><span class="st">"drop"</span>)<span class="op">+</span><span class="dv">1</span>)</span>
 <span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>cs_by_q <span class="op">=</span> cs_data.groupby(<span class="st">"rg_q"</span>)[<span class="st">"cs_score"</span>].agg([<span class="st">"mean"</span>,<span class="st">"std"</span>,<span class="st">"count"</span>])</span>
 <span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>cs_by_q[<span class="st">"t"</span>] <span class="op">=</span> cs_by_q[<span class="st">"mean"</span>] <span class="op">/</span> (cs_by_q[<span class="st">"std"</span>] <span class="op">/</span> np.sqrt(cs_by_q[<span class="st">"count"</span>]))</span>
 <span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>cs_by_q[<span class="st">"Mean CS (%)"</span>] <span class="op">=</span> (cs_by_q[<span class="st">"mean"</span>]<span class="op">*</span><span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">4</span>)</span>
-<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cs_by_q[[<span class="st">"Mean CS (%)"</span>,<span class="st">"t"</span>]].<span class="bu">round</span>(<span class="dv">3</span>).to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cs_by_q[[<span class="st">"Mean CS (%)"</span>,<span class="st">"t"</span>]].<span class="bu">round</span>(<span class="dv">3</span>).to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div id="tbl-cs-by-rg" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="30">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -2784,7 +2793,7 @@ rg_q
 <h2 data-number="46.5" class="anchored" data-anchor-id="extension-5-double-sorts"><span class="header-section-number">46.5</span> Extension 5: Double Sorts</h2>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>ds <span class="op">=</span> return_gap_data.copy()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>ds <span class="op">=</span> return_gap_data.copy()</span>
 <span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>ds[<span class="st">"log_tna"</span>] <span class="op">=</span> np.log(ds[<span class="st">"tna"</span>].clip(lower<span class="op">=</span><span class="dv">1</span>))</span>
 <span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>ds2 <span class="op">=</span> ds.dropna(subset<span class="op">=</span>[<span class="st">"log_tna"</span>,<span class="st">"rg_12m_lag4"</span>]).copy()</span>
 <span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s, name <span class="kw">in</span> [(<span class="st">"log_tna"</span>,<span class="st">"g1"</span>),(<span class="st">"rg_12m_lag4"</span>,<span class="st">"g2"</span>)]:</span>
@@ -2792,7 +2801,7 @@ rg_q
 <span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>        <span class="kw">lambda</span> x: pd.qcut(x, <span class="dv">3</span>, labels<span class="op">=</span><span class="va">False</span>, duplicates<span class="op">=</span><span class="st">"drop"</span>)<span class="op">+</span><span class="dv">1</span>)</span>
 <span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> (ds2.groupby([<span class="st">"g1"</span>,<span class="st">"g2"</span>])[<span class="st">"net_return"</span>].mean()<span class="op">*</span><span class="dv">100</span>).unstack().<span class="bu">round</span>(<span class="dv">3</span>)</span>
 <span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>result.index.name <span class="op">=</span> <span class="st">"Size Tercile"</span><span class="op">;</span> result.columns.name <span class="op">=</span> <span class="st">"RG Tercile"</span></span>
-<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result.to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result.to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div id="tbl-double-sort" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="31">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -2960,12 +2969,12 @@ document.addEventListener("click", function (e) {
 });
 </script>
 </div>
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-bergstresser2009assessing" class="csl-entry" role="listitem">
 Bergstresser, Daniel, John M R Chalmers, and Peter Tufano. 2009. <span>“Assessing the Costs and Benefits of Brokers in the Mutual Fund Industry.”</span> <em>The Review of Financial Studies</em> 22 (10): 4129–56.
 </div>
 <div id="ref-chen2026immigrants" class="csl-entry" role="listitem">
-Chen, Jun, Shenje Hshieh, Melvyn Teo, and Feng Zhang. 2026. <span>“Immigrants in Finance: Evidence from Hedge Funds.”</span> <em>Management Science</em>. <a href="https://doi.org/10.1287/mnsc.2024.07615">https://doi.org/10.1287/mnsc.2024.07615</a>.
+Chen, Jun, Shenje Hshieh, Melvyn Teo, and Feng Zhang. 2026. <span>“Immigrants in Finance: Evidence from Hedge Funds.”</span> <em>Management Science</em>, ahead of print. <a href="https://doi.org/10.1287/mnsc.2024.07615">https://doi.org/10.1287/mnsc.2024.07615</a>.
 </div>
 <div id="ref-christoffersen2013what" class="csl-entry" role="listitem">
 Christoffersen, Susan E K, Richard Evans, and David K Musto. 2013. <span>“What Do Consumers’ Fund Flows Maximize? Evidence from Their Brokers’ Incentives.”</span> <em>The Journal of Finance</em> 68 (1): 201–35.
@@ -2974,16 +2983,16 @@ Christoffersen, Susan E K, Richard Evans, and David K Musto. 2013. <span>“What
 Elton, Edwin J, Martin J Gruber, and Christopher R Blake. 2011. <span>“Holdings Data, Security Returns, and the Selection of Superior Mutual Funds.”</span> <em>Journal of Financial and Quantitative Analysis</em> 46 (2): 341–67.
 </div>
 <div id="ref-kacperczyk2008unobserved" class="csl-entry" role="listitem">
-Kacperczyk, Marcin, Clemens Sialm, and Lu Zheng. 2008. <span>“Unobserved Actions of Mutual Funds.”</span> <em>The Review of Financial Studies</em> 21 (6): 2379–2416.
+Kacperczyk, Marcin, Clemens Sialm, and Lu Zheng. 2008. <span>“Unobserved Actions of Mutual Funds.”</span> <em>The Review of Financial Studies</em> 21 (6): 2379–416.
 </div>
 <div id="ref-newey1987simple" class="csl-entry" role="listitem">
 Newey, Whitney K, and Kenneth D West. 1987. <span>“A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation.”</span> <em>Econometrica</em> 55 (3): 703–8.
 </div>
 <div id="ref-pool2016it" class="csl-entry" role="listitem">
-Pool, Veronika K, Clemens Sialm, and Irina Stefanescu. 2016. <span>“It Pays to Set the Menu: Mutual Fund Investment Options in 401(k) Plans.”</span> <em>The Journal of Finance</em> 71 (4): 1779–1812.
+Pool, Veronika K, Clemens Sialm, and Irina Stefanescu. 2016. <span>“It Pays to Set the Menu: Mutual Fund Investment Options in 401(k) Plans.”</span> <em>The Journal of Finance</em> 71 (4): 1779–812.
 </div>
 <div id="ref-pool2026mutual" class="csl-entry" role="listitem">
-———. 2026. <span>“Mutual Fund Revenue Sharing in 401(k) Plans.”</span> <em>Management Science</em> 72 (7): 5698–5722. <a href="https://doi.org/10.1287/mnsc.2023.01560">https://doi.org/10.1287/mnsc.2023.01560</a>.
+Pool, Veronika K, Clemens Sialm, and Irina Stefanescu. 2026. <span>“Mutual Fund Revenue Sharing in 401(k) Plans.”</span> <em>Management Science</em> 72 (7): 5698–722. <a href="https://doi.org/10.1287/mnsc.2023.01560">https://doi.org/10.1287/mnsc.2023.01560</a>.
 </div>
 <div id="ref-sialm2015defined" class="csl-entry" role="listitem">
 Sialm, Clemens, Laura T Starks, and Hanjiang Zhang. 2015. <span>“Defined Contribution Pension Plans: Sticky or Discerning Money?”</span> <em>The Journal of Finance</em> 70 (2): 805–38.
@@ -3072,15 +3081,50 @@ document.addEventListener("DOMContentLoaded", function () {
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -3132,13 +3176,14 @@ document.addEventListener("DOMContentLoaded", function () {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -3172,16 +3217,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -3209,7 +3254,8 @@ document.addEventListener("DOMContentLoaded", function () {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3218,8 +3264,69 @@ document.addEventListener("DOMContentLoaded", function () {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3233,6 +3340,7 @@ document.addEventListener("DOMContentLoaded", function () {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3395,44 +3503,54 @@ document.addEventListener("DOMContentLoaded", function () {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3531,19 +3649,22 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./53_governance.html" class="pagination-link" aria-label="Corporate Governance">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Corporate Governance</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./55_price_limits_and_volatility.html" class="pagination-link" aria-label="Price Limits and Volatility">
-        <span class="nav-page-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./59_esg_driven_flows.html" class="pagination-link" aria-label="ESG Preferences Revealed by Fund Flows">
+        <span class="nav-page-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">ESG Preferences Revealed by Fund Flows</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="sourceCode" id="cb54" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Return Gap: Measuring Unobserved Actions of Fund Managers</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Return Gap: Measuring Unobserved Actions of Fund Managers</span></span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>Mutual fund managers possess considerable discretion in their investment decisions between mandatory portfolio disclosure dates. While regulatory frameworks require periodic disclosure of holdings, the actions taken between these disclosure dates (e.g., trading, market timing, securities lending, and strategic cash management) remain largely unobservable to investors. These *unobserved actions* can significantly affect fund performance, either positively through skilled interim trading or negatively through agency costs and hidden behavior.</span>
 <span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -4731,7 +4852,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb54-1248"><a href="#cb54-1248" aria-hidden="true" tabindex="-1"></a>For practitioners, the Return Gap offers an actionable tool for fund selection. For regulators at Vietnam's SSC, persistent negative Return Gaps could signal systemic agency problems warranting enhanced disclosure. For academic researchers, the Vietnamese setting provides a natural laboratory to test whether the mechanisms underlying Return Gap operate differently in an emerging market.</span>
 <span id="cb54-1249"><a href="#cb54-1249" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb54-1250"><a href="#cb54-1250" aria-hidden="true" tabindex="-1"></a>Future extensions might include daily holdings data, transaction-cost estimates from order-book data, interaction between Return Gap and fund governance quality, or machine learning approaches to improve predictive power.</span>
-</code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

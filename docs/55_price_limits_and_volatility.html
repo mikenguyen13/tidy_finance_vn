@@ -2,18 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="description" content="An open-source, code-first guide to empirical finance on Vietnamese market data with Python: portfolio sorts, factor models, asset pricing tests, valuation, and machine learning.">
 
-<title>38&nbsp; Price Limits and Volatility – Applying Tidy Finance with Python to Vietnam</title>
+<title>39&nbsp; Price Limits and Volatility – Applying Tidy Finance with Python to Vietnam</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -60,7 +66,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -87,22 +92,23 @@ div.csl-indent {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./56_market_integration_and_segmentation.html" rel="next">
-<link href="./54_return_gaps.html" rel="prev">
+<link href="./59_esg_driven_flows.html" rel="prev">
 <link href="./favicon.ico" rel="icon">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-bc185b5c5bdbcb35c2eb49d8a876ef70.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1776ed5e610a858552a3b6811fac5435.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5ee5e5a16e06a4aa31defda297eed821.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-1776ed5e610a858552a3b6811fac5435.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5ad3f0dc12840ecfd73dbe643b7b7aab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fc20c249b6966d7174585a5de817f1e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-5ad3f0dc12840ecfd73dbe643b7b7aab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -165,7 +171,7 @@ div.csl-indent {
 <meta name="citation_pdf_url" content="https://mikenguyen13.github.io/tidy_finance_vn/Applying-Tidy-Finance-with-Python-to-Vietnam.pdf">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -178,7 +184,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -195,10 +201,10 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="styles.css">
-<meta property="og:title" content="38&nbsp; Price Limits and Volatility – Applying Tidy Finance with Python to Vietnam">
+<meta property="og:title" content="39&nbsp; Price Limits and Volatility – Applying Tidy Finance with Python to Vietnam">
 <meta property="og:description" content="An open-source, code-first guide to empirical finance on Vietnamese market data with Python: portfolio sorts, factor models, asset pricing tests, valuation, and machine learning.">
 <meta property="og:site_name" content="Applying Tidy Finance with Python to Vietnam">
-<meta name="twitter:title" content="38&nbsp; Price Limits and Volatility – Applying Tidy Finance with Python to Vietnam">
+<meta name="twitter:title" content="39&nbsp; Price Limits and Volatility – Applying Tidy Finance with Python to Vietnam">
 <meta name="twitter:description" content="An open-source, code-first guide to empirical finance on Vietnamese market data with Python: portfolio sorts, factor models, asset pricing tests, valuation, and machine learning.">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mikenguyen13.github.io/tidy_finance_vn/55_price_limits_and_volatility.html">
@@ -207,7 +213,7 @@ window.Quarto = {
 <link rel="alternate" hreflang="x-default" href="https://mikenguyen13.github.io/tidy_finance_vn/55_price_limits_and_volatility.html">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -230,6 +236,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -259,13 +266,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -359,6 +372,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -373,15 +387,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Applying Tidy Finance with Python to Vietnam</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -402,17 +415,18 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
     <a href="https://github.com/mikenguyen13/tidy_finance_vn" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./55_price_limits_and_volatility.html"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./55_price_limits_and_volatility.html"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -420,7 +434,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -431,13 +445,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Vietnam Financial Markets, Institutions, and Data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Vietnam Financial Markets, Institutions, and Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./00_institutional_background.html" class="sidebar-item-text sidebar-link">
@@ -484,13 +495,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Portfolio Construction, Risk, and Empirical Mechanics</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Portfolio Construction, Risk, and Empirical Mechanics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10_modern_portfolio_theory.html" class="sidebar-item-text sidebar-link">
@@ -543,13 +551,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Asset Pricing Models and Cross-Sectional Tests</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Asset Pricing Models and Cross-Sectional Tests</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./20_capm.html" class="sidebar-item-text sidebar-link">
@@ -596,13 +601,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Firm Fundamentals, Valuation, and Corporate Signals</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Firm Fundamentals, Valuation, and Corporate Signals</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./30_financial_statement_analysis.html" class="sidebar-item-text sidebar-link">
@@ -673,13 +675,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Ownership, Market Frictions, and International Exposure</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Ownership, Market Frictions, and International Exposure</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./50_institutional_ownership.html" class="sidebar-item-text sidebar-link">
@@ -706,96 +705,108 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./59_esg_driven_flows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">ESG Preferences Revealed by Fund Flows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./55_price_limits_and_volatility.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span></a>
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./56_market_integration_and_segmentation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./57_exchange_rate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./58_deposit_franchise_branching.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Deposit Franchise and Bank Branch Restructuring</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Advanced Financial Modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Advanced Financial Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./60_event_studies.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Event Studies in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Event Studies in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./64_industrial_park_anchors.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Industrial Park Anchors and Developer Value</span></span></a>
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Industrial Park Anchors and Developer Value</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./61_tail_risk_extreme_events.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Tail Risk and Extreme Events</span></span></a>
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Tail Risk and Extreme Events</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./62_corporate_finance_estimators.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Corporate Finance Estimators and Identification</span></span></a>
+ <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Corporate Finance Estimators and Identification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./65_interest_deduction_caps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Removing the Tax Benefits of Debt: Interest Deduction Caps</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./63_structural_models_finance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">Alternative Data and AI for Finance</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Alternative Data and AI for Finance</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./70_textual.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./71_image.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./73_networks_graphs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">51</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./74_multimodel.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Multimodal Models in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">52</span>&nbsp; <span class="chapter-title">Multimodal Models in Finance</span></span></a>
   </div>
 </li>
       </ul>
@@ -803,7 +814,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./99_conclusion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+ <span class="menu-text"><span class="chapter-number">53</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -818,62 +829,62 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="-1">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="-1">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-price-limit-regime" id="toc-sec-price-limit-regime" class="nav-link active" data-scroll-target="#sec-price-limit-regime"><span class="header-section-number">38.1</span> The Vietnamese Price Limit Regime</a>
+  <li><a href="#sec-price-limit-regime" id="toc-sec-price-limit-regime" class="nav-link active" data-scroll-target="#sec-price-limit-regime"><span class="header-section-number">39.1</span> The Vietnamese Price Limit Regime</a>
   <ul class="collapse">
-  <li><a href="#institutional-details" id="toc-institutional-details" class="nav-link" data-scroll-target="#institutional-details"><span class="header-section-number">38.1.1</span> Institutional Details</a></li>
+  <li><a href="#institutional-details" id="toc-institutional-details" class="nav-link" data-scroll-target="#institutional-details"><span class="header-section-number">39.1.1</span> Institutional Details</a></li>
   </ul></li>
-  <li><a href="#sec-price-limit-prevalence" id="toc-sec-price-limit-prevalence" class="nav-link" data-scroll-target="#sec-price-limit-prevalence"><span class="header-section-number">38.2</span> Prevalence of Limit Hits</a>
+  <li><a href="#sec-price-limit-prevalence" id="toc-sec-price-limit-prevalence" class="nav-link" data-scroll-target="#sec-price-limit-prevalence"><span class="header-section-number">39.2</span> Prevalence of Limit Hits</a>
   <ul class="collapse">
-  <li><a href="#aggregate-frequency" id="toc-aggregate-frequency" class="nav-link" data-scroll-target="#aggregate-frequency"><span class="header-section-number">38.2.1</span> Aggregate Frequency</a></li>
-  <li><a href="#by-market-capitalization" id="toc-by-market-capitalization" class="nav-link" data-scroll-target="#by-market-capitalization"><span class="header-section-number">38.2.2</span> By Market Capitalization</a></li>
-  <li><a href="#consecutive-limit-days" id="toc-consecutive-limit-days" class="nav-link" data-scroll-target="#consecutive-limit-days"><span class="header-section-number">38.2.3</span> Consecutive Limit Days</a></li>
+  <li><a href="#aggregate-frequency" id="toc-aggregate-frequency" class="nav-link" data-scroll-target="#aggregate-frequency"><span class="header-section-number">39.2.1</span> Aggregate Frequency</a></li>
+  <li><a href="#by-market-capitalization" id="toc-by-market-capitalization" class="nav-link" data-scroll-target="#by-market-capitalization"><span class="header-section-number">39.2.2</span> By Market Capitalization</a></li>
+  <li><a href="#consecutive-limit-days" id="toc-consecutive-limit-days" class="nav-link" data-scroll-target="#consecutive-limit-days"><span class="header-section-number">39.2.3</span> Consecutive Limit Days</a></li>
   </ul></li>
-  <li><a href="#sec-price-limit-distortion" id="toc-sec-price-limit-distortion" class="nav-link" data-scroll-target="#sec-price-limit-distortion"><span class="header-section-number">38.3</span> Return Distribution Distortion</a>
+  <li><a href="#sec-price-limit-distortion" id="toc-sec-price-limit-distortion" class="nav-link" data-scroll-target="#sec-price-limit-distortion"><span class="header-section-number">39.3</span> Return Distribution Distortion</a>
   <ul class="collapse">
-  <li><a href="#censoring-mechanics" id="toc-censoring-mechanics" class="nav-link" data-scroll-target="#censoring-mechanics"><span class="header-section-number">38.3.1</span> Censoring Mechanics</a></li>
-  <li><a href="#comparing-hose-vs.-hnx-vs.-upcom" id="toc-comparing-hose-vs.-hnx-vs.-upcom" class="nav-link" data-scroll-target="#comparing-hose-vs.-hnx-vs.-upcom"><span class="header-section-number">38.3.2</span> Comparing HOSE vs.&nbsp;HNX vs.&nbsp;UPCoM</a></li>
+  <li><a href="#censoring-mechanics" id="toc-censoring-mechanics" class="nav-link" data-scroll-target="#censoring-mechanics"><span class="header-section-number">39.3.1</span> Censoring Mechanics</a></li>
+  <li><a href="#comparing-hose-vs.-hnx-vs.-upcom" id="toc-comparing-hose-vs.-hnx-vs.-upcom" class="nav-link" data-scroll-target="#comparing-hose-vs.-hnx-vs.-upcom"><span class="header-section-number">39.3.2</span> Comparing HOSE vs.&nbsp;HNX vs.&nbsp;UPCoM</a></li>
   </ul></li>
-  <li><a href="#sec-price-limit-variance-bias" id="toc-sec-price-limit-variance-bias" class="nav-link" data-scroll-target="#sec-price-limit-variance-bias"><span class="header-section-number">38.4</span> Variance Bias from Censoring</a>
+  <li><a href="#sec-price-limit-variance-bias" id="toc-sec-price-limit-variance-bias" class="nav-link" data-scroll-target="#sec-price-limit-variance-bias"><span class="header-section-number">39.4</span> Variance Bias from Censoring</a>
   <ul class="collapse">
-  <li><a href="#analytical-bias" id="toc-analytical-bias" class="nav-link" data-scroll-target="#analytical-bias"><span class="header-section-number">38.4.1</span> Analytical Bias</a></li>
-  <li><a href="#empirical-variance-bias-by-size" id="toc-empirical-variance-bias-by-size" class="nav-link" data-scroll-target="#empirical-variance-bias-by-size"><span class="header-section-number">38.4.2</span> Empirical Variance Bias by Size</a></li>
+  <li><a href="#analytical-bias" id="toc-analytical-bias" class="nav-link" data-scroll-target="#analytical-bias"><span class="header-section-number">39.4.1</span> Analytical Bias</a></li>
+  <li><a href="#empirical-variance-bias-by-size" id="toc-empirical-variance-bias-by-size" class="nav-link" data-scroll-target="#empirical-variance-bias-by-size"><span class="header-section-number">39.4.2</span> Empirical Variance Bias by Size</a></li>
   </ul></li>
-  <li><a href="#sec-price-limit-vol-estimation" id="toc-sec-price-limit-vol-estimation" class="nav-link" data-scroll-target="#sec-price-limit-vol-estimation"><span class="header-section-number">38.5</span> Volatility Estimation Under Price Limits</a>
+  <li><a href="#sec-price-limit-vol-estimation" id="toc-sec-price-limit-vol-estimation" class="nav-link" data-scroll-target="#sec-price-limit-vol-estimation"><span class="header-section-number">39.5</span> Volatility Estimation Under Price Limits</a>
   <ul class="collapse">
-  <li><a href="#range-based-estimators" id="toc-range-based-estimators" class="nav-link" data-scroll-target="#range-based-estimators"><span class="header-section-number">38.5.1</span> Range-Based Estimators</a></li>
-  <li><a href="#garch-models-with-censored-returns" id="toc-garch-models-with-censored-returns" class="nav-link" data-scroll-target="#garch-models-with-censored-returns"><span class="header-section-number">38.5.2</span> GARCH Models with Censored Returns</a></li>
+  <li><a href="#range-based-estimators" id="toc-range-based-estimators" class="nav-link" data-scroll-target="#range-based-estimators"><span class="header-section-number">39.5.1</span> Range-Based Estimators</a></li>
+  <li><a href="#garch-models-with-censored-returns" id="toc-garch-models-with-censored-returns" class="nav-link" data-scroll-target="#garch-models-with-censored-returns"><span class="header-section-number">39.5.2</span> GARCH Models with Censored Returns</a></li>
   </ul></li>
-  <li><a href="#sec-price-limit-asset-pricing" id="toc-sec-price-limit-asset-pricing" class="nav-link" data-scroll-target="#sec-price-limit-asset-pricing"><span class="header-section-number">38.6</span> Effects on Asset Pricing Tests</a>
+  <li><a href="#sec-price-limit-asset-pricing" id="toc-sec-price-limit-asset-pricing" class="nav-link" data-scroll-target="#sec-price-limit-asset-pricing"><span class="header-section-number">39.6</span> Effects on Asset Pricing Tests</a>
   <ul class="collapse">
-  <li><a href="#beta-attenuation" id="toc-beta-attenuation" class="nav-link" data-scroll-target="#beta-attenuation"><span class="header-section-number">38.6.1</span> Beta Attenuation</a></li>
-  <li><a href="#effect-on-factor-premia" id="toc-effect-on-factor-premia" class="nav-link" data-scroll-target="#effect-on-factor-premia"><span class="header-section-number">38.6.2</span> Effect on Factor Premia</a></li>
+  <li><a href="#beta-attenuation" id="toc-beta-attenuation" class="nav-link" data-scroll-target="#beta-attenuation"><span class="header-section-number">39.6.1</span> Beta Attenuation</a></li>
+  <li><a href="#effect-on-factor-premia" id="toc-effect-on-factor-premia" class="nav-link" data-scroll-target="#effect-on-factor-premia"><span class="header-section-number">39.6.2</span> Effect on Factor Premia</a></li>
   </ul></li>
-  <li><a href="#sec-price-limit-magnet" id="toc-sec-price-limit-magnet" class="nav-link" data-scroll-target="#sec-price-limit-magnet"><span class="header-section-number">38.7</span> The Magnet Effect</a>
+  <li><a href="#sec-price-limit-magnet" id="toc-sec-price-limit-magnet" class="nav-link" data-scroll-target="#sec-price-limit-magnet"><span class="header-section-number">39.7</span> The Magnet Effect</a>
   <ul class="collapse">
-  <li><a href="#do-limits-attract-prices" id="toc-do-limits-attract-prices" class="nav-link" data-scroll-target="#do-limits-attract-prices"><span class="header-section-number">38.7.1</span> Do Limits Attract Prices?</a></li>
+  <li><a href="#do-limits-attract-prices" id="toc-do-limits-attract-prices" class="nav-link" data-scroll-target="#do-limits-attract-prices"><span class="header-section-number">39.7.1</span> Do Limits Attract Prices?</a></li>
   </ul></li>
-  <li><a href="#sec-price-limit-delayed" id="toc-sec-price-limit-delayed" class="nav-link" data-scroll-target="#sec-price-limit-delayed"><span class="header-section-number">38.8</span> The Delayed Price Discovery Hypothesis</a>
+  <li><a href="#sec-price-limit-delayed" id="toc-sec-price-limit-delayed" class="nav-link" data-scroll-target="#sec-price-limit-delayed"><span class="header-section-number">39.8</span> The Delayed Price Discovery Hypothesis</a>
   <ul class="collapse">
-  <li><a href="#volatility-spillover" id="toc-volatility-spillover" class="nav-link" data-scroll-target="#volatility-spillover"><span class="header-section-number">38.8.1</span> Volatility Spillover</a></li>
-  <li><a href="#multi-day-return-reconstruction" id="toc-multi-day-return-reconstruction" class="nav-link" data-scroll-target="#multi-day-return-reconstruction"><span class="header-section-number">38.8.2</span> Multi-Day Return Reconstruction</a></li>
+  <li><a href="#volatility-spillover" id="toc-volatility-spillover" class="nav-link" data-scroll-target="#volatility-spillover"><span class="header-section-number">39.8.1</span> Volatility Spillover</a></li>
+  <li><a href="#multi-day-return-reconstruction" id="toc-multi-day-return-reconstruction" class="nav-link" data-scroll-target="#multi-day-return-reconstruction"><span class="header-section-number">39.8.2</span> Multi-Day Return Reconstruction</a></li>
   </ul></li>
-  <li><a href="#sec-price-limit-ivol" id="toc-sec-price-limit-ivol" class="nav-link" data-scroll-target="#sec-price-limit-ivol"><span class="header-section-number">38.9</span> The Idiosyncratic Volatility Puzzle Under Price Limits</a></li>
-  <li><a href="#sec-price-limit-recommendations" id="toc-sec-price-limit-recommendations" class="nav-link" data-scroll-target="#sec-price-limit-recommendations"><span class="header-section-number">38.10</span> Practical Recommendations</a></li>
-  <li><a href="#sec-price-limit-summary" id="toc-sec-price-limit-summary" class="nav-link" data-scroll-target="#sec-price-limit-summary"><span class="header-section-number">38.11</span> Summary</a></li>
+  <li><a href="#sec-price-limit-ivol" id="toc-sec-price-limit-ivol" class="nav-link" data-scroll-target="#sec-price-limit-ivol"><span class="header-section-number">39.9</span> The Idiosyncratic Volatility Puzzle Under Price Limits</a></li>
+  <li><a href="#sec-price-limit-recommendations" id="toc-sec-price-limit-recommendations" class="nav-link" data-scroll-target="#sec-price-limit-recommendations"><span class="header-section-number">39.10</span> Practical Recommendations</a></li>
+  <li><a href="#sec-price-limit-summary" id="toc-sec-price-limit-summary" class="nav-link" data-scroll-target="#sec-price-limit-summary"><span class="header-section-number">39.11</span> Summary</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/edit/main/55_price_limits_and_volatility.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./55_price_limits_and_volatility.html"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./55_price_limits_and_volatility.html"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
 
@@ -906,14 +917,14 @@ Note
 <p>Vietnam is one of a handful of active equity markets that still enforce daily price limits on individual stocks. HOSE imposes a <span class="math inline">\(\pm\)</span> 7% limit, HNX imposes <span class="math inline">\(\pm\)</span> 10%, and UPCoM imposes <span class="math inline">\(\pm\)</span> 15%, each measured relative to the prior day’s closing (or reference) price. When a stock’s equilibrium price change exceeds the limit, the observed return is censored at the boundary. The stock closes at the limit price, but the unobserved “true” return—the price change that would have occurred without the constraint—remains unknown.</p>
 <p>This censoring has pervasive consequences for empirical finance. Return distributions are truncated, biasing mean and variance estimates. Volatility models that ignore censoring understate true risk. Factor betas are attenuated. Event study abnormal returns are compressed. Bid-ask spread estimators that rely on return serial correlation are distorted. Any researcher working with Vietnamese equity data must understand these effects and either correct for them or demonstrate that they do not materially affect conclusions.</p>
 <p>Price limits exist for a stated policy purpose: to prevent panic selling and speculative excess, thereby “cooling” the market during periods of stress <span class="citation" data-cites="brennan1986theory">(<a href="references.html#ref-brennan1986theory" role="doc-biblioref">Brennan 1986</a>)</span>. Whether they achieve this objective—or merely delay price discovery and create magnet effects—is an empirical question with a large international literature and no consensus. We examine the Vietnamese evidence.</p>
-<section id="sec-price-limit-regime" class="level2" data-number="38.1">
-<h2 data-number="38.1" class="anchored" data-anchor-id="sec-price-limit-regime"><span class="header-section-number">38.1</span> The Vietnamese Price Limit Regime</h2>
-<section id="institutional-details" class="level3" data-number="38.1.1">
-<h3 data-number="38.1.1" class="anchored" data-anchor-id="institutional-details"><span class="header-section-number">38.1.1</span> Institutional Details</h3>
+<section id="sec-price-limit-regime" class="level2" data-number="39.1">
+<h2 data-number="39.1" class="anchored" data-anchor-id="sec-price-limit-regime"><span class="header-section-number">39.1</span> The Vietnamese Price Limit Regime</h2>
+<section id="institutional-details" class="level3" data-number="39.1.1">
+<h3 data-number="39.1.1" class="anchored" data-anchor-id="institutional-details"><span class="header-section-number">39.1.1</span> Institutional Details</h3>
 <div id="setup" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Import libraries and configure environment</summary>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
@@ -929,14 +940,14 @@ Note
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">'font.size'</span>: <span class="dv">11</span>,</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">'axes.spines.top'</span>: <span class="va">False</span>,</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">'axes.spines.right'</span>: <span class="va">False</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The price limit structure has evolved over time. HOSE began trading in July 2000 with a <span class="math inline">\(\pm\)</span> 2% limit, which was widened to <span class="math inline">\(\pm\)</span> 5% in 2002 and to <span class="math inline">\(\pm\)</span> 7% in 2013. HNX has operated at <span class="math inline">\(\pm\)</span> 10% since its current form, and UPCoM at <span class="math inline">\(\pm\)</span> 15% <a href="#tbl-price-limit-limits" class="quarto-xref">Table&nbsp;<span>38.1</span></a>. The limits apply to the adjusted closing price relative to the reference price (typically the prior day’s close, adjusted for corporate actions).</p>
+<p>The price limit structure has evolved over time. HOSE began trading in July 2000 with a <span class="math inline">\(\pm\)</span> 2% limit, which was widened to <span class="math inline">\(\pm\)</span> 5% in 2002 and to <span class="math inline">\(\pm\)</span> 7% in 2013. HNX has operated at <span class="math inline">\(\pm\)</span> 10% since its current form, and UPCoM at <span class="math inline">\(\pm\)</span> 15% <a href="#tbl-price-limit-limits" class="quarto-xref">Table&nbsp;<span>39.1</span></a>. The limits apply to the adjusted closing price relative to the reference price (typically the prior day’s close, adjusted for corporate actions).</p>
 <div id="tbl-price-limit-limits" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-price-limit-limits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;38.1: Vietnamese daily price limit regime by exchange.
+Table&nbsp;39.1: Vietnamese daily price limit regime by exchange.
 </figcaption>
 <div aria-describedby="tbl-price-limit-limits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -982,7 +993,7 @@ Table&nbsp;38.1: Vietnamese daily price limit regime by exchange.
 <div id="data-load" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Load daily price data with limit hit indicators</summary>
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datacore <span class="im">import</span> DataCoreClient</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datacore <span class="im">import</span> DataCoreClient</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>client <span class="op">=</span> DataCoreClient()</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1018,20 +1029,20 @@ Table&nbsp;38.1: Vietnamese daily price limit regime by exchange.
 <span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Daily observations: </span><span class="sc">{</span><span class="bu">len</span>(daily)<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Date range: </span><span class="sc">{</span>daily[<span class="st">'date'</span>]<span class="sc">.</span><span class="bu">min</span>()<span class="sc">}</span><span class="ss"> to </span><span class="sc">{</span>daily[<span class="st">'date'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique tickers: </span><span class="sc">{</span>daily[<span class="st">'ticker'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique tickers: </span><span class="sc">{</span>daily[<span class="st">'ticker'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="sec-price-limit-prevalence" class="level2" data-number="38.2">
-<h2 data-number="38.2" class="anchored" data-anchor-id="sec-price-limit-prevalence"><span class="header-section-number">38.2</span> Prevalence of Limit Hits</h2>
-<section id="aggregate-frequency" class="level3" data-number="38.2.1">
-<h3 data-number="38.2.1" class="anchored" data-anchor-id="aggregate-frequency"><span class="header-section-number">38.2.1</span> Aggregate Frequency</h3>
+<section id="sec-price-limit-prevalence" class="level2" data-number="39.2">
+<h2 data-number="39.2" class="anchored" data-anchor-id="sec-price-limit-prevalence"><span class="header-section-number">39.2</span> Prevalence of Limit Hits</h2>
+<section id="aggregate-frequency" class="level3" data-number="39.2.1">
+<h3 data-number="39.2.1" class="anchored" data-anchor-id="aggregate-frequency"><span class="header-section-number">39.2.1</span> Aggregate Frequency</h3>
 <p>How often do Vietnamese stocks hit their price limits? The answer varies dramatically by exchange, market capitalization, and market conditions.</p>
 <div id="limit-frequency" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Compute limit hit frequencies by exchange and over time</summary>
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Overall frequencies</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Overall frequencies</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>limit_stats <span class="op">=</span> daily.groupby(<span class="st">'exchange'</span>).agg(</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    n_obs<span class="op">=</span>(<span class="st">'daily_return'</span>, <span class="st">'count'</span>),</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    n_up<span class="op">=</span>(<span class="st">'limit_up_hit'</span>, <span class="st">'sum'</span>),</span>
@@ -1061,7 +1072,7 @@ Table&nbsp;38.1: Vietnamese daily price limit regime by exchange.
 <span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
 <span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>monthly_limit[<span class="st">'date'</span>] <span class="op">=</span> monthly_limit[<span class="st">'year_month'</span>].dt.to_timestamp()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>monthly_limit[<span class="st">'date'</span>] <span class="op">=</span> monthly_limit[<span class="st">'year_month'</span>].dt.to_timestamp()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-limit-timeseries" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5">
@@ -1069,7 +1080,7 @@ Table&nbsp;38.1: Vietnamese daily price limit regime by exchange.
 <div aria-describedby="fig-limit-timeseries-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot limit hit frequency over time</summary>
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">8</span>), sharex<span class="op">=</span><span class="va">True</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">8</span>), sharex<span class="op">=</span><span class="va">True</span>,</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                          gridspec_kw<span class="op">=</span>{<span class="st">'height_ratios'</span>: [<span class="dv">3</span>, <span class="dv">1</span>]})</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>hose_monthly <span class="op">=</span> monthly_limit[monthly_limit[<span class="st">'exchange'</span>] <span class="op">==</span> <span class="st">'HOSE'</span>]</span>
@@ -1096,23 +1107,23 @@ Table&nbsp;38.1: Vietnamese daily price limit regime by exchange.
 <span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">'Panel B: VN-Index Monthly Returns'</span>)</span>
 <span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-limit-timeseries-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;38.1
+Figure&nbsp;39.1
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="by-market-capitalization" class="level3" data-number="38.2.2">
-<h3 data-number="38.2.2" class="anchored" data-anchor-id="by-market-capitalization"><span class="header-section-number">38.2.2</span> By Market Capitalization</h3>
+<section id="by-market-capitalization" class="level3" data-number="39.2.2">
+<h3 data-number="39.2.2" class="anchored" data-anchor-id="by-market-capitalization"><span class="header-section-number">39.2.2</span> By Market Capitalization</h3>
 <div id="fig-price-limit-by-size" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="6">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-price-limit-by-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Compute limit hit rates by size quintile</summary>
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge with lagged market cap</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge with lagged market cap</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>monthly_mcap <span class="op">=</span> client.get_monthly_returns(</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    exchanges<span class="op">=</span>[<span class="st">'HOSE'</span>],</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    start_date<span class="op">=</span><span class="st">'2008-01-01'</span>,</span>
@@ -1164,22 +1175,22 @@ Figure&nbsp;38.1
 <span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
 <span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-price-limit-by-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;38.2
+Figure&nbsp;39.2
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="consecutive-limit-days" class="level3" data-number="38.2.3">
-<h3 data-number="38.2.3" class="anchored" data-anchor-id="consecutive-limit-days"><span class="header-section-number">38.2.3</span> Consecutive Limit Days</h3>
+<section id="consecutive-limit-days" class="level3" data-number="39.2.3">
+<h3 data-number="39.2.3" class="anchored" data-anchor-id="consecutive-limit-days"><span class="header-section-number">39.2.3</span> Consecutive Limit Days</h3>
 <p>A single limit hit might simply reflect a large information event that is absorbed within one day. Consecutive limit hits in the same direction are more problematic because they indicate that the limit is actively preventing price discovery over multiple days.</p>
 <div id="consecutive-limits" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Analyze consecutive limit hit sequences</summary>
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> count_consecutive_limits(group):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> count_consecutive_limits(group):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Count consecutive limit-up and limit-down sequences."""</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    up_runs <span class="op">=</span> []</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    down_runs <span class="op">=</span> []</span>
@@ -1235,15 +1246,15 @@ Figure&nbsp;38.2
 <span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"    2 days: </span><span class="sc">{</span>(runs_series <span class="op">==</span> <span class="dv">2</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,}</span><span class="ss"> (</span><span class="sc">{</span>(runs_series <span class="op">==</span> <span class="dv">2</span>)<span class="sc">.</span>mean()<span class="sc">:.1%}</span><span class="ss">)"</span>)</span>
 <span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"    3 days: </span><span class="sc">{</span>(runs_series <span class="op">==</span> <span class="dv">3</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,}</span><span class="ss"> (</span><span class="sc">{</span>(runs_series <span class="op">==</span> <span class="dv">3</span>)<span class="sc">.</span>mean()<span class="sc">:.1%}</span><span class="ss">)"</span>)</span>
 <span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"    4+ days: </span><span class="sc">{</span>(runs_series <span class="op">&gt;=</span> <span class="dv">4</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,}</span><span class="ss"> (</span><span class="sc">{</span>(runs_series <span class="op">&gt;=</span> <span class="dv">4</span>)<span class="sc">.</span>mean()<span class="sc">:.1%}</span><span class="ss">)"</span>)</span>
-<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"    Max consecutive: </span><span class="sc">{</span>runs_series<span class="sc">.</span><span class="bu">max</span>()<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"    Max consecutive: </span><span class="sc">{</span>runs_series<span class="sc">.</span><span class="bu">max</span>()<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="sec-price-limit-distortion" class="level2" data-number="38.3">
-<h2 data-number="38.3" class="anchored" data-anchor-id="sec-price-limit-distortion"><span class="header-section-number">38.3</span> Return Distribution Distortion</h2>
-<section id="censoring-mechanics" class="level3" data-number="38.3.1">
-<h3 data-number="38.3.1" class="anchored" data-anchor-id="censoring-mechanics"><span class="header-section-number">38.3.1</span> Censoring Mechanics</h3>
+<section id="sec-price-limit-distortion" class="level2" data-number="39.3">
+<h2 data-number="39.3" class="anchored" data-anchor-id="sec-price-limit-distortion"><span class="header-section-number">39.3</span> Return Distribution Distortion</h2>
+<section id="censoring-mechanics" class="level3" data-number="39.3.1">
+<h3 data-number="39.3.1" class="anchored" data-anchor-id="censoring-mechanics"><span class="header-section-number">39.3.1</span> Censoring Mechanics</h3>
 <p>Price limits create <em>Type I censoring</em> (also called “truncation at a known point”): the latent (unobserved) return <span class="math inline">\(r^*\)</span> is generated from some continuous distribution, but the observed return is:</p>
 <p><span id="eq-censoring"><span class="math display">\[
 r^{\text{obs}} = \begin{cases}
@@ -1251,7 +1262,7 @@ r^{\text{obs}} = \begin{cases}
 r^* &amp; \text{if } \underline{L} &lt; r^* &lt; \bar{L} \quad \text{(interior)} \\
 \underline{L} &amp; \text{if } r^* \leq \underline{L} \quad \text{(lower limit hit)}
 \end{cases}
-\tag{38.1}\]</span></span></p>
+\tag{39.1}\]</span></span></p>
 <p>where <span class="math inline">\(\bar{L}\)</span> and <span class="math inline">\(\underline{L}\)</span> are the upper and lower limits. For HOSE, <span class="math inline">\(\bar{L} = +0.07\)</span> and <span class="math inline">\(\underline{L} = -0.07\)</span>.</p>
 <p>The censoring has predictable effects on the observed distribution:</p>
 <ol type="1">
@@ -1264,7 +1275,7 @@ r^* &amp; \text{if } \underline{L} &lt; r^* &lt; \bar{L} \quad \text{(interior)}
 <div aria-describedby="fig-return-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Visualize the effect of price limits on the return distribution</summary>
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>hose_returns <span class="op">=</span> daily_hose[<span class="st">'daily_return'</span>].dropna()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>hose_returns <span class="op">=</span> daily_hose[<span class="st">'daily_return'</span>].dropna()</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>hose_returns <span class="op">=</span> hose_returns[hose_returns.<span class="bu">abs</span>() <span class="op">&lt;</span> <span class="fl">0.15</span>]  <span class="co"># Remove data errors</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
@@ -1305,24 +1316,24 @@ r^* &amp; \text{if } \underline{L} &lt; r^* &lt; \bar{L} \quad \text{(interior)}
 <span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Observations at upper limit ($</span><span class="er">\</span><span class="ss">pm$ 0.1% of 7%): </span><span class="sc">{</span>n_at_upper<span class="sc">:,}</span><span class="ss"> "</span></span>
 <span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(</span><span class="sc">{</span>n_at_upper<span class="op">/</span>n_total<span class="sc">:.2%}</span><span class="ss">)"</span>)</span>
 <span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Observations at lower limit: </span><span class="sc">{</span>n_at_lower<span class="sc">:,}</span><span class="ss"> "</span></span>
-<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(</span><span class="sc">{</span>n_at_lower<span class="op">/</span>n_total<span class="sc">:.2%}</span><span class="ss">)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(</span><span class="sc">{</span>n_at_lower<span class="op">/</span>n_total<span class="sc">:.2%}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-return-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;38.3
+Figure&nbsp;39.3
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="comparing-hose-vs.-hnx-vs.-upcom" class="level3" data-number="38.3.2">
-<h3 data-number="38.3.2" class="anchored" data-anchor-id="comparing-hose-vs.-hnx-vs.-upcom"><span class="header-section-number">38.3.2</span> Comparing HOSE vs.&nbsp;HNX vs.&nbsp;UPCoM</h3>
+<section id="comparing-hose-vs.-hnx-vs.-upcom" class="level3" data-number="39.3.2">
+<h3 data-number="39.3.2" class="anchored" data-anchor-id="comparing-hose-vs.-hnx-vs.-upcom"><span class="header-section-number">39.3.2</span> Comparing HOSE vs.&nbsp;HNX vs.&nbsp;UPCoM</h3>
 <p>The three Vietnamese exchanges have different limit widths, creating a natural experiment: if limits distort the distribution, wider limits should produce distributions closer to the uncensored benchmark.</p>
 <div id="fig-cross-exchange" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="9">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cross-exchange-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Compare return distributions across exchanges</summary>
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">16</span>, <span class="fl">4.5</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">16</span>, <span class="fl">4.5</span>))</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, (exchange, limit, color) <span class="kw">in</span> <span class="bu">enumerate</span>([</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    (<span class="st">'HOSE'</span>, <span class="fl">0.07</span>, <span class="st">'#2C5F8A'</span>),</span>
@@ -1350,29 +1361,29 @@ Figure&nbsp;38.3
 <span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>plt.suptitle(<span class="st">'Return Distributions by Exchange'</span>, fontsize<span class="op">=</span><span class="dv">13</span>)</span>
 <span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-cross-exchange-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;38.4
+Figure&nbsp;39.4
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="sec-price-limit-variance-bias" class="level2" data-number="38.4">
-<h2 data-number="38.4" class="anchored" data-anchor-id="sec-price-limit-variance-bias"><span class="header-section-number">38.4</span> Variance Bias from Censoring</h2>
-<section id="analytical-bias" class="level3" data-number="38.4.1">
-<h3 data-number="38.4.1" class="anchored" data-anchor-id="analytical-bias"><span class="header-section-number">38.4.1</span> Analytical Bias</h3>
+<section id="sec-price-limit-variance-bias" class="level2" data-number="39.4">
+<h2 data-number="39.4" class="anchored" data-anchor-id="sec-price-limit-variance-bias"><span class="header-section-number">39.4</span> Variance Bias from Censoring</h2>
+<section id="analytical-bias" class="level3" data-number="39.4.1">
+<h3 data-number="39.4.1" class="anchored" data-anchor-id="analytical-bias"><span class="header-section-number">39.4.1</span> Analytical Bias</h3>
 <p>If the true return follows <span class="math inline">\(r^* \sim N(\mu, \sigma^2)\)</span>, the variance of the censored return can be derived analytically. Let <span class="math inline">\(a = (\underline{L} - \mu) / \sigma\)</span> and <span class="math inline">\(b = (\bar{L} - \mu) / \sigma\)</span>:</p>
 <p><span id="eq-censored-variance"><span class="math display">\[
 \text{Var}(r^{\text{obs}}) = \sigma^2 \left[1 - \frac{b \phi(b) - a \phi(a)}{\Phi(b) - \Phi(a)} - \left(\frac{\phi(a) - \phi(b)}{\Phi(b) - \Phi(a)}\right)^2 \right] + \text{boundary terms}
-\tag{38.2}\]</span></span></p>
+\tag{39.2}\]</span></span></p>
 <p>where <span class="math inline">\(\phi\)</span> and <span class="math inline">\(\Phi\)</span> are the standard normal PDF and CDF. The key result is that <span class="math inline">\(\text{Var}(r^{\text{obs}}) &lt; \sigma^2\)</span> always—censoring systematically underestimates variance.</p>
 <div id="variance-bias-simulation" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Simulate the variance bias from censoring under different volatility levels</summary>
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simulate_censored_variance(true_sigma, limit, n_sim<span class="op">=</span><span class="dv">100000</span>, mu<span class="op">=</span><span class="dv">0</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simulate_censored_variance(true_sigma, limit, n_sim<span class="op">=</span><span class="dv">100000</span>, mu<span class="op">=</span><span class="dv">0</span>):</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Simulate observed vs true variance under censoring."""</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>)</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    r_star <span class="op">=</span> rng.normal(mu, true_sigma, n_sim)</span>
@@ -1403,7 +1414,7 @@ Figure&nbsp;38.4
 <span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>        res[<span class="st">'exchange'</span>] <span class="op">=</span> limit_name</span>
 <span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>        results_bias.append(res)</span>
 <span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>bias_df <span class="op">=</span> pd.DataFrame(results_bias)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>bias_df <span class="op">=</span> pd.DataFrame(results_bias)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-variance-bias" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="11">
@@ -1411,7 +1422,7 @@ Figure&nbsp;38.4
 <div aria-describedby="fig-variance-bias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot variance bias across volatility levels</summary>
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>colors_exch <span class="op">=</span> {<span class="st">'HOSE $</span><span class="er">\</span><span class="st">pm$ 7%'</span>: <span class="st">'#2C5F8A'</span>, <span class="st">'HNX $</span><span class="er">\</span><span class="st">pm$ 10%'</span>: <span class="st">'#C0392B'</span>,</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>                <span class="st">'UPCoM $</span><span class="er">\</span><span class="st">pm$ 15%'</span>: <span class="st">'#27AE60'</span>}</span>
@@ -1439,21 +1450,21 @@ Figure&nbsp;38.4
 <span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].legend()</span>
 <span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-variance-bias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;38.5
+Figure&nbsp;39.5
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="empirical-variance-bias-by-size" class="level3" data-number="38.4.2">
-<h3 data-number="38.4.2" class="anchored" data-anchor-id="empirical-variance-bias-by-size"><span class="header-section-number">38.4.2</span> Empirical Variance Bias by Size</h3>
+<section id="empirical-variance-bias-by-size" class="level3" data-number="39.4.2">
+<h3 data-number="39.4.2" class="anchored" data-anchor-id="empirical-variance-bias-by-size"><span class="header-section-number">39.4.2</span> Empirical Variance Bias by Size</h3>
 <div id="empirical-bias" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Estimate the empirical variance bias by comparing HOSE stocks that transferred from HNX</summary>
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cross-listed stocks or transfer events provide a natural experiment:</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cross-listed stocks or transfer events provide a natural experiment:</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Same stock, different limit regime</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Alternative: compare variance of HOSE returns to variance of the same</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># stock's returns implied from intraday data (not censored by closing limit)</span></span>
@@ -1537,7 +1548,7 @@ Figure&nbsp;38.5
 <span id="cb11-82"><a href="#cb11-82" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Mean Tobit σ:  </span><span class="sc">{</span>tobit_df[<span class="st">'tobit_sigma'</span>]<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
 <span id="cb11-83"><a href="#cb11-83" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Mean bias:     </span><span class="sc">{</span>tobit_df[<span class="st">'bias_pct'</span>]<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">%"</span>)</span>
 <span id="cb11-84"><a href="#cb11-84" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Median bias:   </span><span class="sc">{</span>tobit_df[<span class="st">'bias_pct'</span>]<span class="sc">.</span>median()<span class="sc">:.1f}</span><span class="ss">%"</span>)</span>
-<span id="cb11-85"><a href="#cb11-85" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Max bias:      </span><span class="sc">{</span>tobit_df[<span class="st">'bias_pct'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.1f}</span><span class="ss">%"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb11-85"><a href="#cb11-85" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Max bias:      </span><span class="sc">{</span>tobit_df[<span class="st">'bias_pct'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.1f}</span><span class="ss">%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-tobit-vs-naive" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="13">
@@ -1545,7 +1556,7 @@ Figure&nbsp;38.5
 <div aria-describedby="fig-tobit-vs-naive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot Tobit vs naive volatility comparison</summary>
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].scatter(tobit_df[<span class="st">'naive_sigma'</span>] <span class="op">*</span> <span class="dv">100</span>,</span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>                 tobit_df[<span class="st">'tobit_sigma'</span>] <span class="op">*</span> <span class="dv">100</span>,</span>
@@ -1568,25 +1579,25 @@ Figure&nbsp;38.5
 <span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].legend()</span>
 <span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-tobit-vs-naive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;38.6
+Figure&nbsp;39.6
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="sec-price-limit-vol-estimation" class="level2" data-number="38.5">
-<h2 data-number="38.5" class="anchored" data-anchor-id="sec-price-limit-vol-estimation"><span class="header-section-number">38.5</span> Volatility Estimation Under Price Limits</h2>
-<section id="range-based-estimators" class="level3" data-number="38.5.1">
-<h3 data-number="38.5.1" class="anchored" data-anchor-id="range-based-estimators"><span class="header-section-number">38.5.1</span> Range-Based Estimators</h3>
+<section id="sec-price-limit-vol-estimation" class="level2" data-number="39.5">
+<h2 data-number="39.5" class="anchored" data-anchor-id="sec-price-limit-vol-estimation"><span class="header-section-number">39.5</span> Volatility Estimation Under Price Limits</h2>
+<section id="range-based-estimators" class="level3" data-number="39.5.1">
+<h3 data-number="39.5.1" class="anchored" data-anchor-id="range-based-estimators"><span class="header-section-number">39.5.1</span> Range-Based Estimators</h3>
 <p>Range-based volatility estimators use the daily high and low prices rather than close-to-close returns, making them partially robust to closing-price censoring (since intraday prices may approach but not be censored at the same points). However, they are biased when the <em>intraday</em> price trajectory itself is constrained by the limits.</p>
 <div id="range-estimators" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Implement range-based volatility estimators</summary>
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parkinson_vol(high, low, n_periods<span class="op">=</span><span class="dv">20</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parkinson_vol(high, low, n_periods<span class="op">=</span><span class="dv">20</span>):</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Parkinson (1980) range-based volatility estimator.</span></span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co">    σ² = (1/4ln2) * E[(ln(H/L))²]</span></span>
@@ -1646,7 +1657,7 @@ Figure&nbsp;38.6
 <span id="cb13-58"><a href="#cb13-58" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-59"><a href="#cb13-59" aria-hidden="true" tabindex="-1"></a>sample[<span class="st">'yang_zhang'</span>] <span class="op">=</span> yang_zhang_vol(</span>
 <span id="cb13-60"><a href="#cb13-60" aria-hidden="true" tabindex="-1"></a>    sample[<span class="st">'open'</span>], sample[<span class="st">'high'</span>], sample[<span class="st">'low'</span>], sample[<span class="st">'close'</span>], <span class="dv">20</span></span>
-<span id="cb13-61"><a href="#cb13-61" aria-hidden="true" tabindex="-1"></a>) <span class="op">*</span> np.sqrt(<span class="dv">252</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb13-61"><a href="#cb13-61" aria-hidden="true" tabindex="-1"></a>) <span class="op">*</span> np.sqrt(<span class="dv">252</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-vol-estimators" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="15">
@@ -1654,7 +1665,7 @@ Figure&nbsp;38.6
 <div aria-describedby="fig-vol-estimators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot and compare volatility estimators over time</summary>
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>ax.plot(sample.index, sample[<span class="st">'cc_vol'</span>], color<span class="op">=</span><span class="st">'#BDC3C7'</span>,</span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>        linewidth<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">'Close-to-Close'</span>, alpha<span class="op">=</span><span class="fl">0.8</span>)</span>
@@ -1669,24 +1680,24 @@ Figure&nbsp;38.6
 <span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>ax.set_ylim([<span class="dv">0</span>, ax.get_ylim()[<span class="dv">1</span>]])</span>
 <span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-vol-estimators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;38.7
+Figure&nbsp;39.7
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="garch-models-with-censored-returns" class="level3" data-number="38.5.2">
-<h3 data-number="38.5.2" class="anchored" data-anchor-id="garch-models-with-censored-returns"><span class="header-section-number">38.5.2</span> GARCH Models with Censored Returns</h3>
+<section id="garch-models-with-censored-returns" class="level3" data-number="39.5.2">
+<h3 data-number="39.5.2" class="anchored" data-anchor-id="garch-models-with-censored-returns"><span class="header-section-number">39.5.2</span> GARCH Models with Censored Returns</h3>
 <p>Standard GARCH models assume returns are fully observed. When returns are censored, the log-likelihood must account for the probability mass at the limit values. We implement a censored GARCH(1,1):</p>
 <p><span id="eq-garch-mean"><span class="math display">\[
 r_t = \mu + \varepsilon_t, \quad \varepsilon_t = \sigma_t z_t, \quad z_t \sim N(0, 1)
-\tag{38.3}\]</span></span></p>
+\tag{39.3}\]</span></span></p>
 <p><span id="eq-garch-variance"><span class="math display">\[
 \sigma_t^2 = \omega + \alpha \varepsilon_{t-1}^2 + \beta \sigma_{t-1}^2
-\tag{38.4}\]</span></span></p>
+\tag{39.4}\]</span></span></p>
 <p>The censored log-likelihood replaces the standard normal density for limit-hit observations:</p>
 <p><span id="eq-censored-likelihood"><span class="math display">\[
 \ell_t = \begin{cases}
@@ -1694,11 +1705,11 @@ r_t = \mu + \varepsilon_t, \quad \varepsilon_t = \sigma_t z_t, \quad z_t \sim N(
 \log \Phi\left(\frac{\underline{L} - \mu}{\sigma_t}\right) &amp; \text{if lower limit} \\
 \log\left[1 - \Phi\left(\frac{\bar{L} - \mu}{\sigma_t}\right)\right] &amp; \text{if upper limit}
 \end{cases}
-\tag{38.5}\]</span></span></p>
+\tag{39.5}\]</span></span></p>
 <div id="censored-garch" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Implement censored GARCH(1,1) estimation</summary>
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> censored_garch11(returns, limit, max_iter<span class="op">=</span><span class="dv">500</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> censored_garch11(returns, limit, max_iter<span class="op">=</span><span class="dv">500</span>):</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co">    GARCH(1,1) with censored normal likelihood.</span></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co">    </span></span>
@@ -1823,7 +1834,7 @@ r_t = \mu + \varepsilon_t, \quad \varepsilon_t = \sigma_t z_t, \quad z_t \sim N(
 <span id="cb15-123"><a href="#cb15-123" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>cens_result[<span class="st">'persistence'</span>]<span class="sc">:&gt;12.4f}</span><span class="ss">"</span>)</span>
 <span id="cb15-124"><a href="#cb15-124" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'Uncond σ'</span><span class="sc">:&lt;12}</span><span class="ss"> "</span></span>
 <span id="cb15-125"><a href="#cb15-125" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>np<span class="sc">.</span>sqrt(std_result.params[<span class="st">'omega'</span>]<span class="op">/</span>(<span class="dv">1</span><span class="op">-</span>std_result.params[<span class="st">'alpha[1]'</span>]<span class="op">-</span>std_result.params[<span class="st">'beta[1]'</span>])<span class="op">/</span><span class="dv">10000</span>)<span class="sc">:&gt;12.4f}</span><span class="ss"> "</span></span>
-<span id="cb15-126"><a href="#cb15-126" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>np<span class="sc">.</span>sqrt(cens_result[<span class="st">'uncond_var'</span>])<span class="sc">:&gt;12.4f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb15-126"><a href="#cb15-126" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>np<span class="sc">.</span>sqrt(cens_result[<span class="st">'uncond_var'</span>])<span class="sc">:&gt;12.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-garch-comparison" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="17">
@@ -1831,7 +1842,7 @@ r_t = \mu + \varepsilon_t, \quad \varepsilon_t = \sigma_t z_t, \quad z_t \sim N(
 <div aria-describedby="fig-garch-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot standard vs censored GARCH conditional volatility</summary>
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>test_data <span class="op">=</span> daily_hose[daily_hose[<span class="st">'ticker'</span>] <span class="op">==</span> test_ticker].sort_values(<span class="st">'date'</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>test_data <span class="op">=</span> daily_hose[daily_hose[<span class="st">'ticker'</span>] <span class="op">==</span> test_ticker].sort_values(<span class="st">'date'</span>)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>dates <span class="op">=</span> test_data[<span class="st">'date'</span>].values[<span class="op">-</span><span class="bu">len</span>(test_returns):]</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">8</span>), sharex<span class="op">=</span><span class="va">True</span>,</span>
@@ -1864,25 +1875,25 @@ r_t = \mu + \varepsilon_t, \quad \varepsilon_t = \sigma_t z_t, \quad z_t \sim N(
 <span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].legend()</span>
 <span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-garch-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;38.8
+Figure&nbsp;39.8
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="sec-price-limit-asset-pricing" class="level2" data-number="38.6">
-<h2 data-number="38.6" class="anchored" data-anchor-id="sec-price-limit-asset-pricing"><span class="header-section-number">38.6</span> Effects on Asset Pricing Tests</h2>
-<section id="beta-attenuation" class="level3" data-number="38.6.1">
-<h3 data-number="38.6.1" class="anchored" data-anchor-id="beta-attenuation"><span class="header-section-number">38.6.1</span> Beta Attenuation</h3>
+<section id="sec-price-limit-asset-pricing" class="level2" data-number="39.6">
+<h2 data-number="39.6" class="anchored" data-anchor-id="sec-price-limit-asset-pricing"><span class="header-section-number">39.6</span> Effects on Asset Pricing Tests</h2>
+<section id="beta-attenuation" class="level3" data-number="39.6.1">
+<h3 data-number="39.6.1" class="anchored" data-anchor-id="beta-attenuation"><span class="header-section-number">39.6.1</span> Beta Attenuation</h3>
 <p>Price limits attenuate the covariance between stock returns and factor returns, biasing beta estimates toward zero. The intuition is simple: on days when the market moves 3% but a stock’s true return would have been 6%, the observed return is capped at 7%, understating the stock’s sensitivity.</p>
 <div id="beta-attenuation" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Quantify beta attenuation from price limit censoring</summary>
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare betas estimated with all days vs excluding limit-hit days</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare betas estimated with all days vs excluding limit-hit days</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Also compare betas from HOSE stocks vs same stocks if they were on HNX</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>daily_hose_merged <span class="op">=</span> daily_hose.merge(</span>
@@ -1936,7 +1947,7 @@ Figure&nbsp;38.8
 <span id="cb17-52"><a href="#cb17-52" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Mean β (interior only): </span><span class="sc">{</span>beta_df[<span class="st">'beta_interior'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
 <span id="cb17-53"><a href="#cb17-53" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Mean difference:        </span><span class="sc">{</span>beta_df[<span class="st">'beta_diff_pct'</span>]<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">%"</span>)</span>
 <span id="cb17-54"><a href="#cb17-54" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Correlation(diff, limit_freq): "</span></span>
-<span id="cb17-55"><a href="#cb17-55" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>beta_df[<span class="st">'beta_diff_pct'</span>]<span class="sc">.</span>corr(beta_df[<span class="st">'pct_limit_hits'</span>])<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb17-55"><a href="#cb17-55" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>beta_df[<span class="st">'beta_diff_pct'</span>]<span class="sc">.</span>corr(beta_df[<span class="st">'pct_limit_hits'</span>])<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-beta-attenuation" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="19">
@@ -1944,7 +1955,7 @@ Figure&nbsp;38.8
 <div aria-describedby="fig-beta-attenuation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Visualize beta attenuation</summary>
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].scatter(beta_df[<span class="st">'beta_all'</span>], beta_df[<span class="st">'beta_interior'</span>],</span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>                 s<span class="op">=</span><span class="dv">15</span>, alpha<span class="op">=</span><span class="fl">0.5</span>, color<span class="op">=</span><span class="st">'#2C5F8A'</span>, edgecolors<span class="op">=</span><span class="st">'none'</span>)</span>
@@ -1967,22 +1978,22 @@ Figure&nbsp;38.8
 <span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">'Panel B: Attenuation vs Limit Frequency'</span>)</span>
 <span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-beta-attenuation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;38.9
+Figure&nbsp;39.9
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="effect-on-factor-premia" class="level3" data-number="38.6.2">
-<h3 data-number="38.6.2" class="anchored" data-anchor-id="effect-on-factor-premia"><span class="header-section-number">38.6.2</span> Effect on Factor Premia</h3>
+<section id="effect-on-factor-premia" class="level3" data-number="39.6.2">
+<h3 data-number="39.6.2" class="anchored" data-anchor-id="effect-on-factor-premia"><span class="header-section-number">39.6.2</span> Effect on Factor Premia</h3>
 <p>If betas are attenuated by censoring, then cross-sectional Fama-MacBeth risk premia estimates are biased upward (because the denominator of the slope coefficient is too small). We quantify this effect:</p>
 <div id="factor-premium-bias" class="cell" data-execution_count="20">
 <details class="code-fold">
 <summary>Compare factor premia with and without limit-hit days</summary>
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Monthly returns: compute with all days vs excluding limit-hit days</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Monthly returns: compute with all days vs excluding limit-hit days</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Then construct factors under each definition</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>monthly_all <span class="op">=</span> (</span>
@@ -2007,21 +2018,21 @@ Figure&nbsp;38.9
 <span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Mean monthly return (interior):     "</span></span>
 <span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>monthly_all[<span class="st">'ret_interior'</span>]<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
 <span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Avg limit days per stock-month:     "</span></span>
-<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>monthly_all[<span class="st">'n_limit_days'</span>]<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>monthly_all[<span class="st">'n_limit_days'</span>]<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="sec-price-limit-magnet" class="level2" data-number="38.7">
-<h2 data-number="38.7" class="anchored" data-anchor-id="sec-price-limit-magnet"><span class="header-section-number">38.7</span> The Magnet Effect</h2>
-<section id="do-limits-attract-prices" class="level3" data-number="38.7.1">
-<h3 data-number="38.7.1" class="anchored" data-anchor-id="do-limits-attract-prices"><span class="header-section-number">38.7.1</span> Do Limits Attract Prices?</h3>
+<section id="sec-price-limit-magnet" class="level2" data-number="39.7">
+<h2 data-number="39.7" class="anchored" data-anchor-id="sec-price-limit-magnet"><span class="header-section-number">39.7</span> The Magnet Effect</h2>
+<section id="do-limits-attract-prices" class="level3" data-number="39.7.1">
+<h3 data-number="39.7.1" class="anchored" data-anchor-id="do-limits-attract-prices"><span class="header-section-number">39.7.1</span> Do Limits Attract Prices?</h3>
 <p>The <em>magnet effect</em> hypothesis posits that price limits, rather than cooling the market, actually attract prices to the limit as traders rush to execute before the stock becomes locked <span class="citation" data-cites="cho2003magnet">(<a href="references.html#ref-cho2003magnet" role="doc-biblioref">Cho et al. 2003</a>)</span>. If a stock is approaching the upper limit, buyers accelerate their orders to avoid being shut out, creating a self-fulfilling rush to the boundary.</p>
 <p>We test for the magnet effect by examining the speed of price movement toward the limit conditional on approaching it:</p>
 <div id="magnet-effect" class="cell" data-execution_count="21">
 <details class="code-fold">
 <summary>Test for the magnet effect using intraday price trajectories</summary>
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Approach: for days that eventually hit the limit,</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Approach: for days that eventually hit the limit,</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># compare the return in the last hour vs the first hour</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co"># relative to non-limit days with similar initial trajectories</span></span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -2111,7 +2122,7 @@ Figure&nbsp;38.9
 <span id="cb20-88"><a href="#cb20-88" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-89"><a href="#cb20-89" aria-hidden="true" tabindex="-1"></a>magnet <span class="op">=</span> magnet_test(daily_hose, <span class="fl">0.07</span>, proximity_threshold<span class="op">=</span><span class="fl">0.8</span>)</span>
 <span id="cb20-90"><a href="#cb20-90" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Magnet Effect Test (HOSE):"</span>)</span>
-<span id="cb20-91"><a href="#cb20-91" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(magnet.<span class="bu">round</span>(<span class="dv">4</span>).to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb20-91"><a href="#cb20-91" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(magnet.<span class="bu">round</span>(<span class="dv">4</span>).to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-magnet" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="22">
@@ -2119,7 +2130,7 @@ Figure&nbsp;38.9
 <div aria-describedby="fig-magnet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Visualize magnet effect evidence</summary>
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># More granular: bin today's return and compute next-day statistics</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># More granular: bin today's return and compute next-day statistics</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>bins <span class="op">=</span> np.arange(<span class="op">-</span><span class="fl">0.075</span>, <span class="fl">0.08</span>, <span class="fl">0.005</span>)</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>daily_hose_next <span class="op">=</span> daily_hose.copy()</span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>daily_hose_next[<span class="st">'next_return'</span>] <span class="op">=</span> (</span>
@@ -2179,25 +2190,25 @@ Figure&nbsp;38.9
 <span id="cb21-58"><a href="#cb21-58" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">'Panel B: Same-Direction Move Next Day'</span>)</span>
 <span id="cb21-59"><a href="#cb21-59" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-60"><a href="#cb21-60" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb21-61"><a href="#cb21-61" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb21-61"><a href="#cb21-61" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-magnet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;38.10
+Figure&nbsp;39.10
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="sec-price-limit-delayed" class="level2" data-number="38.8">
-<h2 data-number="38.8" class="anchored" data-anchor-id="sec-price-limit-delayed"><span class="header-section-number">38.8</span> The Delayed Price Discovery Hypothesis</h2>
-<section id="volatility-spillover" class="level3" data-number="38.8.1">
-<h3 data-number="38.8.1" class="anchored" data-anchor-id="volatility-spillover"><span class="header-section-number">38.8.1</span> Volatility Spillover</h3>
+<section id="sec-price-limit-delayed" class="level2" data-number="39.8">
+<h2 data-number="39.8" class="anchored" data-anchor-id="sec-price-limit-delayed"><span class="header-section-number">39.8</span> The Delayed Price Discovery Hypothesis</h2>
+<section id="volatility-spillover" class="level3" data-number="39.8.1">
+<h3 data-number="39.8.1" class="anchored" data-anchor-id="volatility-spillover"><span class="header-section-number">39.8.1</span> Volatility Spillover</h3>
 <p>If limits prevent full price adjustment on day <span class="math inline">\(t\)</span>, the residual adjustment spills over to day <span class="math inline">\(t+1\)</span> (and possibly further). This predicts higher volatility on the day <em>after</em> a limit hit, and positive return autocorrelation (continuation in the direction of the limit hit). <span class="citation" data-cites="kim1997price">Kim and Rhee (<a href="references.html#ref-kim1997price" role="doc-biblioref">1997</a>)</span> find strong evidence of this in the Tokyo Stock Exchange.</p>
 <div id="spillover" class="cell" data-execution_count="23">
 <details class="code-fold">
 <summary>Test for volatility spillover after limit hit days</summary>
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare volatility and return on limit-hit days vs day after</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare volatility and return on limit-hit days vs day after</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>spillover_data <span class="op">=</span> daily_hose.copy()</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>spillover_data[<span class="st">'prev_limit_up'</span>] <span class="op">=</span> (</span>
 <span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    spillover_data.groupby(<span class="st">'ticker'</span>)[<span class="st">'limit_up_hit'</span>].shift(<span class="dv">1</span>)</span>
@@ -2239,17 +2250,17 @@ Figure&nbsp;38.10
 <span id="cb22-40"><a href="#cb22-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  After upper limit: </span><span class="sc">{</span>f_up<span class="sc">:.3f}</span><span class="ss"> "</span></span>
 <span id="cb22-41"><a href="#cb22-41" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(p = </span><span class="sc">{</span><span class="dv">1</span> <span class="op">-</span> stats<span class="sc">.</span>f<span class="sc">.</span>cdf(f_up, <span class="bu">len</span>(after_up)<span class="op">-</span><span class="dv">1</span>, <span class="bu">len</span>(normal)<span class="op">-</span><span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">)"</span>)</span>
 <span id="cb22-42"><a href="#cb22-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  After lower limit: </span><span class="sc">{</span>f_down<span class="sc">:.3f}</span><span class="ss"> "</span></span>
-<span id="cb22-43"><a href="#cb22-43" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(p = </span><span class="sc">{</span><span class="dv">1</span> <span class="op">-</span> stats<span class="sc">.</span>f<span class="sc">.</span>cdf(f_down, <span class="bu">len</span>(after_down)<span class="op">-</span><span class="dv">1</span>, <span class="bu">len</span>(normal)<span class="op">-</span><span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb22-43"><a href="#cb22-43" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(p = </span><span class="sc">{</span><span class="dv">1</span> <span class="op">-</span> stats<span class="sc">.</span>f<span class="sc">.</span>cdf(f_down, <span class="bu">len</span>(after_down)<span class="op">-</span><span class="dv">1</span>, <span class="bu">len</span>(normal)<span class="op">-</span><span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="multi-day-return-reconstruction" class="level3" data-number="38.8.2">
-<h3 data-number="38.8.2" class="anchored" data-anchor-id="multi-day-return-reconstruction"><span class="header-section-number">38.8.2</span> Multi-Day Return Reconstruction</h3>
+<section id="multi-day-return-reconstruction" class="level3" data-number="39.8.2">
+<h3 data-number="39.8.2" class="anchored" data-anchor-id="multi-day-return-reconstruction"><span class="header-section-number">39.8.2</span> Multi-Day Return Reconstruction</h3>
 <p>To recover the “true” return that would have occurred without price limits, we can compound returns over consecutive limit-hit days until the stock resumes normal trading:</p>
 <div id="return-reconstruction" class="cell" data-execution_count="24">
 <details class="code-fold">
 <summary>Reconstruct multi-day returns spanning limit-hit sequences</summary>
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> reconstruct_returns(group, limit):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> reconstruct_returns(group, limit):</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co">    For each limit-hit sequence, compound returns until</span></span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="co">    the stock resumes normal trading (first non-limit day).</span></span>
@@ -2307,18 +2318,18 @@ Figure&nbsp;38.10
 <span id="cb23-56"><a href="#cb23-56" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"    Mean compound return: </span><span class="sc">{</span>subset[<span class="st">'compound_return'</span>]<span class="sc">.</span>mean()<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">%"</span>)</span>
 <span id="cb23-57"><a href="#cb23-57" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"    Mean resolution-day return: "</span></span>
 <span id="cb23-58"><a href="#cb23-58" aria-hidden="true" tabindex="-1"></a>              <span class="ss">f"</span><span class="sc">{</span>subset[<span class="st">'resolution_return'</span>]<span class="sc">.</span>mean()<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">%"</span>)</span>
-<span id="cb23-59"><a href="#cb23-59" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"    Max compound return: </span><span class="sc">{</span>subset[<span class="st">'compound_return'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb23-59"><a href="#cb23-59" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"    Max compound return: </span><span class="sc">{</span>subset[<span class="st">'compound_return'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="sec-price-limit-ivol" class="level2" data-number="38.9">
-<h2 data-number="38.9" class="anchored" data-anchor-id="sec-price-limit-ivol"><span class="header-section-number">38.9</span> The Idiosyncratic Volatility Puzzle Under Price Limits</h2>
+<section id="sec-price-limit-ivol" class="level2" data-number="39.9">
+<h2 data-number="39.9" class="anchored" data-anchor-id="sec-price-limit-ivol"><span class="header-section-number">39.9</span> The Idiosyncratic Volatility Puzzle Under Price Limits</h2>
 <p><span class="citation" data-cites="ang2006cross">Ang et al. (<a href="references.html#ref-ang2006cross" role="doc-biblioref">2006</a>)</span> document that stocks with high idiosyncratic volatility earn low subsequent returns—the IVOL puzzle. In Vietnam, price limits contaminate IVOL estimation: stocks that frequently hit limits have <em>understated</em> IVOL (because their returns are censored), which could create a mechanical relation between measured IVOL and returns.</p>
 <div id="ivol-puzzle" class="cell" data-execution_count="25">
 <details class="code-fold">
 <summary>Test whether price limits affect the IVOL-return relation</summary>
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute monthly IVOL two ways:</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute monthly IVOL two ways:</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (a) Naive: std of daily residuals from FF3</span></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="co"># (b) Corrected: excluding limit-hit days</span></span>
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -2375,12 +2386,12 @@ Figure&nbsp;38.10
 <span id="cb24-55"><a href="#cb24-55" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Mean difference:     "</span></span>
 <span id="cb24-56"><a href="#cb24-56" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>(ivol_df[<span class="st">'ivol_corrected'</span>] <span class="op">-</span> ivol_df[<span class="st">'ivol_naive'</span>])<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
 <span id="cb24-57"><a href="#cb24-57" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Correlation:         "</span></span>
-<span id="cb24-58"><a href="#cb24-58" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>ivol_df[<span class="st">'ivol_naive'</span>]<span class="sc">.</span>corr(ivol_df[<span class="st">'ivol_corrected'</span>])<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb24-58"><a href="#cb24-58" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>ivol_df[<span class="st">'ivol_naive'</span>]<span class="sc">.</span>corr(ivol_df[<span class="st">'ivol_corrected'</span>])<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="sec-price-limit-recommendations" class="level2" data-number="38.10">
-<h2 data-number="38.10" class="anchored" data-anchor-id="sec-price-limit-recommendations"><span class="header-section-number">38.10</span> Practical Recommendations</h2>
+<section id="sec-price-limit-recommendations" class="level2" data-number="39.10">
+<h2 data-number="39.10" class="anchored" data-anchor-id="sec-price-limit-recommendations"><span class="header-section-number">39.10</span> Practical Recommendations</h2>
 <p>For researchers working with Vietnamese equity data:</p>
 <p><strong>Always report limit-hit frequency.</strong> Any study using Vietnamese daily returns should document the fraction of observations at the price limits, broken down by exchange and market cap quintile. This tells the reader the severity of the censoring problem in the specific sample.</p>
 <p><strong>Use Tobit-corrected variance estimates.</strong> For volatility-related analyses (IVOL sorts, GARCH, risk modeling), the naive sample variance underestimates true variance by 5–20% depending on the stock’s limit-hit frequency. The Tobit MLE provides a consistent estimator under the censored normal assumption.</p>
@@ -2390,12 +2401,12 @@ Figure&nbsp;38.10
 <p><strong>Be cautious interpreting short-term return predictability.</strong> The delayed price discovery effect creates positive return autocorrelation at the daily frequency. This is a mechanical consequence of censoring, not a market inefficiency. Monthly returns are largely free of this artifact because the censoring within a month averages out.</p>
 <p><strong>Test robustness to HNX and UPCoM.</strong> If a result is driven by limit-related distortions, it should appear differently (or not at all) on HNX (<span class="math inline">\(\pm\)</span> 10%) and UPCoM (<span class="math inline">\(\pm\)</span> 15%). Cross-exchange comparison is a natural placebo test.</p>
 </section>
-<section id="sec-price-limit-summary" class="level2" data-number="38.11">
-<h2 data-number="38.11" class="anchored" data-anchor-id="sec-price-limit-summary"><span class="header-section-number">38.11</span> Summary</h2>
+<section id="sec-price-limit-summary" class="level2" data-number="39.11">
+<h2 data-number="39.11" class="anchored" data-anchor-id="sec-price-limit-summary"><span class="header-section-number">39.11</span> Summary</h2>
 <div id="tbl-price-limit-summary" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-price-limit-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;38.2: Summary of price limit effects on empirical estimates.
+Table&nbsp;39.2: Summary of price limit effects on empirical estimates.
 </figcaption>
 <div aria-describedby="tbl-price-limit-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2516,7 +2527,7 @@ document.addEventListener("click", function (e) {
 });
 </script>
 </div>
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-ang2006cross" class="csl-entry" role="listitem">
 Ang, Andrew, Robert J Hodrick, Yuhang Xing, and Xiaoyan Zhang. 2006. <span>“The Cross-Section of Volatility and Expected Returns.”</span> <em>The Journal of Finance</em> 61 (1): 259–99.
 </div>
@@ -2616,15 +2627,50 @@ document.addEventListener("DOMContentLoaded", function () {
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -2676,13 +2722,14 @@ document.addEventListener("DOMContentLoaded", function () {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -2716,16 +2763,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -2753,7 +2800,8 @@ document.addEventListener("DOMContentLoaded", function () {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -2762,8 +2810,69 @@ document.addEventListener("DOMContentLoaded", function () {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -2777,6 +2886,7 @@ document.addEventListener("DOMContentLoaded", function () {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -2939,44 +3049,54 @@ document.addEventListener("DOMContentLoaded", function () {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3075,19 +3195,22 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./54_return_gaps.html" class="pagination-link" aria-label="Return Gap: Measuring Unobserved Actions of Fund Managers">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Return Gap: Measuring Unobserved Actions of Fund Managers</span></span>
+      <a href="./59_esg_driven_flows.html" class="pagination-link" aria-label="ESG Preferences Revealed by Fund Flows">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">ESG Preferences Revealed by Fund Flows</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./56_market_integration_and_segmentation.html" class="pagination-link" aria-label="Market Integration and Segmentation">
-        <span class="nav-page-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="sourceCode" id="cb25" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Price Limits and Volatility</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Price Limits and Volatility</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>::: callout-note</span>
 <span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>In this chapter, we examine how Vietnam's daily price limit regime distorts observed return distributions, biases volatility estimates, and affects the validity of standard asset pricing tests. We develop corrections that allow researchers to work with censored returns and present volatility estimation methods robust to price limits.</span>
@@ -4552,7 +4675,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb25-1511"><a href="#cb25-1511" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-1512"><a href="#cb25-1512" aria-hidden="true" tabindex="-1"></a><span class="in">8.  **Sentiment and limit hits.** Construct a market-level sentiment indicator based on the ratio of upper-limit hits to lower-limit hits. Test whether this indicator predicts subsequent market returns, analogous to @baker2006investor. A high up/down ratio may signal overheating, while a low ratio may signal panic. --&gt;</span></span>
 <span id="cb25-1513"><a href="#cb25-1513" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-</code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

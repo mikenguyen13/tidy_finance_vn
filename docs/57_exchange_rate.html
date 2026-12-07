@@ -2,18 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="description" content="An open-source, code-first guide to empirical finance on Vietnamese market data with Python: portfolio sorts, factor models, asset pricing tests, valuation, and machine learning.">
 
-<title>40&nbsp; Exchange Rate Dynamics – Applying Tidy Finance with Python to Vietnam</title>
+<title>41&nbsp; Exchange Rate Dynamics – Applying Tidy Finance with Python to Vietnam</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -60,7 +66,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -86,23 +91,24 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./60_event_studies.html" rel="next">
+<link href="./58_deposit_franchise_branching.html" rel="next">
 <link href="./56_market_integration_and_segmentation.html" rel="prev">
 <link href="./favicon.ico" rel="icon">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-bc185b5c5bdbcb35c2eb49d8a876ef70.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1776ed5e610a858552a3b6811fac5435.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5ee5e5a16e06a4aa31defda297eed821.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-1776ed5e610a858552a3b6811fac5435.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5ad3f0dc12840ecfd73dbe643b7b7aab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fc20c249b6966d7174585a5de817f1e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-5ad3f0dc12840ecfd73dbe643b7b7aab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -165,7 +171,7 @@ div.csl-indent {
 <meta name="citation_pdf_url" content="https://mikenguyen13.github.io/tidy_finance_vn/Applying-Tidy-Finance-with-Python-to-Vietnam.pdf">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -178,7 +184,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -195,10 +201,10 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="styles.css">
-<meta property="og:title" content="40&nbsp; Exchange Rate Dynamics – Applying Tidy Finance with Python to Vietnam">
+<meta property="og:title" content="41&nbsp; Exchange Rate Dynamics – Applying Tidy Finance with Python to Vietnam">
 <meta property="og:description" content="An open-source, code-first guide to empirical finance on Vietnamese market data with Python: portfolio sorts, factor models, asset pricing tests, valuation, and machine learning.">
 <meta property="og:site_name" content="Applying Tidy Finance with Python to Vietnam">
-<meta name="twitter:title" content="40&nbsp; Exchange Rate Dynamics – Applying Tidy Finance with Python to Vietnam">
+<meta name="twitter:title" content="41&nbsp; Exchange Rate Dynamics – Applying Tidy Finance with Python to Vietnam">
 <meta name="twitter:description" content="An open-source, code-first guide to empirical finance on Vietnamese market data with Python: portfolio sorts, factor models, asset pricing tests, valuation, and machine learning.">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mikenguyen13.github.io/tidy_finance_vn/57_exchange_rate.html">
@@ -207,7 +213,7 @@ window.Quarto = {
 <link rel="alternate" hreflang="x-default" href="https://mikenguyen13.github.io/tidy_finance_vn/57_exchange_rate.html">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -230,6 +236,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -259,13 +266,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -359,6 +372,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -373,15 +387,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Applying Tidy Finance with Python to Vietnam</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -402,17 +415,18 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
     <a href="https://github.com/mikenguyen13/tidy_finance_vn" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./57_exchange_rate.html"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./57_exchange_rate.html"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -420,7 +434,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -431,13 +445,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Vietnam Financial Markets, Institutions, and Data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Vietnam Financial Markets, Institutions, and Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./00_institutional_background.html" class="sidebar-item-text sidebar-link">
@@ -484,13 +495,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Portfolio Construction, Risk, and Empirical Mechanics</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Portfolio Construction, Risk, and Empirical Mechanics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10_modern_portfolio_theory.html" class="sidebar-item-text sidebar-link">
@@ -543,13 +551,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Asset Pricing Models and Cross-Sectional Tests</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Asset Pricing Models and Cross-Sectional Tests</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./20_capm.html" class="sidebar-item-text sidebar-link">
@@ -596,13 +601,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Firm Fundamentals, Valuation, and Corporate Signals</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Firm Fundamentals, Valuation, and Corporate Signals</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./30_financial_statement_analysis.html" class="sidebar-item-text sidebar-link">
@@ -673,13 +675,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Ownership, Market Frictions, and International Exposure</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Ownership, Market Frictions, and International Exposure</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./50_institutional_ownership.html" class="sidebar-item-text sidebar-link">
@@ -706,96 +705,108 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./59_esg_driven_flows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">ESG Preferences Revealed by Fund Flows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./55_price_limits_and_volatility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span></a>
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./56_market_integration_and_segmentation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./57_exchange_rate.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./58_deposit_franchise_branching.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Deposit Franchise and Bank Branch Restructuring</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Advanced Financial Modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Advanced Financial Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./60_event_studies.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Event Studies in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Event Studies in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./64_industrial_park_anchors.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Industrial Park Anchors and Developer Value</span></span></a>
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Industrial Park Anchors and Developer Value</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./61_tail_risk_extreme_events.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Tail Risk and Extreme Events</span></span></a>
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Tail Risk and Extreme Events</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./62_corporate_finance_estimators.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Corporate Finance Estimators and Identification</span></span></a>
+ <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Corporate Finance Estimators and Identification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./65_interest_deduction_caps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Removing the Tax Benefits of Debt: Interest Deduction Caps</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./63_structural_models_finance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">Alternative Data and AI for Finance</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Alternative Data and AI for Finance</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./70_textual.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./71_image.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./73_networks_graphs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">51</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./74_multimodel.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Multimodal Models in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">52</span>&nbsp; <span class="chapter-title">Multimodal Models in Finance</span></span></a>
   </div>
 </li>
       </ul>
@@ -803,7 +814,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./99_conclusion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+ <span class="menu-text"><span class="chapter-number">53</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -818,71 +829,71 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="-1">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="-1">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-fx-theory" id="toc-sec-fx-theory" class="nav-link active" data-scroll-target="#sec-fx-theory"><span class="header-section-number">40.1</span> Theoretical Foundations</a>
+  <li><a href="#sec-fx-theory" id="toc-sec-fx-theory" class="nav-link active" data-scroll-target="#sec-fx-theory"><span class="header-section-number">41.1</span> Theoretical Foundations</a>
   <ul class="collapse">
-  <li><a href="#exchange-rate-determination" id="toc-exchange-rate-determination" class="nav-link" data-scroll-target="#exchange-rate-determination"><span class="header-section-number">40.1.1</span> Exchange Rate Determination</a></li>
-  <li><a href="#interest-rate-parity" id="toc-interest-rate-parity" class="nav-link" data-scroll-target="#interest-rate-parity"><span class="header-section-number">40.1.2</span> Interest Rate Parity</a></li>
-  <li><a href="#the-carry-trade" id="toc-the-carry-trade" class="nav-link" data-scroll-target="#the-carry-trade"><span class="header-section-number">40.1.3</span> The Carry Trade</a></li>
-  <li><a href="#the-trilemma" id="toc-the-trilemma" class="nav-link" data-scroll-target="#the-trilemma"><span class="header-section-number">40.1.4</span> The Trilemma</a></li>
+  <li><a href="#exchange-rate-determination" id="toc-exchange-rate-determination" class="nav-link" data-scroll-target="#exchange-rate-determination"><span class="header-section-number">41.1.1</span> Exchange Rate Determination</a></li>
+  <li><a href="#interest-rate-parity" id="toc-interest-rate-parity" class="nav-link" data-scroll-target="#interest-rate-parity"><span class="header-section-number">41.1.2</span> Interest Rate Parity</a></li>
+  <li><a href="#the-carry-trade" id="toc-the-carry-trade" class="nav-link" data-scroll-target="#the-carry-trade"><span class="header-section-number">41.1.3</span> The Carry Trade</a></li>
+  <li><a href="#the-trilemma" id="toc-the-trilemma" class="nav-link" data-scroll-target="#the-trilemma"><span class="header-section-number">41.1.4</span> The Trilemma</a></li>
   </ul></li>
-  <li><a href="#sec-fx-regime" id="toc-sec-fx-regime" class="nav-link" data-scroll-target="#sec-fx-regime"><span class="header-section-number">40.2</span> The VND Exchange Rate Regime</a>
+  <li><a href="#sec-fx-regime" id="toc-sec-fx-regime" class="nav-link" data-scroll-target="#sec-fx-regime"><span class="header-section-number">41.2</span> The VND Exchange Rate Regime</a>
   <ul class="collapse">
-  <li><a href="#historical-evolution" id="toc-historical-evolution" class="nav-link" data-scroll-target="#historical-evolution"><span class="header-section-number">40.2.1</span> Historical Evolution</a></li>
-  <li><a href="#band-mechanics" id="toc-band-mechanics" class="nav-link" data-scroll-target="#band-mechanics"><span class="header-section-number">40.2.2</span> Band Mechanics</a></li>
+  <li><a href="#historical-evolution" id="toc-historical-evolution" class="nav-link" data-scroll-target="#historical-evolution"><span class="header-section-number">41.2.1</span> Historical Evolution</a></li>
+  <li><a href="#band-mechanics" id="toc-band-mechanics" class="nav-link" data-scroll-target="#band-mechanics"><span class="header-section-number">41.2.2</span> Band Mechanics</a></li>
   </ul></li>
-  <li><a href="#sec-fx-data" id="toc-sec-fx-data" class="nav-link" data-scroll-target="#sec-fx-data"><span class="header-section-number">40.3</span> Data Construction</a>
+  <li><a href="#sec-fx-data" id="toc-sec-fx-data" class="nav-link" data-scroll-target="#sec-fx-data"><span class="header-section-number">41.3</span> Data Construction</a>
   <ul class="collapse">
-  <li><a href="#loading-libraries" id="toc-loading-libraries" class="nav-link" data-scroll-target="#loading-libraries"><span class="header-section-number">40.3.1</span> Loading Libraries</a></li>
-  <li><a href="#retrieving-exchange-rate-data" id="toc-retrieving-exchange-rate-data" class="nav-link" data-scroll-target="#retrieving-exchange-rate-data"><span class="header-section-number">40.3.2</span> Retrieving Exchange Rate Data</a></li>
-  <li><a href="#constructing-the-vndusd-time-series" id="toc-constructing-the-vndusd-time-series" class="nav-link" data-scroll-target="#constructing-the-vndusd-time-series"><span class="header-section-number">40.3.3</span> Constructing the VND/USD Time Series</a></li>
-  <li><a href="#multi-currency-panel" id="toc-multi-currency-panel" class="nav-link" data-scroll-target="#multi-currency-panel"><span class="header-section-number">40.3.4</span> Multi-Currency Panel</a></li>
+  <li><a href="#loading-libraries" id="toc-loading-libraries" class="nav-link" data-scroll-target="#loading-libraries"><span class="header-section-number">41.3.1</span> Loading Libraries</a></li>
+  <li><a href="#retrieving-exchange-rate-data" id="toc-retrieving-exchange-rate-data" class="nav-link" data-scroll-target="#retrieving-exchange-rate-data"><span class="header-section-number">41.3.2</span> Retrieving Exchange Rate Data</a></li>
+  <li><a href="#constructing-the-vndusd-time-series" id="toc-constructing-the-vndusd-time-series" class="nav-link" data-scroll-target="#constructing-the-vndusd-time-series"><span class="header-section-number">41.3.3</span> Constructing the VND/USD Time Series</a></li>
+  <li><a href="#multi-currency-panel" id="toc-multi-currency-panel" class="nav-link" data-scroll-target="#multi-currency-panel"><span class="header-section-number">41.3.4</span> Multi-Currency Panel</a></li>
   </ul></li>
-  <li><a href="#sec-fx-statistics" id="toc-sec-fx-statistics" class="nav-link" data-scroll-target="#sec-fx-statistics"><span class="header-section-number">40.4</span> Statistical Properties of VND Returns</a>
+  <li><a href="#sec-fx-statistics" id="toc-sec-fx-statistics" class="nav-link" data-scroll-target="#sec-fx-statistics"><span class="header-section-number">41.4</span> Statistical Properties of VND Returns</a>
   <ul class="collapse">
-  <li><a href="#return-distribution" id="toc-return-distribution" class="nav-link" data-scroll-target="#return-distribution"><span class="header-section-number">40.4.1</span> Return Distribution</a></li>
-  <li><a href="#autocorrelation-structure" id="toc-autocorrelation-structure" class="nav-link" data-scroll-target="#autocorrelation-structure"><span class="header-section-number">40.4.2</span> Autocorrelation Structure</a></li>
-  <li><a href="#reference-rate-adjustments-and-structural-breaks" id="toc-reference-rate-adjustments-and-structural-breaks" class="nav-link" data-scroll-target="#reference-rate-adjustments-and-structural-breaks"><span class="header-section-number">40.4.3</span> Reference Rate Adjustments and Structural Breaks</a></li>
-  <li><a href="#cross-currency-correlations" id="toc-cross-currency-correlations" class="nav-link" data-scroll-target="#cross-currency-correlations"><span class="header-section-number">40.4.4</span> Cross-Currency Correlations</a></li>
+  <li><a href="#return-distribution" id="toc-return-distribution" class="nav-link" data-scroll-target="#return-distribution"><span class="header-section-number">41.4.1</span> Return Distribution</a></li>
+  <li><a href="#autocorrelation-structure" id="toc-autocorrelation-structure" class="nav-link" data-scroll-target="#autocorrelation-structure"><span class="header-section-number">41.4.2</span> Autocorrelation Structure</a></li>
+  <li><a href="#reference-rate-adjustments-and-structural-breaks" id="toc-reference-rate-adjustments-and-structural-breaks" class="nav-link" data-scroll-target="#reference-rate-adjustments-and-structural-breaks"><span class="header-section-number">41.4.3</span> Reference Rate Adjustments and Structural Breaks</a></li>
+  <li><a href="#cross-currency-correlations" id="toc-cross-currency-correlations" class="nav-link" data-scroll-target="#cross-currency-correlations"><span class="header-section-number">41.4.4</span> Cross-Currency Correlations</a></li>
   </ul></li>
-  <li><a href="#sec-fx-parity" id="toc-sec-fx-parity" class="nav-link" data-scroll-target="#sec-fx-parity"><span class="header-section-number">40.5</span> Interest Rate Parity Tests</a>
+  <li><a href="#sec-fx-parity" id="toc-sec-fx-parity" class="nav-link" data-scroll-target="#sec-fx-parity"><span class="header-section-number">41.5</span> Interest Rate Parity Tests</a>
   <ul class="collapse">
-  <li><a href="#testing-covered-interest-rate-parity" id="toc-testing-covered-interest-rate-parity" class="nav-link" data-scroll-target="#testing-covered-interest-rate-parity"><span class="header-section-number">40.5.1</span> Testing Covered Interest Rate Parity</a></li>
-  <li><a href="#testing-uncovered-interest-rate-parity" id="toc-testing-uncovered-interest-rate-parity" class="nav-link" data-scroll-target="#testing-uncovered-interest-rate-parity"><span class="header-section-number">40.5.2</span> Testing Uncovered Interest Rate Parity</a></li>
-  <li><a href="#carry-trade-returns" id="toc-carry-trade-returns" class="nav-link" data-scroll-target="#carry-trade-returns"><span class="header-section-number">40.5.3</span> Carry Trade Returns</a></li>
+  <li><a href="#testing-covered-interest-rate-parity" id="toc-testing-covered-interest-rate-parity" class="nav-link" data-scroll-target="#testing-covered-interest-rate-parity"><span class="header-section-number">41.5.1</span> Testing Covered Interest Rate Parity</a></li>
+  <li><a href="#testing-uncovered-interest-rate-parity" id="toc-testing-uncovered-interest-rate-parity" class="nav-link" data-scroll-target="#testing-uncovered-interest-rate-parity"><span class="header-section-number">41.5.2</span> Testing Uncovered Interest Rate Parity</a></li>
+  <li><a href="#carry-trade-returns" id="toc-carry-trade-returns" class="nav-link" data-scroll-target="#carry-trade-returns"><span class="header-section-number">41.5.3</span> Carry Trade Returns</a></li>
   </ul></li>
-  <li><a href="#sec-fx-volatility" id="toc-sec-fx-volatility" class="nav-link" data-scroll-target="#sec-fx-volatility"><span class="header-section-number">40.6</span> Volatility Modeling</a>
+  <li><a href="#sec-fx-volatility" id="toc-sec-fx-volatility" class="nav-link" data-scroll-target="#sec-fx-volatility"><span class="header-section-number">41.6</span> Volatility Modeling</a>
   <ul class="collapse">
-  <li><a href="#garch-estimation" id="toc-garch-estimation" class="nav-link" data-scroll-target="#garch-estimation"><span class="header-section-number">40.6.1</span> GARCH Estimation</a></li>
-  <li><a href="#volatility-regime-identification" id="toc-volatility-regime-identification" class="nav-link" data-scroll-target="#volatility-regime-identification"><span class="header-section-number">40.6.2</span> Volatility Regime Identification</a></li>
+  <li><a href="#garch-estimation" id="toc-garch-estimation" class="nav-link" data-scroll-target="#garch-estimation"><span class="header-section-number">41.6.1</span> GARCH Estimation</a></li>
+  <li><a href="#volatility-regime-identification" id="toc-volatility-regime-identification" class="nav-link" data-scroll-target="#volatility-regime-identification"><span class="header-section-number">41.6.2</span> Volatility Regime Identification</a></li>
   </ul></li>
-  <li><a href="#sec-fx-exposure" id="toc-sec-fx-exposure" class="nav-link" data-scroll-target="#sec-fx-exposure"><span class="header-section-number">40.7</span> Exchange Rate Exposure of Vietnamese Firms</a>
+  <li><a href="#sec-fx-exposure" id="toc-sec-fx-exposure" class="nav-link" data-scroll-target="#sec-fx-exposure"><span class="header-section-number">41.7</span> Exchange Rate Exposure of Vietnamese Firms</a>
   <ul class="collapse">
-  <li><a href="#the-jorion-framework" id="toc-the-jorion-framework" class="nav-link" data-scroll-target="#the-jorion-framework"><span class="header-section-number">40.7.1</span> The Jorion Framework</a></li>
-  <li><a href="#industry-level-exposure" id="toc-industry-level-exposure" class="nav-link" data-scroll-target="#industry-level-exposure"><span class="header-section-number">40.7.2</span> Industry-Level Exposure</a></li>
-  <li><a href="#time-varying-exposure" id="toc-time-varying-exposure" class="nav-link" data-scroll-target="#time-varying-exposure"><span class="header-section-number">40.7.3</span> Time-Varying Exposure</a></li>
+  <li><a href="#the-jorion-framework" id="toc-the-jorion-framework" class="nav-link" data-scroll-target="#the-jorion-framework"><span class="header-section-number">41.7.1</span> The Jorion Framework</a></li>
+  <li><a href="#industry-level-exposure" id="toc-industry-level-exposure" class="nav-link" data-scroll-target="#industry-level-exposure"><span class="header-section-number">41.7.2</span> Industry-Level Exposure</a></li>
+  <li><a href="#time-varying-exposure" id="toc-time-varying-exposure" class="nav-link" data-scroll-target="#time-varying-exposure"><span class="header-section-number">41.7.3</span> Time-Varying Exposure</a></li>
   </ul></li>
-  <li><a href="#sec-fx-hedging" id="toc-sec-fx-hedging" class="nav-link" data-scroll-target="#sec-fx-hedging"><span class="header-section-number">40.8</span> Currency Hedging for International Investors</a>
+  <li><a href="#sec-fx-hedging" id="toc-sec-fx-hedging" class="nav-link" data-scroll-target="#sec-fx-hedging"><span class="header-section-number">41.8</span> Currency Hedging for International Investors</a>
   <ul class="collapse">
-  <li><a href="#the-hedging-decision" id="toc-the-hedging-decision" class="nav-link" data-scroll-target="#the-hedging-decision"><span class="header-section-number">40.8.1</span> The Hedging Decision</a></li>
-  <li><a href="#optimal-hedge-ratio" id="toc-optimal-hedge-ratio" class="nav-link" data-scroll-target="#optimal-hedge-ratio"><span class="header-section-number">40.8.2</span> Optimal Hedge Ratio</a></li>
+  <li><a href="#the-hedging-decision" id="toc-the-hedging-decision" class="nav-link" data-scroll-target="#the-hedging-decision"><span class="header-section-number">41.8.1</span> The Hedging Decision</a></li>
+  <li><a href="#optimal-hedge-ratio" id="toc-optimal-hedge-ratio" class="nav-link" data-scroll-target="#optimal-hedge-ratio"><span class="header-section-number">41.8.2</span> Optimal Hedge Ratio</a></li>
   </ul></li>
-  <li><a href="#sec-fx-asean" id="toc-sec-fx-asean" class="nav-link" data-scroll-target="#sec-fx-asean"><span class="header-section-number">40.9</span> ASEAN Currency Comparison</a></li>
-  <li><a href="#sec-fx-comovement" id="toc-sec-fx-comovement" class="nav-link" data-scroll-target="#sec-fx-comovement"><span class="header-section-number">40.10</span> Exchange Rate and Equity Market Co-Movement</a></li>
-  <li><a href="#sec-fx-summary" id="toc-sec-fx-summary" class="nav-link" data-scroll-target="#sec-fx-summary"><span class="header-section-number">40.11</span> Summary</a></li>
+  <li><a href="#sec-fx-asean" id="toc-sec-fx-asean" class="nav-link" data-scroll-target="#sec-fx-asean"><span class="header-section-number">41.9</span> ASEAN Currency Comparison</a></li>
+  <li><a href="#sec-fx-comovement" id="toc-sec-fx-comovement" class="nav-link" data-scroll-target="#sec-fx-comovement"><span class="header-section-number">41.10</span> Exchange Rate and Equity Market Co-Movement</a></li>
+  <li><a href="#sec-fx-summary" id="toc-sec-fx-summary" class="nav-link" data-scroll-target="#sec-fx-summary"><span class="header-section-number">41.11</span> Summary</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/edit/main/57_exchange_rate.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./57_exchange_rate.html"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./57_exchange_rate.html"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
 
@@ -915,46 +926,46 @@ Note
 <p>Exchange rates sit at the intersection of macroeconomics and finance. For international investors considering Vietnamese equities, the VND/USD exchange rate is not a secondary concern; it is a first-order determinant of dollar-denominated returns. A Vietnamese stock portfolio that earns 15% in VND terms but coincides with a 5% VND depreciation delivers only about 10% in USD terms. Conversely, periods of VND stability or appreciation amplify returns for foreign investors. Understanding exchange rate dynamics is therefore essential for anyone working with Vietnamese financial data in an international context.</p>
 <p>Vietnam presents a distinctive exchange rate regime. Unlike freely floating currencies such as the USD/EUR or USD/JPY, the VND operates under a managed float. The State Bank of Vietnam (SBV) sets a daily reference rate and allows trading within a band (currently <span class="math inline">\(\pm\)</span> 3% on the interbank market and <span class="math inline">\(\pm\)</span> 5% against the official rate for commercial banks). This regime creates specific patterns in VND returns that differ fundamentally from those observed in freely floating pairs: clustered movements near band boundaries, discrete adjustments when the SBV shifts the reference rate, and periods of near-zero volatility punctuated by sharp moves during policy changes.</p>
 <p>This chapter develops tools for working with these dynamics. We progress from data construction through statistical characterization to economic applications: interest rate parity tests, firm-level exposure estimation, GARCH volatility modeling, and hedging strategy evaluation.</p>
-<section id="sec-fx-theory" class="level2" data-number="40.1">
-<h2 data-number="40.1" class="anchored" data-anchor-id="sec-fx-theory"><span class="header-section-number">40.1</span> Theoretical Foundations</h2>
-<section id="exchange-rate-determination" class="level3" data-number="40.1.1">
-<h3 data-number="40.1.1" class="anchored" data-anchor-id="exchange-rate-determination"><span class="header-section-number">40.1.1</span> Exchange Rate Determination</h3>
+<section id="sec-fx-theory" class="level2" data-number="41.1">
+<h2 data-number="41.1" class="anchored" data-anchor-id="sec-fx-theory"><span class="header-section-number">41.1</span> Theoretical Foundations</h2>
+<section id="exchange-rate-determination" class="level3" data-number="41.1.1">
+<h3 data-number="41.1.1" class="anchored" data-anchor-id="exchange-rate-determination"><span class="header-section-number">41.1.1</span> Exchange Rate Determination</h3>
 <p>The modern theory of exchange rate determination rests on several building blocks. <span class="citation" data-cites="dornbusch1976expectations">Dornbusch (<a href="references.html#ref-dornbusch1976expectations" role="doc-biblioref">1976</a>)</span> provides the canonical “overshooting” model: because goods prices are sticky while asset prices adjust instantly, a monetary shock causes the exchange rate to overshoot its long-run equilibrium. <span class="citation" data-cites="frankel1979mark">Frankel (<a href="references.html#ref-frankel1979mark" role="doc-biblioref">1979</a>)</span> extends this to a real interest differential model where the exchange rate depends on relative money supplies, income levels, and interest rates across countries.</p>
 <p>Despite elegant theory, <span class="citation" data-cites="meese1983empirical">Meese and Rogoff (<a href="references.html#ref-meese1983empirical" role="doc-biblioref">1983</a>)</span> delivered a devastating empirical result: no structural model of exchange rates consistently outperforms a random walk in out-of-sample forecasting. This finding, confirmed repeatedly over four decades and surveyed by <span class="citation" data-cites="rossi2013exchange">Rossi (<a href="references.html#ref-rossi2013exchange" role="doc-biblioref">2013</a>)</span>, means that exchange rate changes are, to a first approximation, unpredictable. For practical purposes, the best forecast of tomorrow’s VND/USD rate is today’s rate.</p>
 </section>
-<section id="interest-rate-parity" class="level3" data-number="40.1.2">
-<h3 data-number="40.1.2" class="anchored" data-anchor-id="interest-rate-parity"><span class="header-section-number">40.1.2</span> Interest Rate Parity</h3>
+<section id="interest-rate-parity" class="level3" data-number="41.1.2">
+<h3 data-number="41.1.2" class="anchored" data-anchor-id="interest-rate-parity"><span class="header-section-number">41.1.2</span> Interest Rate Parity</h3>
 <p>Two parity conditions link exchange rates to interest rates:</p>
 <p><strong>Covered Interest Rate Parity (CIP):</strong> Arbitrage between spot and forward markets should equalize the forward premium with the interest rate differential:</p>
 <p><span id="eq-cip"><span class="math display">\[
 F_{t,t+k} = S_t \cdot \frac{(1 + r^{VND}_{t,k})}{(1 + r^{USD}_{t,k})}
-\tag{40.1}\]</span></span></p>
-<p>where <span class="math inline">\(S_t\)</span> is the spot rate (VND per USD), <span class="math inline">\(F_{t,t+k}\)</span> is the <span class="math inline">\(k\)</span>-period forward rate, and <span class="math inline">\(r^{VND}_{t,k}\)</span> and <span class="math inline">\(r^{USD}_{t,k}\)</span> are the domestic and foreign interest rates for maturity <span class="math inline">\(k\)</span>. CIP should hold exactly in the absence of transaction costs, credit risk, and capital controls. <span class="citation" data-cites="du2018deviations">Du, Tepper, and Verdelhan (<a href="references.html#ref-du2018deviations" role="doc-biblioref">2018</a>)</span> document that CIP violations have widened significantly in major currency pairs since 2008, driven by post-crisis bank balance sheet constraints. In Vietnam, capital controls and limited forward market liquidity create additional CIP deviations.</p>
+\tag{41.1}\]</span></span></p>
+<p>where <span class="math inline">\(S_t\)</span> is the spot rate (VND per USD), <span class="math inline">\(F_{t,t+k}\)</span> is the <span class="math inline">\(k\)</span>-period forward rate, and <span class="math inline">\(r^{VND}_{t,k}\)</span> and <span class="math inline">\(r^{USD}_{t,k}\)</span> are the domestic and foreign interest rates for maturity <span class="math inline">\(k\)</span>. CIP should hold exactly in the absence of transaction costs, credit risk, and capital controls. <span class="citation" data-cites="du2018deviations">Du et al. (<a href="references.html#ref-du2018deviations" role="doc-biblioref">2018</a>)</span> document that CIP violations have widened significantly in major currency pairs since 2008, driven by post-crisis bank balance sheet constraints. In Vietnam, capital controls and limited forward market liquidity create additional CIP deviations.</p>
 <p><strong>Uncovered Interest Rate Parity (UIP):</strong> The expected depreciation should equal the interest rate differential:</p>
 <p><span id="eq-uip"><span class="math display">\[
 \mathbb{E}_t[\Delta s_{t+k}] = r^{VND}_{t,k} - r^{USD}_{t,k}
-\tag{40.2}\]</span></span></p>
+\tag{41.2}\]</span></span></p>
 <p>where <span class="math inline">\(\Delta s_{t+k} = \ln(S_{t+k}/S_t)\)</span>. UIP is an equilibrium condition, not an arbitrage condition, it requires risk-neutral investors. <span class="citation" data-cites="fama1984forward">Fama (<a href="references.html#ref-fama1984forward" role="doc-biblioref">1984</a>)</span> famously showed that the forward premium predicts exchange rate changes with the <em>wrong sign</em>: high-interest-rate currencies tend to appreciate rather than depreciate, contradicting UIP. This “forward premium anomaly” is the foundation of the carry trade.</p>
 </section>
-<section id="the-carry-trade" class="level3" data-number="40.1.3">
-<h3 data-number="40.1.3" class="anchored" data-anchor-id="the-carry-trade"><span class="header-section-number">40.1.3</span> The Carry Trade</h3>
-<p>The carry trade exploits UIP violations by borrowing in low-interest-rate currencies and investing in high-interest-rate currencies. <span class="citation" data-cites="lustig2007cross">Lustig and Verdelhan (<a href="references.html#ref-lustig2007cross" role="doc-biblioref">2007</a>)</span> show that a portfolio of carry trade positions earns a significant risk premium, which they link to consumption growth risk. <span class="citation" data-cites="menkhoff2012carry">Menkhoff et al. (<a href="references.html#ref-menkhoff2012carry" role="doc-biblioref">2012</a>)</span> identify global FX volatility as the key risk factor: carry trades lose money precisely when global volatility spikes, a “crash risk” documented by <span class="citation" data-cites="brunnermeier2008carry">Brunnermeier, Nagel, and Pedersen (<a href="references.html#ref-brunnermeier2008carry" role="doc-biblioref">2008</a>)</span>.</p>
+<section id="the-carry-trade" class="level3" data-number="41.1.3">
+<h3 data-number="41.1.3" class="anchored" data-anchor-id="the-carry-trade"><span class="header-section-number">41.1.3</span> The Carry Trade</h3>
+<p>The carry trade exploits UIP violations by borrowing in low-interest-rate currencies and investing in high-interest-rate currencies. <span class="citation" data-cites="lustig2007cross">Lustig and Verdelhan (<a href="references.html#ref-lustig2007cross" role="doc-biblioref">2007</a>)</span> show that a portfolio of carry trade positions earns a significant risk premium, which they link to consumption growth risk. <span class="citation" data-cites="menkhoff2012carry">Menkhoff et al. (<a href="references.html#ref-menkhoff2012carry" role="doc-biblioref">2012</a>)</span> identify global FX volatility as the key risk factor: carry trades lose money precisely when global volatility spikes, a “crash risk” documented by <span class="citation" data-cites="brunnermeier2008carry">Brunnermeier et al. (<a href="references.html#ref-brunnermeier2008carry" role="doc-biblioref">2008</a>)</span>.</p>
 <p>Vietnam, with interest rates typically 3-8 percentage points above U.S. rates, is a natural candidate for carry trade inflows. The managed exchange rate regime provides an additional attraction: the SBV’s implicit defense of the band reduces short-term volatility, increasing the Sharpe ratio of the carry position, until a band adjustment or devaluation erases accumulated gains in a single move.</p>
 </section>
-<section id="the-trilemma" class="level3" data-number="40.1.4">
-<h3 data-number="40.1.4" class="anchored" data-anchor-id="the-trilemma"><span class="header-section-number">40.1.4</span> The Trilemma</h3>
-<p><span class="citation" data-cites="obstfeld2005trilemma">Obstfeld, Shambaugh, and Taylor (<a href="references.html#ref-obstfeld2005trilemma" role="doc-biblioref">2005</a>)</span> formalize the “impossible trinity”: a country cannot simultaneously maintain (i) a fixed exchange rate, (ii) an independent monetary policy, and (iii) free capital mobility. Vietnam navigates this trilemma by maintaining partial capital controls alongside its managed float, allowing some degree of monetary policy independence. Understanding where Vietnam sits on the trilemma at any given time is essential for interpreting exchange rate data: periods of tighter capital controls produce artificially low exchange rate volatility that does not reflect true economic uncertainty.</p>
+<section id="the-trilemma" class="level3" data-number="41.1.4">
+<h3 data-number="41.1.4" class="anchored" data-anchor-id="the-trilemma"><span class="header-section-number">41.1.4</span> The Trilemma</h3>
+<p><span class="citation" data-cites="obstfeld2005trilemma">Obstfeld et al. (<a href="references.html#ref-obstfeld2005trilemma" role="doc-biblioref">2005</a>)</span> formalize the “impossible trinity”: a country cannot simultaneously maintain (i) a fixed exchange rate, (ii) an independent monetary policy, and (iii) free capital mobility. Vietnam navigates this trilemma by maintaining partial capital controls alongside its managed float, allowing some degree of monetary policy independence. Understanding where Vietnam sits on the trilemma at any given time is essential for interpreting exchange rate data: periods of tighter capital controls produce artificially low exchange rate volatility that does not reflect true economic uncertainty.</p>
 </section>
 </section>
-<section id="sec-fx-regime" class="level2" data-number="40.2">
-<h2 data-number="40.2" class="anchored" data-anchor-id="sec-fx-regime"><span class="header-section-number">40.2</span> The VND Exchange Rate Regime</h2>
-<section id="historical-evolution" class="level3" data-number="40.2.1">
-<h3 data-number="40.2.1" class="anchored" data-anchor-id="historical-evolution"><span class="header-section-number">40.2.1</span> Historical Evolution</h3>
+<section id="sec-fx-regime" class="level2" data-number="41.2">
+<h2 data-number="41.2" class="anchored" data-anchor-id="sec-fx-regime"><span class="header-section-number">41.2</span> The VND Exchange Rate Regime</h2>
+<section id="historical-evolution" class="level3" data-number="41.2.1">
+<h3 data-number="41.2.1" class="anchored" data-anchor-id="historical-evolution"><span class="header-section-number">41.2.1</span> Historical Evolution</h3>
 <p>The VND/USD exchange rate has evolved through several distinct phases:</p>
 <div id="tbl-regime-history" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-regime-history-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;40.1: Evolution of the VND/USD exchange rate regime.
+Table&nbsp;41.1: Evolution of the VND/USD exchange rate regime.
 </figcaption>
 <div aria-describedby="tbl-regime-history-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1003,8 +1014,8 @@ Table&nbsp;40.1: Evolution of the VND/USD exchange rate regime.
 </div>
 <p>The 2016 reform, shifting from a fixed peg to a daily reference rate influenced by a currency basket, was a significant structural change. The reference rate now incorporates the previous day’s closing interbank rate, supply-demand conditions, and movements in currencies of major trading partners (USD, EUR, CNY, JPY, KRW).</p>
 </section>
-<section id="band-mechanics" class="level3" data-number="40.2.2">
-<h3 data-number="40.2.2" class="anchored" data-anchor-id="band-mechanics"><span class="header-section-number">40.2.2</span> Band Mechanics</h3>
+<section id="band-mechanics" class="level3" data-number="41.2.2">
+<h3 data-number="41.2.2" class="anchored" data-anchor-id="band-mechanics"><span class="header-section-number">41.2.2</span> Band Mechanics</h3>
 <p>The SBV announces a daily reference rate each morning. Commercial banks may quote rates within a band around this reference. The interbank market operates with a narrower <span class="math inline">\(\pm\)</span> 3% band. When the spot rate approaches the band ceiling, the SBV may intervene by selling USD from reserves, widening the band, or adjusting the reference rate.</p>
 <p>This regime creates distinctive statistical properties:</p>
 <ol type="1">
@@ -1015,14 +1026,14 @@ Table&nbsp;40.1: Evolution of the VND/USD exchange rate regime.
 </ol>
 </section>
 </section>
-<section id="sec-fx-data" class="level2" data-number="40.3">
-<h2 data-number="40.3" class="anchored" data-anchor-id="sec-fx-data"><span class="header-section-number">40.3</span> Data Construction</h2>
-<section id="loading-libraries" class="level3" data-number="40.3.1">
-<h3 data-number="40.3.1" class="anchored" data-anchor-id="loading-libraries"><span class="header-section-number">40.3.1</span> Loading Libraries</h3>
+<section id="sec-fx-data" class="level2" data-number="41.3">
+<h2 data-number="41.3" class="anchored" data-anchor-id="sec-fx-data"><span class="header-section-number">41.3</span> Data Construction</h2>
+<section id="loading-libraries" class="level3" data-number="41.3.1">
+<h3 data-number="41.3.1" class="anchored" data-anchor-id="loading-libraries"><span class="header-section-number">41.3.1</span> Loading Libraries</h3>
 <div id="setup" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Import libraries and configure environment</summary>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
@@ -1040,17 +1051,17 @@ Table&nbsp;40.1: Evolution of the VND/USD exchange rate regime.
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">'font.size'</span>: <span class="dv">11</span>,</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">'axes.spines.top'</span>: <span class="va">False</span>,</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">'axes.spines.right'</span>: <span class="va">False</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="retrieving-exchange-rate-data" class="level3" data-number="40.3.2">
-<h3 data-number="40.3.2" class="anchored" data-anchor-id="retrieving-exchange-rate-data"><span class="header-section-number">40.3.2</span> Retrieving Exchange Rate Data</h3>
+<section id="retrieving-exchange-rate-data" class="level3" data-number="41.3.2">
+<h3 data-number="41.3.2" class="anchored" data-anchor-id="retrieving-exchange-rate-data"><span class="header-section-number">41.3.2</span> Retrieving Exchange Rate Data</h3>
 <p>We extract daily spot rates for the VND against all major currencies, along with the SBV reference rate and forward rates where available.</p>
 <div id="data-load" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Load exchange rate data</summary>
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datacore <span class="im">import</span> DataCoreClient</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datacore <span class="im">import</span> DataCoreClient</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>client <span class="op">=</span> DataCoreClient()</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1085,17 +1096,17 @@ Table&nbsp;40.1: Evolution of the VND/USD exchange rate regime.
 <span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Spot observations: </span><span class="sc">{</span>fx_spot<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Forward observations: </span><span class="sc">{</span>fx_forward<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">:,}</span><span class="ss">"</span>)</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Interest rate observations: </span><span class="sc">{</span>interest_rates<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">:,}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Interest rate observations: </span><span class="sc">{</span>interest_rates<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">:,}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="constructing-the-vndusd-time-series" class="level3" data-number="40.3.3">
-<h3 data-number="40.3.3" class="anchored" data-anchor-id="constructing-the-vndusd-time-series"><span class="header-section-number">40.3.3</span> Constructing the VND/USD Time Series</h3>
+<section id="constructing-the-vndusd-time-series" class="level3" data-number="41.3.3">
+<h3 data-number="41.3.3" class="anchored" data-anchor-id="constructing-the-vndusd-time-series"><span class="header-section-number">41.3.3</span> Constructing the VND/USD Time Series</h3>
 <p>We focus primarily on the VND/USD pair, the dominant bilateral rate for Vietnam, while using other pairs for cross-rate analysis.</p>
 <div id="construct-vnd-usd" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Construct clean VND/USD spot rate series with log returns</summary>
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter VND/USD</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter VND/USD</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>vnd_usd <span class="op">=</span> fx_spot[</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    (fx_spot[<span class="st">'from_currency'</span>] <span class="op">==</span> <span class="st">'VND'</span>) <span class="op">&amp;</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    (fx_spot[<span class="st">'to_currency'</span>] <span class="op">==</span> <span class="st">'USD'</span>)</span>
@@ -1125,17 +1136,17 @@ Table&nbsp;40.1: Evolution of the VND/USD exchange rate regime.
 <span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"VND/USD series: </span><span class="sc">{</span><span class="bu">len</span>(vnd_usd)<span class="sc">}</span><span class="ss"> daily observations"</span>)</span>
 <span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Date range: </span><span class="sc">{</span>vnd_usd<span class="sc">.</span>index<span class="sc">.</span><span class="bu">min</span>()<span class="sc">}</span><span class="ss"> to </span><span class="sc">{</span>vnd_usd<span class="sc">.</span>index<span class="sc">.</span><span class="bu">max</span>()<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Summary of daily log returns:"</span>)</span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(vnd_usd[<span class="st">'log_return'</span>].describe().<span class="bu">round</span>(<span class="dv">6</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(vnd_usd[<span class="st">'log_return'</span>].describe().<span class="bu">round</span>(<span class="dv">6</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="multi-currency-panel" class="level3" data-number="40.3.4">
-<h3 data-number="40.3.4" class="anchored" data-anchor-id="multi-currency-panel"><span class="header-section-number">40.3.4</span> Multi-Currency Panel</h3>
+<section id="multi-currency-panel" class="level3" data-number="41.3.4">
+<h3 data-number="41.3.4" class="anchored" data-anchor-id="multi-currency-panel"><span class="header-section-number">41.3.4</span> Multi-Currency Panel</h3>
 <p>For cross-rate analysis and ASEAN comparisons, we construct a panel of log returns for all currency pairs.</p>
 <div id="multi-currency" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Construct multi-currency return panel</summary>
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pivot to wide format: one column per currency pair</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pivot to wide format: one column per currency pair</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>fx_wide <span class="op">=</span> fx_spot.pivot_table(</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="st">'date'</span>, columns<span class="op">=</span><span class="st">'to_currency'</span>, values<span class="op">=</span><span class="st">'rate'</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>)</span>
@@ -1155,22 +1166,22 @@ Table&nbsp;40.1: Evolution of the VND/USD exchange rate regime.
 <span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Max'</span>: fx_returns.<span class="bu">max</span>()</span>
 <span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>})</span>
 <span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"VND Cross-Rate Return Statistics (Daily):"</span>)</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fx_summary.<span class="bu">round</span>(<span class="dv">4</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fx_summary.<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="sec-fx-statistics" class="level2" data-number="40.4">
-<h2 data-number="40.4" class="anchored" data-anchor-id="sec-fx-statistics"><span class="header-section-number">40.4</span> Statistical Properties of VND Returns</h2>
-<section id="return-distribution" class="level3" data-number="40.4.1">
-<h3 data-number="40.4.1" class="anchored" data-anchor-id="return-distribution"><span class="header-section-number">40.4.1</span> Return Distribution</h3>
+<section id="sec-fx-statistics" class="level2" data-number="41.4">
+<h2 data-number="41.4" class="anchored" data-anchor-id="sec-fx-statistics"><span class="header-section-number">41.4</span> Statistical Properties of VND Returns</h2>
+<section id="return-distribution" class="level3" data-number="41.4.1">
+<h3 data-number="41.4.1" class="anchored" data-anchor-id="return-distribution"><span class="header-section-number">41.4.1</span> Return Distribution</h3>
 <p>The distribution of VND/USD log returns deviates sharply from normality. The managed float regime produces a return distribution that is leptokurtic (fat-tailed) and concentrated near zero, with occasional large discrete jumps from reference rate adjustments.</p>
 <div id="fig-return-distribution" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-return-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot VND/USD return distribution with normal overlay</summary>
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel A: Histogram with normal overlay</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>returns <span class="op">=</span> vnd_usd[<span class="st">'log_return'</span>]</span>
@@ -1200,24 +1211,24 @@ Table&nbsp;40.1: Evolution of the VND/USD exchange rate regime.
 <span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>jb_stat, jb_p <span class="op">=</span> stats.jarque_bera(returns)</span>
 <span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Jarque-Bera test: statistic = </span><span class="sc">{</span>jb_stat<span class="sc">:.1f}</span><span class="ss">, p-value = </span><span class="sc">{</span>jb_p<span class="sc">:.2e}</span><span class="ss">"</span>)</span>
 <span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Skewness: </span><span class="sc">{</span>returns<span class="sc">.</span>skew()<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Excess Kurtosis: </span><span class="sc">{</span>returns<span class="sc">.</span>kurtosis()<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Excess Kurtosis: </span><span class="sc">{</span>returns<span class="sc">.</span>kurtosis()<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-return-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;40.1
+Figure&nbsp;41.1
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="autocorrelation-structure" class="level3" data-number="40.4.2">
-<h3 data-number="40.4.2" class="anchored" data-anchor-id="autocorrelation-structure"><span class="header-section-number">40.4.2</span> Autocorrelation Structure</h3>
+<section id="autocorrelation-structure" class="level3" data-number="41.4.2">
+<h3 data-number="41.4.2" class="anchored" data-anchor-id="autocorrelation-structure"><span class="header-section-number">41.4.2</span> Autocorrelation Structure</h3>
 <p>Freely floating exchange rate returns are approximately uncorrelated (consistent with the random walk result of <span class="citation" data-cites="meese1983empirical">Meese and Rogoff (<a href="references.html#ref-meese1983empirical" role="doc-biblioref">1983</a>)</span>). Managed exchange rates, however, may exhibit serial correlation because the central bank smooths adjustments over multiple days.</p>
 <div id="fig-autocorrelation" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="6">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-autocorrelation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot ACF of returns and squared returns</summary>
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.graphics.tsaplots <span class="im">import</span> plot_acf</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.graphics.tsaplots <span class="im">import</span> plot_acf</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">8</span>))</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1245,24 +1256,24 @@ Figure&nbsp;40.1
 <span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"p-value: </span><span class="sc">{</span>lb_returns[<span class="st">'lb_pvalue'</span>]<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
 <span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Ljung-Box Test (Squared Returns, lag 10):"</span>)</span>
 <span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Statistic: </span><span class="sc">{</span>lb_squared[<span class="st">'lb_stat'</span>]<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">, "</span></span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"p-value: </span><span class="sc">{</span>lb_squared[<span class="st">'lb_pvalue'</span>]<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"p-value: </span><span class="sc">{</span>lb_squared[<span class="st">'lb_pvalue'</span>]<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-autocorrelation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;40.2
+Figure&nbsp;41.2
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="reference-rate-adjustments-and-structural-breaks" class="level3" data-number="40.4.3">
-<h3 data-number="40.4.3" class="anchored" data-anchor-id="reference-rate-adjustments-and-structural-breaks"><span class="header-section-number">40.4.3</span> Reference Rate Adjustments and Structural Breaks</h3>
+<section id="reference-rate-adjustments-and-structural-breaks" class="level3" data-number="41.4.3">
+<h3 data-number="41.4.3" class="anchored" data-anchor-id="reference-rate-adjustments-and-structural-breaks"><span class="header-section-number">41.4.3</span> Reference Rate Adjustments and Structural Breaks</h3>
 <p>The SBV periodically adjusts the reference rate or the trading band width, events that create structural breaks in the exchange rate series. Identifying these breaks is essential for accurate modeling.</p>
 <div id="fig-structural-breaks" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="7">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-structural-breaks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Identify and plot major exchange rate adjustments</summary>
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Detect large daily moves (proxy for policy adjustments)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Detect large daily moves (proxy for policy adjustments)</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>threshold <span class="op">=</span> vnd_usd[<span class="st">'log_return'</span>].std() <span class="op">*</span> <span class="dv">3</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>large_moves <span class="op">=</span> vnd_usd[vnd_usd[<span class="st">'log_return'</span>].<span class="bu">abs</span>() <span class="op">&gt;</span> threshold].copy()</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1311,24 +1322,24 @@ Figure&nbsp;40.2
 <span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'VND/USD Exchange Rate with Policy Events'</span>)</span>
 <span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">'upper left'</span>)</span>
 <span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-structural-breaks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;40.3
+Figure&nbsp;41.3
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="cross-currency-correlations" class="level3" data-number="40.4.4">
-<h3 data-number="40.4.4" class="anchored" data-anchor-id="cross-currency-correlations"><span class="header-section-number">40.4.4</span> Cross-Currency Correlations</h3>
+<section id="cross-currency-correlations" class="level3" data-number="41.4.4">
+<h3 data-number="41.4.4" class="anchored" data-anchor-id="cross-currency-correlations"><span class="header-section-number">41.4.4</span> Cross-Currency Correlations</h3>
 <p>Understanding how VND co-moves with other currencies is important for diversification and for identifying common drivers (e.g., USD strength affects all Asian currencies).</p>
 <div id="fig-cross-correlations" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="8">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cross-correlations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Compute and visualize cross-currency return correlations</summary>
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Correlation matrix of daily returns</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Correlation matrix of daily returns</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>corr_matrix <span class="op">=</span> fx_returns.corr()</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">8</span>))</span>
@@ -1341,29 +1352,29 @@ Figure&nbsp;40.3
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'Cross-Rate Return Correlations (VND Base)'</span>)</span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-cross-correlations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;40.4
+Figure&nbsp;41.4
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="sec-fx-parity" class="level2" data-number="40.5">
-<h2 data-number="40.5" class="anchored" data-anchor-id="sec-fx-parity"><span class="header-section-number">40.5</span> Interest Rate Parity Tests</h2>
-<section id="testing-covered-interest-rate-parity" class="level3" data-number="40.5.1">
-<h3 data-number="40.5.1" class="anchored" data-anchor-id="testing-covered-interest-rate-parity"><span class="header-section-number">40.5.1</span> Testing Covered Interest Rate Parity</h3>
+<section id="sec-fx-parity" class="level2" data-number="41.5">
+<h2 data-number="41.5" class="anchored" data-anchor-id="sec-fx-parity"><span class="header-section-number">41.5</span> Interest Rate Parity Tests</h2>
+<section id="testing-covered-interest-rate-parity" class="level3" data-number="41.5.1">
+<h3 data-number="41.5.1" class="anchored" data-anchor-id="testing-covered-interest-rate-parity"><span class="header-section-number">41.5.1</span> Testing Covered Interest Rate Parity</h3>
 <p>CIP deviations are measured as the gap between the forward premium and the interest rate differential:</p>
 <p><span id="eq-cip-deviation"><span class="math display">\[
 \text{CIP Deviation}_t = f_{t,k} - s_t - (r^{VND}_{t,k} - r^{USD}_{t,k})
-\tag{40.3}\]</span></span></p>
+\tag{41.3}\]</span></span></p>
 <p>where <span class="math inline">\(f_{t,k} = \ln F_{t,t+k}\)</span> and <span class="math inline">\(s_t = \ln S_t\)</span> are log forward and spot rates. Under exact CIP, this deviation is zero.</p>
 <div id="cip-test" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Compute CIP deviations for VND/USD</summary>
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge spot, forward, and interest rate data</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge spot, forward, and interest rate data</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>vnd_usd_monthly <span class="op">=</span> vnd_usd[<span class="st">'rate'</span>].resample(<span class="st">'M'</span>).last().to_frame(<span class="st">'spot'</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>vnd_usd_monthly.index <span class="op">=</span> vnd_usd_monthly.index.to_period(<span class="st">'M'</span>).to_timestamp()</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1406,7 +1417,7 @@ Figure&nbsp;40.4
 <span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cip_data[<span class="st">'cip_deviation'</span>].describe().<span class="bu">round</span>(<span class="dv">1</span>))</span>
 <span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Mean deviation: </span><span class="sc">{</span>cip_data[<span class="st">'cip_deviation'</span>]<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss"> bps"</span>)</span>
 <span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>t_stat, p_val <span class="op">=</span> stats.ttest_1samp(cip_data[<span class="st">'cip_deviation'</span>].dropna(), <span class="dv">0</span>)</span>
-<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"One-sample t-test: t = </span><span class="sc">{</span>t_stat<span class="sc">:.2f}</span><span class="ss">, p = </span><span class="sc">{</span>p_val<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"One-sample t-test: t = </span><span class="sc">{</span>t_stat<span class="sc">:.2f}</span><span class="ss">, p = </span><span class="sc">{</span>p_val<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-cip-deviation" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="10">
@@ -1414,7 +1425,7 @@ Figure&nbsp;40.4
 <div aria-describedby="fig-cip-deviation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot CIP deviations over time</summary>
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">8</span>), height_ratios<span class="op">=</span>[<span class="dv">2</span>, <span class="dv">1</span>])</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">8</span>), height_ratios<span class="op">=</span>[<span class="dv">2</span>, <span class="dv">1</span>])</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel A: CIP deviation time series</span></span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].fill_between(</span>
@@ -1443,26 +1454,26 @@ Figure&nbsp;40.4
 <span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].legend()</span>
 <span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-cip-deviation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;40.5
+Figure&nbsp;41.5
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="testing-uncovered-interest-rate-parity" class="level3" data-number="40.5.2">
-<h3 data-number="40.5.2" class="anchored" data-anchor-id="testing-uncovered-interest-rate-parity"><span class="header-section-number">40.5.2</span> Testing Uncovered Interest Rate Parity</h3>
+<section id="testing-uncovered-interest-rate-parity" class="level3" data-number="41.5.2">
+<h3 data-number="41.5.2" class="anchored" data-anchor-id="testing-uncovered-interest-rate-parity"><span class="header-section-number">41.5.2</span> Testing Uncovered Interest Rate Parity</h3>
 <p>The standard UIP regression is:</p>
 <p><span id="eq-uip-regression"><span class="math display">\[
 \Delta s_{t+k} = \alpha + \beta (r^{VND}_{t,k} - r^{USD}_{t,k}) + \varepsilon_{t+k}
-\tag{40.4}\]</span></span></p>
+\tag{41.4}\]</span></span></p>
 <p>Under UIP, <span class="math inline">\(\alpha = 0\)</span> and <span class="math inline">\(\beta = 1\)</span>. The <span class="citation" data-cites="fama1984forward">Fama (<a href="references.html#ref-fama1984forward" role="doc-biblioref">1984</a>)</span> anomaly corresponds to <span class="math inline">\(\beta &lt; 1\)</span> (often <span class="math inline">\(\beta &lt; 0\)</span>), implying that high-interest-rate currencies appreciate rather than depreciate.</p>
 <div id="uip-test" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Fama regression test of UIP for VND/USD</summary>
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Monthly exchange rate changes</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Monthly exchange rate changes</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>cip_data[<span class="st">'delta_s'</span>] <span class="op">=</span> (</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    np.log(cip_data[<span class="st">'spot'</span>].shift(<span class="op">-</span><span class="dv">3</span>) <span class="op">/</span> cip_data[<span class="st">'spot'</span>])</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>)</span>
@@ -1484,7 +1495,7 @@ Figure&nbsp;40.5
 <span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">H0: beta = 1 (Wald test):"</span>)</span>
 <span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>wald_stat <span class="op">=</span> ((uip_model.params[<span class="st">'rate_diff'</span>] <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span></span>
 <span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>             uip_model.bse[<span class="st">'rate_diff'</span>]) <span class="op">**</span> <span class="dv">2</span></span>
-<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Chi2 = </span><span class="sc">{</span>wald_stat<span class="sc">:.2f}</span><span class="ss">, p = </span><span class="sc">{</span><span class="dv">1</span> <span class="op">-</span> stats<span class="sc">.</span>chi2<span class="sc">.</span>cdf(wald_stat, <span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Chi2 = </span><span class="sc">{</span>wald_stat<span class="sc">:.2f}</span><span class="ss">, p = </span><span class="sc">{</span><span class="dv">1</span> <span class="op">-</span> stats<span class="sc">.</span>chi2<span class="sc">.</span>cdf(wald_stat, <span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -1493,7 +1504,7 @@ Figure&nbsp;40.5
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Interpreting UIP Failures in Vietnam
+<span class="screen-reader-only">Note</span>Interpreting UIP Failures in Vietnam
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1501,17 +1512,17 @@ Interpreting UIP Failures in Vietnam
 </div>
 </div>
 </section>
-<section id="carry-trade-returns" class="level3" data-number="40.5.3">
-<h3 data-number="40.5.3" class="anchored" data-anchor-id="carry-trade-returns"><span class="header-section-number">40.5.3</span> Carry Trade Returns</h3>
+<section id="carry-trade-returns" class="level3" data-number="41.5.3">
+<h3 data-number="41.5.3" class="anchored" data-anchor-id="carry-trade-returns"><span class="header-section-number">41.5.3</span> Carry Trade Returns</h3>
 <p>We construct a simple VND carry trade strategy: borrow USD at the U.S. short rate, convert to VND, invest at the Vietnamese short rate, and convert back at maturity. The excess return is:</p>
 <p><span id="eq-carry"><span class="math display">\[
 \text{Carry}_{t \to t+k} = (r^{VND}_{t,k} - r^{USD}_{t,k}) - \Delta s_{t+k}
-\tag{40.5}\]</span></span></p>
+\tag{41.5}\]</span></span></p>
 <p>A positive carry return means the interest rate differential more than compensated for any VND depreciation.</p>
 <div id="carry-trade" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Compute and analyze VND carry trade returns</summary>
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>carry <span class="op">=</span> cip_data.copy()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>carry <span class="op">=</span> cip_data.copy()</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>carry[<span class="st">'carry_return'</span>] <span class="op">=</span> carry[<span class="st">'rate_diff'</span>] <span class="op">/</span> <span class="dv">4</span> <span class="op">-</span> carry[<span class="st">'delta_s'</span>]</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>carry <span class="op">=</span> carry.dropna(subset<span class="op">=</span>[<span class="st">'carry_return'</span>])</span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1527,7 +1538,7 @@ Interpreting UIP Failures in Vietnam
 <span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Skewness: </span><span class="sc">{</span>carry[<span class="st">'carry_return'</span>]<span class="sc">.</span>skew()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
 <span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Kurtosis: </span><span class="sc">{</span>carry[<span class="st">'carry_return'</span>]<span class="sc">.</span>kurtosis()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
 <span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Max quarterly loss: </span><span class="sc">{</span>carry[<span class="st">'carry_return'</span>]<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Max quarterly gain: </span><span class="sc">{</span>carry[<span class="st">'carry_return'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Max quarterly gain: </span><span class="sc">{</span>carry[<span class="st">'carry_return'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-carry-cumulative" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="13">
@@ -1535,7 +1546,7 @@ Interpreting UIP Failures in Vietnam
 <div aria-describedby="fig-carry-cumulative-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot cumulative carry trade returns</summary>
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">8</span>), height_ratios<span class="op">=</span>[<span class="dv">2</span>, <span class="dv">1</span>])</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">8</span>), height_ratios<span class="op">=</span>[<span class="dv">2</span>, <span class="dv">1</span>])</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel A: Cumulative return</span></span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>cum_carry <span class="op">=</span> (<span class="dv">1</span> <span class="op">+</span> carry[<span class="st">'carry_return'</span>]).cumprod()</span>
@@ -1559,32 +1570,32 @@ Interpreting UIP Failures in Vietnam
 <span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">'Panel B: Quarterly Carry Returns'</span>)</span>
 <span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-carry-cumulative-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;40.6
+Figure&nbsp;41.6
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="sec-fx-volatility" class="level2" data-number="40.6">
-<h2 data-number="40.6" class="anchored" data-anchor-id="sec-fx-volatility"><span class="header-section-number">40.6</span> Volatility Modeling</h2>
-<section id="garch-estimation" class="level3" data-number="40.6.1">
-<h3 data-number="40.6.1" class="anchored" data-anchor-id="garch-estimation"><span class="header-section-number">40.6.1</span> GARCH Estimation</h3>
-<p>The strong autocorrelation in squared VND/USD returns (<a href="#fig-autocorrelation" class="quarto-xref">Figure&nbsp;<span>40.2</span></a>) motivates GARCH modeling <span class="citation" data-cites="bollerslev1986generalized">(<a href="references.html#ref-bollerslev1986generalized" role="doc-biblioref">Bollerslev 1986</a>)</span>. We estimate a GARCH(1,1) model for daily VND/USD log returns:</p>
+<section id="sec-fx-volatility" class="level2" data-number="41.6">
+<h2 data-number="41.6" class="anchored" data-anchor-id="sec-fx-volatility"><span class="header-section-number">41.6</span> Volatility Modeling</h2>
+<section id="garch-estimation" class="level3" data-number="41.6.1">
+<h3 data-number="41.6.1" class="anchored" data-anchor-id="garch-estimation"><span class="header-section-number">41.6.1</span> GARCH Estimation</h3>
+<p>The strong autocorrelation in squared VND/USD returns (<a href="#fig-autocorrelation" class="quarto-xref">Figure&nbsp;<span>41.2</span></a>) motivates GARCH modeling <span class="citation" data-cites="bollerslev1986generalized">(<a href="references.html#ref-bollerslev1986generalized" role="doc-biblioref">Bollerslev 1986</a>)</span>. We estimate a GARCH(1,1) model for daily VND/USD log returns:</p>
 <p><span id="eq-garch-mean"><span class="math display">\[
 r_t = \mu + \varepsilon_t, \quad \varepsilon_t = \sigma_t z_t, \quad z_t \sim D(0,1)
-\tag{40.6}\]</span></span></p>
+\tag{41.6}\]</span></span></p>
 <p><span id="eq-garch-var"><span class="math display">\[
 \sigma_t^2 = \omega + \alpha \varepsilon_{t-1}^2 + \beta \sigma_{t-1}^2
-\tag{40.7}\]</span></span></p>
+\tag{41.7}\]</span></span></p>
 <p>where <span class="math inline">\(\alpha\)</span> captures the ARCH effect (impact of yesterday’s shock on today’s variance) and <span class="math inline">\(\beta\)</span> captures persistence (how slowly volatility reverts to its long-run mean). The unconditional variance is <span class="math inline">\(\bar{\sigma}^2 = \omega / (1 - \alpha - \beta)\)</span>.</p>
 <div id="garch-estimation" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Estimate GARCH(1,1) models with normal and Student-t innovations</summary>
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>returns_bps <span class="op">=</span> vnd_usd[<span class="st">'log_return'</span>] <span class="op">*</span> <span class="dv">10000</span>  <span class="co"># Scale to basis points</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>returns_bps <span class="op">=</span> vnd_usd[<span class="st">'log_return'</span>] <span class="op">*</span> <span class="dv">10000</span>  <span class="co"># Scale to basis points</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># GARCH(1,1) with normal innovations</span></span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>garch_norm <span class="op">=</span> arch_model(</span>
@@ -1626,7 +1637,7 @@ r_t = \mu + \varepsilon_t, \quad \varepsilon_t = \sigma_t z_t, \quad z_t \sim D(
 <span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a>                   (<span class="st">'GARCH-t'</span>, res_t),</span>
 <span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>                   (<span class="st">'GJR-GARCH-t'</span>, res_gjr)]:</span>
 <span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&lt;25}</span><span class="ss"> </span><span class="sc">{</span>res<span class="sc">.</span>aic<span class="sc">:&gt;10.1f}</span><span class="ss"> </span><span class="sc">{</span>res<span class="sc">.</span>bic<span class="sc">:&gt;10.1f}</span><span class="ss"> "</span></span>
-<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>res<span class="sc">.</span>loglikelihood<span class="sc">:&gt;12.1f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>res<span class="sc">.</span>loglikelihood<span class="sc">:&gt;12.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-garch-volatility" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="15">
@@ -1634,7 +1645,7 @@ r_t = \mu + \varepsilon_t, \quad \varepsilon_t = \sigma_t z_t, \quad z_t \sim D(
 <div aria-describedby="fig-garch-volatility-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot GARCH conditional volatility versus realized volatility</summary>
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>))</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co"># GARCH conditional volatility (annualized, from basis points)</span></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>cond_vol <span class="op">=</span> res_t.conditional_volatility <span class="op">/</span> <span class="dv">10000</span> <span class="op">*</span> np.sqrt(<span class="dv">252</span>)</span>
@@ -1651,22 +1662,22 @@ r_t = \mu + \varepsilon_t, \quad \varepsilon_t = \sigma_t z_t, \quad z_t \sim D(
 <span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'VND/USD Volatility: GARCH vs Realized'</span>)</span>
 <span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
 <span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-garch-volatility-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;40.7
+Figure&nbsp;41.7
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="volatility-regime-identification" class="level3" data-number="40.6.2">
-<h3 data-number="40.6.2" class="anchored" data-anchor-id="volatility-regime-identification"><span class="header-section-number">40.6.2</span> Volatility Regime Identification</h3>
+<section id="volatility-regime-identification" class="level3" data-number="41.6.2">
+<h3 data-number="41.6.2" class="anchored" data-anchor-id="volatility-regime-identification"><span class="header-section-number">41.6.2</span> Volatility Regime Identification</h3>
 <p>We classify the VND/USD market into volatility regimes using the GARCH conditional volatility:</p>
 <div id="volatility-regimes" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Classify volatility regimes and analyze their properties</summary>
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge conditional volatility back to main DataFrame</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge conditional volatility back to main DataFrame</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>vol_series <span class="op">=</span> pd.Series(</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    cond_vol.values,</span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>vnd_usd.index[<span class="op">-</span><span class="bu">len</span>(cond_vol):]</span>
@@ -1694,7 +1705,7 @@ Figure&nbsp;40.7
 <span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">round</span>(<span class="dv">4</span>)</span>
 <span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Volatility Regime Characteristics:"</span>)</span>
-<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(regime_stats)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(regime_stats)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-regime-scatter" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="17">
@@ -1702,7 +1713,7 @@ Figure&nbsp;40.7
 <div aria-describedby="fig-regime-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Scatter plot of returns vs conditional volatility by regime</summary>
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>colors_regime <span class="op">=</span> {<span class="st">'Low'</span>: <span class="st">'#27AE60'</span>, <span class="st">'Medium'</span>: <span class="st">'#F1C40F'</span>, <span class="st">'High'</span>: <span class="st">'#C0392B'</span>}</span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> regime <span class="kw">in</span> [<span class="st">'Low'</span>, <span class="st">'Medium'</span>, <span class="st">'High'</span>]:</span>
@@ -1719,30 +1730,30 @@ Figure&nbsp;40.7
 <span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'VND/USD Returns by Volatility Regime'</span>)</span>
 <span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>ax.legend(title<span class="op">=</span><span class="st">'Regime'</span>)</span>
 <span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-regime-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;40.8
+Figure&nbsp;41.8
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="sec-fx-exposure" class="level2" data-number="40.7">
-<h2 data-number="40.7" class="anchored" data-anchor-id="sec-fx-exposure"><span class="header-section-number">40.7</span> Exchange Rate Exposure of Vietnamese Firms</h2>
-<section id="the-jorion-framework" class="level3" data-number="40.7.1">
-<h3 data-number="40.7.1" class="anchored" data-anchor-id="the-jorion-framework"><span class="header-section-number">40.7.1</span> The Jorion Framework</h3>
+<section id="sec-fx-exposure" class="level2" data-number="41.7">
+<h2 data-number="41.7" class="anchored" data-anchor-id="sec-fx-exposure"><span class="header-section-number">41.7</span> Exchange Rate Exposure of Vietnamese Firms</h2>
+<section id="the-jorion-framework" class="level3" data-number="41.7.1">
+<h3 data-number="41.7.1" class="anchored" data-anchor-id="the-jorion-framework"><span class="header-section-number">41.7.1</span> The Jorion Framework</h3>
 <p><span class="citation" data-cites="jorion1990exchange">Jorion (<a href="references.html#ref-jorion1990exchange" role="doc-biblioref">1990</a>)</span> introduced the standard two-factor model for estimating firm-level exchange rate exposure:</p>
 <p><span id="eq-jorion"><span class="math display">\[
 R_{i,t} = \alpha_i + \beta_i^{MKT} R_{m,t} + \gamma_i \Delta s_t + \varepsilon_{i,t}
-\tag{40.8}\]</span></span></p>
+\tag{41.8}\]</span></span></p>
 <p>where <span class="math inline">\(R_{i,t}\)</span> is the stock return of firm <span class="math inline">\(i\)</span>, <span class="math inline">\(R_{m,t}\)</span> is the market return, and <span class="math inline">\(\Delta s_t\)</span> is the exchange rate change (VND/USD log return, where positive = VND depreciation). The coefficient <span class="math inline">\(\gamma_i\)</span> is the <strong>residual exchange rate exposure</strong>, the sensitivity of firm <span class="math inline">\(i\)</span>’s returns to currency movements after controlling for market-wide effects.</p>
 <p>A positive <span class="math inline">\(\gamma_i\)</span> means the firm benefits from VND depreciation (typical for exporters), while a negative <span class="math inline">\(\gamma_i\)</span> means the firm is hurt by depreciation (typical for importers or firms with USD-denominated debt).</p>
 <div id="exposure-estimation" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Estimate firm-level exchange rate exposure using the Jorion model</summary>
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load equity returns</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load equity returns</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>equity <span class="op">=</span> client.get_monthly_returns(</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    exchanges<span class="op">=</span>[<span class="st">'HOSE'</span>, <span class="st">'HNX'</span>],</span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    start_date<span class="op">=</span><span class="st">'2012-01-01'</span>,</span>
@@ -1809,7 +1820,7 @@ R_{i,t} = \alpha_i + \beta_i^{MKT} R_{m,t} + \gamma_i \Delta s_t + \varepsilon_{
 <span id="cb18-65"><a href="#cb18-65" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(exposures[<span class="st">'gamma'</span>].describe().<span class="bu">round</span>(<span class="dv">4</span>))</span>
 <span id="cb18-66"><a href="#cb18-66" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Significant at 5%: "</span></span>
 <span id="cb18-67"><a href="#cb18-67" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>(exposures[<span class="st">'gamma_p'</span>] <span class="op">&lt;</span> <span class="fl">0.05</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> / </span><span class="sc">{</span><span class="bu">len</span>(exposures)<span class="sc">}</span><span class="ss"> "</span></span>
-<span id="cb18-68"><a href="#cb18-68" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(</span><span class="sc">{</span>(exposures[<span class="st">'gamma_p'</span>] <span class="op">&lt;</span> <span class="fl">0.05</span>)<span class="sc">.</span>mean()<span class="sc">:.1%}</span><span class="ss">)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb18-68"><a href="#cb18-68" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(</span><span class="sc">{</span>(exposures[<span class="st">'gamma_p'</span>] <span class="op">&lt;</span> <span class="fl">0.05</span>)<span class="sc">.</span>mean()<span class="sc">:.1%}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-exposure-distribution" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="19">
@@ -1817,7 +1828,7 @@ R_{i,t} = \alpha_i + \beta_i^{MKT} R_{m,t} + \gamma_i \Delta s_t + \varepsilon_{
 <div aria-describedby="fig-exposure-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot distribution of exchange rate exposures</summary>
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel A: Distribution of gamma</span></span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>sig <span class="op">=</span> exposures[<span class="st">'gamma_p'</span>] <span class="op">&lt;</span> <span class="fl">0.05</span></span>
@@ -1846,22 +1857,22 @@ R_{i,t} = \alpha_i + \beta_i^{MKT} R_{m,t} + \gamma_i \Delta s_t + \varepsilon_{
 <span id="cb19-27"><a href="#cb19-27" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">'Panel B: Market Beta vs FX Exposure'</span>)</span>
 <span id="cb19-28"><a href="#cb19-28" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-29"><a href="#cb19-29" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb19-30"><a href="#cb19-30" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb19-30"><a href="#cb19-30" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-exposure-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;40.9
+Figure&nbsp;41.9
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="industry-level-exposure" class="level3" data-number="40.7.2">
-<h3 data-number="40.7.2" class="anchored" data-anchor-id="industry-level-exposure"><span class="header-section-number">40.7.2</span> Industry-Level Exposure</h3>
+<section id="industry-level-exposure" class="level3" data-number="41.7.2">
+<h3 data-number="41.7.2" class="anchored" data-anchor-id="industry-level-exposure"><span class="header-section-number">41.7.2</span> Industry-Level Exposure</h3>
 <p>Exchange rate exposure varies systematically across industries. Export-oriented sectors (textiles, seafood, electronics) should have positive exposure (benefiting from VND weakness), while import-dependent sectors (oil and gas, machinery, consumer goods) should have negative exposure.</p>
 <div id="industry-exposure" class="cell" data-execution_count="20">
 <details class="code-fold">
 <summary>Compute and compare exposure by industry</summary>
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get industry classification</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get industry classification</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>industry <span class="op">=</span> client.get_firm_info(</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    exchanges<span class="op">=</span>[<span class="st">'HOSE'</span>, <span class="st">'HNX'</span>],</span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    fields<span class="op">=</span>[<span class="st">'ticker'</span>, <span class="st">'icb_sector'</span>, <span class="st">'icb_industry'</span>]</span>
@@ -1886,7 +1897,7 @@ Figure&nbsp;40.9
 <span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Exchange Rate Exposure by Industry:"</span>)</span>
-<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(industry_avg.to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(industry_avg.to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-industry-exposure" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="21">
@@ -1894,7 +1905,7 @@ Figure&nbsp;40.9
 <div aria-describedby="fig-industry-exposure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Bar chart of industry-level FX exposure</summary>
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">6</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">6</span>))</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>colors_bar <span class="op">=</span> [<span class="st">'#27AE60'</span> <span class="cf">if</span> x <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">'#C0392B'</span></span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>              <span class="cf">for</span> x <span class="kw">in</span> industry_avg[<span class="st">'mean_gamma'</span>]]</span>
@@ -1912,22 +1923,22 @@ Figure&nbsp;40.9
 <span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>            i, label, va<span class="op">=</span><span class="st">'center'</span>, fontsize<span class="op">=</span><span class="dv">8</span>, color<span class="op">=</span><span class="st">'gray'</span>)</span>
 <span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-industry-exposure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;40.10
+Figure&nbsp;41.10
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="time-varying-exposure" class="level3" data-number="40.7.3">
-<h3 data-number="40.7.3" class="anchored" data-anchor-id="time-varying-exposure"><span class="header-section-number">40.7.3</span> Time-Varying Exposure</h3>
+<section id="time-varying-exposure" class="level3" data-number="41.7.3">
+<h3 data-number="41.7.3" class="anchored" data-anchor-id="time-varying-exposure"><span class="header-section-number">41.7.3</span> Time-Varying Exposure</h3>
 <p>Exchange rate exposure is not constant, firms adjust hedging strategies, trade patterns shift, and the exchange rate regime itself evolves. We estimate rolling 36-month exposures:</p>
 <div id="rolling-exposure" class="cell" data-execution_count="22">
 <details class="code-fold">
 <summary>Estimate rolling 36-month exchange rate exposures</summary>
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rolling_exposure(group, window<span class="op">=</span><span class="dv">36</span>, min_obs<span class="op">=</span><span class="dv">24</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rolling_exposure(group, window<span class="op">=</span><span class="dv">36</span>, min_obs<span class="op">=</span><span class="dv">24</span>):</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Estimate rolling FX exposure with 36-month windows."""</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    results <span class="op">=</span> []</span>
 <span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    group <span class="op">=</span> group.sort_values(<span class="st">'month_end'</span>)</span>
@@ -1965,7 +1976,7 @@ Figure&nbsp;40.10
 <span id="cb22-36"><a href="#cb22-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(result) <span class="op">&gt;</span> <span class="dv">0</span>:</span>
 <span id="cb22-37"><a href="#cb22-37" aria-hidden="true" tabindex="-1"></a>        rolling_results[ticker] <span class="op">=</span> result</span>
 <span id="cb22-38"><a href="#cb22-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-39"><a href="#cb22-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Rolling exposures computed for </span><span class="sc">{</span><span class="bu">len</span>(rolling_results)<span class="sc">}</span><span class="ss"> firms"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb22-39"><a href="#cb22-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Rolling exposures computed for </span><span class="sc">{</span><span class="bu">len</span>(rolling_results)<span class="sc">}</span><span class="ss"> firms"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-rolling-exposure" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="23">
@@ -1973,7 +1984,7 @@ Figure&nbsp;40.10
 <div aria-describedby="fig-rolling-exposure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot rolling FX exposures for selected firms</summary>
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>))</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>plot_colors <span class="op">=</span> plt.cm.Set1(np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="bu">min</span>(<span class="dv">6</span>, <span class="bu">len</span>(rolling_results))))</span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, (ticker, df) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">list</span>(rolling_results.items())[:<span class="dv">6</span>]):</span>
@@ -1993,34 +2004,34 @@ Figure&nbsp;40.10
 <span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'Rolling 36-Month Exchange Rate Exposure'</span>)</span>
 <span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>ax.legend(ncol<span class="op">=</span><span class="dv">3</span>, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
 <span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-rolling-exposure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;40.11
+Figure&nbsp;41.11
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="sec-fx-hedging" class="level2" data-number="40.8">
-<h2 data-number="40.8" class="anchored" data-anchor-id="sec-fx-hedging"><span class="header-section-number">40.8</span> Currency Hedging for International Investors</h2>
-<section id="the-hedging-decision" class="level3" data-number="40.8.1">
-<h3 data-number="40.8.1" class="anchored" data-anchor-id="the-hedging-decision"><span class="header-section-number">40.8.1</span> The Hedging Decision</h3>
+<section id="sec-fx-hedging" class="level2" data-number="41.8">
+<h2 data-number="41.8" class="anchored" data-anchor-id="sec-fx-hedging"><span class="header-section-number">41.8</span> Currency Hedging for International Investors</h2>
+<section id="the-hedging-decision" class="level3" data-number="41.8.1">
+<h3 data-number="41.8.1" class="anchored" data-anchor-id="the-hedging-decision"><span class="header-section-number">41.8.1</span> The Hedging Decision</h3>
 <p>For a foreign investor holding Vietnamese equities, the unhedged USD-denominated return is:</p>
 <p><span id="eq-unhedged-return"><span class="math display">\[
 R^{USD}_{i,t} \approx R^{VND}_{i,t} + \Delta s_t + R^{VND}_{i,t} \cdot \Delta s_t
-\tag{40.9}\]</span></span></p>
+\tag{41.9}\]</span></span></p>
 <p>where the cross-product term is usually small. Under a full hedge using forward contracts, the return becomes:</p>
 <p><span id="eq-hedged-return"><span class="math display">\[
 R^{USD,\text{hedged}}_{i,t} \approx R^{VND}_{i,t} + (f_t - s_t)
-\tag{40.10}\]</span></span></p>
+\tag{41.10}\]</span></span></p>
 <p>where <span class="math inline">\(f_t - s_t\)</span> is the forward premium (which, by CIP, approximately equals <span class="math inline">\(r^{USD}_t - r^{VND}_t\)</span>). In Vietnam, where VND rates exceed USD rates, the forward premium is negative, hedging costs money because the investor forgoes the interest rate differential.</p>
-<p><span class="citation" data-cites="campbell2010global">Campbell, Serfaty-De Medeiros, and Viceira (<a href="references.html#ref-campbell2010global" role="doc-biblioref">2010</a>)</span> show that the optimal hedge ratio depends on the correlation between equity returns and currency returns. When the correlation is positive (VND depreciation coincides with equity losses), hedging reduces overall portfolio variance more effectively.</p>
+<p><span class="citation" data-cites="campbell2010global">Campbell et al. (<a href="references.html#ref-campbell2010global" role="doc-biblioref">2010</a>)</span> show that the optimal hedge ratio depends on the correlation between equity returns and currency returns. When the correlation is positive (VND depreciation coincides with equity losses), hedging reduces overall portfolio variance more effectively.</p>
 <div id="hedging-analysis" class="cell" data-execution_count="24">
 <details class="code-fold">
 <summary>Compare hedged vs unhedged portfolio returns for a foreign investor</summary>
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Construct VW equity index in VND</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Construct VW equity index in VND</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>equity_index <span class="op">=</span> (</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    equity</span>
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">'month_end'</span>)</span>
@@ -2079,7 +2090,7 @@ R^{USD,\text{hedged}}_{i,t} \approx R^{VND}_{i,t} + (f_t - s_t)
 <span id="cb24-57"><a href="#cb24-57" aria-hidden="true" tabindex="-1"></a>    ann_vol <span class="op">=</span> r.std() <span class="op">*</span> np.sqrt(<span class="dv">12</span>)</span>
 <span id="cb24-58"><a href="#cb24-58" aria-hidden="true" tabindex="-1"></a>    sharpe <span class="op">=</span> r.mean() <span class="op">/</span> r.std() <span class="op">*</span> np.sqrt(<span class="dv">12</span>)</span>
 <span id="cb24-59"><a href="#cb24-59" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>strategy<span class="sc">:&lt;22}</span><span class="ss"> Return: </span><span class="sc">{</span>ann_ret<span class="sc">:&gt;7.2%}</span><span class="ss">  Vol: </span><span class="sc">{</span>ann_vol<span class="sc">:&gt;7.2%}</span><span class="ss">  "</span></span>
-<span id="cb24-60"><a href="#cb24-60" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"Sharpe: </span><span class="sc">{</span>sharpe<span class="sc">:&gt;5.2f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb24-60"><a href="#cb24-60" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"Sharpe: </span><span class="sc">{</span>sharpe<span class="sc">:&gt;5.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-hedging-comparison" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="25">
@@ -2087,7 +2098,7 @@ R^{USD,\text{hedged}}_{i,t} \approx R^{VND}_{i,t} + (f_t - s_t)
 <div aria-describedby="fig-hedging-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot cumulative returns for different hedging strategies</summary>
-<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">6</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">6</span>))</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>strategies <span class="op">=</span> {</span>
 <span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'VND (Local)'</span>: (<span class="st">'equity_vnd'</span>, <span class="st">'#2C5F8A'</span>, <span class="st">'-'</span>),</span>
@@ -2107,26 +2118,26 @@ R^{USD,\text{hedged}}_{i,t} \approx R^{VND}_{i,t} + (f_t - s_t)
 <span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
 <span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>ax.set_yscale(<span class="st">'log'</span>)</span>
 <span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-hedging-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;40.12
+Figure&nbsp;41.12
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="optimal-hedge-ratio" class="level3" data-number="40.8.2">
-<h3 data-number="40.8.2" class="anchored" data-anchor-id="optimal-hedge-ratio"><span class="header-section-number">40.8.2</span> Optimal Hedge Ratio</h3>
+<section id="optimal-hedge-ratio" class="level3" data-number="41.8.2">
+<h3 data-number="41.8.2" class="anchored" data-anchor-id="optimal-hedge-ratio"><span class="header-section-number">41.8.2</span> Optimal Hedge Ratio</h3>
 <p>The minimum-variance hedge ratio is:</p>
 <p><span id="eq-optimal-hedge"><span class="math display">\[
 h^* = \frac{\text{Cov}(R^{VND}_t, \Delta s_t)}{\text{Var}(\Delta s_t)}
-\tag{40.11}\]</span></span></p>
+\tag{41.11}\]</span></span></p>
 <p>This is the OLS slope from regressing local equity returns on exchange rate changes. When the correlation between equity and currency is positive (bad for unhedged investors), <span class="math inline">\(h^* &gt; 0\)</span> and hedging reduces variance.</p>
 <div id="optimal-hedge" class="cell" data-execution_count="26">
 <details class="code-fold">
 <summary>Estimate optimal hedge ratio and rolling hedge ratio</summary>
-<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Full-sample optimal hedge ratio</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Full-sample optimal hedge ratio</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>hedge_reg <span class="op">=</span> sm.OLS(</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    hedge_data[<span class="st">'equity_vnd'</span>],</span>
 <span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    sm.add_constant(hedge_data[<span class="st">'fx_return'</span>])</span>
@@ -2146,20 +2157,20 @@ h^* = \frac{\text{Cov}(R^{VND}_t, \Delta s_t)}{\text{Var}(\Delta s_t)}
 <span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Rolling hedge ratio range: "</span></span>
 <span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"[</span><span class="sc">{</span>hedge_data[<span class="st">'h_star_rolling'</span>]<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.2f}</span><span class="ss">, "</span></span>
-<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>hedge_data[<span class="st">'h_star_rolling'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.2f}</span><span class="ss">]"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>hedge_data[<span class="st">'h_star_rolling'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.2f}</span><span class="ss">]"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="sec-fx-asean" class="level2" data-number="40.9">
-<h2 data-number="40.9" class="anchored" data-anchor-id="sec-fx-asean"><span class="header-section-number">40.9</span> ASEAN Currency Comparison</h2>
+<section id="sec-fx-asean" class="level2" data-number="41.9">
+<h2 data-number="41.9" class="anchored" data-anchor-id="sec-fx-asean"><span class="header-section-number">41.9</span> ASEAN Currency Comparison</h2>
 <p>To put the VND in perspective, we compare its properties with other ASEAN currencies and the Chinese Yuan.</p>
 <div id="fig-asean-comparison" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="27">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-asean-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Compare VND with ASEAN and Asian currency pairs</summary>
-<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute annual statistics for each currency</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute annual statistics for each currency</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>comparison <span class="op">=</span> pd.DataFrame()</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> currency <span class="kw">in</span> fx_returns.columns:</span>
 <span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> fx_returns[currency].dropna()</span>
@@ -2196,24 +2207,24 @@ h^* = \frac{\text{Cov}(R^{VND}_t, \Delta s_t)}{\text{Var}(\Delta s_t)}
 <span id="cb27-35"><a href="#cb27-35" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">'Annualized Depreciation (%)'</span>)</span>
 <span id="cb27-36"><a href="#cb27-36" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'ASEAN Currency Risk-Return Characteristics'</span>)</span>
 <span id="cb27-37"><a href="#cb27-37" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb27-38"><a href="#cb27-38" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb27-38"><a href="#cb27-38" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-asean-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;40.13
+Figure&nbsp;41.13
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="sec-fx-comovement" class="level2" data-number="40.10">
-<h2 data-number="40.10" class="anchored" data-anchor-id="sec-fx-comovement"><span class="header-section-number">40.10</span> Exchange Rate and Equity Market Co-Movement</h2>
+<section id="sec-fx-comovement" class="level2" data-number="41.10">
+<h2 data-number="41.10" class="anchored" data-anchor-id="sec-fx-comovement"><span class="header-section-number">41.10</span> Exchange Rate and Equity Market Co-Movement</h2>
 <p>The relationship between VND/USD movements and the Vietnamese equity market is central to portfolio construction. We examine this at both the aggregate and conditional levels.</p>
 <div id="fig-equity-fx-comovement" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="28">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-equity-fx-comovement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Analyze equity-FX co-movement at the aggregate level</summary>
-<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel A: Scatter plot</span></span>
 <span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].scatter(</span>
@@ -2259,22 +2270,22 @@ Figure&nbsp;40.13
 <span id="cb28-44"><a href="#cb28-44" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">'Panel B: 36-Month Rolling Equity-FX Correlation'</span>)</span>
 <span id="cb28-45"><a href="#cb28-45" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-46"><a href="#cb28-46" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb28-47"><a href="#cb28-47" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb28-47"><a href="#cb28-47" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-equity-fx-comovement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;40.14
+Figure&nbsp;41.14
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="sec-fx-summary" class="level2" data-number="40.11">
-<h2 data-number="40.11" class="anchored" data-anchor-id="sec-fx-summary"><span class="header-section-number">40.11</span> Summary</h2>
-<p>This chapter has developed a comprehensive toolkit for working with exchange rate data in the Vietnamese context. The key findings and methods are in <a href="#tbl-fx-summary" class="quarto-xref">Table&nbsp;<span>40.2</span></a>.</p>
+<section id="sec-fx-summary" class="level2" data-number="41.11">
+<h2 data-number="41.11" class="anchored" data-anchor-id="sec-fx-summary"><span class="header-section-number">41.11</span> Summary</h2>
+<p>This chapter has developed a comprehensive toolkit for working with exchange rate data in the Vietnamese context. The key findings and methods are in <a href="#tbl-fx-summary" class="quarto-xref">Table&nbsp;<span>41.2</span></a>.</p>
 <div id="tbl-fx-summary" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-fx-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;40.2: Summary of findings on VND exchange rate dynamics.
+Table&nbsp;41.2: Summary of findings on VND exchange rate dynamics.
 </figcaption>
 <div aria-describedby="tbl-fx-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2397,7 +2408,7 @@ document.addEventListener("click", function (e) {
 });
 </script>
 </div>
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-bollerslev1986generalized" class="csl-entry" role="listitem">
 Bollerslev, Tim. 1986. <span>“Generalized Autoregressive Conditional Heteroskedasticity.”</span> <em>Journal of Econometrics</em> 31 (3): 307–27.
 </div>
@@ -2435,7 +2446,7 @@ Menkhoff, Lukas, Lucio Sarno, Maik Schmeling, and Andreas Schrimpf. 2012. <span>
 Obstfeld, Maurice, Jay C Shambaugh, and Alan M Taylor. 2005. <span>“The Trilemma in History: Tradeoffs Among Exchange Rates, Monetary Policies, and Capital Mobility.”</span> <em>Review of Economics and Statistics</em> 87 (3): 423–38.
 </div>
 <div id="ref-rossi2013exchange" class="csl-entry" role="listitem">
-Rossi, Barbara. 2013. <span>“Exchange Rate Predictability.”</span> <em>Journal of Economic Literature</em> 51 (4): 1063–1119.
+Rossi, Barbara. 2013. <span>“Exchange Rate Predictability.”</span> <em>Journal of Economic Literature</em> 51 (4): 1063–119.
 </div>
 </div>
 </section>
@@ -2521,15 +2532,50 @@ document.addEventListener("DOMContentLoaded", function () {
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -2581,13 +2627,14 @@ document.addEventListener("DOMContentLoaded", function () {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -2621,16 +2668,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -2658,7 +2705,8 @@ document.addEventListener("DOMContentLoaded", function () {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -2667,8 +2715,69 @@ document.addEventListener("DOMContentLoaded", function () {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -2682,6 +2791,7 @@ document.addEventListener("DOMContentLoaded", function () {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -2844,44 +2954,54 @@ document.addEventListener("DOMContentLoaded", function () {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2980,19 +3100,22 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./56_market_integration_and_segmentation.html" class="pagination-link" aria-label="Market Integration and Segmentation">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./60_event_studies.html" class="pagination-link" aria-label="Event Studies in Finance">
-        <span class="nav-page-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Event Studies in Finance</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./58_deposit_franchise_branching.html" class="pagination-link" aria-label="Deposit Franchise and Bank Branch Restructuring">
+        <span class="nav-page-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Deposit Franchise and Bank Branch Restructuring</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="sourceCode" id="cb29" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exchange Rate Dynamics</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exchange Rate Dynamics</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>::: callout-note</span>
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>In this chapter, we construct a comprehensive exchange rate database for the Vietnamese Dong (VND) against major currencies, analyze the statistical properties of VND returns, test covered and uncovered interest rate parity, estimate the currency exposure of Vietnamese listed firms, model volatility regimes using GARCH, and evaluate hedging strategies for international investors.</span>
@@ -4311,7 +4434,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb29-1373"><a href="#cb29-1373" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb29-1374"><a href="#cb29-1374" aria-hidden="true" tabindex="-1"></a><span class="in">8. **Conditional exposure.** Estimate @jorion1990exchange exposures separately in appreciation months (VND strengthens) and depreciation months. Is exposure asymmetric, do firms react differently to appreciation vs. depreciation? What industries show the strongest asymmetry? --&gt;</span></span>
 <span id="cb29-1375"><a href="#cb29-1375" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-</code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

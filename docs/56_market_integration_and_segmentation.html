@@ -2,18 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="description" content="An open-source, code-first guide to empirical finance on Vietnamese market data with Python: portfolio sorts, factor models, asset pricing tests, valuation, and machine learning.">
 
-<title>39&nbsp; Market Integration and Segmentation – Applying Tidy Finance with Python to Vietnam</title>
+<title>40&nbsp; Market Integration and Segmentation – Applying Tidy Finance with Python to Vietnam</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -60,7 +66,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -91,18 +96,19 @@ div.csl-indent {
 <link href="./favicon.ico" rel="icon">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-bc185b5c5bdbcb35c2eb49d8a876ef70.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1776ed5e610a858552a3b6811fac5435.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5ee5e5a16e06a4aa31defda297eed821.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-1776ed5e610a858552a3b6811fac5435.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5ad3f0dc12840ecfd73dbe643b7b7aab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fc20c249b6966d7174585a5de817f1e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-5ad3f0dc12840ecfd73dbe643b7b7aab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -165,7 +171,7 @@ div.csl-indent {
 <meta name="citation_pdf_url" content="https://mikenguyen13.github.io/tidy_finance_vn/Applying-Tidy-Finance-with-Python-to-Vietnam.pdf">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -178,7 +184,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -195,10 +201,10 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="styles.css">
-<meta property="og:title" content="39&nbsp; Market Integration and Segmentation – Applying Tidy Finance with Python to Vietnam">
+<meta property="og:title" content="40&nbsp; Market Integration and Segmentation – Applying Tidy Finance with Python to Vietnam">
 <meta property="og:description" content="An open-source, code-first guide to empirical finance on Vietnamese market data with Python: portfolio sorts, factor models, asset pricing tests, valuation, and machine learning.">
 <meta property="og:site_name" content="Applying Tidy Finance with Python to Vietnam">
-<meta name="twitter:title" content="39&nbsp; Market Integration and Segmentation – Applying Tidy Finance with Python to Vietnam">
+<meta name="twitter:title" content="40&nbsp; Market Integration and Segmentation – Applying Tidy Finance with Python to Vietnam">
 <meta name="twitter:description" content="An open-source, code-first guide to empirical finance on Vietnamese market data with Python: portfolio sorts, factor models, asset pricing tests, valuation, and machine learning.">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mikenguyen13.github.io/tidy_finance_vn/56_market_integration_and_segmentation.html">
@@ -207,7 +213,7 @@ window.Quarto = {
 <link rel="alternate" hreflang="x-default" href="https://mikenguyen13.github.io/tidy_finance_vn/56_market_integration_and_segmentation.html">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -230,6 +236,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -259,13 +266,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -359,6 +372,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -373,15 +387,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Applying Tidy Finance with Python to Vietnam</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -402,17 +415,18 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
     <a href="https://github.com/mikenguyen13/tidy_finance_vn" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./56_market_integration_and_segmentation.html"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./56_market_integration_and_segmentation.html"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -420,7 +434,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -431,13 +445,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Vietnam Financial Markets, Institutions, and Data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Vietnam Financial Markets, Institutions, and Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./00_institutional_background.html" class="sidebar-item-text sidebar-link">
@@ -484,13 +495,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Portfolio Construction, Risk, and Empirical Mechanics</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Portfolio Construction, Risk, and Empirical Mechanics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10_modern_portfolio_theory.html" class="sidebar-item-text sidebar-link">
@@ -543,13 +551,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Asset Pricing Models and Cross-Sectional Tests</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Asset Pricing Models and Cross-Sectional Tests</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./20_capm.html" class="sidebar-item-text sidebar-link">
@@ -596,13 +601,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Firm Fundamentals, Valuation, and Corporate Signals</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Firm Fundamentals, Valuation, and Corporate Signals</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./30_financial_statement_analysis.html" class="sidebar-item-text sidebar-link">
@@ -673,13 +675,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Ownership, Market Frictions, and International Exposure</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Ownership, Market Frictions, and International Exposure</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./50_institutional_ownership.html" class="sidebar-item-text sidebar-link">
@@ -706,96 +705,108 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./59_esg_driven_flows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">ESG Preferences Revealed by Fund Flows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./55_price_limits_and_volatility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span></a>
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./56_market_integration_and_segmentation.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./57_exchange_rate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./58_deposit_franchise_branching.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Deposit Franchise and Bank Branch Restructuring</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Advanced Financial Modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Advanced Financial Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./60_event_studies.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Event Studies in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Event Studies in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./64_industrial_park_anchors.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Industrial Park Anchors and Developer Value</span></span></a>
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Industrial Park Anchors and Developer Value</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./61_tail_risk_extreme_events.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Tail Risk and Extreme Events</span></span></a>
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Tail Risk and Extreme Events</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./62_corporate_finance_estimators.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Corporate Finance Estimators and Identification</span></span></a>
+ <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Corporate Finance Estimators and Identification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./65_interest_deduction_caps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Removing the Tax Benefits of Debt: Interest Deduction Caps</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./63_structural_models_finance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">Alternative Data and AI for Finance</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Alternative Data and AI for Finance</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./70_textual.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./71_image.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./73_networks_graphs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">51</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./74_multimodel.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Multimodal Models in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">52</span>&nbsp; <span class="chapter-title">Multimodal Models in Finance</span></span></a>
   </div>
 </li>
       </ul>
@@ -803,7 +814,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./99_conclusion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+ <span class="menu-text"><span class="chapter-number">53</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -818,61 +829,61 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="-1">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="-1">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-market-integration-theory" id="toc-sec-market-integration-theory" class="nav-link active" data-scroll-target="#sec-market-integration-theory"><span class="header-section-number">39.1</span> Integration in Theory</a>
+  <li><a href="#sec-market-integration-theory" id="toc-sec-market-integration-theory" class="nav-link active" data-scroll-target="#sec-market-integration-theory"><span class="header-section-number">40.1</span> Integration in Theory</a>
   <ul class="collapse">
-  <li><a href="#the-integrated-and-segmented-benchmarks" id="toc-the-integrated-and-segmented-benchmarks" class="nav-link" data-scroll-target="#the-integrated-and-segmented-benchmarks"><span class="header-section-number">39.1.1</span> The Integrated and Segmented Benchmarks</a></li>
-  <li><a href="#the-segmentation-premium" id="toc-the-segmentation-premium" class="nav-link" data-scroll-target="#the-segmentation-premium"><span class="header-section-number">39.1.2</span> The Segmentation Premium</a></li>
+  <li><a href="#the-integrated-and-segmented-benchmarks" id="toc-the-integrated-and-segmented-benchmarks" class="nav-link" data-scroll-target="#the-integrated-and-segmented-benchmarks"><span class="header-section-number">40.1.1</span> The Integrated and Segmented Benchmarks</a></li>
+  <li><a href="#the-segmentation-premium" id="toc-the-segmentation-premium" class="nav-link" data-scroll-target="#the-segmentation-premium"><span class="header-section-number">40.1.2</span> The Segmentation Premium</a></li>
   </ul></li>
-  <li><a href="#sec-market-integration-data" id="toc-sec-market-integration-data" class="nav-link" data-scroll-target="#sec-market-integration-data"><span class="header-section-number">39.2</span> Data Construction</a>
+  <li><a href="#sec-market-integration-data" id="toc-sec-market-integration-data" class="nav-link" data-scroll-target="#sec-market-integration-data"><span class="header-section-number">40.2</span> Data Construction</a>
   <ul class="collapse">
-  <li><a href="#vietnams-liberalization-timeline" id="toc-vietnams-liberalization-timeline" class="nav-link" data-scroll-target="#vietnams-liberalization-timeline"><span class="header-section-number">39.2.1</span> Vietnam’s Liberalization Timeline</a></li>
+  <li><a href="#vietnams-liberalization-timeline" id="toc-vietnams-liberalization-timeline" class="nav-link" data-scroll-target="#vietnams-liberalization-timeline"><span class="header-section-number">40.2.1</span> Vietnam’s Liberalization Timeline</a></li>
   </ul></li>
-  <li><a href="#sec-market-integration-correlation" id="toc-sec-market-integration-correlation" class="nav-link" data-scroll-target="#sec-market-integration-correlation"><span class="header-section-number">39.3</span> Correlation-Based Integration Measures</a>
+  <li><a href="#sec-market-integration-correlation" id="toc-sec-market-integration-correlation" class="nav-link" data-scroll-target="#sec-market-integration-correlation"><span class="header-section-number">40.3</span> Correlation-Based Integration Measures</a>
   <ul class="collapse">
-  <li><a href="#rolling-correlations" id="toc-rolling-correlations" class="nav-link" data-scroll-target="#rolling-correlations"><span class="header-section-number">39.3.1</span> Rolling Correlations</a></li>
-  <li><a href="#dcc-garch-dynamic-correlations" id="toc-dcc-garch-dynamic-correlations" class="nav-link" data-scroll-target="#dcc-garch-dynamic-correlations"><span class="header-section-number">39.3.2</span> DCC-GARCH Dynamic Correlations</a></li>
-  <li><a href="#asymmetric-integration" id="toc-asymmetric-integration" class="nav-link" data-scroll-target="#asymmetric-integration"><span class="header-section-number">39.3.3</span> Asymmetric Integration</a></li>
+  <li><a href="#rolling-correlations" id="toc-rolling-correlations" class="nav-link" data-scroll-target="#rolling-correlations"><span class="header-section-number">40.3.1</span> Rolling Correlations</a></li>
+  <li><a href="#dcc-garch-dynamic-correlations" id="toc-dcc-garch-dynamic-correlations" class="nav-link" data-scroll-target="#dcc-garch-dynamic-correlations"><span class="header-section-number">40.3.2</span> DCC-GARCH Dynamic Correlations</a></li>
+  <li><a href="#asymmetric-integration" id="toc-asymmetric-integration" class="nav-link" data-scroll-target="#asymmetric-integration"><span class="header-section-number">40.3.3</span> Asymmetric Integration</a></li>
   </ul></li>
-  <li><a href="#sec-market-integration-factor" id="toc-sec-market-integration-factor" class="nav-link" data-scroll-target="#sec-market-integration-factor"><span class="header-section-number">39.4</span> Factor-Based Integration Measures</a>
+  <li><a href="#sec-market-integration-factor" id="toc-sec-market-integration-factor" class="nav-link" data-scroll-target="#sec-market-integration-factor"><span class="header-section-number">40.4</span> Factor-Based Integration Measures</a>
   <ul class="collapse">
-  <li><a href="#the-pukthuanthong-roll-r²-measure" id="toc-the-pukthuanthong-roll-r²-measure" class="nav-link" data-scroll-target="#the-pukthuanthong-roll-r²-measure"><span class="header-section-number">39.4.1</span> The Pukthuanthong-Roll R² Measure</a></li>
-  <li><a href="#global-vs.-local-factor-pricing" id="toc-global-vs.-local-factor-pricing" class="nav-link" data-scroll-target="#global-vs.-local-factor-pricing"><span class="header-section-number">39.4.2</span> Global vs.&nbsp;Local Factor Pricing</a></li>
+  <li><a href="#the-pukthuanthong-roll-r²-measure" id="toc-the-pukthuanthong-roll-r²-measure" class="nav-link" data-scroll-target="#the-pukthuanthong-roll-r²-measure"><span class="header-section-number">40.4.1</span> The Pukthuanthong-Roll R² Measure</a></li>
+  <li><a href="#global-vs.-local-factor-pricing" id="toc-global-vs.-local-factor-pricing" class="nav-link" data-scroll-target="#global-vs.-local-factor-pricing"><span class="header-section-number">40.4.2</span> Global vs.&nbsp;Local Factor Pricing</a></li>
   </ul></li>
-  <li><a href="#sec-market-integration-pricing-error" id="toc-sec-market-integration-pricing-error" class="nav-link" data-scroll-target="#sec-market-integration-pricing-error"><span class="header-section-number">39.5</span> Pricing-Error-Based Integration</a>
+  <li><a href="#sec-market-integration-pricing-error" id="toc-sec-market-integration-pricing-error" class="nav-link" data-scroll-target="#sec-market-integration-pricing-error"><span class="header-section-number">40.5</span> Pricing-Error-Based Integration</a>
   <ul class="collapse">
-  <li><a href="#the-bekaert-harvey-approach" id="toc-the-bekaert-harvey-approach" class="nav-link" data-scroll-target="#the-bekaert-harvey-approach"><span class="header-section-number">39.5.1</span> The Bekaert-Harvey Approach</a></li>
-  <li><a href="#composite-integration-index" id="toc-composite-integration-index" class="nav-link" data-scroll-target="#composite-integration-index"><span class="header-section-number">39.5.2</span> Composite Integration Index</a></li>
+  <li><a href="#the-bekaert-harvey-approach" id="toc-the-bekaert-harvey-approach" class="nav-link" data-scroll-target="#the-bekaert-harvey-approach"><span class="header-section-number">40.5.1</span> The Bekaert-Harvey Approach</a></li>
+  <li><a href="#composite-integration-index" id="toc-composite-integration-index" class="nav-link" data-scroll-target="#composite-integration-index"><span class="header-section-number">40.5.2</span> Composite Integration Index</a></li>
   </ul></li>
-  <li><a href="#sec-market-integration-breaks" id="toc-sec-market-integration-breaks" class="nav-link" data-scroll-target="#sec-market-integration-breaks"><span class="header-section-number">39.6</span> Structural Break Detection</a>
+  <li><a href="#sec-market-integration-breaks" id="toc-sec-market-integration-breaks" class="nav-link" data-scroll-target="#sec-market-integration-breaks"><span class="header-section-number">40.6</span> Structural Break Detection</a>
   <ul class="collapse">
-  <li><a href="#bai-perron-tests-for-integration-regime-shifts" id="toc-bai-perron-tests-for-integration-regime-shifts" class="nav-link" data-scroll-target="#bai-perron-tests-for-integration-regime-shifts"><span class="header-section-number">39.6.1</span> Bai-Perron Tests for Integration Regime Shifts</a></li>
+  <li><a href="#bai-perron-tests-for-integration-regime-shifts" id="toc-bai-perron-tests-for-integration-regime-shifts" class="nav-link" data-scroll-target="#bai-perron-tests-for-integration-regime-shifts"><span class="header-section-number">40.6.1</span> Bai-Perron Tests for Integration Regime Shifts</a></li>
   </ul></li>
-  <li><a href="#sec-market-integration-premium" id="toc-sec-market-integration-premium" class="nav-link" data-scroll-target="#sec-market-integration-premium"><span class="header-section-number">39.7</span> The Segmentation Premium for Vietnam</a>
+  <li><a href="#sec-market-integration-premium" id="toc-sec-market-integration-premium" class="nav-link" data-scroll-target="#sec-market-integration-premium"><span class="header-section-number">40.7</span> The Segmentation Premium for Vietnam</a>
   <ul class="collapse">
-  <li><a href="#cross-sectional-evidence" id="toc-cross-sectional-evidence" class="nav-link" data-scroll-target="#cross-sectional-evidence"><span class="header-section-number">39.7.1</span> Cross-Sectional Evidence</a></li>
+  <li><a href="#cross-sectional-evidence" id="toc-cross-sectional-evidence" class="nav-link" data-scroll-target="#cross-sectional-evidence"><span class="header-section-number">40.7.1</span> Cross-Sectional Evidence</a></li>
   </ul></li>
-  <li><a href="#sec-market-integration-fx" id="toc-sec-market-integration-fx" class="nav-link" data-scroll-target="#sec-market-integration-fx"><span class="header-section-number">39.8</span> Exchange Rate Risk and Integration</a>
+  <li><a href="#sec-market-integration-fx" id="toc-sec-market-integration-fx" class="nav-link" data-scroll-target="#sec-market-integration-fx"><span class="header-section-number">40.8</span> Exchange Rate Risk and Integration</a>
   <ul class="collapse">
-  <li><a href="#is-currency-risk-priced" id="toc-is-currency-risk-priced" class="nav-link" data-scroll-target="#is-currency-risk-priced"><span class="header-section-number">39.8.1</span> Is Currency Risk Priced?</a></li>
+  <li><a href="#is-currency-risk-priced" id="toc-is-currency-risk-priced" class="nav-link" data-scroll-target="#is-currency-risk-priced"><span class="header-section-number">40.8.1</span> Is Currency Risk Priced?</a></li>
   </ul></li>
-  <li><a href="#sec-market-integration-contagion" id="toc-sec-market-integration-contagion" class="nav-link" data-scroll-target="#sec-market-integration-contagion"><span class="header-section-number">39.9</span> Contagion vs.&nbsp;Interdependence</a></li>
-  <li><a href="#sec-market-integration-asean" id="toc-sec-market-integration-asean" class="nav-link" data-scroll-target="#sec-market-integration-asean"><span class="header-section-number">39.10</span> ASEAN Peer Comparison</a></li>
-  <li><a href="#sec-market-integration-implications" id="toc-sec-market-integration-implications" class="nav-link" data-scroll-target="#sec-market-integration-implications"><span class="header-section-number">39.11</span> Practical Implications</a></li>
-  <li><a href="#sec-market-integration-summary" id="toc-sec-market-integration-summary" class="nav-link" data-scroll-target="#sec-market-integration-summary"><span class="header-section-number">39.12</span> Summary</a></li>
+  <li><a href="#sec-market-integration-contagion" id="toc-sec-market-integration-contagion" class="nav-link" data-scroll-target="#sec-market-integration-contagion"><span class="header-section-number">40.9</span> Contagion vs.&nbsp;Interdependence</a></li>
+  <li><a href="#sec-market-integration-asean" id="toc-sec-market-integration-asean" class="nav-link" data-scroll-target="#sec-market-integration-asean"><span class="header-section-number">40.10</span> ASEAN Peer Comparison</a></li>
+  <li><a href="#sec-market-integration-implications" id="toc-sec-market-integration-implications" class="nav-link" data-scroll-target="#sec-market-integration-implications"><span class="header-section-number">40.11</span> Practical Implications</a></li>
+  <li><a href="#sec-market-integration-summary" id="toc-sec-market-integration-summary" class="nav-link" data-scroll-target="#sec-market-integration-summary"><span class="header-section-number">40.12</span> Summary</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/edit/main/56_market_integration_and_segmentation.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./56_market_integration_and_segmentation.html"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./56_market_integration_and_segmentation.html"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
 
@@ -905,41 +916,41 @@ Note
 <p>A market is <em>fully integrated</em> when its assets are priced by a global stochastic discount factor: risk premia reflect only exposures to global risk factors, and identical cash flow streams command the same expected return regardless of where the issuer is domiciled. A market is <em>fully segmented</em> when domestic risk factors alone determine prices, and the country’s risk-return trade-off is independent of the rest of the world. Reality sits somewhere between these poles, and the location shifts over time.</p>
 <p>Vietnam is a particularly interesting case. It opened its stock exchange in July 2000 with heavy restrictions on foreign participation. Foreign ownership limits (initially 20%, raised to 30% in 2003, 49% in 2015, and selectively removed for some firms) have been gradually relaxed. Vietnam joined the WTO in 2007. FTSE Russell upgraded Vietnam from “unclassified” to “secondary emerging” in its frontier index in 2018 and has been evaluating further upgrades. Each of these events has potentially shifted the degree of integration.</p>
 <p><span class="citation" data-cites="bekaert1995time">Bekaert and Harvey (<a href="references.html#ref-bekaert1995time" role="doc-biblioref">1995</a>)</span> and <span class="citation" data-cites="bekaert2002research">Bekaert and Harvey (<a href="references.html#ref-bekaert2002research" role="doc-biblioref">2002</a>)</span> establish the modern framework for measuring time-varying integration. <span class="citation" data-cites="errunza1985international">Errunza and Losq (<a href="references.html#ref-errunza1985international" role="doc-biblioref">1985</a>)</span> develop the “mild segmentation” model in which foreign investors face barriers but can partially replicate emerging market returns through global securities. <span class="citation" data-cites="pukthuanthong2009global">Pukthuanthong and Roll (<a href="references.html#ref-pukthuanthong2009global" role="doc-biblioref">2009</a>)</span> propose a factor-model-based measure that avoids the pitfalls of simple correlation analysis. This chapter implements all three approaches and applies them to Vietnam’s integration trajectory.</p>
-<section id="sec-market-integration-theory" class="level2" data-number="39.1">
-<h2 data-number="39.1" class="anchored" data-anchor-id="sec-market-integration-theory"><span class="header-section-number">39.1</span> Integration in Theory</h2>
-<section id="the-integrated-and-segmented-benchmarks" class="level3" data-number="39.1.1">
-<h3 data-number="39.1.1" class="anchored" data-anchor-id="the-integrated-and-segmented-benchmarks"><span class="header-section-number">39.1.1</span> The Integrated and Segmented Benchmarks</h3>
+<section id="sec-market-integration-theory" class="level2" data-number="40.1">
+<h2 data-number="40.1" class="anchored" data-anchor-id="sec-market-integration-theory"><span class="header-section-number">40.1</span> Integration in Theory</h2>
+<section id="the-integrated-and-segmented-benchmarks" class="level3" data-number="40.1.1">
+<h3 data-number="40.1.1" class="anchored" data-anchor-id="the-integrated-and-segmented-benchmarks"><span class="header-section-number">40.1.1</span> The Integrated and Segmented Benchmarks</h3>
 <p>Under full integration, the expected excess return of Vietnamese stock <span class="math inline">\(i\)</span> is:</p>
 <p><span id="eq-integrated"><span class="math display">\[
 E[R_{i,t} - R_{f,t}] = \beta_{i,\text{world}} \cdot \lambda_{\text{world},t}
-\tag{39.1}\]</span></span></p>
+\tag{40.1}\]</span></span></p>
 <p>where <span class="math inline">\(\beta_{i,\text{world}}\)</span> is the stock’s loading on the global market factor and <span class="math inline">\(\lambda_{\text{world},t}\)</span> is the global risk premium. Only global systematic risk is priced; country-specific risk is diversifiable and commands no premium.</p>
 <p>Under full segmentation:</p>
 <p><span id="eq-segmented"><span class="math display">\[
 E[R_{i,t} - R_{f,t}] = \beta_{i,\text{local}} \cdot \lambda_{\text{local},t}
-\tag{39.2}\]</span></span></p>
+\tag{40.2}\]</span></span></p>
 <p>where <span class="math inline">\(\beta_{i,\text{local}}\)</span> is the stock’s loading on the Vietnamese market and <span class="math inline">\(\lambda_{\text{local},t}\)</span> is the domestic risk premium. The domestic market is effectively a closed economy for pricing purposes.</p>
 <p><span class="citation" data-cites="bekaert1995time">Bekaert and Harvey (<a href="references.html#ref-bekaert1995time" role="doc-biblioref">1995</a>)</span> model the transition between these states as a regime-switching process where the mixing weight <span class="math inline">\(\omega_t \in [0, 1]\)</span> evolves over time:</p>
 <p><span id="eq-partial"><span class="math display">\[
 E[R_{i,t} - R_{f,t}] = \omega_t \cdot \beta_{i,\text{world}} \lambda_{\text{world},t} + (1 - \omega_t) \cdot \beta_{i,\text{local}} \lambda_{\text{local},t}
-\tag{39.3}\]</span></span></p>
+\tag{40.3}\]</span></span></p>
 <p>The weight <span class="math inline">\(\omega_t\)</span> is the <em>degree of integration</em>: <span class="math inline">\(\omega_t = 1\)</span> is full integration, <span class="math inline">\(\omega_t = 0\)</span> is full segmentation.</p>
 </section>
-<section id="the-segmentation-premium" class="level3" data-number="39.1.2">
-<h3 data-number="39.1.2" class="anchored" data-anchor-id="the-segmentation-premium"><span class="header-section-number">39.1.2</span> The Segmentation Premium</h3>
-<p>When a market transitions from segmented to integrated, its cost of capital falls because the relevant risk for pricing narrows from total domestic risk to only the portion correlated with the global market <span class="citation" data-cites="henry2000stock bekaert2005does">(<a href="references.html#ref-henry2000stock" role="doc-biblioref">Henry 2000</a>; <a href="references.html#ref-bekaert2005does" role="doc-biblioref">Bekaert, Harvey, and Lundblad 2005</a>)</span>. The <em>segmentation premium</em> is the excess expected return that investors in a segmented market require:</p>
+<section id="the-segmentation-premium" class="level3" data-number="40.1.2">
+<h3 data-number="40.1.2" class="anchored" data-anchor-id="the-segmentation-premium"><span class="header-section-number">40.1.2</span> The Segmentation Premium</h3>
+<p>When a market transitions from segmented to integrated, its cost of capital falls because the relevant risk for pricing narrows from total domestic risk to only the portion correlated with the global market <span class="citation" data-cites="henry2000stock bekaert2005does">(<a href="references.html#ref-henry2000stock" role="doc-biblioref">Henry 2000</a>; <a href="references.html#ref-bekaert2005does" role="doc-biblioref">Bekaert et al. 2005</a>)</span>. The <em>segmentation premium</em> is the excess expected return that investors in a segmented market require:</p>
 <p><span id="eq-segmentation-premium"><span class="math display">\[
 \text{Segmentation premium} = (1 - \omega_t) \cdot (\lambda_{\text{local}} - \beta_{\text{local,world}} \cdot \lambda_{\text{world}})
-\tag{39.4}\]</span></span></p>
+\tag{40.4}\]</span></span></p>
 <p>This premium represents a deadweight cost: it raises the cost of capital for Vietnamese firms, reduces investment, and lowers welfare relative to the integrated benchmark.</p>
 </section>
 </section>
-<section id="sec-market-integration-data" class="level2" data-number="39.2">
-<h2 data-number="39.2" class="anchored" data-anchor-id="sec-market-integration-data"><span class="header-section-number">39.2</span> Data Construction</h2>
+<section id="sec-market-integration-data" class="level2" data-number="40.2">
+<h2 data-number="40.2" class="anchored" data-anchor-id="sec-market-integration-data"><span class="header-section-number">40.2</span> Data Construction</h2>
 <div id="setup" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Import libraries and configure environment</summary>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
@@ -956,13 +967,13 @@ E[R_{i,t} - R_{f,t}] = \omega_t \cdot \beta_{i,\text{world}} \lambda_{\text{worl
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">'font.size'</span>: <span class="dv">11</span>,</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">'axes.spines.top'</span>: <span class="va">False</span>,</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">'axes.spines.right'</span>: <span class="va">False</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="data-load" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Load Vietnamese and global market data</summary>
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datacore <span class="im">import</span> DataCoreClient</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datacore <span class="im">import</span> DataCoreClient</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>client <span class="op">=</span> DataCoreClient()</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1038,15 +1049,15 @@ E[R_{i,t} - R_{f,t}] = \omega_t \cdot \beta_{i,\text{world}} \lambda_{\text{worl
 <span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Vietnam index: </span><span class="sc">{</span><span class="bu">len</span>(vn_index)<span class="sc">}</span><span class="ss"> months"</span>)</span>
 <span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Global indices: </span><span class="sc">{</span>global_indices<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Global factors: </span><span class="sc">{</span><span class="bu">len</span>(global_factors)<span class="sc">}</span><span class="ss"> months"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Global factors: </span><span class="sc">{</span><span class="bu">len</span>(global_factors)<span class="sc">}</span><span class="ss"> months"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<section id="vietnams-liberalization-timeline" class="level3" data-number="39.2.1">
-<h3 data-number="39.2.1" class="anchored" data-anchor-id="vietnams-liberalization-timeline"><span class="header-section-number">39.2.1</span> Vietnam’s Liberalization Timeline</h3>
+<section id="vietnams-liberalization-timeline" class="level3" data-number="40.2.1">
+<h3 data-number="40.2.1" class="anchored" data-anchor-id="vietnams-liberalization-timeline"><span class="header-section-number">40.2.1</span> Vietnam’s Liberalization Timeline</h3>
 <div id="timeline" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Define key liberalization events for Vietnam</summary>
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>liberalization_events <span class="op">=</span> pd.DataFrame([</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>liberalization_events <span class="op">=</span> pd.DataFrame([</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    (<span class="st">'2000-07-28'</span>, <span class="st">'HOSE opens'</span>, <span class="st">'Institutional'</span>),</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    (<span class="st">'2002-03-01'</span>, <span class="st">'FOL raised to 30%'</span>, <span class="st">'Ownership'</span>),</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    (<span class="st">'2005-03-01'</span>, <span class="st">'HNX opens'</span>, <span class="st">'Institutional'</span>),</span>
@@ -1065,20 +1076,20 @@ E[R_{i,t} - R_{f,t}] = \omega_t \cdot \beta_{i,\text{world}} \lambda_{\text{worl
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Vietnam Liberalization Timeline:"</span>)</span>
 <span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, row <span class="kw">in</span> liberalization_events.iterrows():</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>row[<span class="st">'date'</span>]<span class="sc">.</span>strftime(<span class="st">'%Y-%m'</span>)<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>row[<span class="st">'event'</span>]<span class="sc">}</span><span class="ss"> [</span><span class="sc">{</span>row[<span class="st">'category'</span>]<span class="sc">}</span><span class="ss">]"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>row[<span class="st">'date'</span>]<span class="sc">.</span>strftime(<span class="st">'%Y-%m'</span>)<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>row[<span class="st">'event'</span>]<span class="sc">}</span><span class="ss"> [</span><span class="sc">{</span>row[<span class="st">'category'</span>]<span class="sc">}</span><span class="ss">]"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="sec-market-integration-correlation" class="level2" data-number="39.3">
-<h2 data-number="39.3" class="anchored" data-anchor-id="sec-market-integration-correlation"><span class="header-section-number">39.3</span> Correlation-Based Integration Measures</h2>
-<section id="rolling-correlations" class="level3" data-number="39.3.1">
-<h3 data-number="39.3.1" class="anchored" data-anchor-id="rolling-correlations"><span class="header-section-number">39.3.1</span> Rolling Correlations</h3>
+<section id="sec-market-integration-correlation" class="level2" data-number="40.3">
+<h2 data-number="40.3" class="anchored" data-anchor-id="sec-market-integration-correlation"><span class="header-section-number">40.3</span> Correlation-Based Integration Measures</h2>
+<section id="rolling-correlations" class="level3" data-number="40.3.1">
+<h3 data-number="40.3.1" class="anchored" data-anchor-id="rolling-correlations"><span class="header-section-number">40.3.1</span> Rolling Correlations</h3>
 <p>The simplest integration metric is the correlation between Vietnamese and global market returns. Higher correlation implies more integration (returns are driven by the same global factors). However, simple correlation is confounded by volatility changes (i.e., correlations tend to increase mechanically during high-volatility periods <span class="citation" data-cites="longin2001extreme">(<a href="references.html#ref-longin2001extreme" role="doc-biblioref">Longin and Solnik 2001</a>)</span>).</p>
 <div id="rolling-correlations" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Compute rolling correlations between Vietnam and global markets</summary>
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Align all series</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Align all series</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>indices_aligned <span class="op">=</span> global_indices.dropna(subset<span class="op">=</span>[<span class="st">'VIETNAM'</span>, <span class="st">'MSCI_WORLD'</span>]).copy()</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Rolling 36-month correlations</span></span>
@@ -1096,7 +1107,7 @@ E[R_{i,t} - R_{f,t}] = \omega_t \cdot \beta_{i,\text{world}} \lambda_{\text{worl
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        )</span>
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>        corr_series[idx] <span class="op">=</span> corr</span>
 <span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>corr_df <span class="op">=</span> pd.DataFrame(corr_series)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>corr_df <span class="op">=</span> pd.DataFrame(corr_series)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-rolling-corr" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="6">
@@ -1104,7 +1115,7 @@ E[R_{i,t} - R_{f,t}] = \omega_t \cdot \beta_{i,\text{world}} \lambda_{\text{worl
 <div aria-describedby="fig-rolling-corr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot rolling correlations with event timeline</summary>
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>))</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>colors_idx <span class="op">=</span> {</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MSCI_WORLD'</span>: <span class="st">'#2C5F8A'</span>, <span class="st">'MSCI_EM'</span>: <span class="st">'#C0392B'</span>,</span>
@@ -1131,32 +1142,32 @@ E[R_{i,t} - R_{f,t}] = \omega_t \cdot \beta_{i,\text{world}} \lambda_{\text{worl
 <span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>ax.set_ylim([<span class="op">-</span><span class="fl">0.3</span>, <span class="fl">0.8</span>])</span>
 <span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-rolling-corr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;39.1
+Figure&nbsp;40.1
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="dcc-garch-dynamic-correlations" class="level3" data-number="39.3.2">
-<h3 data-number="39.3.2" class="anchored" data-anchor-id="dcc-garch-dynamic-correlations"><span class="header-section-number">39.3.2</span> DCC-GARCH Dynamic Correlations</h3>
+<section id="dcc-garch-dynamic-correlations" class="level3" data-number="40.3.2">
+<h3 data-number="40.3.2" class="anchored" data-anchor-id="dcc-garch-dynamic-correlations"><span class="header-section-number">40.3.2</span> DCC-GARCH Dynamic Correlations</h3>
 <p>To separate changes in correlation from changes in volatility, we estimate a Dynamic Conditional Correlation (DCC) model <span class="citation" data-cites="engle2002dynamic">(<a href="references.html#ref-engle2002dynamic" role="doc-biblioref">Engle 2002</a>)</span>. The DCC decomposes the time-varying covariance matrix into time-varying volatilities and a time-varying correlation matrix:</p>
 <p><span id="eq-dcc-decomp"><span class="math display">\[
 H_t = D_t R_t D_t
-\tag{39.5}\]</span></span></p>
+\tag{40.5}\]</span></span></p>
 <p>where <span class="math inline">\(D_t = \text{diag}(\sigma_{1,t}, \ldots, \sigma_{n,t})\)</span> and <span class="math inline">\(R_t\)</span> is the conditional correlation matrix that evolves according to:</p>
 <p><span id="eq-dcc-evolution"><span class="math display">\[
 Q_t = (1 - a - b) \bar{Q} + a \epsilon_{t-1} \epsilon_{t-1}' + b Q_{t-1}
-\tag{39.6}\]</span></span></p>
+\tag{40.6}\]</span></span></p>
 <p><span id="eq-dcc-normalize"><span class="math display">\[
 R_t = \text{diag}(Q_t)^{-1/2} Q_t \text{diag}(Q_t)^{-1/2}
-\tag{39.7}\]</span></span></p>
+\tag{40.7}\]</span></span></p>
 <div id="dcc-garch" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Estimate DCC-GARCH model for Vietnam and global market</summary>
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> estimate_dcc(y1, y2, p<span class="op">=</span><span class="dv">1</span>, q<span class="op">=</span><span class="dv">1</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> estimate_dcc(y1, y2, p<span class="op">=</span><span class="dv">1</span>, q<span class="op">=</span><span class="dv">1</span>):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Two-step DCC-GARCH estimation.</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Step 1: Univariate GARCH for each series.</span></span>
@@ -1266,7 +1277,7 @@ R_t = \text{diag}(Q_t)^{-1/2} Q_t \text{diag}(Q_t)^{-1/2}
 <span id="cb6-108"><a href="#cb6-108" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">DCC Correlation with MSCI World:"</span>)</span>
 <span id="cb6-109"><a href="#cb6-109" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Mean: </span><span class="sc">{</span>dcc_result[<span class="st">'dcc_corr'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
 <span id="cb6-110"><a href="#cb6-110" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Min:  </span><span class="sc">{</span>dcc_result[<span class="st">'dcc_corr'</span>]<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb6-111"><a href="#cb6-111" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Max:  </span><span class="sc">{</span>dcc_result[<span class="st">'dcc_corr'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-111"><a href="#cb6-111" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Max:  </span><span class="sc">{</span>dcc_result[<span class="st">'dcc_corr'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-dcc" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="8">
@@ -1274,7 +1285,7 @@ R_t = \text{diag}(Q_t)^{-1/2} Q_t \text{diag}(Q_t)^{-1/2}
 <div aria-describedby="fig-dcc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot DCC dynamic correlation with event annotations</summary>
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">8</span>), sharex<span class="op">=</span><span class="va">True</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">8</span>), sharex<span class="op">=</span><span class="va">True</span>,</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>                          gridspec_kw<span class="op">=</span>{<span class="st">'height_ratios'</span>: [<span class="dv">2</span>, <span class="dv">1</span>]})</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel A: DCC correlation</span></span>
@@ -1317,22 +1328,22 @@ R_t = \text{diag}(Q_t)^{-1/2} Q_t \text{diag}(Q_t)^{-1/2}
 <span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].legend(fontsize<span class="op">=</span><span class="dv">9</span>)</span>
 <span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-dcc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;39.2
+Figure&nbsp;40.2
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="asymmetric-integration" class="level3" data-number="39.3.3">
-<h3 data-number="39.3.3" class="anchored" data-anchor-id="asymmetric-integration"><span class="header-section-number">39.3.3</span> Asymmetric Integration</h3>
+<section id="asymmetric-integration" class="level3" data-number="40.3.3">
+<h3 data-number="40.3.3" class="anchored" data-anchor-id="asymmetric-integration"><span class="header-section-number">40.3.3</span> Asymmetric Integration</h3>
 <p>Integration may be state-dependent: co-movement often increases during global crises (contagion) but not during local booms. <span class="citation" data-cites="longin2001extreme">Longin and Solnik (<a href="references.html#ref-longin2001extreme" role="doc-biblioref">2001</a>)</span> and <span class="citation" data-cites="ang2002asymmetric">Ang and Chen (<a href="references.html#ref-ang2002asymmetric" role="doc-biblioref">2002</a>)</span> show that equity correlations are higher during market downturns. We test for asymmetry:</p>
 <div id="asymmetric-corr" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Test for asymmetric integration (bear vs bull markets)</summary>
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Classify global market regimes</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Classify global market regimes</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>world_ret_aligned <span class="op">=</span> world_ret[common_dates]</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>vn_ret_aligned <span class="op">=</span> vn_ret[common_dates]</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1381,20 +1392,20 @@ Figure&nbsp;39.2
 <span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>    r_bear_vn.corr(r_bear_w), <span class="bu">len</span>(r_bear_vn),</span>
 <span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>    r_bull_vn.corr(r_bull_w), <span class="bu">len</span>(r_bull_vn)</span>
 <span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Fisher z-test (bear vs bull): z = </span><span class="sc">{</span>z<span class="sc">:.2f}</span><span class="ss">, p = </span><span class="sc">{</span>p<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Fisher z-test (bear vs bull): z = </span><span class="sc">{</span>z<span class="sc">:.2f}</span><span class="ss">, p = </span><span class="sc">{</span>p<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="sec-market-integration-factor" class="level2" data-number="39.4">
-<h2 data-number="39.4" class="anchored" data-anchor-id="sec-market-integration-factor"><span class="header-section-number">39.4</span> Factor-Based Integration Measures</h2>
-<section id="the-pukthuanthong-roll-r²-measure" class="level3" data-number="39.4.1">
-<h3 data-number="39.4.1" class="anchored" data-anchor-id="the-pukthuanthong-roll-r²-measure"><span class="header-section-number">39.4.1</span> The Pukthuanthong-Roll R² Measure</h3>
+<section id="sec-market-integration-factor" class="level2" data-number="40.4">
+<h2 data-number="40.4" class="anchored" data-anchor-id="sec-market-integration-factor"><span class="header-section-number">40.4</span> Factor-Based Integration Measures</h2>
+<section id="the-pukthuanthong-roll-r²-measure" class="level3" data-number="40.4.1">
+<h3 data-number="40.4.1" class="anchored" data-anchor-id="the-pukthuanthong-roll-r²-measure"><span class="header-section-number">40.4.1</span> The Pukthuanthong-Roll R² Measure</h3>
 <p><span class="citation" data-cites="pukthuanthong2009global">Pukthuanthong and Roll (<a href="references.html#ref-pukthuanthong2009global" role="doc-biblioref">2009</a>)</span> propose measuring integration as the <span class="math inline">\(R^2\)</span> from regressing a country’s returns on a set of global principal components. The intuition: if a market is fully integrated, global factors should explain all of its systematic return variation.</p>
 <div id="pr-measure" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Implement the Pukthuanthong-Roll integration measure</summary>
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pukthuanthong_roll_integration(country_returns, global_returns_matrix,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pukthuanthong_roll_integration(country_returns, global_returns_matrix,</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>                                     n_components<span class="op">=</span><span class="dv">10</span>, rolling_window<span class="op">=</span><span class="dv">36</span>):</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Pukthuanthong-Roll (2009) R²-based integration measure.</span></span>
@@ -1469,17 +1480,17 @@ Figure&nbsp;39.2
 <span id="cb9-73"><a href="#cb9-73" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Mean: </span><span class="sc">{</span>pr_result[<span class="st">'r_squared'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
 <span id="cb9-74"><a href="#cb9-74" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  2008-2012: </span><span class="sc">{</span>pr_result[(pr_result[<span class="st">'date'</span>] <span class="op">&gt;=</span> <span class="st">'2008'</span>) <span class="op">&amp;</span> (pr_result[<span class="st">'date'</span>] <span class="op">&lt;</span> <span class="st">'2013'</span>)][<span class="st">'r_squared'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
 <span id="cb9-75"><a href="#cb9-75" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  2013-2018: </span><span class="sc">{</span>pr_result[(pr_result[<span class="st">'date'</span>] <span class="op">&gt;=</span> <span class="st">'2013'</span>) <span class="op">&amp;</span> (pr_result[<span class="st">'date'</span>] <span class="op">&lt;</span> <span class="st">'2019'</span>)][<span class="st">'r_squared'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb9-76"><a href="#cb9-76" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  2019-2024: </span><span class="sc">{</span>pr_result[pr_result[<span class="st">'date'</span>] <span class="op">&gt;=</span> <span class="st">'2019'</span>][<span class="st">'r_squared'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-76"><a href="#cb9-76" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  2019-2024: </span><span class="sc">{</span>pr_result[pr_result[<span class="st">'date'</span>] <span class="op">&gt;=</span> <span class="st">'2019'</span>][<span class="st">'r_squared'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="global-vs.-local-factor-pricing" class="level3" data-number="39.4.2">
-<h3 data-number="39.4.2" class="anchored" data-anchor-id="global-vs.-local-factor-pricing"><span class="header-section-number">39.4.2</span> Global vs.&nbsp;Local Factor Pricing</h3>
+<section id="global-vs.-local-factor-pricing" class="level3" data-number="40.4.2">
+<h3 data-number="40.4.2" class="anchored" data-anchor-id="global-vs.-local-factor-pricing"><span class="header-section-number">40.4.2</span> Global vs.&nbsp;Local Factor Pricing</h3>
 <p><span class="citation" data-cites="griffin2002fama">Griffin (<a href="references.html#ref-griffin2002fama" role="doc-biblioref">2002</a>)</span> tests whether global or local versions of the Fama-French factors better explain country-level returns. We implement this horse race for Vietnam:</p>
 <div id="global-vs-local" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Compare explanatory power of global vs local factor models</summary>
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Align global and local factors</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Align global and local factors</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>common_factor_dates <span class="op">=</span> (</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    global_factors.index</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    .intersection(local_factors.index)</span>
@@ -1525,7 +1536,7 @@ Figure&nbsp;39.2
 <span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>                    (<span class="st">'Local FF5'</span>, model_local),</span>
 <span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>                    (<span class="st">'Global + Local'</span>, model_both)]:</span>
 <span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&lt;20}</span><span class="ss"> </span><span class="sc">{</span>mod<span class="sc">.</span>rsquared<span class="sc">:&gt;8.3f}</span><span class="ss"> </span><span class="sc">{</span>mod<span class="sc">.</span>rsquared_adj<span class="sc">:&gt;8.3f}</span><span class="ss"> "</span></span>
-<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>mod<span class="sc">.</span>params[<span class="st">'const'</span>]<span class="op">*</span><span class="dv">12</span><span class="sc">:&gt;10.4f}</span><span class="ss"> </span><span class="sc">{</span>mod<span class="sc">.</span>tvalues[<span class="st">'const'</span>]<span class="sc">:&gt;10.2f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>mod<span class="sc">.</span>params[<span class="st">'const'</span>]<span class="op">*</span><span class="dv">12</span><span class="sc">:&gt;10.4f}</span><span class="ss"> </span><span class="sc">{</span>mod<span class="sc">.</span>tvalues[<span class="st">'const'</span>]<span class="sc">:&gt;10.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-global-local-r2" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="12">
@@ -1533,7 +1544,7 @@ Figure&nbsp;39.2
 <div aria-describedby="fig-global-local-r2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Rolling R² comparison of global and local models</summary>
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>rolling_r2 <span class="op">=</span> []</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>rolling_r2 <span class="op">=</span> []</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>rw <span class="op">=</span> <span class="dv">36</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(rw, <span class="bu">len</span>(common_factor_dates)):</span>
@@ -1585,25 +1596,25 @@ Figure&nbsp;39.2
 <span id="cb11-50"><a href="#cb11-50" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_ylim([<span class="dv">0</span>, <span class="fl">1.5</span>])</span>
 <span id="cb11-51"><a href="#cb11-51" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-52"><a href="#cb11-52" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb11-53"><a href="#cb11-53" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb11-53"><a href="#cb11-53" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-global-local-r2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;39.3
+Figure&nbsp;40.3
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="sec-market-integration-pricing-error" class="level2" data-number="39.5">
-<h2 data-number="39.5" class="anchored" data-anchor-id="sec-market-integration-pricing-error"><span class="header-section-number">39.5</span> Pricing-Error-Based Integration</h2>
-<section id="the-bekaert-harvey-approach" class="level3" data-number="39.5.1">
-<h3 data-number="39.5.1" class="anchored" data-anchor-id="the-bekaert-harvey-approach"><span class="header-section-number">39.5.1</span> The Bekaert-Harvey Approach</h3>
+<section id="sec-market-integration-pricing-error" class="level2" data-number="40.5">
+<h2 data-number="40.5" class="anchored" data-anchor-id="sec-market-integration-pricing-error"><span class="header-section-number">40.5</span> Pricing-Error-Based Integration</h2>
+<section id="the-bekaert-harvey-approach" class="level3" data-number="40.5.1">
+<h3 data-number="40.5.1" class="anchored" data-anchor-id="the-bekaert-harvey-approach"><span class="header-section-number">40.5.1</span> The Bekaert-Harvey Approach</h3>
 <p><span class="citation" data-cites="bekaert1995time">Bekaert and Harvey (<a href="references.html#ref-bekaert1995time" role="doc-biblioref">1995</a>)</span> measure integration as the ability of a global CAPM to price local assets. Under integration, the local market alpha (intercept) in a regression on the global market should be zero, and the global risk premium should explain the local expected return. Under segmentation, the local alpha captures the segmentation premium.</p>
 <div id="bh-integration" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Bekaert-Harvey integration measure: rolling alpha from global CAPM</summary>
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bekaert_harvey_integration(local_return, global_return,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bekaert_harvey_integration(local_return, global_return,</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>                                 rolling_window<span class="op">=</span><span class="dv">36</span>):</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Rolling alpha from regressing local on global market.</span></span>
@@ -1641,17 +1652,17 @@ Figure&nbsp;39.3
 <span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Bekaert-Harvey Integration Diagnostic:"</span>)</span>
 <span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Mean |α| (ann.): </span><span class="sc">{</span>bh_result[<span class="st">'abs_alpha_ann'</span>]<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
 <span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Mean β_world: </span><span class="sc">{</span>bh_result[<span class="st">'beta_global'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Mean R²: </span><span class="sc">{</span>bh_result[<span class="st">'r_squared'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Mean R²: </span><span class="sc">{</span>bh_result[<span class="st">'r_squared'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="composite-integration-index" class="level3" data-number="39.5.2">
-<h3 data-number="39.5.2" class="anchored" data-anchor-id="composite-integration-index"><span class="header-section-number">39.5.2</span> Composite Integration Index</h3>
+<section id="composite-integration-index" class="level3" data-number="40.5.2">
+<h3 data-number="40.5.2" class="anchored" data-anchor-id="composite-integration-index"><span class="header-section-number">40.5.2</span> Composite Integration Index</h3>
 <p>We combine all measures into a single composite index of Vietnamese market integration:</p>
 <div id="composite-index" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Construct a composite integration index</summary>
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Standardize each measure to [0, 1] using historical percentile ranks</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Standardize each measure to [0, 1] using historical percentile ranks</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>measures <span class="op">=</span> pd.DataFrame(index<span class="op">=</span>bh_result[<span class="st">'date'</span>])</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. DCC correlation (higher = more integrated)</span></span>
@@ -1683,7 +1694,7 @@ Figure&nbsp;39.3
 <span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>measures[<span class="st">'composite'</span>] <span class="op">=</span> measures[rank_cols].mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Smooth with 6-month moving average</span></span>
-<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>measures[<span class="st">'composite_smooth'</span>] <span class="op">=</span> measures[<span class="st">'composite'</span>].rolling(<span class="dv">6</span>).mean()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>measures[<span class="st">'composite_smooth'</span>] <span class="op">=</span> measures[<span class="st">'composite'</span>].rolling(<span class="dv">6</span>).mean()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-composite" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="15">
@@ -1691,7 +1702,7 @@ Figure&nbsp;39.3
 <div aria-describedby="fig-composite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot the composite integration index with milestones</summary>
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>))</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>ax.fill_between(measures.index, measures[<span class="st">'composite_smooth'</span>],</span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>                 alpha<span class="op">=</span><span class="fl">0.3</span>, color<span class="op">=</span><span class="st">'#2C5F8A'</span>)</span>
@@ -1717,25 +1728,25 @@ Figure&nbsp;39.3
 <span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>ax.legend(handles<span class="op">=</span>legend_patches, fontsize<span class="op">=</span><span class="dv">7</span>, loc<span class="op">=</span><span class="st">'lower right'</span>, ncol<span class="op">=</span><span class="dv">2</span>)</span>
 <span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-composite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;39.4
+Figure&nbsp;40.4
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="sec-market-integration-breaks" class="level2" data-number="39.6">
-<h2 data-number="39.6" class="anchored" data-anchor-id="sec-market-integration-breaks"><span class="header-section-number">39.6</span> Structural Break Detection</h2>
-<section id="bai-perron-tests-for-integration-regime-shifts" class="level3" data-number="39.6.1">
-<h3 data-number="39.6.1" class="anchored" data-anchor-id="bai-perron-tests-for-integration-regime-shifts"><span class="header-section-number">39.6.1</span> Bai-Perron Tests for Integration Regime Shifts</h3>
+<section id="sec-market-integration-breaks" class="level2" data-number="40.6">
+<h2 data-number="40.6" class="anchored" data-anchor-id="sec-market-integration-breaks"><span class="header-section-number">40.6</span> Structural Break Detection</h2>
+<section id="bai-perron-tests-for-integration-regime-shifts" class="level3" data-number="40.6.1">
+<h3 data-number="40.6.1" class="anchored" data-anchor-id="bai-perron-tests-for-integration-regime-shifts"><span class="header-section-number">40.6.1</span> Bai-Perron Tests for Integration Regime Shifts</h3>
 <p>We test whether Vietnam’s integration trajectory contains discrete structural breaks (i.e., sudden shifts in the integration level) rather than a smooth trend:</p>
 <div id="structural-breaks" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Detect structural breaks in the integration time series</summary>
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> detect_breaks_cusum(series, significance<span class="op">=</span><span class="fl">0.05</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> detect_breaks_cusum(series, significance<span class="op">=</span><span class="fl">0.05</span>):</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co">    CUSUM-based structural break detection.</span></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
@@ -1796,20 +1807,20 @@ Figure&nbsp;39.4
 <span id="cb15-59"><a href="#cb15-59" aria-hidden="true" tabindex="-1"></a>    f_stat, p_val <span class="op">=</span> chow_test(composite_clean.values, nearest)</span>
 <span id="cb15-60"><a href="#cb15-60" aria-hidden="true" tabindex="-1"></a>    sig <span class="op">=</span> <span class="st">'***'</span> <span class="cf">if</span> p_val <span class="op">&lt;</span> <span class="fl">0.01</span> <span class="cf">else</span> <span class="st">'**'</span> <span class="cf">if</span> p_val <span class="op">&lt;</span> <span class="fl">0.05</span> <span class="cf">else</span> <span class="st">'*'</span> <span class="cf">if</span> p_val <span class="op">&lt;</span> <span class="fl">0.1</span> <span class="cf">else</span> <span class="st">''</span></span>
 <span id="cb15-61"><a href="#cb15-61" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>event[<span class="st">'event'</span>]<span class="sc">:&lt;30}</span><span class="ss"> </span><span class="sc">{</span>event[<span class="st">'date'</span>]<span class="sc">.</span>strftime(<span class="st">'%Y-%m'</span>)<span class="sc">:&gt;12}</span><span class="ss"> "</span></span>
-<span id="cb15-62"><a href="#cb15-62" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>f_stat<span class="sc">:&gt;10.2f}</span><span class="ss"> </span><span class="sc">{</span>p_val<span class="sc">:&gt;10.4f}</span><span class="ss"> </span><span class="sc">{</span>sig<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb15-62"><a href="#cb15-62" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>f_stat<span class="sc">:&gt;10.2f}</span><span class="ss"> </span><span class="sc">{</span>p_val<span class="sc">:&gt;10.4f}</span><span class="ss"> </span><span class="sc">{</span>sig<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="sec-market-integration-premium" class="level2" data-number="39.7">
-<h2 data-number="39.7" class="anchored" data-anchor-id="sec-market-integration-premium"><span class="header-section-number">39.7</span> The Segmentation Premium for Vietnam</h2>
-<section id="cross-sectional-evidence" class="level3" data-number="39.7.1">
-<h3 data-number="39.7.1" class="anchored" data-anchor-id="cross-sectional-evidence"><span class="header-section-number">39.7.1</span> Cross-Sectional Evidence</h3>
+<section id="sec-market-integration-premium" class="level2" data-number="40.7">
+<h2 data-number="40.7" class="anchored" data-anchor-id="sec-market-integration-premium"><span class="header-section-number">40.7</span> The Segmentation Premium for Vietnam</h2>
+<section id="cross-sectional-evidence" class="level3" data-number="40.7.1">
+<h3 data-number="40.7.1" class="anchored" data-anchor-id="cross-sectional-evidence"><span class="header-section-number">40.7.1</span> Cross-Sectional Evidence</h3>
 <p>Under partial segmentation, stocks with higher foreign ownership should have lower expected returns (because foreign investors can diversify away local risk). This yields a testable prediction: foreign ownership should be negatively associated with expected returns, controlling for global risk exposure.</p>
 <div id="segmentation-premium" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Estimate the cross-sectional segmentation premium</summary>
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get monthly stock returns with foreign ownership</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get monthly stock returns with foreign ownership</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>stock_data <span class="op">=</span> client.get_monthly_returns(</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    exchanges<span class="op">=</span>[<span class="st">'HOSE'</span>, <span class="st">'HNX'</span>],</span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    start_date<span class="op">=</span><span class="st">'2008-01-01'</span>,</span>
@@ -1858,7 +1869,7 @@ Figure&nbsp;39.4
 <span id="cb16-47"><a href="#cb16-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  t-statistic:      </span><span class="sc">{</span>t_gamma<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
 <span id="cb16-48"><a href="#cb16-48" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Interpretation:   A 10pp increase in foreign ownership is "</span></span>
 <span id="cb16-49"><a href="#cb16-49" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"associated with a </span><span class="sc">{</span>mean_gamma <span class="op">*</span> <span class="dv">12</span> <span class="op">*</span> <span class="dv">10</span><span class="sc">:.2f}</span><span class="ss">% change in "</span></span>
-<span id="cb16-50"><a href="#cb16-50" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"annual expected returns"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb16-50"><a href="#cb16-50" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"annual expected returns"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-segmentation-premium" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="18">
@@ -1866,7 +1877,7 @@ Figure&nbsp;39.4
 <div aria-describedby="fig-segmentation-premium-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Visualize the segmentation premium</summary>
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel A: Quintile returns by foreign ownership</span></span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>fol_quintiles <span class="op">=</span> stock_data.dropna(subset<span class="op">=</span>[<span class="st">'fol_lag'</span>, <span class="st">'monthly_return'</span>]).copy()</span>
@@ -1909,25 +1920,25 @@ Figure&nbsp;39.4
 <span id="cb17-41"><a href="#cb17-41" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
 <span id="cb17-42"><a href="#cb17-42" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-43"><a href="#cb17-43" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb17-44"><a href="#cb17-44" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb17-44"><a href="#cb17-44" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-segmentation-premium-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;39.5
+Figure&nbsp;40.5
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="sec-market-integration-fx" class="level2" data-number="39.8">
-<h2 data-number="39.8" class="anchored" data-anchor-id="sec-market-integration-fx"><span class="header-section-number">39.8</span> Exchange Rate Risk and Integration</h2>
-<section id="is-currency-risk-priced" class="level3" data-number="39.8.1">
-<h3 data-number="39.8.1" class="anchored" data-anchor-id="is-currency-risk-priced"><span class="header-section-number">39.8.1</span> Is Currency Risk Priced?</h3>
+<section id="sec-market-integration-fx" class="level2" data-number="40.8">
+<h2 data-number="40.8" class="anchored" data-anchor-id="sec-market-integration-fx"><span class="header-section-number">40.8</span> Exchange Rate Risk and Integration</h2>
+<section id="is-currency-risk-priced" class="level3" data-number="40.8.1">
+<h3 data-number="40.8.1" class="anchored" data-anchor-id="is-currency-risk-priced"><span class="header-section-number">40.8.1</span> Is Currency Risk Priced?</h3>
 <p>In a partially integrated market, exchange rate risk may carry a separate premium. <span class="citation" data-cites="jorion1991pricing">Jorion (<a href="references.html#ref-jorion1991pricing" role="doc-biblioref">1991</a>)</span> and <span class="citation" data-cites="dumas1995world">Dumas and Solnik (<a href="references.html#ref-dumas1995world" role="doc-biblioref">1995</a>)</span> test whether currency exposure is priced beyond global equity risk. For Vietnam, the VND/USD exchange rate is managed (a crawling peg with occasional step devaluations), creating a specific risk that is neither fully diversifiable nor fully priced by global equity factors.</p>
 <div id="fx-risk" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>Test whether VND/USD exchange rate risk is priced</summary>
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># VND depreciation</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># VND depreciation</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>fx_return <span class="op">=</span> fx[<span class="st">'rate'</span>].pct_change()</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>fx_return.name <span class="op">=</span> <span class="st">'fx_return'</span></span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1969,18 +1980,18 @@ Figure&nbsp;39.5
 <span id="cb18-40"><a href="#cb18-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Returns by FX Beta Quintile:"</span>)</span>
 <span id="cb18-41"><a href="#cb18-41" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> q, ret <span class="kw">in</span> fx_premium.items():</span>
 <span id="cb18-42"><a href="#cb18-42" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Q</span><span class="sc">{</span>q<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>ret<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">% ann."</span>)</span>
-<span id="cb18-43"><a href="#cb18-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Q5-Q1: </span><span class="sc">{</span>(fx_premium.iloc[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> fx_premium.iloc[<span class="dv">0</span>])<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">% ann."</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb18-43"><a href="#cb18-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Q5-Q1: </span><span class="sc">{</span>(fx_premium.iloc[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> fx_premium.iloc[<span class="dv">0</span>])<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">% ann."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="sec-market-integration-contagion" class="level2" data-number="39.9">
-<h2 data-number="39.9" class="anchored" data-anchor-id="sec-market-integration-contagion"><span class="header-section-number">39.9</span> Contagion vs.&nbsp;Interdependence</h2>
+<section id="sec-market-integration-contagion" class="level2" data-number="40.9">
+<h2 data-number="40.9" class="anchored" data-anchor-id="sec-market-integration-contagion"><span class="header-section-number">40.9</span> Contagion vs.&nbsp;Interdependence</h2>
 <p>During global crises, correlations between Vietnam and world markets spike. The question is whether this represents <em>contagion</em> (a structural change in the transmission mechanism) or simply <em>interdependence</em> (normal co-movement amplified by higher volatility). <span class="citation" data-cites="longin2001extreme">Longin and Solnik (<a href="references.html#ref-longin2001extreme" role="doc-biblioref">2001</a>)</span> show that correlation increases mechanically with volatility even without any change in the underlying dependence structure.</p>
 <div id="contagion-test" class="cell" data-execution_count="20">
 <details class="code-fold">
 <summary>Test for contagion during major crisis episodes</summary>
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> forbes_rigobon_test(r_local, r_global, crisis_dates, tranquil_dates):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> forbes_rigobon_test(r_local, r_global, crisis_dates, tranquil_dates):</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Forbes-Rigobon (2002) contagion test.</span></span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Adjusts for heteroskedasticity-induced bias in correlation.</span></span>
@@ -2056,19 +2067,19 @@ Figure&nbsp;39.5
 <span id="cb19-74"><a href="#cb19-74" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&lt;28}</span><span class="ss"> </span><span class="sc">{</span>result[<span class="st">'rho_crisis_raw'</span>]<span class="sc">:&gt;8.3f}</span><span class="ss"> "</span></span>
 <span id="cb19-75"><a href="#cb19-75" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>result[<span class="st">'rho_crisis_adj'</span>]<span class="sc">:&gt;8.3f}</span><span class="ss"> </span><span class="sc">{</span>result[<span class="st">'rho_tranquil'</span>]<span class="sc">:&gt;8.3f}</span><span class="ss"> "</span></span>
 <span id="cb19-76"><a href="#cb19-76" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>result[<span class="st">'z_stat'</span>]<span class="sc">:&gt;8.2f}</span><span class="ss"> </span><span class="sc">{</span>result[<span class="st">'p_value'</span>]<span class="sc">:&gt;8.3f}</span><span class="ss"> "</span></span>
-<span id="cb19-77"><a href="#cb19-77" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>verdict<span class="sc">:&gt;12}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb19-77"><a href="#cb19-77" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>verdict<span class="sc">:&gt;12}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="sec-market-integration-asean" class="level2" data-number="39.10">
-<h2 data-number="39.10" class="anchored" data-anchor-id="sec-market-integration-asean"><span class="header-section-number">39.10</span> ASEAN Peer Comparison</h2>
+<section id="sec-market-integration-asean" class="level2" data-number="40.10">
+<h2 data-number="40.10" class="anchored" data-anchor-id="sec-market-integration-asean"><span class="header-section-number">40.10</span> ASEAN Peer Comparison</h2>
 <p>Vietnam’s integration trajectory is best understood in the context of its ASEAN peers, which share similar starting conditions but have followed different liberalization paths:</p>
 <div id="fig-asean-comparison" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="21">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-asean-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Compare integration trajectories across ASEAN markets</summary>
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>))</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>asean_markets <span class="op">=</span> {</span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'VIETNAM'</span>: <span class="st">'#C0392B'</span>,</span>
@@ -2104,17 +2115,17 @@ Figure&nbsp;39.5
 <span id="cb20-34"><a href="#cb20-34" aria-hidden="true" tabindex="-1"></a>ax.axhline(y<span class="op">=</span><span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.5</span>)</span>
 <span id="cb20-35"><a href="#cb20-35" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-36"><a href="#cb20-36" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb20-37"><a href="#cb20-37" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb20-37"><a href="#cb20-37" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-asean-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;39.6
+Figure&nbsp;40.6
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="sec-market-integration-implications" class="level2" data-number="39.11">
-<h2 data-number="39.11" class="anchored" data-anchor-id="sec-market-integration-implications"><span class="header-section-number">39.11</span> Practical Implications</h2>
+<section id="sec-market-integration-implications" class="level2" data-number="40.11">
+<h2 data-number="40.11" class="anchored" data-anchor-id="sec-market-integration-implications"><span class="header-section-number">40.11</span> Practical Implications</h2>
 <p>The degree of integration determines which asset pricing model is appropriate for Vietnamese equities. The evidence in this chapter supports several practical conclusions:</p>
 <p><strong>Vietnam is partially integrated and trending toward integration.</strong> The composite index shows a clear upward trajectory, with the post-2015 period representing the highest sustained integration in the market’s history. However, Vietnam remains less integrated than Thailand or Malaysia, and far from fully integrated with global markets.</p>
 <p><strong>Local factors dominate global factors for pricing Vietnamese stocks.</strong> The rolling <span class="math inline">\(R^2\)</span> comparison shows that local Vietnamese factors consistently explain more return variation than global factors. This means that researchers studying Vietnamese cross-sectional returns should use local factor models (Vietnamese FF5) rather than global factors. Global factors are useful primarily for international investors assessing co-movement risk.</p>
@@ -2122,12 +2133,12 @@ Figure&nbsp;39.6
 <p><strong>Crisis-period co-movement is mostly interdependence, not contagion.</strong> The Forbes-Rigobon adjusted correlations show that the spike in Vietnam-World correlation during crises is largely explained by increased global volatility, not a structural change in the transmission mechanism. This is reassuring for diversification: Vietnam continues to offer meaningful diversification benefits even during global stress.</p>
 <p><strong>The FTSE/MSCI upgrade path matters.</strong> Vietnam’s potential upgrade from frontier to emerging market status would trigger mandatory index rebalancing by passive funds, increasing foreign flows and likely accelerating integration. Researchers and investors should monitor upgrade criteria and their implications for the cost of capital.</p>
 </section>
-<section id="sec-market-integration-summary" class="level2" data-number="39.12">
-<h2 data-number="39.12" class="anchored" data-anchor-id="sec-market-integration-summary"><span class="header-section-number">39.12</span> Summary</h2>
+<section id="sec-market-integration-summary" class="level2" data-number="40.12">
+<h2 data-number="40.12" class="anchored" data-anchor-id="sec-market-integration-summary"><span class="header-section-number">40.12</span> Summary</h2>
 <div id="tbl-market-integration-summary" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-market-integration-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;39.1: Summary of integration measures for the Vietnamese equity market.
+Table&nbsp;40.1: Summary of integration measures for the Vietnamese equity market.
 </figcaption>
 <div aria-describedby="tbl-market-integration-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2242,7 +2253,7 @@ document.addEventListener("click", function (e) {
 });
 </script>
 </div>
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-ang2002asymmetric" class="csl-entry" role="listitem">
 Ang, Andrew, and Joseph Chen. 2002. <span>“Asymmetric Correlations of Equity Portfolios.”</span> <em>Journal of Financial Economics</em> 63 (3): 443–94.
 </div>
@@ -2250,7 +2261,7 @@ Ang, Andrew, and Joseph Chen. 2002. <span>“Asymmetric Correlations of Equity P
 Bekaert, Geert, and Campbell R Harvey. 1995. <span>“Time-Varying World Market Integration.”</span> <em>The Journal of Finance</em> 50 (2): 403–44.
 </div>
 <div id="ref-bekaert2002research" class="csl-entry" role="listitem">
-———. 2002. <span>“Research in Emerging Markets Finance: Looking to the Future.”</span> <em>Emerging Markets Review</em> 3 (4): 429–48.
+Bekaert, Geert, and Campbell R Harvey. 2002. <span>“Research in Emerging Markets Finance: Looking to the Future.”</span> <em>Emerging Markets Review</em> 3 (4): 429–48.
 </div>
 <div id="ref-bekaert2005does" class="csl-entry" role="listitem">
 Bekaert, Geert, Campbell R Harvey, and Christian Lundblad. 2005. <span>“Does Financial Liberalization Spur Growth?”</span> <em>Journal of Financial Economics</em> 77 (1): 3–55.
@@ -2363,15 +2374,50 @@ document.addEventListener("DOMContentLoaded", function () {
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -2423,13 +2469,14 @@ document.addEventListener("DOMContentLoaded", function () {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -2463,16 +2510,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -2500,7 +2547,8 @@ document.addEventListener("DOMContentLoaded", function () {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -2509,8 +2557,69 @@ document.addEventListener("DOMContentLoaded", function () {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -2524,6 +2633,7 @@ document.addEventListener("DOMContentLoaded", function () {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -2686,44 +2796,54 @@ document.addEventListener("DOMContentLoaded", function () {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2822,19 +2942,22 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./55_price_limits_and_volatility.html" class="pagination-link" aria-label="Price Limits and Volatility">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./57_exchange_rate.html" class="pagination-link" aria-label="Exchange Rate Dynamics">
-        <span class="nav-page-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="sourceCode" id="cb21" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Market Integration and Segmentation</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Market Integration and Segmentation</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>::: callout-note</span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>In this chapter, we measure the degree to which the Vietnamese equity market is integrated with or segmented from global capital markets. We construct multiple integration metrics, including correlation-based, factor-based, and pricing-error-based, trace their evolution through Vietnam's liberalization timeline, and quantify the cost of segmentation for Vietnamese firms.</span>
@@ -4085,7 +4208,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb21-1289"><a href="#cb21-1289" aria-hidden="true" tabindex="-1"></a><span class="co">7.  **Frequency-domain integration.** Decompose Vietnam-World co-movement by frequency band (weekly, monthly, quarterly, annual) using wavelet coherence. Integration may differ at different frequencies: high-frequency co-movement reflects arbitrage and information transmission, while low-frequency co-movement reflects shared business cycles.</span></span>
 <span id="cb21-1290"><a href="#cb21-1290" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-1291"><a href="#cb21-1291" aria-hidden="true" tabindex="-1"></a><span class="co">8.  **COVID stress test.** The March 2020 COVID crash was the most severe global synchronized selloff in a decade. Using daily data, estimate hour-by-hour or day-by-day correlation between Vietnam and global markets during the crisis. Did Vietnam's price limits (Chapter on price limits) prevent full contagion transmission, or merely delay it? --&gt;</span></span>
-</code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

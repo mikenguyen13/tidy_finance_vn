@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -10,10 +10,16 @@
 
 <title>14&nbsp; Liquidity and Turnover Measures – Applying Tidy Finance with Python to Vietnam</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -60,7 +66,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -91,18 +96,19 @@ div.csl-indent {
 <link href="./favicon.ico" rel="icon">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-bc185b5c5bdbcb35c2eb49d8a876ef70.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1776ed5e610a858552a3b6811fac5435.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5ee5e5a16e06a4aa31defda297eed821.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-1776ed5e610a858552a3b6811fac5435.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5ad3f0dc12840ecfd73dbe643b7b7aab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fc20c249b6966d7174585a5de817f1e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-5ad3f0dc12840ecfd73dbe643b7b7aab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -171,7 +177,7 @@ div.csl-indent {
 
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -184,7 +190,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -213,7 +219,7 @@ window.Quarto = {
 <link rel="alternate" hreflang="x-default" href="https://mikenguyen13.github.io/tidy_finance_vn/16_liquidity_and_turnover_measures.html">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -236,6 +242,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -265,13 +272,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -365,6 +378,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -379,15 +393,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Applying Tidy Finance with Python to Vietnam</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -408,17 +421,18 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
     <a href="https://github.com/mikenguyen13/tidy_finance_vn" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10_modern_portfolio_theory.html">Portfolio Construction, Risk, and Empirical Mechanics</a></li><li class="breadcrumb-item"><a href="./16_liquidity_and_turnover_measures.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Liquidity and Turnover Measures</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10_modern_portfolio_theory.html">Portfolio Construction, Risk, and Empirical Mechanics</a></li><li class="breadcrumb-item"><a href="./16_liquidity_and_turnover_measures.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Liquidity and Turnover Measures</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -426,7 +440,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -437,13 +451,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Vietnam Financial Markets, Institutions, and Data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Vietnam Financial Markets, Institutions, and Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./00_institutional_background.html" class="sidebar-item-text sidebar-link">
@@ -490,13 +501,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Portfolio Construction, Risk, and Empirical Mechanics</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Portfolio Construction, Risk, and Empirical Mechanics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10_modern_portfolio_theory.html" class="sidebar-item-text sidebar-link">
@@ -549,13 +557,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Asset Pricing Models and Cross-Sectional Tests</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Asset Pricing Models and Cross-Sectional Tests</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./20_capm.html" class="sidebar-item-text sidebar-link">
@@ -602,13 +607,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Firm Fundamentals, Valuation, and Corporate Signals</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Firm Fundamentals, Valuation, and Corporate Signals</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./30_financial_statement_analysis.html" class="sidebar-item-text sidebar-link">
@@ -679,13 +681,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Ownership, Market Frictions, and International Exposure</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Ownership, Market Frictions, and International Exposure</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./50_institutional_ownership.html" class="sidebar-item-text sidebar-link">
@@ -712,96 +711,108 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./59_esg_driven_flows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">ESG Preferences Revealed by Fund Flows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./55_price_limits_and_volatility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span></a>
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./56_market_integration_and_segmentation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./57_exchange_rate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./58_deposit_franchise_branching.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Deposit Franchise and Bank Branch Restructuring</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Advanced Financial Modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Advanced Financial Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./60_event_studies.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Event Studies in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Event Studies in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./64_industrial_park_anchors.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Industrial Park Anchors and Developer Value</span></span></a>
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Industrial Park Anchors and Developer Value</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./61_tail_risk_extreme_events.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Tail Risk and Extreme Events</span></span></a>
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Tail Risk and Extreme Events</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./62_corporate_finance_estimators.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Corporate Finance Estimators and Identification</span></span></a>
+ <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Corporate Finance Estimators and Identification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./65_interest_deduction_caps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Removing the Tax Benefits of Debt: Interest Deduction Caps</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./63_structural_models_finance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">Alternative Data and AI for Finance</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Alternative Data and AI for Finance</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./70_textual.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./71_image.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./73_networks_graphs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">51</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./74_multimodel.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Multimodal Models in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">52</span>&nbsp; <span class="chapter-title">Multimodal Models in Finance</span></span></a>
   </div>
 </li>
       </ul>
@@ -809,7 +820,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./99_conclusion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+ <span class="menu-text"><span class="chapter-number">53</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -824,7 +835,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="-1">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="-1">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -892,10 +903,10 @@ window.Quarto = {
 <div class="toc-actions"><ul><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/edit/main/16_liquidity_and_turnover_measures.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10_modern_portfolio_theory.html">Portfolio Construction, Risk, and Empirical Mechanics</a></li><li class="breadcrumb-item"><a href="./16_liquidity_and_turnover_measures.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Liquidity and Turnover Measures</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10_modern_portfolio_theory.html">Portfolio Construction, Risk, and Empirical Mechanics</a></li><li class="breadcrumb-item"><a href="./16_liquidity_and_turnover_measures.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Liquidity and Turnover Measures</span></a></li></ol></nav>
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Liquidity and Turnover Measures</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
@@ -938,7 +949,7 @@ Note
 <ol type="1">
 <li><strong>Level effect.</strong> Investors demand compensation for the expected cost of trading. <span class="citation" data-cites="amihud1986asset">Amihud and Mendelson (<a href="references.html#ref-amihud1986asset" role="doc-biblioref">1986</a>)</span> show that stocks with higher bid-ask spreads earn higher expected returns, with the premium being an increasing function of the investor’s holding period. In equilibrium, illiquid stocks must offer higher expected returns to compensate for higher round-trip trading costs.</li>
 <li><strong>Risk effect.</strong> Liquidity is time-varying and co-moves across stocks. <span class="citation" data-cites="pastor2003liquidity">Pástor and Stambaugh (<a href="references.html#ref-pastor2003liquidity" role="doc-biblioref">2003</a>)</span> show that stocks whose returns are more sensitive to aggregate liquidity shocks earn higher expected returns. <span class="citation" data-cites="acharya2005asset">Acharya and Pedersen (<a href="references.html#ref-acharya2005asset" role="doc-biblioref">2005</a>)</span> formalize this in a liquidity-adjusted CAPM where the required return includes a premium for bearing liquidity risk (i.e., the risk that the stock becomes illiquid precisely when the investor needs to sell).</li>
-<li><strong>Commonality effect.</strong> <span class="citation" data-cites="chordia2000commonality">Chordia, Roll, and Subrahmanyam (<a href="references.html#ref-chordia2000commonality" role="doc-biblioref">2000</a>)</span> document that individual stock liquidity co-moves strongly with market-wide liquidity. <span class="citation" data-cites="brunnermeier2009market">Brunnermeier and Pedersen (<a href="references.html#ref-brunnermeier2009market" role="doc-biblioref">2009</a>)</span> explain this through a “liquidity spiral”: when asset values fall, margin constraints tighten, forcing leveraged investors to sell, which reduces market liquidity, which depresses prices further. This mechanism is particularly relevant in Vietnam, where retail investors with margin accounts are the dominant trading population.</li>
+<li><strong>Commonality effect.</strong> <span class="citation" data-cites="chordia2000commonality">Chordia et al. (<a href="references.html#ref-chordia2000commonality" role="doc-biblioref">2000</a>)</span> document that individual stock liquidity co-moves strongly with market-wide liquidity. <span class="citation" data-cites="brunnermeier2009market">Brunnermeier and Pedersen (<a href="references.html#ref-brunnermeier2009market" role="doc-biblioref">2009</a>)</span> explain this through a “liquidity spiral”: when asset values fall, margin constraints tighten, forcing leveraged investors to sell, which reduces market liquidity, which depresses prices further. This mechanism is particularly relevant in Vietnam, where retail investors with margin accounts are the dominant trading population.</li>
 </ol>
 </section>
 <section id="liquidity-dimensions" class="level3" data-number="14.1.2">
@@ -949,7 +960,7 @@ Note
 <li><strong>Depth.</strong> The volume that can be traded without moving the price, which is related to price impact.</li>
 <li><strong>Resiliency.</strong> The speed at which prices recover from uninformative order flow shocks.</li>
 </ol>
-<p>No single measure captures all three dimensions. <span class="citation" data-cites="goyenko2009liquidity">Goyenko, Holden, and Trzcinka (<a href="references.html#ref-goyenko2009liquidity" role="doc-biblioref">2009</a>)</span> and <span class="citation" data-cites="fong2017best">Fong, Holden, and Trzcinka (<a href="references.html#ref-fong2017best" role="doc-biblioref">2017</a>)</span> systematically evaluate which low-frequency proxies best capture each dimension by benchmarking against high-frequency measures. Their key finding: the <span class="citation" data-cites="amihud2002illiquidity">Amihud (<a href="references.html#ref-amihud2002illiquidity" role="doc-biblioref">2002</a>)</span> measure best captures the price impact dimension, the <span class="citation" data-cites="roll1984simple">Roll (<a href="references.html#ref-roll1984simple" role="doc-biblioref">1984</a>)</span> estimator and <span class="citation" data-cites="corwin2012simple">Corwin and Schultz (<a href="references.html#ref-corwin2012simple" role="doc-biblioref">2012</a>)</span> spread best capture tightness, and the <span class="citation" data-cites="lesmond1999new">Lesmond, Ogden, and Trzcinka (<a href="references.html#ref-lesmond1999new" role="doc-biblioref">1999</a>)</span> zero-return measure captures a blend of transaction costs and information asymmetry. For emerging markets specifically, <span class="citation" data-cites="fong2017best">Fong, Holden, and Trzcinka (<a href="references.html#ref-fong2017best" role="doc-biblioref">2017</a>)</span> recommend the Amihud measure and the Closing Percent Quoted Spread as the most reliable proxies.</p>
+<p>No single measure captures all three dimensions. <span class="citation" data-cites="goyenko2009liquidity">Goyenko et al. (<a href="references.html#ref-goyenko2009liquidity" role="doc-biblioref">2009</a>)</span> and <span class="citation" data-cites="fong2017best">Fong et al. (<a href="references.html#ref-fong2017best" role="doc-biblioref">2017</a>)</span> systematically evaluate which low-frequency proxies best capture each dimension by benchmarking against high-frequency measures. Their key finding: the <span class="citation" data-cites="amihud2002illiquidity">Amihud (<a href="references.html#ref-amihud2002illiquidity" role="doc-biblioref">2002</a>)</span> measure best captures the price impact dimension, the <span class="citation" data-cites="roll1984simple">Roll (<a href="references.html#ref-roll1984simple" role="doc-biblioref">1984</a>)</span> estimator and <span class="citation" data-cites="corwin2012simple">Corwin and Schultz (<a href="references.html#ref-corwin2012simple" role="doc-biblioref">2012</a>)</span> spread best capture tightness, and the <span class="citation" data-cites="lesmond1999new">Lesmond et al. (<a href="references.html#ref-lesmond1999new" role="doc-biblioref">1999</a>)</span> zero-return measure captures a blend of transaction costs and information asymmetry. For emerging markets specifically, <span class="citation" data-cites="fong2017best">Fong et al. (<a href="references.html#ref-fong2017best" role="doc-biblioref">2017</a>)</span> recommend the Amihud measure and the Closing Percent Quoted Spread as the most reliable proxies.</p>
 </section>
 </section>
 <section id="sec-liquidity-data" class="level2" data-number="14.2">
@@ -957,7 +968,7 @@ Note
 <div id="setup" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Import libraries and configure environment</summary>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
@@ -974,13 +985,13 @@ Note
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">'font.size'</span>: <span class="dv">11</span>,</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">'axes.spines.top'</span>: <span class="va">False</span>,</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">'axes.spines.right'</span>: <span class="va">False</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="data-load" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Load daily and monthly data</summary>
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datacore <span class="im">import</span> DataCoreClient</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datacore <span class="im">import</span> DataCoreClient</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>client <span class="op">=</span> DataCoreClient()</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1037,13 +1048,13 @@ Note
 <span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Daily observations: </span><span class="sc">{</span>daily<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Monthly observations: </span><span class="sc">{</span>monthly<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">:,}</span><span class="ss">"</span>)</span>
-<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique tickers: </span><span class="sc">{</span>daily[<span class="st">'ticker'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique tickers: </span><span class="sc">{</span>daily[<span class="st">'ticker'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="daily-returns" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Compute daily returns and basic trading statistics</summary>
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Daily returns</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Daily returns</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>daily[<span class="st">'daily_return'</span>] <span class="op">=</span> (</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    daily.groupby(<span class="st">'ticker'</span>)[<span class="st">'adjusted_close'</span>].pct_change()</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>)</span>
@@ -1065,7 +1076,7 @@ Note
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Daily Return Summary:"</span>)</span>
 <span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(daily[<span class="st">'daily_return'</span>].describe().<span class="bu">round</span>(<span class="dv">6</span>))</span>
 <span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Zero-return days: </span><span class="sc">{</span>daily[<span class="st">'zero_return'</span>]<span class="sc">.</span>mean()<span class="sc">:.1%}</span><span class="ss">"</span>)</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Zero-volume days: </span><span class="sc">{</span>daily[<span class="st">'zero_volume'</span>]<span class="sc">.</span>mean()<span class="sc">:.1%}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Zero-volume days: </span><span class="sc">{</span>daily[<span class="st">'zero_volume'</span>]<span class="sc">.</span>mean()<span class="sc">:.1%}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1083,7 +1094,7 @@ Note
 <div id="amihud" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Compute monthly Amihud illiquidity ratio</summary>
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_amihud(daily_df, min_days<span class="op">=</span><span class="dv">10</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_amihud(daily_df, min_days<span class="op">=</span><span class="dv">10</span>):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Compute the Amihud (2002) illiquidity ratio at the firm-month level.</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">    </span></span>
@@ -1126,7 +1137,7 @@ Note
 <span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>amihud_monthly <span class="op">=</span> compute_amihud(daily)</span>
 <span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Amihud observations: </span><span class="sc">{</span><span class="bu">len</span>(amihud_monthly)<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Log Amihud distribution:"</span>)</span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(amihud_monthly[<span class="st">'amihud'</span>].describe().<span class="bu">round</span>(<span class="dv">3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(amihud_monthly[<span class="st">'amihud'</span>].describe().<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <section id="sec-liquidity-amihud-original" class="level4" data-number="14.3.1.1">
@@ -1153,8 +1164,8 @@ Note
 </section>
 <section id="precursor-and-theory-why-a-return-to-volume-ratio" class="level4" data-number="14.3.1.2">
 <h4 data-number="14.3.1.2" class="anchored" data-anchor-id="precursor-and-theory-why-a-return-to-volume-ratio"><span class="header-section-number">14.3.1.2</span> Precursor and Theory: Why a Return-to-Volume Ratio</h4>
-<p>The measure did not appear from nowhere. <span class="citation" data-cites="amihud1986asset">Amihud and Mendelson (<a href="references.html#ref-amihud1986asset" role="doc-biblioref">1986</a>)</span> had already shown, theoretically and empirically, that expected returns increase in the quoted bid-ask spread, because investors must be compensated for the cost of a round trip. The problem with that result is data: quoted spreads require a quote history, which for most markets and most of history does not exist. The 2002 measure is best read as an answer to the question “what can be computed from daily returns and volume alone that behaves like a transaction cost?” — the same question that motivates the Roll, Corwin–Schultz, and Lesmond estimators developed elsewhere in this chapter. <span class="citation" data-cites="amihud2005liquidity">Amihud, Mendelson, and Pedersen (<a href="references.html#ref-amihud2005liquidity" role="doc-biblioref">2005</a>)</span> survey the resulting literature.</p>
-<p>The theoretical warrant comes from <span class="citation" data-cites="kyle1985continuous">Kyle (<a href="references.html#ref-kyle1985continuous" role="doc-biblioref">1985</a>)</span>. In Kyle’s model the price impact of a signed order flow <span class="math inline">\(Q\)</span> is <span class="math inline">\(\Delta p = \lambda Q\)</span>, so <span class="math inline">\(\lambda = |\Delta p| / |Q|\)</span> is exactly a return-to-volume ratio. <a href="39_divop.html#eq-amihud" class="quarto-xref">Equation&nbsp;<span>38.2</span></a> is that ratio computed with <em>unsigned</em> order flow, which is all daily data provides. <span class="citation" data-cites="brennan1996market">Brennan and Subrahmanyam (<a href="references.html#ref-brennan1996market" role="doc-biblioref">1996</a>)</span> show directly that price-impact estimates constructed from intraday signed order flow carry a return premium, and <span class="citation" data-cites="goyenko2009liquidity">Goyenko, Holden, and Trzcinka (<a href="references.html#ref-goyenko2009liquidity" role="doc-biblioref">2009</a>)</span> and <span class="citation" data-cites="goyenko2009stock">Goyenko and Ukhov (<a href="references.html#ref-goyenko2009stock" role="doc-biblioref">2009</a>)</span> later establish that the Amihud ratio is a good low-frequency proxy for those high-frequency price-impact benchmarks. <span class="citation" data-cites="fong2017best">Fong, Holden, and Trzcinka (<a href="references.html#ref-fong2017best" role="doc-biblioref">2017</a>)</span> extend the horse race to global data and find it performs well outside the United States, which is why it is the workhorse in emerging-market research and why this chapter leans on it.</p>
+<p>The measure did not appear from nowhere. <span class="citation" data-cites="amihud1986asset">Amihud and Mendelson (<a href="references.html#ref-amihud1986asset" role="doc-biblioref">1986</a>)</span> had already shown, theoretically and empirically, that expected returns increase in the quoted bid-ask spread, because investors must be compensated for the cost of a round trip. The problem with that result is data: quoted spreads require a quote history, which for most markets and most of history does not exist. The 2002 measure is best read as an answer to the question “what can be computed from daily returns and volume alone that behaves like a transaction cost?” — the same question that motivates the Roll, Corwin–Schultz, and Lesmond estimators developed elsewhere in this chapter. <span class="citation" data-cites="amihud2005liquidity">Amihud et al. (<a href="references.html#ref-amihud2005liquidity" role="doc-biblioref">2005</a>)</span> survey the resulting literature.</p>
+<p>The theoretical warrant comes from <span class="citation" data-cites="kyle1985continuous">Kyle (<a href="references.html#ref-kyle1985continuous" role="doc-biblioref">1985</a>)</span>. In Kyle’s model the price impact of a signed order flow <span class="math inline">\(Q\)</span> is <span class="math inline">\(\Delta p = \lambda Q\)</span>, so <span class="math inline">\(\lambda = |\Delta p| / |Q|\)</span> is exactly a return-to-volume ratio. <a href="39_divop.html#eq-amihud" class="quarto-xref">Equation&nbsp;<span>38.2</span></a> is that ratio computed with <em>unsigned</em> order flow, which is all daily data provides. <span class="citation" data-cites="brennan1996market">Brennan and Subrahmanyam (<a href="references.html#ref-brennan1996market" role="doc-biblioref">1996</a>)</span> show directly that price-impact estimates constructed from intraday signed order flow carry a return premium, and <span class="citation" data-cites="goyenko2009liquidity">Goyenko et al. (<a href="references.html#ref-goyenko2009liquidity" role="doc-biblioref">2009</a>)</span> and <span class="citation" data-cites="goyenko2009stock">Goyenko and Ukhov (<a href="references.html#ref-goyenko2009stock" role="doc-biblioref">2009</a>)</span> later establish that the Amihud ratio is a good low-frequency proxy for those high-frequency price-impact benchmarks. <span class="citation" data-cites="fong2017best">Fong et al. (<a href="references.html#ref-fong2017best" role="doc-biblioref">2017</a>)</span> extend the horse race to global data and find it performs well outside the United States, which is why it is the workhorse in emerging-market research and why this chapter leans on it.</p>
 </section>
 <section id="the-variant-lineage" class="level4" data-number="14.3.1.3">
 <h4 data-number="14.3.1.3" class="anchored" data-anchor-id="the-variant-lineage"><span class="header-section-number">14.3.1.3</span> The Variant Lineage</h4>
@@ -1212,14 +1223,14 @@ Table&nbsp;14.1: Transformations of the Amihud illiquidity ratio in common use. 
 <tr class="odd">
 <td style="text-align: left;">Within-period rank</td>
 <td style="text-align: left;">Percentile of <span class="math inline">\(\text{ILLIQ}\)</span> in period <span class="math inline">\(t\)</span></td>
-<td style="text-align: left;"><span class="citation" data-cites="karolyi2012understanding">Karolyi, Lee, and Dijk (<a href="references.html#ref-karolyi2012understanding" role="doc-biblioref">2012</a>)</span>, <span class="citation" data-cites="amihud2015illiquidity">Amihud et al. (<a href="references.html#ref-amihud2015illiquidity" role="doc-biblioref">2015</a>)</span>; cross-market comparability</td>
+<td style="text-align: left;"><span class="citation" data-cites="karolyi2012understanding">Karolyi et al. (<a href="references.html#ref-karolyi2012understanding" role="doc-biblioref">2012</a>)</span>, <span class="citation" data-cites="amihud2015illiquidity">Amihud et al. (<a href="references.html#ref-amihud2015illiquidity" role="doc-biblioref">2015</a>)</span>; cross-market comparability</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>Two of these deserve elaboration. The <span class="citation" data-cites="acharya2005asset">Acharya and Pedersen (<a href="references.html#ref-acharya2005asset" role="doc-biblioref">2005</a>)</span> normalization exists because their model requires illiquidity denominated as a <em>percentage transaction cost</em>, so that it can be subtracted from returns. Their calibration <span class="math inline">\(\min(0.25 + 0.30\,\text{ILLIQ}\,P^M_{t-1},\,30)\)</span> scales by the growth of the market portfolio, which absorbs the same volume trend that <span class="math inline">\(\text{ILLIQMA}\)</span> absorbs, and caps the result at 30% to keep the extreme tail from dominating. The constants are fitted to US dollar-volume data in a specific era and <strong>cannot be transposed to VND</strong>. The code below shows the formula failing in both directions depending only on the volume unit: with volume in VND every stock is assigned the intercept cost of 0.25% with zero cross-sectional dispersion, and with volume in billions of VND every stock is pinned at the 30% cap, again with zero dispersion. Only one intermediate unit happens to produce variation, and there is nothing economic about that choice. The within-period rank transform used in the international liquidity literature <span class="citation" data-cites="karolyi2012understanding amihud2015illiquidity">(<a href="references.html#ref-karolyi2012understanding" role="doc-biblioref">Karolyi, Lee, and Dijk 2012</a>; <a href="references.html#ref-amihud2015illiquidity" role="doc-biblioref">Amihud et al. 2015</a>)</span> exists for exactly this reason. It is the only transformation in the table that is invariant to the currency, the volume unit, and the era.</p>
+<p>Two of these deserve elaboration. The <span class="citation" data-cites="acharya2005asset">Acharya and Pedersen (<a href="references.html#ref-acharya2005asset" role="doc-biblioref">2005</a>)</span> normalization exists because their model requires illiquidity denominated as a <em>percentage transaction cost</em>, so that it can be subtracted from returns. Their calibration <span class="math inline">\(\min(0.25 + 0.30\,\text{ILLIQ}\,P^M_{t-1},\,30)\)</span> scales by the growth of the market portfolio, which absorbs the same volume trend that <span class="math inline">\(\text{ILLIQMA}\)</span> absorbs, and caps the result at 30% to keep the extreme tail from dominating. The constants are fitted to US dollar-volume data in a specific era and <strong>cannot be transposed to VND</strong>. The code below shows the formula failing in both directions depending only on the volume unit: with volume in VND every stock is assigned the intercept cost of 0.25% with zero cross-sectional dispersion, and with volume in billions of VND every stock is pinned at the 30% cap, again with zero dispersion. Only one intermediate unit happens to produce variation, and there is nothing economic about that choice. The within-period rank transform used in the international liquidity literature <span class="citation" data-cites="karolyi2012understanding amihud2015illiquidity">(<a href="references.html#ref-karolyi2012understanding" role="doc-biblioref">Karolyi et al. 2012</a>; <a href="references.html#ref-amihud2015illiquidity" role="doc-biblioref">Amihud et al. 2015</a>)</span> exists for exactly this reason. It is the only transformation in the table that is invariant to the currency, the volume unit, and the era.</p>
 <p>A further refinement worth knowing about is <span class="citation" data-cites="amihud2021illiquidity">Amihud and Noh (<a href="references.html#ref-amihud2021illiquidity" role="doc-biblioref">2021</a>)</span>, who revisit the original results with a tradeable illiquid-minus-liquid factor and a conditional specification. Their construction is the closest published relative of the liquidity factor built at the end of this chapter.</p>
 </section>
 <section id="scaling-is-not-innocuous" class="level4" data-number="14.3.1.4">
@@ -1228,7 +1239,7 @@ Table&nbsp;14.1: Transformations of the Amihud illiquidity ratio in common use. 
 <div id="amihud-variants" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>All Amihud variants, and what scaling does to them</summary>
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> amihud_variants(daily, ret<span class="op">=</span><span class="st">"ret"</span>, dvol<span class="op">=</span><span class="st">"dvol"</span>, scale<span class="op">=</span><span class="fl">1e6</span>, min_days<span class="op">=</span><span class="dv">15</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> amihud_variants(daily, ret<span class="op">=</span><span class="st">"ret"</span>, dvol<span class="op">=</span><span class="st">"dvol"</span>, scale<span class="op">=</span><span class="fl">1e6</span>, min_days<span class="op">=</span><span class="dv">15</span>):</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Compute the Amihud (2002) ratio and its common transformations from a</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">    daily panel with columns [ticker, date, ret, dvol].</span></span>
@@ -1305,7 +1316,7 @@ Table&nbsp;14.1: Transformations of the Amihud illiquidity ratio in common use. 
 <span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> amihud_variants(demo.assign(dvol<span class="op">=</span>demo[<span class="st">"dvol"</span>] <span class="op">/</span> divisor))[<span class="st">"illiq_scaled"</span>]</span>
 <span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a>    ap <span class="op">=</span> np.minimum(<span class="fl">0.25</span> <span class="op">+</span> <span class="fl">0.30</span> <span class="op">*</span> s, <span class="fl">30.0</span>)</span>
 <span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  DVOL in </span><span class="sc">{</span>unit<span class="sc">:&lt;12s}</span><span class="ss"> mean=</span><span class="sc">{</span>ap<span class="sc">.</span>mean()<span class="sc">:8.4f}</span><span class="ss">  sd=</span><span class="sc">{</span>ap<span class="sc">.</span>std()<span class="sc">:8.4f}</span><span class="ss">  "</span></span>
-<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"at cap=</span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> (ap <span class="op">&gt;=</span> <span class="fl">30.0</span>)<span class="sc">.</span>mean()<span class="sc">:5.1f}</span><span class="ss">%"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"at cap=</span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> (ap <span class="op">&gt;=</span> <span class="fl">30.0</span>)<span class="sc">.</span>mean()<span class="sc">:5.1f}</span><span class="ss">%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Median ILLIQ x 10^6, identical economics, three volume units:
@@ -1345,7 +1356,7 @@ Acharya-Pedersen cost min(0.25 + 0.30*ILLIQ*1e6, 30) by volume unit:
 <div id="amihud-variants-real" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Apply the variant constructor to the Vietnamese daily panel</summary>
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># `daily` carries turnover_value in VND; express it in billions so that the</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># `daily` carries turnover_value in VND; express it in billions so that the</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># resulting ratio reads as "return per billion VND traded".</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>amihud_all <span class="op">=</span> amihud_variants(</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    daily.rename(columns<span class="op">=</span>{<span class="st">"turnover_value"</span>: <span class="st">"dvol"</span>}).assign(</span>
@@ -1354,7 +1365,7 @@ Acharya-Pedersen cost min(0.25 + 0.30*ILLIQ*1e6, 30) by volume unit:
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    scale<span class="op">=</span><span class="fl">100.0</span>,          <span class="co"># report as PERCENT price move per billion VND</span></span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    min_days<span class="op">=</span><span class="dv">10</span>,</span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(amihud_all[[<span class="st">"illiq_scaled"</span>, <span class="st">"illiq_ma"</span>, <span class="st">"log_illiq"</span>]].describe().<span class="bu">round</span>(<span class="dv">4</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(amihud_all[[<span class="st">"illiq_scaled"</span>, <span class="st">"illiq_ma"</span>, <span class="st">"log_illiq"</span>]].describe().<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Setting <code>scale=100.0</code> with volume in billions VND gives the measure a reading that survives translation: <em>the percentage price move associated with one billion VND of trading</em>. This is the convention we recommend for Vietnamese work, and it should always be stated alongside the number.</p>
@@ -1365,7 +1376,7 @@ Acharya-Pedersen cost min(0.25 + 0.30*ILLIQ*1e6, 30) by volume unit:
 <p><span class="citation" data-cites="lou2017price">Lou and Shu (<a href="references.html#ref-lou2017price" role="doc-biblioref">2017</a>)</span> decompose the Amihud ratio into the part attributable to the denominator and the part attributable to genuine return-per-unit-volume price impact. Their finding is uncomfortable for the standard interpretation: the return premium associated with <span class="math inline">\(\text{ILLIQ}\)</span> is driven by the <em>trading volume</em> component rather than by the price-impact component. Put bluntly, sorting on <span class="math inline">\(\text{ILLIQ}\)</span> is close to sorting on inverse dollar volume, and the premium it earns may reflect whatever inverse dollar volume proxies for — investor recognition, neglect, retail attention — rather than compensation for price impact.</p>
 <p>This has two implications for the book.</p>
 <p>The first is a warning. Where later sections of this chapter report a liquidity premium from <span class="math inline">\(\text{ILLIQ}\)</span> sorts, the correct interpretation is “a premium associated with the Amihud characteristic,” not “compensation for price impact.” Distinguishing the two requires the decomposition, and it requires controlling for dollar volume directly.</p>
-<p>The second is a genuinely open question that the realized estimator is positioned to answer. The price-impact content of <span class="math inline">\(\text{ILLIQ}\)</span> lives in the numerator, and <a href="#sec-liquidity-realized" class="quarto-xref"><span>Section 14.4</span></a> shows that the daily numerator <span class="math inline">\(|R_d|\)</span> carries roughly 76% relative measurement error while the denominator <span class="math inline">\(\text{DVOL}_d\)</span> is observed essentially without error. A horse race between a numerator measured with 76% noise and a denominator measured with none is not a fair test of which component matters: classical errors-in-variables attenuates the numerator’s estimated contribution toward zero regardless of its true economic role. Whether the Lou–Shu result survives a numerator measured with the roughly sevenfold greater precision of <span class="citation" data-cites="lacava2026realized">Lacava, Ranaldo, and Santucci de Magistris (<a href="references.html#ref-lacava2026realized" role="doc-biblioref">2026</a>)</span> is, as far as we are aware, untested. We flag it as a research opportunity rather than a result, and we note that Vietnam is a poor place to attempt it, for the intraday-data reasons set out in <a href="#sec-liquidity-realized" class="quarto-xref"><span>Section 14.4</span></a>.</p>
+<p>The second is a genuinely open question that the realized estimator is positioned to answer. The price-impact content of <span class="math inline">\(\text{ILLIQ}\)</span> lives in the numerator, and <a href="#sec-liquidity-realized" class="quarto-xref"><span>Section 14.4</span></a> shows that the daily numerator <span class="math inline">\(|R_d|\)</span> carries roughly 76% relative measurement error while the denominator <span class="math inline">\(\text{DVOL}_d\)</span> is observed essentially without error. A horse race between a numerator measured with 76% noise and a denominator measured with none is not a fair test of which component matters: classical errors-in-variables attenuates the numerator’s estimated contribution toward zero regardless of its true economic role. Whether the Lou–Shu result survives a numerator measured with the roughly sevenfold greater precision of <span class="citation" data-cites="lacava2026realized">Lacava et al. (<a href="references.html#ref-lacava2026realized" role="doc-biblioref">2026</a>)</span> is, as far as we are aware, untested. We flag it as a research opportunity rather than a result, and we note that Vietnam is a poor place to attempt it, for the intraday-data reasons set out in <a href="#sec-liquidity-realized" class="quarto-xref"><span>Section 14.4</span></a>.</p>
 </section>
 <section id="which-variant-this-book-uses" class="level4" data-number="14.3.1.6">
 <h4 data-number="14.3.1.6" class="anchored" data-anchor-id="which-variant-this-book-uses"><span class="header-section-number">14.3.1.6</span> Which Variant This Book Uses</h4>
@@ -1382,7 +1393,7 @@ Acharya-Pedersen cost min(0.25 + 0.30*ILLIQ*1e6, 30) by volume unit:
 </section>
 <section id="zero-return-days-lesmond-measure" class="level3" data-number="14.3.2">
 <h3 data-number="14.3.2" class="anchored" data-anchor-id="zero-return-days-lesmond-measure"><span class="header-section-number">14.3.2</span> Zero-Return Days (Lesmond Measure)</h3>
-<p><span class="citation" data-cites="lesmond1999new">Lesmond, Ogden, and Trzcinka (<a href="references.html#ref-lesmond1999new" role="doc-biblioref">1999</a>)</span> propose using the proportion of zero-return days as a measure of transaction costs. The intuition is that if the true value change on a given day is smaller than the round-trip transaction cost, a rational marginal investor will not trade, and the observed return will be zero. Thus, the zero-return proportion is an increasing function of effective transaction costs.</p>
+<p><span class="citation" data-cites="lesmond1999new">Lesmond et al. (<a href="references.html#ref-lesmond1999new" role="doc-biblioref">1999</a>)</span> propose using the proportion of zero-return days as a measure of transaction costs. The intuition is that if the true value change on a given day is smaller than the round-trip transaction cost, a rational marginal investor will not trade, and the observed return will be zero. Thus, the zero-return proportion is an increasing function of effective transaction costs.</p>
 <p><span class="citation" data-cites="lesmond2005liquidity">Lesmond (<a href="references.html#ref-lesmond2005liquidity" role="doc-biblioref">2005</a>)</span> validates this measure for emerging markets and finds it strongly correlated with explicit cost measures. In Vietnam, where zero-return days are common (as documented in the previous chapter), this measure has particular relevance.</p>
 <p><span id="eq-zero-return"><span class="math display">\[
 \text{ZeroRet}_{i,m} = \frac{\text{Number of days with } R_{i,d} = 0}{D_{i,m}}
@@ -1390,7 +1401,7 @@ Acharya-Pedersen cost min(0.25 + 0.30*ILLIQ*1e6, 30) by volume unit:
 <div id="zero-return" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Compute monthly zero-return proportion</summary>
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_zero_return(daily_df):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_zero_return(daily_df):</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Compute the Lesmond et al. (1999) zero-return measure</span></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">    at the firm-month level.</span></span>
@@ -1423,20 +1434,20 @@ Acharya-Pedersen cost min(0.25 + 0.30*ILLIQ*1e6, 30) by volume unit:
 <span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>zero_monthly <span class="op">=</span> compute_zero_return(daily)</span>
 <span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Zero-return observations: </span><span class="sc">{</span><span class="bu">len</span>(zero_monthly)<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Zero-return proportion distribution:"</span>)</span>
-<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(zero_monthly[<span class="st">'zero_return_pct'</span>].describe().<span class="bu">round</span>(<span class="dv">3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(zero_monthly[<span class="st">'zero_return_pct'</span>].describe().<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 <section id="turnover-ratio" class="level3" data-number="14.3.3">
 <h3 data-number="14.3.3" class="anchored" data-anchor-id="turnover-ratio"><span class="header-section-number">14.3.3</span> Turnover Ratio</h3>
-<p>Share turnover (i.e., daily volume divided by shares outstanding) measures trading activity rather than trading cost. <span class="citation" data-cites="datar1998liquidity">Datar, Naik, and Radcliffe (<a href="references.html#ref-datar1998liquidity" role="doc-biblioref">1998</a>)</span> use turnover as a liquidity proxy and document a negative cross-sectional relationship between turnover and expected returns, consistent with the liquidity premium hypothesis.</p>
+<p>Share turnover (i.e., daily volume divided by shares outstanding) measures trading activity rather than trading cost. <span class="citation" data-cites="datar1998liquidity">Datar et al. (<a href="references.html#ref-datar1998liquidity" role="doc-biblioref">1998</a>)</span> use turnover as a liquidity proxy and document a negative cross-sectional relationship between turnover and expected returns, consistent with the liquidity premium hypothesis.</p>
 <p><span id="eq-turnover"><span class="math display">\[
 \text{Turn}_{i,m} = \frac{1}{D_{i,m}} \sum_{d=1}^{D_{i,m}} \frac{\text{Volume}_{i,d}}{\text{SharesOut}_{i,d}}
 \tag{14.5}\]</span></span></p>
 <div id="turnover" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Compute monthly average turnover ratio</summary>
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_turnover(daily_df):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_turnover(daily_df):</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Compute average daily turnover ratio at the firm-month level."""</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> daily_df.copy()</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    df[<span class="st">'month'</span>] <span class="op">=</span> df[<span class="st">'date'</span>].dt.to_period(<span class="st">'M'</span>)</span>
@@ -1468,7 +1479,7 @@ Acharya-Pedersen cost min(0.25 + 0.30*ILLIQ*1e6, 30) by volume unit:
 <span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>turnover_monthly <span class="op">=</span> compute_turnover(daily)</span>
 <span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Turnover observations: </span><span class="sc">{</span><span class="bu">len</span>(turnover_monthly)<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Log turnover distribution:"</span>)</span>
-<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(turnover_monthly[<span class="st">'log_turnover'</span>].describe().<span class="bu">round</span>(<span class="dv">3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(turnover_monthly[<span class="st">'log_turnover'</span>].describe().<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1485,7 +1496,7 @@ Acharya-Pedersen cost min(0.25 + 0.30*ILLIQ*1e6, 30) by volume unit:
 <div id="roll-spread" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Compute monthly Roll (1984) effective spread estimator</summary>
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_roll_spread(daily_df, min_days<span class="op">=</span><span class="dv">15</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_roll_spread(daily_df, min_days<span class="op">=</span><span class="dv">15</span>):</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Compute the Roll (1984) effective spread from serial</span></span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">    covariance of daily price changes.</span></span>
@@ -1521,7 +1532,7 @@ Acharya-Pedersen cost min(0.25 + 0.30*ILLIQ*1e6, 30) by volume unit:
 <span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>roll_monthly <span class="op">=</span> compute_roll_spread(daily)</span>
 <span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Roll spread observations: </span><span class="sc">{</span><span class="bu">len</span>(roll_monthly)<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Roll spread distribution:"</span>)</span>
-<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(roll_monthly[<span class="st">'roll_spread'</span>].describe().<span class="bu">round</span>(<span class="dv">4</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(roll_monthly[<span class="st">'roll_spread'</span>].describe().<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1539,7 +1550,7 @@ Acharya-Pedersen cost min(0.25 + 0.30*ILLIQ*1e6, 30) by volume unit:
 <div id="corwin-schultz" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Compute the Corwin-Schultz (2012) high-low spread estimator</summary>
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_corwin_schultz(daily_df, min_days<span class="op">=</span><span class="dv">15</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_corwin_schultz(daily_df, min_days<span class="op">=</span><span class="dv">15</span>):</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Compute the Corwin and Schultz (2012) bid-ask spread</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co">    estimator from daily high and low prices.</span></span>
@@ -1601,7 +1612,7 @@ Acharya-Pedersen cost min(0.25 + 0.30*ILLIQ*1e6, 30) by volume unit:
 <span id="cb11-60"><a href="#cb11-60" aria-hidden="true" tabindex="-1"></a>cs_monthly <span class="op">=</span> compute_corwin_schultz(daily)</span>
 <span id="cb11-61"><a href="#cb11-61" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Corwin-Schultz observations: </span><span class="sc">{</span><span class="bu">len</span>(cs_monthly)<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb11-62"><a href="#cb11-62" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">CS spread distribution:"</span>)</span>
-<span id="cb11-63"><a href="#cb11-63" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cs_monthly[<span class="st">'cs_spread'</span>].describe().<span class="bu">round</span>(<span class="dv">4</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb11-63"><a href="#cb11-63" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cs_monthly[<span class="st">'cs_spread'</span>].describe().<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1614,7 +1625,7 @@ Acharya-Pedersen cost min(0.25 + 0.30*ILLIQ*1e6, 30) by volume unit:
 <div id="quoted-spread" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Compute monthly average quoted percentage spread</summary>
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_quoted_spread(daily_df):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_quoted_spread(daily_df):</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Compute average quoted percentage spread at the firm-month level."""</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> daily_df[</span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>        (daily_df[<span class="st">'bid'</span>] <span class="op">&gt;</span> <span class="dv">0</span>) <span class="op">&amp;</span> (daily_df[<span class="st">'ask'</span>] <span class="op">&gt;</span> <span class="dv">0</span>) <span class="op">&amp;</span></span>
@@ -1645,7 +1656,7 @@ Acharya-Pedersen cost min(0.25 + 0.30*ILLIQ*1e6, 30) by volume unit:
 <span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>quoted_monthly <span class="op">=</span> compute_quoted_spread(daily)</span>
 <span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Quoted spread observations: </span><span class="sc">{</span><span class="bu">len</span>(quoted_monthly)<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Quoted spread distribution:"</span>)</span>
-<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(quoted_monthly[<span class="st">'quoted_spread'</span>].describe().<span class="bu">round</span>(<span class="dv">4</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(quoted_monthly[<span class="st">'quoted_spread'</span>].describe().<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1659,7 +1670,7 @@ R_{i,d} = \alpha_i + \lambda_i \cdot \text{Sign}(R_{i,d}) \cdot \sqrt{\text{Volu
 <div id="kyle-lambda" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Estimate Kyle’s lambda from daily price-volume regressions</summary>
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_kyle_lambda(daily_df, min_days<span class="op">=</span><span class="dv">15</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_kyle_lambda(daily_df, min_days<span class="op">=</span><span class="dv">15</span>):</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Estimate Kyle's lambda (price impact per unit order flow)</span></span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co">    from daily return-on-signed-volume regressions.</span></span>
@@ -1699,7 +1710,7 @@ R_{i,d} = \alpha_i + \lambda_i \cdot \text{Sign}(R_{i,d}) \cdot \sqrt{\text{Volu
 <span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a>kyle_monthly <span class="op">=</span> compute_kyle_lambda(daily)</span>
 <span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Kyle lambda observations: </span><span class="sc">{</span><span class="bu">len</span>(kyle_monthly)<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Log Kyle lambda distribution:"</span>)</span>
-<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(kyle_monthly[<span class="st">'log_kyle'</span>].describe().<span class="bu">round</span>(<span class="dv">3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(kyle_monthly[<span class="st">'log_kyle'</span>].describe().<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1708,9 +1719,9 @@ R_{i,d} = \alpha_i + \lambda_i \cdot \text{Sign}(R_{i,d}) \cdot \sqrt{\text{Volu
 <h2 data-number="14.4" class="anchored" data-anchor-id="sec-liquidity-realized"><span class="header-section-number">14.4</span> Realized Illiquidity: A High-Frequency Refinement of Amihud</h2>
 <section id="motivation" class="level3" data-number="14.4.1">
 <h3 data-number="14.4.1" class="anchored" data-anchor-id="motivation"><span class="header-section-number">14.4.1</span> Motivation</h3>
-<p>Of the seven proxies constructed above, the <span class="citation" data-cites="amihud2002illiquidity">Amihud (<a href="references.html#ref-amihud2002illiquidity" role="doc-biblioref">2002</a>)</span> ratio in <a href="39_divop.html#eq-amihud" class="quarto-xref">Equation&nbsp;<span>38.2</span></a> is the one this book leans on hardest: it is the sorting variable in the portfolio sorts and Fama-MacBeth regressions below, the input to the commonality regressions, and the basis of the tradeable liquidity factor constructed at the end of this chapter. It is also the measure that <span class="citation" data-cites="fong2017best">Fong, Holden, and Trzcinka (<a href="references.html#ref-fong2017best" role="doc-biblioref">2017</a>)</span> recommend specifically for emerging markets. It is therefore worth asking how accurately it actually measures what it claims to measure.</p>
+<p>Of the seven proxies constructed above, the <span class="citation" data-cites="amihud2002illiquidity">Amihud (<a href="references.html#ref-amihud2002illiquidity" role="doc-biblioref">2002</a>)</span> ratio in <a href="39_divop.html#eq-amihud" class="quarto-xref">Equation&nbsp;<span>38.2</span></a> is the one this book leans on hardest: it is the sorting variable in the portfolio sorts and Fama-MacBeth regressions below, the input to the commonality regressions, and the basis of the tradeable liquidity factor constructed at the end of this chapter. It is also the measure that <span class="citation" data-cites="fong2017best">Fong et al. (<a href="references.html#ref-fong2017best" role="doc-biblioref">2017</a>)</span> recommend specifically for emerging markets. It is therefore worth asking how accurately it actually measures what it claims to measure.</p>
 <p>The answer is: far less accurately than its ubiquity suggests, and for a reason that has nothing to do with the volume denominator. The numerator <span class="math inline">\(|R_{i,d}|\)</span> is a <em>single draw</em> used to summarize the entire day’s price movement. As a statistic, it is nearly unbiased for the day’s volatility but extraordinarily noisy — we quantify this below at roughly a 76% relative standard deviation <em>per day</em>. Every unit of that noise propagates into portfolio sorts as classical errors-in-variables attenuation, flattening measured liquidity premia toward zero.</p>
-<p><span class="citation" data-cites="lacava2026realized">Lacava, Ranaldo, and Santucci de Magistris (<a href="references.html#ref-lacava2026realized" role="doc-biblioref">2026</a>)</span> address exactly this. They define <em>realized illiquidity</em> as the ratio of realized volatility to trading volume and introduce the <strong>realized Amihud</strong>, which replaces the single absolute daily return with a high-frequency estimate of the same quantity. They show it robustly captures cumulative intraday price sensitivity to trading in the presence of stochastic volatility, microstructure noise, and information jumps; document heterogeneous clustering and leverage effects in the resulting series; and find that it predicts short-term returns. This section develops the estimator in the book’s notation, derives why the accuracy gain is as large as it is, and sets out what it costs to implement on HOSE.</p>
+<p><span class="citation" data-cites="lacava2026realized">Lacava et al. (<a href="references.html#ref-lacava2026realized" role="doc-biblioref">2026</a>)</span> address exactly this. They define <em>realized illiquidity</em> as the ratio of realized volatility to trading volume and introduce the <strong>realized Amihud</strong>, which replaces the single absolute daily return with a high-frequency estimate of the same quantity. They show it robustly captures cumulative intraday price sensitivity to trading in the presence of stochastic volatility, microstructure noise, and information jumps; document heterogeneous clustering and leverage effects in the resulting series; and find that it predicts short-term returns. This section develops the estimator in the book’s notation, derives why the accuracy gain is as large as it is, and sets out what it costs to implement on HOSE.</p>
 </section>
 <section id="setup-and-notation" class="level3" data-number="14.4.2">
 <h3 data-number="14.4.2" class="anchored" data-anchor-id="setup-and-notation"><span class="header-section-number">14.4.2</span> Setup and Notation</h3>
@@ -1852,7 +1863,7 @@ Table&nbsp;14.2: Analytical measurement error of the Amihud numerator by samplin
 <div id="cell-realized-amihud-simulation" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Monte Carlo: realized vs.&nbsp;classic Amihud under noise and jumps</summary>
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">20260812</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">20260812</span>)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>M_HOSE <span class="op">=</span> <span class="dv">45</span>  <span class="co"># 225 continuous minutes on HOSE / 5-minute sampling</span></span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1928,7 +1939,7 @@ Table&nbsp;14.2: Analytical measurement error of the Amihud numerator by samplin
 <span id="cb14-74"><a href="#cb14-74" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-75"><a href="#cb14-75" aria-hidden="true" tabindex="-1"></a><span class="co"># Failure case B: information jumps</span></span>
 <span id="cb14-76"><a href="#cb14-76" aria-hidden="true" tabindex="-1"></a>score(simulate_days(<span class="dv">30_000</span>, M_HOSE, jump_prob<span class="op">=</span><span class="fl">0.2</span>, jump_sd<span class="op">=</span><span class="fl">0.03</span>),</span>
-<span id="cb14-77"><a href="#cb14-77" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Information jumps (~1 per 5 days, 3</span><span class="sc">% s</span><span class="st">ize)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb14-77"><a href="#cb14-77" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Information jumps (~1 per 5 days, 3</span><span class="sc">% s</span><span class="st">ize)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -1964,7 +1975,7 @@ Bipower Amihud     0.0122    0.2429     0.9891</code></pre>
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1981,19 +1992,19 @@ Bipower Amihud     0.0122    0.2429     0.9891</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">Amihud |R|/DVOL</td>
+<th data-quarto-table-cell-role="th">Amihud |R|/DVOL</th>
 <td>0.118971</td>
 <td>1.492983</td>
 <td>0.692885</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">Realized Amihud</td>
+<th data-quarto-table-cell-role="th">Realized Amihud</th>
 <td>0.093316</td>
 <td>0.529996</td>
 <td>0.970871</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">Bipower Amihud</td>
+<th data-quarto-table-cell-role="th">Bipower Amihud</th>
 <td>0.012169</td>
 <td>0.242949</td>
 <td>0.989143</td>
@@ -2011,19 +2022,19 @@ Bipower Amihud     0.0122    0.2429     0.9891</code></pre>
 </section>
 <section id="replication-on-vietnamese-data" class="level3" data-number="14.4.8">
 <h3 data-number="14.4.8" class="anchored" data-anchor-id="replication-on-vietnamese-data"><span class="header-section-number">14.4.8</span> Replication on Vietnamese Data</h3>
-<p><span class="citation" data-cites="lacava2026realized">Lacava, Ranaldo, and Santucci de Magistris (<a href="references.html#ref-lacava2026realized" role="doc-biblioref">2026</a>)</span> use US high-frequency data, so a direct replication is not possible with the daily panel assembled earlier in this chapter. The honest position for this book is that the realized Amihud is currently <strong>out of reach for most of the HOSE cross-section</strong>, for a reason worth being explicit about: the estimator’s precision is driven by <span class="math inline">\(M\)</span>, the number of <em>non-trivial</em> intraday returns. A stock that trades a handful of times per session does not have 45 informative five-minute returns — it has a five-minute grid mostly filled with forward-filled stale prices, whose mechanical zero returns contribute nothing to <span class="math inline">\(\text{RV}\)</span>. The market microstructure chapter simulates this directly (<span class="quarto-unresolved-ref">?sec-micro-realized-illiq</span>) and reaches a sharper conclusion than one might guess. The precision gain is governed by the number of intervals in which the price actually changed rather than the number of grid points, so it decays from the theoretical 7.2<span class="math inline">\(\times\)</span> to under 2<span class="math inline">\(\times\)</span> for a stock trading five times a day. The accompanying downward bias in <span class="math inline">\(\text{RV}\)</span> is real but second-order by comparison, because coarsening the sampling of a martingale does not bias realized variance in expectation; what staleness removes is the movement before the first trade and after the last. This is the same thin-trading problem that motivates the zero-return measure in <a href="#eq-zero-return" class="quarto-xref">Equation&nbsp;<span>14.4</span></a>, and it bites the realized Amihud harder than it bites the daily version.</p>
+<p><span class="citation" data-cites="lacava2026realized">Lacava et al. (<a href="references.html#ref-lacava2026realized" role="doc-biblioref">2026</a>)</span> use US high-frequency data, so a direct replication is not possible with the daily panel assembled earlier in this chapter. The honest position for this book is that the realized Amihud is currently <strong>out of reach for most of the HOSE cross-section</strong>, for a reason worth being explicit about: the estimator’s precision is driven by <span class="math inline">\(M\)</span>, the number of <em>non-trivial</em> intraday returns. A stock that trades a handful of times per session does not have 45 informative five-minute returns — it has a five-minute grid mostly filled with forward-filled stale prices, whose mechanical zero returns contribute nothing to <span class="math inline">\(\text{RV}\)</span>. The market microstructure chapter simulates this directly (<span class="quarto-unresolved-ref">?sec-micro-realized-illiq</span>) and reaches a sharper conclusion than one might guess. The precision gain is governed by the number of intervals in which the price actually changed rather than the number of grid points, so it decays from the theoretical 7.2<span class="math inline">\(\times\)</span> to under 2<span class="math inline">\(\times\)</span> for a stock trading five times a day. The accompanying downward bias in <span class="math inline">\(\text{RV}\)</span> is real but second-order by comparison, because coarsening the sampling of a martingale does not bias realized variance in expectation; what staleness removes is the movement before the first trade and after the last. This is the same thin-trading problem that motivates the zero-return measure in <a href="#eq-zero-return" class="quarto-xref">Equation&nbsp;<span>14.4</span></a>, and it bites the realized Amihud harder than it bites the daily version.</p>
 <p>The practical consequence is that this estimator is a refinement for the liquid end of the market — roughly the VN30 constituents and the larger mid-caps — and not a replacement for <a href="39_divop.html#eq-amihud" class="quarto-xref">Equation&nbsp;<span>38.2</span></a> across the full panel. Constructing it for Vietnam requires intraday tick data from HOSE, which is not part of the daily pipeline used elsewhere in this chapter.</p>
 </section>
 <section id="practical-guidance" class="level3" data-number="14.4.9">
 <h3 data-number="14.4.9" class="anchored" data-anchor-id="practical-guidance"><span class="header-section-number">14.4.9</span> Practical Guidance</h3>
 <ol type="1">
-<li><strong>Sample at five minutes, not finer.</strong> For HOSE’s 225 continuous minutes this gives <span class="math inline">\(M = 45\)</span> and a 7.2<span class="math inline">\(\times\)</span> precision gain. The temptation to go to one minute should be resisted: <a href="#tbl-realized-precision" class="quarto-xref">Table&nbsp;<span>14.2</span></a> shows the <em>theoretical</em> gain, but (A2) fails long before you collect it. Five minutes is not an arbitrary convention — it is the frequency at which the bias-variance trade-off between sampling error and noise accumulation is conventionally struck <span class="citation" data-cites="andersen2003modeling">(<a href="references.html#ref-andersen2003modeling" role="doc-biblioref">Andersen et al. 2003</a>)</span>, the optimal-sampling calculations of <span class="citation" data-cites="aitsahalia2005often">Aït-Sahalia, Mykland, and Zhang (<a href="references.html#ref-aitsahalia2005often" role="doc-biblioref">2005</a>)</span> and <span class="citation" data-cites="bandi2008microstructure">Bandi and Russell (<a href="references.html#ref-bandi2008microstructure" role="doc-biblioref">2008</a>)</span> land in the same neighbourhood for liquid US equities, and <span class="citation" data-cites="liu2015does">Liu, Patton, and Sheppard (<a href="references.html#ref-liu2015does" role="doc-biblioref">2015</a>)</span> find across a wide range of asset classes that very few realized measures reliably beat five-minute <span class="math inline">\(\text{RV}\)</span>. Since HOSE is thinner and its tick grid coarser than the markets those studies examine, the optimal interval there is if anything <em>longer</em> than five minutes, never shorter.</li>
+<li><strong>Sample at five minutes, not finer.</strong> For HOSE’s 225 continuous minutes this gives <span class="math inline">\(M = 45\)</span> and a 7.2<span class="math inline">\(\times\)</span> precision gain. The temptation to go to one minute should be resisted: <a href="#tbl-realized-precision" class="quarto-xref">Table&nbsp;<span>14.2</span></a> shows the <em>theoretical</em> gain, but (A2) fails long before you collect it. Five minutes is not an arbitrary convention — it is the frequency at which the bias-variance trade-off between sampling error and noise accumulation is conventionally struck <span class="citation" data-cites="andersen2003modeling">(<a href="references.html#ref-andersen2003modeling" role="doc-biblioref">Andersen et al. 2003</a>)</span>, the optimal-sampling calculations of <span class="citation" data-cites="aitsahalia2005often">Aït-Sahalia et al. (<a href="references.html#ref-aitsahalia2005often" role="doc-biblioref">2005</a>)</span> and <span class="citation" data-cites="bandi2008microstructure">Bandi and Russell (<a href="references.html#ref-bandi2008microstructure" role="doc-biblioref">2008</a>)</span> land in the same neighbourhood for liquid US equities, and <span class="citation" data-cites="liu2015does">Liu et al. (<a href="references.html#ref-liu2015does" role="doc-biblioref">2015</a>)</span> find across a wide range of asset classes that very few realized measures reliably beat five-minute <span class="math inline">\(\text{RV}\)</span>. Since HOSE is thinner and its tick grid coarser than the markets those studies examine, the optimal interval there is if anything <em>longer</em> than five minutes, never shorter.</li>
 <li><strong>Screen on trading frequency before computing it.</strong> Require a minimum number of intervals containing an actual trade — not merely a price — and fall back to <a href="39_divop.html#eq-amihud" class="quarto-xref">Equation&nbsp;<span>38.2</span></a> below that threshold. Report which stocks fall back.</li>
 <li><strong>Handle the lunch break and the auctions explicitly.</strong> The 11:30–13:00 gap is not a return interval, and the ATO and ATC prices come from batch auctions rather than continuous matching. Compute <span class="math inline">\(\text{RV}\)</span> within each continuous session and sum, rather than differencing across the break or across the auctions.</li>
 <li><strong>Exclude put-through trades from the denominator</strong>, per (A4), so that the 14:45–15:00 negotiated block window does not inflate <span class="math inline">\(\text{DVOL}\)</span> against a numerator measured over continuous trading only.</li>
 <li><strong>Prefer the bipower version on limit-hit days.</strong> Vietnam’s daily price bands make large discrete moves common, and <a href="#eq-realized-amihud-bv" class="quarto-xref">Equation&nbsp;<span>14.15</span></a> is the version that survives them.</li>
-<li><strong>Escalate to a noise-robust estimator only if you must sample finely.</strong> The estimators in <a href="#eq-rv-bv" class="quarto-xref">Equation&nbsp;<span>14.13</span></a> are the right default at five minutes. If the application genuinely requires a finer grid, the literature offers three families, in rough order of implementation cost: the two-scales estimator of <span class="citation" data-cites="zhang2005tale">Zhang, Mykland, and Aït-Sahalia (<a href="references.html#ref-zhang2005tale" role="doc-biblioref">2005</a>)</span>, which subsamples at two frequencies and extrapolates the noise away; the pre-averaging approach of <span class="citation" data-cites="jacod2009microstructure">Jacod et al. (<a href="references.html#ref-jacod2009microstructure" role="doc-biblioref">2009</a>)</span>, which averages returns within blocks before squaring; and the realized kernels of <span class="citation" data-cites="barndorff2008designing">Barndorff-Nielsen et al. (<a href="references.html#ref-barndorff2008designing" role="doc-biblioref">2008</a>)</span>, which weight autocovariances of intraday returns. <span class="citation" data-cites="hansen2006realized">Hansen and Lunde (<a href="references.html#ref-hansen2006realized" role="doc-biblioref">2006</a>)</span> is the standard diagnostic reference for detecting how much noise is present in the first place, and their signature plot — <span class="math inline">\(\text{RV}\)</span> against sampling frequency — should be produced for the Vietnamese cross-section before any of this is attempted.</li>
-<li><strong>Consider nearest-neighbour truncation as a bipower alternative.</strong> <span class="citation" data-cites="andersen2012jump">Andersen, Dobrev, and Schaumburg (<a href="references.html#ref-andersen2012jump" role="doc-biblioref">2012</a>)</span> propose the MinRV and MedRV estimators, which are jump-robust like <span class="math inline">\(\text{BV}\)</span> but better behaved when jumps arrive in adjacent intervals — a realistic scenario on a limit-hit day, when the band is approached over several consecutive intervals rather than in one move.</li>
+<li><strong>Escalate to a noise-robust estimator only if you must sample finely.</strong> The estimators in <a href="#eq-rv-bv" class="quarto-xref">Equation&nbsp;<span>14.13</span></a> are the right default at five minutes. If the application genuinely requires a finer grid, the literature offers three families, in rough order of implementation cost: the two-scales estimator of <span class="citation" data-cites="zhang2005tale">Zhang et al. (<a href="references.html#ref-zhang2005tale" role="doc-biblioref">2005</a>)</span>, which subsamples at two frequencies and extrapolates the noise away; the pre-averaging approach of <span class="citation" data-cites="jacod2009microstructure">Jacod et al. (<a href="references.html#ref-jacod2009microstructure" role="doc-biblioref">2009</a>)</span>, which averages returns within blocks before squaring; and the realized kernels of <span class="citation" data-cites="barndorff2008designing">Barndorff-Nielsen et al. (<a href="references.html#ref-barndorff2008designing" role="doc-biblioref">2008</a>)</span>, which weight autocovariances of intraday returns. <span class="citation" data-cites="hansen2006realized">Hansen and Lunde (<a href="references.html#ref-hansen2006realized" role="doc-biblioref">2006</a>)</span> is the standard diagnostic reference for detecting how much noise is present in the first place, and their signature plot — <span class="math inline">\(\text{RV}\)</span> against sampling frequency — should be produced for the Vietnamese cross-section before any of this is attempted.</li>
+<li><strong>Consider nearest-neighbour truncation as a bipower alternative.</strong> <span class="citation" data-cites="andersen2012jump">Andersen et al. (<a href="references.html#ref-andersen2012jump" role="doc-biblioref">2012</a>)</span> propose the MinRV and MedRV estimators, which are jump-robust like <span class="math inline">\(\text{BV}\)</span> but better behaved when jumps arrive in adjacent intervals — a realistic scenario on a limit-hit day, when the band is approached over several consecutive intervals rather than in one move.</li>
 <li><strong>Software.</strong> There is no single package that does this end to end; <span class="math inline">\(\text{RV}\)</span> and <span class="math inline">\(\text{BV}\)</span> are a few lines of <code>pandas</code>, as in the simulation above. The <code>realized</code> routines in the <code>arch</code> ecosystem cover the noise-robust estimators for readers who prefer not to implement them.</li>
 </ol>
 </section>
@@ -2044,7 +2055,7 @@ Bipower Amihud     0.0122    0.2429     0.9891</code></pre>
 <div id="merge-panel" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Merge all liquidity measures into a unified panel</summary>
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Start with monthly returns as the base</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Start with monthly returns as the base</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>panel <span class="op">=</span> monthly[[<span class="st">'ticker'</span>, <span class="st">'month_end'</span>, <span class="st">'monthly_return'</span>,</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>                  <span class="st">'market_cap'</span>]].copy()</span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -2085,7 +2096,7 @@ Bipower Amihud     0.0122    0.2429     0.9891</code></pre>
 <span id="cb16-39"><a href="#cb16-39" aria-hidden="true" tabindex="-1"></a>                   <span class="st">'roll_spread'</span>, <span class="st">'cs_spread'</span>, <span class="st">'quoted_spread'</span>, <span class="st">'log_kyle'</span>]</span>
 <span id="cb16-40"><a href="#cb16-40" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> col <span class="kw">in</span> liquidity_cols:</span>
 <span id="cb16-41"><a href="#cb16-41" aria-hidden="true" tabindex="-1"></a>    pct <span class="op">=</span> panel[col].notna().mean()</span>
-<span id="cb16-42"><a href="#cb16-42" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>col<span class="sc">:&lt;20}</span><span class="ss">: </span><span class="sc">{</span>pct<span class="sc">:.1%}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb16-42"><a href="#cb16-42" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>col<span class="sc">:&lt;20}</span><span class="ss">: </span><span class="sc">{</span>pct<span class="sc">:.1%}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -2097,7 +2108,7 @@ Bipower Amihud     0.0122    0.2429     0.9891</code></pre>
 <div id="liquidity-by-size" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Compute liquidity statistics by market cap quintile</summary>
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign size quintiles within each month</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign size quintiles within each month</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>panel[<span class="st">'size_quintile'</span>] <span class="op">=</span> (</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    panel.groupby(<span class="st">'month_end'</span>)[<span class="st">'market_cap'</span>]</span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    .transform(<span class="kw">lambda</span> x: pd.qcut(x, <span class="dv">5</span>, labels<span class="op">=</span>[<span class="st">'Q1 (Small)'</span>, <span class="st">'Q2'</span>,</span>
@@ -2114,7 +2125,7 @@ Bipower Amihud     0.0122    0.2429     0.9891</code></pre>
 <span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Average Liquidity by Market Cap Quintile:"</span>)</span>
-<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(liq_by_size.to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(liq_by_size.to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-liquidity-by-size" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="16">
@@ -2122,7 +2133,7 @@ Bipower Amihud     0.0122    0.2429     0.9891</code></pre>
 <div aria-describedby="fig-liquidity-by-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Bar charts of liquidity measures by size quintile</summary>
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">16</span>, <span class="dv">10</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">16</span>, <span class="dv">10</span>))</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>axes <span class="op">=</span> axes.flatten()</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>measures_to_plot <span class="op">=</span> [</span>
@@ -2145,7 +2156,7 @@ Bipower Amihud     0.0122    0.2429     0.9891</code></pre>
 <span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a>plt.suptitle(<span class="st">'Liquidity Measures by Market Cap Quintile'</span>, fontsize<span class="op">=</span><span class="dv">14</span>)</span>
 <span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-liquidity-by-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2162,7 +2173,7 @@ Figure&nbsp;14.1
 <div aria-describedby="fig-liquidity-correlations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Compute and plot cross-sectional rank correlations</summary>
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Rank correlations (Spearman) among liquidity measures</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Rank correlations (Spearman) among liquidity measures</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Reverse turnover sign so higher = less liquid (consistent direction)</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>panel_corr <span class="op">=</span> panel[liquidity_cols].copy()</span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>panel_corr[<span class="st">'neg_log_turnover'</span>] <span class="op">=</span> <span class="op">-</span>panel_corr[<span class="st">'log_turnover'</span>]</span>
@@ -2185,7 +2196,7 @@ Figure&nbsp;14.1
 <span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'Cross-Sectional Rank Correlations Among Liquidity Measures'</span>)</span>
 <span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-liquidity-correlations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2200,7 +2211,7 @@ Figure&nbsp;14.2
 <div id="pca-liquidity" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Extract principal components from standardized liquidity measures</summary>
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.decomposition <span class="im">import</span> PCA</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Standardize each measure within each month (cross-sectional)</span></span>
@@ -2244,7 +2255,7 @@ Figure&nbsp;14.2
 <span id="cb20-42"><a href="#cb20-42" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign PC1 as composite illiquidity</span></span>
 <span id="cb20-43"><a href="#cb20-43" aria-hidden="true" tabindex="-1"></a>liq_complete[<span class="st">'illiq_pc1'</span>] <span class="op">=</span> pca.transform(</span>
 <span id="cb20-44"><a href="#cb20-44" aria-hidden="true" tabindex="-1"></a>    liq_complete[z_cols].values</span>
-<span id="cb20-45"><a href="#cb20-45" aria-hidden="true" tabindex="-1"></a>)[:, <span class="dv">0</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb20-45"><a href="#cb20-45" aria-hidden="true" tabindex="-1"></a>)[:, <span class="dv">0</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -2253,13 +2264,13 @@ Figure&nbsp;14.2
 <h2 data-number="14.7" class="anchored" data-anchor-id="sec-liquidity-aggregate"><span class="header-section-number">14.7</span> Aggregate Liquidity and Market Conditions</h2>
 <section id="time-series-of-market-liquidity" class="level3" data-number="14.7.1">
 <h3 data-number="14.7.1" class="anchored" data-anchor-id="time-series-of-market-liquidity"><span class="header-section-number">14.7.1</span> Time Series of Market Liquidity</h3>
-<p>Aggregate liquidity (i.e., the average illiquidity across all stocks) varies substantially over time. <span class="citation" data-cites="chordia2001market">Chordia, Roll, and Subrahmanyam (<a href="references.html#ref-chordia2001market" role="doc-biblioref">2001</a>)</span> document that market-wide liquidity declines during periods of high volatility and negative market returns.</p>
+<p>Aggregate liquidity (i.e., the average illiquidity across all stocks) varies substantially over time. <span class="citation" data-cites="chordia2001market">Chordia et al. (<a href="references.html#ref-chordia2001market" role="doc-biblioref">2001</a>)</span> document that market-wide liquidity declines during periods of high volatility and negative market returns.</p>
 <div id="fig-aggregate-liquidity" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="19">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-aggregate-liquidity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot aggregate liquidity time series</summary>
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute monthly cross-sectional aggregates</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute monthly cross-sectional aggregates</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>agg_liquidity <span class="op">=</span> (</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    panel.groupby(<span class="st">'month_end'</span>)</span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
@@ -2321,7 +2332,7 @@ Figure&nbsp;14.2
 <span id="cb21-60"><a href="#cb21-60" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">'Panel B: VN-Index Monthly Excess Return'</span>)</span>
 <span id="cb21-61"><a href="#cb21-61" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-62"><a href="#cb21-62" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb21-63"><a href="#cb21-63" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb21-63"><a href="#cb21-63" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-aggregate-liquidity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2332,7 +2343,7 @@ Figure&nbsp;14.3
 </section>
 <section id="commonality-in-liquidity" class="level3" data-number="14.7.2">
 <h3 data-number="14.7.2" class="anchored" data-anchor-id="commonality-in-liquidity"><span class="header-section-number">14.7.2</span> Commonality in Liquidity</h3>
-<p><span class="citation" data-cites="chordia2000commonality">Chordia, Roll, and Subrahmanyam (<a href="references.html#ref-chordia2000commonality" role="doc-biblioref">2000</a>)</span> find that individual stock liquidity co-moves with market liquidity, even after controlling for firm-specific factors. We test for commonality in Vietnam by regressing changes in firm-level liquidity on changes in market-level liquidity:</p>
+<p><span class="citation" data-cites="chordia2000commonality">Chordia et al. (<a href="references.html#ref-chordia2000commonality" role="doc-biblioref">2000</a>)</span> find that individual stock liquidity co-moves with market liquidity, even after controlling for firm-specific factors. We test for commonality in Vietnam by regressing changes in firm-level liquidity on changes in market-level liquidity:</p>
 <p><span id="eq-commonality"><span class="math display">\[
 \Delta L_{i,m} = \alpha_i + \beta_i \Delta L_{M,m} + \gamma_i \Delta L_{M,m-1} + \delta_i \Delta L_{M,m+1} + \varepsilon_{i,m}
 \tag{14.22}\]</span></span></p>
@@ -2340,7 +2351,7 @@ Figure&nbsp;14.3
 <div id="commonality" class="cell" data-execution_count="20">
 <details class="code-fold">
 <summary>Test for commonality in liquidity across Vietnamese stocks</summary>
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute monthly changes in Amihud for each firm and the market</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute monthly changes in Amihud for each firm and the market</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>panel_common <span class="op">=</span> panel[[<span class="st">'ticker'</span>, <span class="st">'month_end'</span>, <span class="st">'amihud'</span>]].dropna().copy()</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>panel_common <span class="op">=</span> panel_common.sort_values([<span class="st">'ticker'</span>, <span class="st">'month_end'</span>])</span>
 <span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>panel_common[<span class="st">'d_amihud'</span>] <span class="op">=</span> (</span>
@@ -2389,7 +2400,7 @@ Figure&nbsp;14.3
 <span id="cb22-47"><a href="#cb22-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Median beta_mkt: </span><span class="sc">{</span>commonality[<span class="st">'beta_mkt'</span>]<span class="sc">.</span>median()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
 <span id="cb22-48"><a href="#cb22-48" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  % significant at 5%: "</span></span>
 <span id="cb22-49"><a href="#cb22-49" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>(commonality[<span class="st">'beta_t'</span>].<span class="bu">abs</span>() <span class="op">&gt;</span> <span class="fl">1.96</span>)<span class="sc">.</span>mean()<span class="sc">:.1%}</span><span class="ss">"</span>)</span>
-<span id="cb22-50"><a href="#cb22-50" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Mean R-squared: </span><span class="sc">{</span>commonality[<span class="st">'r_squared'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb22-50"><a href="#cb22-50" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Mean R-squared: </span><span class="sc">{</span>commonality[<span class="st">'r_squared'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -2402,7 +2413,7 @@ Figure&nbsp;14.3
 <div id="portfolio-sorts" class="cell" data-execution_count="21">
 <details class="code-fold">
 <summary>Sort stocks into quintiles by lagged illiquidity and compute returns</summary>
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> liquidity_portfolio_sort(panel_df, liq_col, n_groups<span class="op">=</span><span class="dv">5</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> liquidity_portfolio_sort(panel_df, liq_col, n_groups<span class="op">=</span><span class="dv">5</span>):</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Compute quintile portfolio returns sorted on lagged liquidity.</span></span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Lag the sorting variable by one month to avoid look-ahead bias.</span></span>
@@ -2473,7 +2484,7 @@ Figure&nbsp;14.3
 <span id="cb23-69"><a href="#cb23-69" aria-hidden="true" tabindex="-1"></a>    ls_se <span class="op">=</span> ports[<span class="st">'long_short'</span>].std() <span class="op">/</span> np.sqrt(<span class="bu">len</span>(ports)) <span class="op">*</span> np.sqrt(<span class="dv">12</span>) <span class="cf">if</span> <span class="st">'long_short'</span> <span class="kw">in</span> ports <span class="cf">else</span> np.nan</span>
 <span id="cb23-70"><a href="#cb23-70" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> ls <span class="op">/</span> ls_se <span class="cf">if</span> ls_se <span class="kw">and</span> ls_se <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> np.nan</span>
 <span id="cb23-71"><a href="#cb23-71" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb23-72"><a href="#cb23-72" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&lt;18}</span><span class="ss"> </span><span class="sc">{</span>q1<span class="sc">:&gt;12.4f}</span><span class="ss"> </span><span class="sc">{</span>q5<span class="sc">:&gt;14.4f}</span><span class="ss"> </span><span class="sc">{</span>ls<span class="sc">:&gt;10.4f}</span><span class="ss"> </span><span class="sc">{</span>t<span class="sc">:&gt;8.2f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb23-72"><a href="#cb23-72" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&lt;18}</span><span class="ss"> </span><span class="sc">{</span>q1<span class="sc">:&gt;12.4f}</span><span class="ss"> </span><span class="sc">{</span>q5<span class="sc">:&gt;14.4f}</span><span class="ss"> </span><span class="sc">{</span>ls<span class="sc">:&gt;10.4f}</span><span class="ss"> </span><span class="sc">{</span>t<span class="sc">:&gt;8.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-liquidity-premium" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="22">
@@ -2481,7 +2492,7 @@ Figure&nbsp;14.3
 <div aria-describedby="fig-liquidity-premium-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Bar chart of quintile returns by liquidity measure</summary>
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">16</span>, <span class="dv">10</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">16</span>, <span class="dv">10</span>))</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>axes <span class="op">=</span> axes.flatten()</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>colors_quintile <span class="op">=</span> [<span class="st">'#27AE60'</span>, <span class="st">'#2ECC71'</span>, <span class="st">'#F1C40F'</span>, <span class="st">'#E67E22'</span>, <span class="st">'#C0392B'</span>]</span>
@@ -2506,7 +2517,7 @@ Figure&nbsp;14.3
 <span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a>plt.suptitle(<span class="st">'Average Returns by Illiquidity Quintile'</span>, fontsize<span class="op">=</span><span class="dv">14</span>)</span>
 <span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-liquidity-premium-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2525,7 +2536,7 @@ R_{i,m+1} = \gamma_{0,m} + \gamma_{1,m} \text{ILLIQ}_{i,m} + \gamma_{2,m} \ln(\t
 <div id="fama-macbeth" class="cell" data-execution_count="23">
 <details class="code-fold">
 <summary>Fama-MacBeth regressions of returns on lagged liquidity and controls</summary>
-<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fama_macbeth(panel_df, illiq_col, controls<span class="op">=</span>[<span class="st">'log_mcap'</span>, <span class="st">'bm'</span>],</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fama_macbeth(panel_df, illiq_col, controls<span class="op">=</span>[<span class="st">'log_mcap'</span>, <span class="st">'bm'</span>],</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>                  min_stocks<span class="op">=</span><span class="dv">50</span>):</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Run Fama-MacBeth cross-sectional regressions of</span></span>
@@ -2587,7 +2598,7 @@ R_{i,m+1} = \gamma_{0,m} + \gamma_{1,m} \text{ILLIQ}_{i,m} + \gamma_{2,m} \ln(\t
 <span id="cb25-60"><a href="#cb25-60" aria-hidden="true" tabindex="-1"></a>                    (<span class="st">'Corwin-Schultz'</span>, <span class="st">'cs_spread'</span>)]:</span>
 <span id="cb25-61"><a href="#cb25-61" aria-hidden="true" tabindex="-1"></a>    results, gammas <span class="op">=</span> fama_macbeth(panel, col)</span>
 <span id="cb25-62"><a href="#cb25-62" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">:"</span>)</span>
-<span id="cb25-63"><a href="#cb25-63" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(results[[<span class="st">'Coefficient'</span>, <span class="st">'t-stat'</span>]].<span class="bu">round</span>(<span class="dv">4</span>).to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb25-63"><a href="#cb25-63" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(results[[<span class="st">'Coefficient'</span>, <span class="st">'t-stat'</span>]].<span class="bu">round</span>(<span class="dv">4</span>).to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -2597,7 +2608,7 @@ R_{i,m+1} = \gamma_{0,m} + \gamma_{1,m} \text{ILLIQ}_{i,m} + \gamma_{2,m} \ln(\t
 <div id="factor-adjusted" class="cell" data-execution_count="24">
 <details class="code-fold">
 <summary>Regress liquidity long-short returns on FF+Carhart factors</summary>
-<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Factor-Adjusted Liquidity Premium:"</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Factor-Adjusted Liquidity Premium:"</span>)</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'Measure'</span><span class="sc">:&lt;18}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Alpha (ann.)'</span><span class="sc">:&gt;12}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Alpha t'</span><span class="sc">:&gt;10}</span><span class="ss"> "</span></span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span><span class="st">'MKT'</span><span class="sc">:&gt;8}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'SMB'</span><span class="sc">:&gt;8}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'HML'</span><span class="sc">:&gt;8}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'R2'</span><span class="sc">:&gt;6}</span><span class="ss">"</span>)</span>
 <span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"-"</span> <span class="op">*</span> <span class="dv">72</span>)</span>
@@ -2628,7 +2639,7 @@ R_{i,m+1} = \gamma_{0,m} + \gamma_{1,m} \text{ILLIQ}_{i,m} + \gamma_{2,m} \ln(\t
 <span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a>    r2 <span class="op">=</span> model.rsquared</span>
 <span id="cb26-30"><a href="#cb26-30" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb26-31"><a href="#cb26-31" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&lt;18}</span><span class="ss"> </span><span class="sc">{</span>alpha_ann<span class="sc">:&gt;12.4f}</span><span class="ss"> </span><span class="sc">{</span>alpha_t<span class="sc">:&gt;10.2f}</span><span class="ss"> "</span></span>
-<span id="cb26-32"><a href="#cb26-32" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>mkt_b<span class="sc">:&gt;8.3f}</span><span class="ss"> </span><span class="sc">{</span>smb_b<span class="sc">:&gt;8.3f}</span><span class="ss"> </span><span class="sc">{</span>hml_b<span class="sc">:&gt;8.3f}</span><span class="ss"> </span><span class="sc">{</span>r2<span class="sc">:&gt;6.3f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb26-32"><a href="#cb26-32" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>mkt_b<span class="sc">:&gt;8.3f}</span><span class="ss"> </span><span class="sc">{</span>smb_b<span class="sc">:&gt;8.3f}</span><span class="ss"> </span><span class="sc">{</span>hml_b<span class="sc">:&gt;8.3f}</span><span class="ss"> </span><span class="sc">{</span>r2<span class="sc">:&gt;6.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -2641,7 +2652,7 @@ R_{i,m+1} = \gamma_{0,m} + \gamma_{1,m} \text{ILLIQ}_{i,m} + \gamma_{2,m} \ln(\t
 <div id="cost-calibration" class="cell" data-execution_count="25">
 <details class="code-fold">
 <summary>Calibrate liquidity proxies to estimated round-trip trading costs</summary>
-<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> estimate_round_trip_cost(row):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> estimate_round_trip_cost(row):</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Estimate total round-trip trading cost (in %) from</span></span>
 <span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="co">    multiple liquidity proxies.</span></span>
@@ -2673,7 +2684,7 @@ R_{i,m+1} = \gamma_{0,m} + \gamma_{1,m} \text{ILLIQ}_{i,m} + \gamma_{2,m} \ln(\t
 <span id="cb27-30"><a href="#cb27-30" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">round</span>(<span class="dv">4</span>)</span>
 <span id="cb27-31"><a href="#cb27-31" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb27-32"><a href="#cb27-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Estimated Round-Trip Cost by Size Quintile (%):"</span>)</span>
-<span id="cb27-33"><a href="#cb27-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((rtc_by_size <span class="op">*</span> <span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">2</span>).to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb27-33"><a href="#cb27-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((rtc_by_size <span class="op">*</span> <span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">2</span>).to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-cost-distribution" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="26">
@@ -2681,7 +2692,7 @@ R_{i,m+1} = \gamma_{0,m} + \gamma_{1,m} \text{ILLIQ}_{i,m} + \gamma_{2,m} \ln(\t
 <div aria-describedby="fig-cost-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Plot estimated trading costs by size quintile</summary>
-<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">5</span>))</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel A: Distribution</span></span>
 <span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> q, color <span class="kw">in</span> <span class="bu">zip</span>([<span class="st">'Q1 (Small)'</span>, <span class="st">'Q3'</span>, <span class="st">'Q5 (Large)'</span>],</span>
@@ -2709,7 +2720,7 @@ R_{i,m+1} = \gamma_{0,m} + \gamma_{1,m} \text{ILLIQ}_{i,m} + \gamma_{2,m} \ln(\t
 <span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">'Panel B: Aggregate Trading Costs Over Time'</span>)</span>
 <span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-cost-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2724,7 +2735,7 @@ Figure&nbsp;14.5
 <div id="net-of-cost" class="cell" data-execution_count="27">
 <details class="code-fold">
 <summary>Compute net-of-cost returns for illiquidity-sorted portfolios</summary>
-<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># For each quintile, estimate average monthly turnover and cost</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># For each quintile, estimate average monthly turnover and cost</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="co"># and subtract from gross returns</span></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, ports <span class="kw">in</span> sort_results.items():</span>
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">'long_short'</span> <span class="kw">not</span> <span class="kw">in</span> ports.columns:</span>
@@ -2744,7 +2755,7 @@ Figure&nbsp;14.5
 <span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb29-19"><a href="#cb29-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&lt;18}</span><span class="ss">: Gross = </span><span class="sc">{</span>gross_ann<span class="op">*</span><span class="dv">100</span><span class="sc">:&gt;6.2f}</span><span class="ss">%, "</span></span>
 <span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"TC = </span><span class="sc">{</span>monthly_tc<span class="op">*</span><span class="dv">1200</span><span class="sc">:&gt;6.1f}</span><span class="ss"> bps/mo, "</span></span>
-<span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"Net = </span><span class="sc">{</span>net_ann<span class="op">*</span><span class="dv">100</span><span class="sc">:&gt;6.2f}</span><span class="ss">%"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"Net = </span><span class="sc">{</span>net_ann<span class="op">*</span><span class="dv">100</span><span class="sc">:&gt;6.2f}</span><span class="ss">%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -2753,11 +2764,11 @@ Figure&nbsp;14.5
 <h2 data-number="14.10" class="anchored" data-anchor-id="sec-liquidity-stress"><span class="header-section-number">14.10</span> Liquidity During Market Stress</h2>
 <section id="flight-to-liquidity" class="level3" data-number="14.10.1">
 <h3 data-number="14.10.1" class="anchored" data-anchor-id="flight-to-liquidity"><span class="header-section-number">14.10.1</span> Flight to Liquidity</h3>
-<p>During market stress, investors sell illiquid assets and buy liquid ones, which is a “flight to liquidity” that widens the return differential between liquid and illiquid stocks. <span class="citation" data-cites="hameed2010stock">Hameed, Kang, and Viswanathan (<a href="references.html#ref-hameed2010stock" role="doc-biblioref">2010</a>)</span> show that this pattern is strongest when market returns are most negative.</p>
+<p>During market stress, investors sell illiquid assets and buy liquid ones, which is a “flight to liquidity” that widens the return differential between liquid and illiquid stocks. <span class="citation" data-cites="hameed2010stock">Hameed et al. (<a href="references.html#ref-hameed2010stock" role="doc-biblioref">2010</a>)</span> show that this pattern is strongest when market returns are most negative.</p>
 <div id="flight-to-liquidity" class="cell" data-execution_count="28">
 <details class="code-fold">
 <summary>Test for flight-to-liquidity during market stress</summary>
-<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge Amihud-sorted portfolio returns with market returns</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge Amihud-sorted portfolio returns with market returns</span></span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>amihud_ports <span class="op">=</span> sort_results.get(<span class="st">'Amihud'</span>)</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> amihud_ports <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> <span class="st">'long_short'</span> <span class="kw">in</span> amihud_ports.columns:</span>
 <span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    ftl_data <span class="op">=</span> pd.merge(</span>
@@ -2788,7 +2799,7 @@ Figure&nbsp;14.5
 <span id="cb30-29"><a href="#cb30-29" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb30-30"><a href="#cb30-30" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb30-31"><a href="#cb30-31" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Illiquidity Premium by Market State:"</span>)</span>
-<span id="cb30-32"><a href="#cb30-32" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(state_premium[[<span class="st">'ann_premium'</span>, <span class="st">'t_stat'</span>, <span class="st">'count'</span>]].<span class="bu">round</span>(<span class="dv">3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb30-32"><a href="#cb30-32" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(state_premium[[<span class="st">'ann_premium'</span>, <span class="st">'t_stat'</span>, <span class="st">'count'</span>]].<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-flight-to-liquidity" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="29">
@@ -2796,7 +2807,7 @@ Figure&nbsp;14.5
 <div aria-describedby="fig-flight-to-liquidity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Bar chart of conditional illiquidity premium</summary>
-<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">'state_premium'</span> <span class="kw">in</span> <span class="bu">dir</span>():</span>
 <span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>    colors_state <span class="op">=</span> [<span class="st">'#C0392B'</span>, <span class="st">'#F1C40F'</span>, <span class="st">'#27AE60'</span>]</span>
@@ -2815,7 +2826,7 @@ Figure&nbsp;14.5
 <span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a>                ha<span class="op">=</span><span class="st">'center'</span>, fontsize<span class="op">=</span><span class="dv">10</span>)</span>
 <span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-flight-to-liquidity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2830,7 +2841,7 @@ Figure&nbsp;14.6
 <div id="global-risk" class="cell" data-execution_count="30">
 <details class="code-fold">
 <summary>Regress Vietnamese aggregate liquidity on global risk proxies</summary>
-<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge aggregate liquidity with global variables</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge aggregate liquidity with global variables</span></span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>global_vars <span class="op">=</span> client.get_macro_data(</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    variables<span class="op">=</span>[<span class="st">'vix_close'</span>, <span class="st">'dxy_index'</span>],</span>
 <span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    start_date<span class="op">=</span><span class="st">'2008-01-01'</span>,</span>
@@ -2854,7 +2865,7 @@ Figure&nbsp;14.6
 <span id="cb32-22"><a href="#cb32-22" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-23"><a href="#cb32-23" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> sm.OLS(y, X).fit(cov_type<span class="op">=</span><span class="st">'HAC'</span>, cov_kwds<span class="op">=</span>{<span class="st">'maxlags'</span>: <span class="dv">3</span>})</span>
 <span id="cb32-24"><a href="#cb32-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Aggregate Illiquidity ~ Global Risk:"</span>)</span>
-<span id="cb32-25"><a href="#cb32-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model.summary().tables[<span class="dv">1</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb32-25"><a href="#cb32-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model.summary().tables[<span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -2865,7 +2876,7 @@ Figure&nbsp;14.6
 <div id="liquidity-factor" class="cell" data-execution_count="31">
 <details class="code-fold">
 <summary>Construct an aggregate liquidity innovation factor</summary>
-<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: Compute market-level Amihud as EW average</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: Compute market-level Amihud as EW average</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>mkt_amihud <span class="op">=</span> (</span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    panel.groupby(<span class="st">'month_end'</span>)[<span class="st">'amihud'</span>]</span>
 <span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    .mean()</span>
@@ -2921,7 +2932,7 @@ Figure&nbsp;14.6
 <span id="cb33-54"><a href="#cb33-54" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb33-55"><a href="#cb33-55" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb33-56"><a href="#cb33-56" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Liquidity Beta Distribution:"</span>)</span>
-<span id="cb33-57"><a href="#cb33-57" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(liq_betas[<span class="st">'liq_beta'</span>].describe().<span class="bu">round</span>(<span class="dv">4</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb33-57"><a href="#cb33-57" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(liq_betas[<span class="st">'liq_beta'</span>].describe().<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -3078,7 +3089,7 @@ document.addEventListener("click", function (e) {
 });
 </script>
 </div>
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-acharya2005asset" class="csl-entry" role="listitem">
 Acharya, Viral V, and Lasse Heje Pedersen. 2005. <span>“Asset Pricing with Liquidity Risk.”</span> <em>Journal of Financial Economics</em> 77 (2): 375–410.
 </div>
@@ -3110,13 +3121,13 @@ Andersen, Torben G., Dobrislav Dobrev, and Ernst Schaumburg. 2012. <span>“Jump
 Bandi, Federico M., and Jeffrey R. Russell. 2008. <span>“Microstructure Noise, Realized Variance, and Optimal Sampling.”</span> <em>The Review of Economic Studies</em> 75 (2): 339–69. <a href="https://doi.org/10.1111/j.1467-937X.2008.00474.x">https://doi.org/10.1111/j.1467-937X.2008.00474.x</a>.
 </div>
 <div id="ref-barndorff2008designing" class="csl-entry" role="listitem">
-Barndorff-Nielsen, Ole E., Peter Reinhard Hansen, Asger Lunde, and Neil Shephard. 2008. <span>“Designing Realized Kernels to Measure the Ex Post Variation of Equity Prices in the Presence of Noise.”</span> <em>Econometrica</em> 76 (6): 1481–1536. <a href="https://doi.org/10.3982/ECTA6495">https://doi.org/10.3982/ECTA6495</a>.
+Barndorff-Nielsen, Ole E., Peter Reinhard Hansen, Asger Lunde, and Neil Shephard. 2008. <span>“Designing Realized Kernels to Measure the Ex Post Variation of Equity Prices in the Presence of Noise.”</span> <em>Econometrica</em> 76 (6): 1481–536. <a href="https://doi.org/10.3982/ECTA6495">https://doi.org/10.3982/ECTA6495</a>.
 </div>
 <div id="ref-barndorff2002econometric" class="csl-entry" role="listitem">
 Barndorff-Nielsen, Ole E., and Neil Shephard. 2002. <span>“Econometric Analysis of Realized Volatility and Its Use in Estimating Stochastic Volatility Models.”</span> <em>Journal of the Royal Statistical Society Series B: Statistical Methodology</em> 64 (2): 253–80. <a href="https://doi.org/10.1111/1467-9868.00336">https://doi.org/10.1111/1467-9868.00336</a>.
 </div>
 <div id="ref-barndorff2004power" class="csl-entry" role="listitem">
-———. 2004. <span>“Power and Bipower Variation with Stochastic Volatility and Jumps.”</span> <em>Journal of Financial Econometrics</em> 2 (1): 1–37. <a href="https://doi.org/10.1093/jjfinec/nbh001">https://doi.org/10.1093/jjfinec/nbh001</a>.
+Barndorff-Nielsen, Ole E., and Neil Shephard. 2004. <span>“Power and Bipower Variation with Stochastic Volatility and Jumps.”</span> <em>Journal of Financial Econometrics</em> 2 (1): 1–37. <a href="https://doi.org/10.1093/jjfinec/nbh001">https://doi.org/10.1093/jjfinec/nbh001</a>.
 </div>
 <div id="ref-brennan1996market" class="csl-entry" role="listitem">
 Brennan, Michael J., and Avanidhar Subrahmanyam. 1996. <span>“Market Microstructure and Asset Pricing: On the Compensation for Illiquidity in Stock Returns.”</span> <em>Journal of Financial Economics</em> 41 (3): 441–64. <a href="https://doi.org/10.1016/0304-405X(95)00870-K">https://doi.org/10.1016/0304-405X(95)00870-K</a>.
@@ -3128,7 +3139,7 @@ Brunnermeier, Markus K, and Lasse Heje Pedersen. 2009. <span>“Market Liquidity
 Chordia, Tarun, Richard Roll, and Avanidhar Subrahmanyam. 2000. <span>“Commonality in Liquidity.”</span> <em>Journal of Financial Economics</em> 56 (1): 3–28.
 </div>
 <div id="ref-chordia2001market" class="csl-entry" role="listitem">
-———. 2001. <span>“Market Liquidity and Trading Activity.”</span> <em>The Journal of Finance</em> 56 (2): 501–30.
+Chordia, Tarun, Richard Roll, and Avanidhar Subrahmanyam. 2001. <span>“Market Liquidity and Trading Activity.”</span> <em>The Journal of Finance</em> 56 (2): 501–30.
 </div>
 <div id="ref-corwin2012simple" class="csl-entry" role="listitem">
 Corwin, Shane A, and Paul Schultz. 2012. <span>“A Simple Way to Estimate Bid-Ask Spreads from Daily High and Low Prices.”</span> <em>The Journal of Finance</em> 67 (2): 719–60.
@@ -3137,10 +3148,10 @@ Corwin, Shane A, and Paul Schultz. 2012. <span>“A Simple Way to Estimate Bid-A
 Datar, Vinay T, Narayan Y Naik, and Robert Radcliffe. 1998. <span>“Liquidity and Stock Returns: An Alternative Test.”</span> <em>Journal of Financial Markets</em> 1 (2): 203–19.
 </div>
 <div id="ref-fama1993common" class="csl-entry" role="listitem">
-Fama, Eugene F., and Kenneth R. French. 1993. <span>“<span class="nocase">Common risk factors in the returns on stocks and bonds</span>.”</span> <em><span>Journal of Financial Economics</span></em> 33 (1): 3–56. <a href="https://doi.org/10.1016/0304-405X(93)90023-5">https://doi.org/10.1016/0304-405X(93)90023-5</a>.
+Fama, Eugene F., and Kenneth R. French. 1993. <span>“<span class="nocase">Common risk factors in the returns on stocks and bonds</span>.”</span> <em><span class="nocase">Journal of Financial Economics</span></em> 33 (1): 3–56. <a href="https://doi.org/10.1016/0304-405X(93)90023-5">https://doi.org/10.1016/0304-405X(93)90023-5</a>.
 </div>
 <div id="ref-fong2017best" class="csl-entry" role="listitem">
-Fong, Kingsley YL, Craig W Holden, and Charles A Trzcinka. 2017. <span>“What Are the Best Liquidity Proxies for Global Research?”</span> <em>Review of Finance</em> 21 (4): 1355–1401.
+Fong, Kingsley YL, Craig W Holden, and Charles A Trzcinka. 2017. <span>“What Are the Best Liquidity Proxies for Global Research?”</span> <em>Review of Finance</em> 21 (4): 1355–401.
 </div>
 <div id="ref-goyenko2009liquidity" class="csl-entry" role="listitem">
 Goyenko, Ruslan Y, Craig W Holden, and Charles A Trzcinka. 2009. <span>“Do Liquidity Measures Measure Liquidity?”</span> <em>Journal of Financial Economics</em> 92 (2): 153–81.
@@ -3167,7 +3178,7 @@ Karolyi, G. Andrew, Kuan-Hui Lee, and Mathijs A. van Dijk. 2012. <span>“Unders
 Kyle, Albert S. 1985. <span>“Continuous Auctions and Insider Trading.”</span> <em>Econometrica: Journal of the Econometric Society</em> 53 (6): 1315–35. <a href="https://doi.org/10.2307/1913210">https://doi.org/10.2307/1913210</a>.
 </div>
 <div id="ref-lacava2026realized" class="csl-entry" role="listitem">
-Lacava, Danilo, Angelo Ranaldo, and Paolo Santucci de Magistris. 2026. <span>“Realized Illiquidity.”</span> <em>Management Science</em>. <a href="https://doi.org/10.1287/mnsc.2023.02505">https://doi.org/10.1287/mnsc.2023.02505</a>.
+Lacava, Danilo, Angelo Ranaldo, and Paolo Santucci de Magistris. 2026. <span>“Realized Illiquidity.”</span> <em>Management Science</em>, ahead of print. <a href="https://doi.org/10.1287/mnsc.2023.02505">https://doi.org/10.1287/mnsc.2023.02505</a>.
 </div>
 <div id="ref-lesmond2005liquidity" class="csl-entry" role="listitem">
 Lesmond, David A. 2005. <span>“Liquidity of Emerging Markets.”</span> <em>Journal of Financial Economics</em> 77 (2): 411–52.
@@ -3179,7 +3190,7 @@ Lesmond, David A, Joseph P Ogden, and Charles A Trzcinka. 1999. <span>“A New E
 Liu, Lily Y., Andrew J. Patton, and Kevin Sheppard. 2015. <span>“Does Anything Beat 5-Minute <span>RV</span>? A Comparison of Realized Measures Across Multiple Asset Classes.”</span> <em>Journal of Econometrics</em> 187 (1): 293–311. <a href="https://doi.org/10.1016/j.jeconom.2015.02.008">https://doi.org/10.1016/j.jeconom.2015.02.008</a>.
 </div>
 <div id="ref-lou2017price" class="csl-entry" role="listitem">
-Lou, Xiaoxia, and Tao Shu. 2017. <span>“Price Impact or Trading Volume: Why Is the <span>A</span>mihud (2002) Measure Priced?”</span> <em>The Review of Financial Studies</em> 30 (12): 4481–4520. <a href="https://doi.org/10.1093/rfs/hhx072">https://doi.org/10.1093/rfs/hhx072</a>.
+Lou, Xiaoxia, and Tao Shu. 2017. <span>“Price Impact or Trading Volume: Why Is the <span>A</span>mihud (2002) Measure Priced?”</span> <em>The Review of Financial Studies</em> 30 (12): 4481–520. <a href="https://doi.org/10.1093/rfs/hhx072">https://doi.org/10.1093/rfs/hhx072</a>.
 </div>
 <div id="ref-pastor2003liquidity" class="csl-entry" role="listitem">
 Pástor, L’uboš, and Robert F Stambaugh. 2003. <span>“Liquidity Risk and Expected Stock Returns.”</span> <em>Journal of Political Economy</em> 111 (3): 642–85. <a href="https://doi.org/10.1086/374184">https://doi.org/10.1086/374184</a>.
@@ -3188,7 +3199,7 @@ Pástor, L’uboš, and Robert F Stambaugh. 2003. <span>“Liquidity Risk and Ex
 Roll, Richard. 1984. <span>“A Simple Implicit Measure of the Effective Bid-Ask Spread in an Efficient Market.”</span> <em>The Journal of Finance</em> 39 (4): 1127–39. <a href="https://doi.org/10.1111/j.1540-6261.1984.tb03897.x">https://doi.org/10.1111/j.1540-6261.1984.tb03897.x</a>.
 </div>
 <div id="ref-zhang2005tale" class="csl-entry" role="listitem">
-Zhang, Lan, Per A. Mykland, and Yacine Aït-Sahalia. 2005. <span>“A Tale of Two Time Scales: Determining Integrated Volatility with Noisy High-Frequency Data.”</span> <em>Journal of the American Statistical Association</em> 100 (472): 1394–1411. <a href="https://doi.org/10.1198/016214505000000169">https://doi.org/10.1198/016214505000000169</a>.
+Zhang, Lan, Per A. Mykland, and Yacine Aït-Sahalia. 2005. <span>“A Tale of Two Time Scales: Determining Integrated Volatility with Noisy High-Frequency Data.”</span> <em>Journal of the American Statistical Association</em> 100 (472): 1394–411. <a href="https://doi.org/10.1198/016214505000000169">https://doi.org/10.1198/016214505000000169</a>.
 </div>
 </div>
 </section>
@@ -3274,15 +3285,50 @@ document.addEventListener("DOMContentLoaded", function () {
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -3334,13 +3380,14 @@ document.addEventListener("DOMContentLoaded", function () {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -3374,16 +3421,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -3411,7 +3458,8 @@ document.addEventListener("DOMContentLoaded", function () {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3420,8 +3468,69 @@ document.addEventListener("DOMContentLoaded", function () {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3435,6 +3544,7 @@ document.addEventListener("DOMContentLoaded", function () {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3597,44 +3707,54 @@ document.addEventListener("DOMContentLoaded", function () {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3733,7 +3853,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./15_missing_data_and_survivorship.html" class="pagination-link" aria-label="Missing Data and Survivorship Bias">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Missing Data and Survivorship Bias</span></span>
@@ -3745,7 +3868,7 @@ document.addEventListener("DOMContentLoaded", function () {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="sourceCode" id="cb34" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Liquidity and Turnover Measures</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Liquidity and Turnover Measures</span></span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>::: callout-note</span>
 <span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>In this chapter, we construct a comprehensive suite of liquidity measures for the Vietnamese equity market, validate them against each other and against known benchmarks, test whether liquidity is priced in the cross-section of stock returns, examine commonality in liquidity, and analyze how liquidity conditions vary over time and across market regimes.</span>
@@ -5672,7 +5795,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb34-1987"><a href="#cb34-1987" aria-hidden="true" tabindex="-1"></a><span class="co">7. **Liquidity factor mimicking portfolio.** Construct a tradeable liquidity factor by sorting stocks into deciles based on their liquidity beta (sensitivity to aggregate liquidity innovations). The long-short return of this factor should be correlated with aggregate liquidity changes. Test whether this factor earns a significant premium and whether it explains returns beyond the Fama-French factors.</span></span>
 <span id="cb34-1988"><a href="#cb34-1988" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-1989"><a href="#cb34-1989" aria-hidden="true" tabindex="-1"></a><span class="co">8. **COVID-19 liquidity shock.** Analyze the liquidity dynamics around the March 2020 COVID-19 market crash. How quickly did aggregate liquidity deteriorate? Which firms experienced the largest liquidity drops? Did the SBV's policy responses (rate cuts, reserve requirement reductions) improve liquidity, and with what lag? --&gt;</span></span>
-</code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

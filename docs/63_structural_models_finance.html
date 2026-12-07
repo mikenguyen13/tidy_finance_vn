@@ -2,18 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="description" content="An open-source, code-first guide to empirical finance on Vietnamese market data with Python: portfolio sorts, factor models, asset pricing tests, valuation, and machine learning.">
 
-<title>45&nbsp; Structural Models in Finance – Applying Tidy Finance with Python to Vietnam</title>
+<title>48&nbsp; Structural Models in Finance – Applying Tidy Finance with Python to Vietnam</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -60,7 +66,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -87,22 +92,23 @@ div.csl-indent {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./70_textual.html" rel="next">
-<link href="./62_corporate_finance_estimators.html" rel="prev">
+<link href="./65_interest_deduction_caps.html" rel="prev">
 <link href="./favicon.ico" rel="icon">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-bc185b5c5bdbcb35c2eb49d8a876ef70.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1776ed5e610a858552a3b6811fac5435.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5ee5e5a16e06a4aa31defda297eed821.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-1776ed5e610a858552a3b6811fac5435.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5ad3f0dc12840ecfd73dbe643b7b7aab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fc20c249b6966d7174585a5de817f1e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-5ad3f0dc12840ecfd73dbe643b7b7aab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -165,7 +171,7 @@ div.csl-indent {
 <meta name="citation_pdf_url" content="https://mikenguyen13.github.io/tidy_finance_vn/Applying-Tidy-Finance-with-Python-to-Vietnam.pdf">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -178,7 +184,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -195,10 +201,10 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="styles.css">
-<meta property="og:title" content="45&nbsp; Structural Models in Finance – Applying Tidy Finance with Python to Vietnam">
+<meta property="og:title" content="48&nbsp; Structural Models in Finance – Applying Tidy Finance with Python to Vietnam">
 <meta property="og:description" content="An open-source, code-first guide to empirical finance on Vietnamese market data with Python: portfolio sorts, factor models, asset pricing tests, valuation, and machine learning.">
 <meta property="og:site_name" content="Applying Tidy Finance with Python to Vietnam">
-<meta name="twitter:title" content="45&nbsp; Structural Models in Finance – Applying Tidy Finance with Python to Vietnam">
+<meta name="twitter:title" content="48&nbsp; Structural Models in Finance – Applying Tidy Finance with Python to Vietnam">
 <meta name="twitter:description" content="An open-source, code-first guide to empirical finance on Vietnamese market data with Python: portfolio sorts, factor models, asset pricing tests, valuation, and machine learning.">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mikenguyen13.github.io/tidy_finance_vn/63_structural_models_finance.html">
@@ -207,7 +213,7 @@ window.Quarto = {
 <link rel="alternate" hreflang="x-default" href="https://mikenguyen13.github.io/tidy_finance_vn/63_structural_models_finance.html">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -230,6 +236,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -259,13 +266,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -359,6 +372,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -373,15 +387,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Applying Tidy Finance with Python to Vietnam</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -402,17 +415,18 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
     <a href="https://github.com/mikenguyen13/tidy_finance_vn" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./60_event_studies.html">Advanced Financial Modeling</a></li><li class="breadcrumb-item"><a href="./63_structural_models_finance.html"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./60_event_studies.html">Advanced Financial Modeling</a></li><li class="breadcrumb-item"><a href="./63_structural_models_finance.html"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -420,7 +434,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -431,13 +445,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Vietnam Financial Markets, Institutions, and Data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Vietnam Financial Markets, Institutions, and Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./00_institutional_background.html" class="sidebar-item-text sidebar-link">
@@ -484,13 +495,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Portfolio Construction, Risk, and Empirical Mechanics</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Portfolio Construction, Risk, and Empirical Mechanics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10_modern_portfolio_theory.html" class="sidebar-item-text sidebar-link">
@@ -543,13 +551,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Asset Pricing Models and Cross-Sectional Tests</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Asset Pricing Models and Cross-Sectional Tests</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./20_capm.html" class="sidebar-item-text sidebar-link">
@@ -596,13 +601,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Firm Fundamentals, Valuation, and Corporate Signals</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Firm Fundamentals, Valuation, and Corporate Signals</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./30_financial_statement_analysis.html" class="sidebar-item-text sidebar-link">
@@ -673,13 +675,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Ownership, Market Frictions, and International Exposure</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Ownership, Market Frictions, and International Exposure</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./50_institutional_ownership.html" class="sidebar-item-text sidebar-link">
@@ -706,96 +705,108 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./59_esg_driven_flows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">ESG Preferences Revealed by Fund Flows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./55_price_limits_and_volatility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span></a>
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./56_market_integration_and_segmentation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./57_exchange_rate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./58_deposit_franchise_branching.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Deposit Franchise and Bank Branch Restructuring</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Advanced Financial Modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Advanced Financial Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./60_event_studies.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Event Studies in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Event Studies in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./64_industrial_park_anchors.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Industrial Park Anchors and Developer Value</span></span></a>
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Industrial Park Anchors and Developer Value</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./61_tail_risk_extreme_events.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Tail Risk and Extreme Events</span></span></a>
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Tail Risk and Extreme Events</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./62_corporate_finance_estimators.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Corporate Finance Estimators and Identification</span></span></a>
+ <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Corporate Finance Estimators and Identification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./65_interest_deduction_caps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Removing the Tax Benefits of Debt: Interest Deduction Caps</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./63_structural_models_finance.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">Alternative Data and AI for Finance</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Alternative Data and AI for Finance</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./70_textual.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./71_image.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./73_networks_graphs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">51</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./74_multimodel.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Multimodal Models in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">52</span>&nbsp; <span class="chapter-title">Multimodal Models in Finance</span></span></a>
   </div>
 </li>
       </ul>
@@ -803,7 +814,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./99_conclusion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+ <span class="menu-text"><span class="chapter-number">53</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -818,63 +829,63 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="-1">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="-1">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#what-structural-estimation-means-in-finance" id="toc-what-structural-estimation-means-in-finance" class="nav-link active" data-scroll-target="#what-structural-estimation-means-in-finance"><span class="header-section-number">45.1</span> What Structural Estimation Means in Finance</a>
+  <li><a href="#what-structural-estimation-means-in-finance" id="toc-what-structural-estimation-means-in-finance" class="nav-link active" data-scroll-target="#what-structural-estimation-means-in-finance"><span class="header-section-number">48.1</span> What Structural Estimation Means in Finance</a>
   <ul class="collapse">
-  <li><a href="#reduced-form-versus-structural" id="toc-reduced-form-versus-structural" class="nav-link" data-scroll-target="#reduced-form-versus-structural"><span class="header-section-number">45.1.1</span> Reduced Form Versus Structural</a></li>
-  <li><a href="#identification-through-economic-primitives" id="toc-identification-through-economic-primitives" class="nav-link" data-scroll-target="#identification-through-economic-primitives"><span class="header-section-number">45.1.2</span> Identification Through Economic Primitives</a></li>
-  <li><a href="#tradeoffs-between-realism-and-tractability" id="toc-tradeoffs-between-realism-and-tractability" class="nav-link" data-scroll-target="#tradeoffs-between-realism-and-tractability"><span class="header-section-number">45.1.3</span> Tradeoffs Between Realism and Tractability</a></li>
+  <li><a href="#reduced-form-versus-structural" id="toc-reduced-form-versus-structural" class="nav-link" data-scroll-target="#reduced-form-versus-structural"><span class="header-section-number">48.1.1</span> Reduced Form Versus Structural</a></li>
+  <li><a href="#identification-through-economic-primitives" id="toc-identification-through-economic-primitives" class="nav-link" data-scroll-target="#identification-through-economic-primitives"><span class="header-section-number">48.1.2</span> Identification Through Economic Primitives</a></li>
+  <li><a href="#tradeoffs-between-realism-and-tractability" id="toc-tradeoffs-between-realism-and-tractability" class="nav-link" data-scroll-target="#tradeoffs-between-realism-and-tractability"><span class="header-section-number">48.1.3</span> Tradeoffs Between Realism and Tractability</a></li>
   </ul></li>
-  <li><a href="#demand-estimation-for-financial-assets" id="toc-demand-estimation-for-financial-assets" class="nav-link" data-scroll-target="#demand-estimation-for-financial-assets"><span class="header-section-number">45.2</span> Demand Estimation for Financial Assets</a>
+  <li><a href="#demand-estimation-for-financial-assets" id="toc-demand-estimation-for-financial-assets" class="nav-link" data-scroll-target="#demand-estimation-for-financial-assets"><span class="header-section-number">48.2</span> Demand Estimation for Financial Assets</a>
   <ul class="collapse">
-  <li><a href="#the-demand-system-approach" id="toc-the-demand-system-approach" class="nav-link" data-scroll-target="#the-demand-system-approach"><span class="header-section-number">45.2.1</span> The Demand System Approach</a></li>
-  <li><a href="#demand-elasticity-estimation" id="toc-demand-elasticity-estimation" class="nav-link" data-scroll-target="#demand-elasticity-estimation"><span class="header-section-number">45.2.2</span> Demand Elasticity Estimation</a></li>
-  <li><a href="#price-pressure-and-market-impact" id="toc-price-pressure-and-market-impact" class="nav-link" data-scroll-target="#price-pressure-and-market-impact"><span class="header-section-number">45.2.3</span> Price Pressure and Market Impact</a></li>
-  <li><a href="#demand-inelasticity-and-its-implications" id="toc-demand-inelasticity-and-its-implications" class="nav-link" data-scroll-target="#demand-inelasticity-and-its-implications"><span class="header-section-number">45.2.4</span> Demand Inelasticity and Its Implications</a></li>
+  <li><a href="#the-demand-system-approach" id="toc-the-demand-system-approach" class="nav-link" data-scroll-target="#the-demand-system-approach"><span class="header-section-number">48.2.1</span> The Demand System Approach</a></li>
+  <li><a href="#demand-elasticity-estimation" id="toc-demand-elasticity-estimation" class="nav-link" data-scroll-target="#demand-elasticity-estimation"><span class="header-section-number">48.2.2</span> Demand Elasticity Estimation</a></li>
+  <li><a href="#price-pressure-and-market-impact" id="toc-price-pressure-and-market-impact" class="nav-link" data-scroll-target="#price-pressure-and-market-impact"><span class="header-section-number">48.2.3</span> Price Pressure and Market Impact</a></li>
+  <li><a href="#demand-inelasticity-and-its-implications" id="toc-demand-inelasticity-and-its-implications" class="nav-link" data-scroll-target="#demand-inelasticity-and-its-implications"><span class="header-section-number">48.2.4</span> Demand Inelasticity and Its Implications</a></li>
   </ul></li>
-  <li><a href="#structural-models-of-trading-strategies" id="toc-structural-models-of-trading-strategies" class="nav-link" data-scroll-target="#structural-models-of-trading-strategies"><span class="header-section-number">45.3</span> Structural Models of Trading Strategies</a>
+  <li><a href="#structural-models-of-trading-strategies" id="toc-structural-models-of-trading-strategies" class="nav-link" data-scroll-target="#structural-models-of-trading-strategies"><span class="header-section-number">48.3</span> Structural Models of Trading Strategies</a>
   <ul class="collapse">
-  <li><a href="#optimal-execution-the-almgren-chriss-framework" id="toc-optimal-execution-the-almgren-chriss-framework" class="nav-link" data-scroll-target="#optimal-execution-the-almgren-chriss-framework"><span class="header-section-number">45.3.1</span> Optimal Execution: The Almgren-Chriss Framework</a></li>
-  <li><a href="#estimating-market-impact-from-transaction-data" id="toc-estimating-market-impact-from-transaction-data" class="nav-link" data-scroll-target="#estimating-market-impact-from-transaction-data"><span class="header-section-number">45.3.2</span> Estimating Market Impact from Transaction Data</a></li>
-  <li><a href="#transaction-cost-decomposition" id="toc-transaction-cost-decomposition" class="nav-link" data-scroll-target="#transaction-cost-decomposition"><span class="header-section-number">45.3.3</span> Transaction Cost Decomposition</a></li>
+  <li><a href="#optimal-execution-the-almgren-chriss-framework" id="toc-optimal-execution-the-almgren-chriss-framework" class="nav-link" data-scroll-target="#optimal-execution-the-almgren-chriss-framework"><span class="header-section-number">48.3.1</span> Optimal Execution: The Almgren-Chriss Framework</a></li>
+  <li><a href="#estimating-market-impact-from-transaction-data" id="toc-estimating-market-impact-from-transaction-data" class="nav-link" data-scroll-target="#estimating-market-impact-from-transaction-data"><span class="header-section-number">48.3.2</span> Estimating Market Impact from Transaction Data</a></li>
+  <li><a href="#transaction-cost-decomposition" id="toc-transaction-cost-decomposition" class="nav-link" data-scroll-target="#transaction-cost-decomposition"><span class="header-section-number">48.3.3</span> Transaction Cost Decomposition</a></li>
   </ul></li>
-  <li><a href="#auction-models-in-primary-markets" id="toc-auction-models-in-primary-markets" class="nav-link" data-scroll-target="#auction-models-in-primary-markets"><span class="header-section-number">45.4</span> Auction Models in Primary Markets</a>
+  <li><a href="#auction-models-in-primary-markets" id="toc-auction-models-in-primary-markets" class="nav-link" data-scroll-target="#auction-models-in-primary-markets"><span class="header-section-number">48.4</span> Auction Models in Primary Markets</a>
   <ul class="collapse">
-  <li><a href="#the-ipo-allocation-problem" id="toc-the-ipo-allocation-problem" class="nav-link" data-scroll-target="#the-ipo-allocation-problem"><span class="header-section-number">45.4.1</span> The IPO Allocation Problem</a></li>
-  <li><a href="#book-building-vs.-auction-mechanisms" id="toc-book-building-vs.-auction-mechanisms" class="nav-link" data-scroll-target="#book-building-vs.-auction-mechanisms"><span class="header-section-number">45.4.2</span> Book Building vs.&nbsp;Auction Mechanisms</a></li>
-  <li><a href="#structural-estimation-of-information-asymmetry" id="toc-structural-estimation-of-information-asymmetry" class="nav-link" data-scroll-target="#structural-estimation-of-information-asymmetry"><span class="header-section-number">45.4.3</span> Structural Estimation of Information Asymmetry</a></li>
-  <li><a href="#counterfactual-welfare-under-alternative-mechanisms" id="toc-counterfactual-welfare-under-alternative-mechanisms" class="nav-link" data-scroll-target="#counterfactual-welfare-under-alternative-mechanisms"><span class="header-section-number">45.4.4</span> Counterfactual: Welfare Under Alternative Mechanisms</a></li>
+  <li><a href="#the-ipo-allocation-problem" id="toc-the-ipo-allocation-problem" class="nav-link" data-scroll-target="#the-ipo-allocation-problem"><span class="header-section-number">48.4.1</span> The IPO Allocation Problem</a></li>
+  <li><a href="#book-building-vs.-auction-mechanisms" id="toc-book-building-vs.-auction-mechanisms" class="nav-link" data-scroll-target="#book-building-vs.-auction-mechanisms"><span class="header-section-number">48.4.2</span> Book Building vs.&nbsp;Auction Mechanisms</a></li>
+  <li><a href="#structural-estimation-of-information-asymmetry" id="toc-structural-estimation-of-information-asymmetry" class="nav-link" data-scroll-target="#structural-estimation-of-information-asymmetry"><span class="header-section-number">48.4.3</span> Structural Estimation of Information Asymmetry</a></li>
+  <li><a href="#counterfactual-welfare-under-alternative-mechanisms" id="toc-counterfactual-welfare-under-alternative-mechanisms" class="nav-link" data-scroll-target="#counterfactual-welfare-under-alternative-mechanisms"><span class="header-section-number">48.4.4</span> Counterfactual: Welfare Under Alternative Mechanisms</a></li>
   </ul></li>
-  <li><a href="#limit-order-book-models" id="toc-limit-order-book-models" class="nav-link" data-scroll-target="#limit-order-book-models"><span class="header-section-number">45.5</span> Limit Order Book Models</a>
+  <li><a href="#limit-order-book-models" id="toc-limit-order-book-models" class="nav-link" data-scroll-target="#limit-order-book-models"><span class="header-section-number">48.5</span> Limit Order Book Models</a>
   <ul class="collapse">
-  <li><a href="#order-submission-as-a-strategic-choice" id="toc-order-submission-as-a-strategic-choice" class="nav-link" data-scroll-target="#order-submission-as-a-strategic-choice"><span class="header-section-number">45.5.1</span> Order Submission as a Strategic Choice</a></li>
-  <li><a href="#the-glosten-milgrom-model" id="toc-the-glosten-milgrom-model" class="nav-link" data-scroll-target="#the-glosten-milgrom-model"><span class="header-section-number">45.5.2</span> The Glosten-Milgrom Model</a></li>
-  <li><a href="#pin-probability-of-informed-trading" id="toc-pin-probability-of-informed-trading" class="nav-link" data-scroll-target="#pin-probability-of-informed-trading"><span class="header-section-number">45.5.3</span> PIN: Probability of Informed Trading</a></li>
-  <li><a href="#pin-and-asset-pricing" id="toc-pin-and-asset-pricing" class="nav-link" data-scroll-target="#pin-and-asset-pricing"><span class="header-section-number">45.5.4</span> PIN and Asset Pricing</a></li>
-  <li><a href="#estimation-challenges-in-limit-order-book-models" id="toc-estimation-challenges-in-limit-order-book-models" class="nav-link" data-scroll-target="#estimation-challenges-in-limit-order-book-models"><span class="header-section-number">45.5.5</span> Estimation Challenges in Limit Order Book Models</a></li>
+  <li><a href="#order-submission-as-a-strategic-choice" id="toc-order-submission-as-a-strategic-choice" class="nav-link" data-scroll-target="#order-submission-as-a-strategic-choice"><span class="header-section-number">48.5.1</span> Order Submission as a Strategic Choice</a></li>
+  <li><a href="#the-glosten-milgrom-model" id="toc-the-glosten-milgrom-model" class="nav-link" data-scroll-target="#the-glosten-milgrom-model"><span class="header-section-number">48.5.2</span> The Glosten-Milgrom Model</a></li>
+  <li><a href="#pin-probability-of-informed-trading" id="toc-pin-probability-of-informed-trading" class="nav-link" data-scroll-target="#pin-probability-of-informed-trading"><span class="header-section-number">48.5.3</span> PIN: Probability of Informed Trading</a></li>
+  <li><a href="#pin-and-asset-pricing" id="toc-pin-and-asset-pricing" class="nav-link" data-scroll-target="#pin-and-asset-pricing"><span class="header-section-number">48.5.4</span> PIN and Asset Pricing</a></li>
+  <li><a href="#estimation-challenges-in-limit-order-book-models" id="toc-estimation-challenges-in-limit-order-book-models" class="nav-link" data-scroll-target="#estimation-challenges-in-limit-order-book-models"><span class="header-section-number">48.5.5</span> Estimation Challenges in Limit Order Book Models</a></li>
   </ul></li>
-  <li><a href="#when-structural-models-are-worth-it" id="toc-when-structural-models-are-worth-it" class="nav-link" data-scroll-target="#when-structural-models-are-worth-it"><span class="header-section-number">45.6</span> When Structural Models Are Worth It</a>
+  <li><a href="#when-structural-models-are-worth-it" id="toc-when-structural-models-are-worth-it" class="nav-link" data-scroll-target="#when-structural-models-are-worth-it"><span class="header-section-number">48.6</span> When Structural Models Are Worth It</a>
   <ul class="collapse">
-  <li><a href="#decision-framework" id="toc-decision-framework" class="nav-link" data-scroll-target="#decision-framework"><span class="header-section-number">45.6.1</span> Decision Framework</a></li>
-  <li><a href="#data-requirements" id="toc-data-requirements" class="nav-link" data-scroll-target="#data-requirements"><span class="header-section-number">45.6.2</span> Data Requirements</a></li>
-  <li><a href="#computational-cost" id="toc-computational-cost" class="nav-link" data-scroll-target="#computational-cost"><span class="header-section-number">45.6.3</span> Computational Cost</a></li>
-  <li><a href="#interpretation-risks" id="toc-interpretation-risks" class="nav-link" data-scroll-target="#interpretation-risks"><span class="header-section-number">45.6.4</span> Interpretation Risks</a></li>
-  <li><a href="#journal-expectations" id="toc-journal-expectations" class="nav-link" data-scroll-target="#journal-expectations"><span class="header-section-number">45.6.5</span> Journal Expectations</a></li>
+  <li><a href="#decision-framework" id="toc-decision-framework" class="nav-link" data-scroll-target="#decision-framework"><span class="header-section-number">48.6.1</span> Decision Framework</a></li>
+  <li><a href="#data-requirements" id="toc-data-requirements" class="nav-link" data-scroll-target="#data-requirements"><span class="header-section-number">48.6.2</span> Data Requirements</a></li>
+  <li><a href="#computational-cost" id="toc-computational-cost" class="nav-link" data-scroll-target="#computational-cost"><span class="header-section-number">48.6.3</span> Computational Cost</a></li>
+  <li><a href="#interpretation-risks" id="toc-interpretation-risks" class="nav-link" data-scroll-target="#interpretation-risks"><span class="header-section-number">48.6.4</span> Interpretation Risks</a></li>
+  <li><a href="#journal-expectations" id="toc-journal-expectations" class="nav-link" data-scroll-target="#journal-expectations"><span class="header-section-number">48.6.5</span> Journal Expectations</a></li>
   </ul></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">45.7</span> Summary</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">48.7</span> Summary</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/edit/main/63_structural_models_finance.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./60_event_studies.html">Advanced Financial Modeling</a></li><li class="breadcrumb-item"><a href="./63_structural_models_finance.html"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./60_event_studies.html">Advanced Financial Modeling</a></li><li class="breadcrumb-item"><a href="./63_structural_models_finance.html"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
 
@@ -897,7 +908,7 @@ window.Quarto = {
 <div id="setup" class="cell" data-message="false" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats, optimize</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize, minimize_scalar</span>
@@ -908,28 +919,28 @@ window.Quarto = {
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotnine <span class="im">as</span> p9</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> mizani.formatters <span class="im">import</span> percent_format, comma_format</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">"ignore"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">"ignore"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<section id="what-structural-estimation-means-in-finance" class="level2" data-number="45.1">
-<h2 data-number="45.1" class="anchored" data-anchor-id="what-structural-estimation-means-in-finance"><span class="header-section-number">45.1</span> What Structural Estimation Means in Finance</h2>
-<section id="reduced-form-versus-structural" class="level3" data-number="45.1.1">
-<h3 data-number="45.1.1" class="anchored" data-anchor-id="reduced-form-versus-structural"><span class="header-section-number">45.1.1</span> Reduced Form Versus Structural</h3>
+<section id="what-structural-estimation-means-in-finance" class="level2" data-number="48.1">
+<h2 data-number="48.1" class="anchored" data-anchor-id="what-structural-estimation-means-in-finance"><span class="header-section-number">48.1</span> What Structural Estimation Means in Finance</h2>
+<section id="reduced-form-versus-structural" class="level3" data-number="48.1.1">
+<h3 data-number="48.1.1" class="anchored" data-anchor-id="reduced-form-versus-structural"><span class="header-section-number">48.1.1</span> Reduced Form Versus Structural</h3>
 <p>Consider two researchers studying the effect of transaction costs on trading volume. The reduced-form researcher exploits a fee reduction event and estimates:</p>
 <p><span id="eq-reduced-form"><span class="math display">\[
 \ln V_{i,t} = \alpha + \beta \cdot \text{Post}_t + \gamma \mathbf{X}_{i,t} + \varepsilon_{i,t}
-\tag{45.1}\]</span></span></p>
+\tag{48.1}\]</span></span></p>
 <p>The coefficient <span class="math inline">\(\beta\)</span> identifies the causal effect of the fee change on volume, but it is local to this specific fee change, this specific market, and this specific time period. It says nothing about what a different fee change would do, or what the optimal fee structure might be.</p>
 <p>The structural researcher writes down an explicit model of trader behavior:</p>
 <p><span id="eq-structural-trader"><span class="math display">\[
 \max_{q_t} \; E_t\left[\sum_{s=t}^{T} \delta^{s-t}\left(v_s q_s - c(q_s; \boldsymbol{\theta})\right)\right]
-\tag{45.2}\]</span></span></p>
+\tag{48.2}\]</span></span></p>
 <p>where <span class="math inline">\(v_s\)</span> is the (possibly private) valuation, <span class="math inline">\(q_s\)</span> is the trade quantity, <span class="math inline">\(c(\cdot; \boldsymbol{\theta})\)</span> is the cost function parameterized by <span class="math inline">\(\boldsymbol{\theta}\)</span>, and <span class="math inline">\(\delta\)</span> is the discount factor. The researcher estimates <span class="math inline">\(\boldsymbol{\theta}\)</span> by requiring that the model’s predictions match observed trading patterns. With <span class="math inline">\(\hat{\boldsymbol{\theta}}\)</span> in hand, any counterfactual cost function <span class="math inline">\(c'(\cdot; \boldsymbol{\theta}')\)</span> can be fed into the model to predict the equilibrium response.</p>
 <p>The distinction is not about sophistication (reduced-form work can be highly rigorous) but about the type of question being answered:</p>
 <div id="tbl-rf-vs-structural" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rf-vs-structural-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;45.1: Reduced Form vs.&nbsp;Structural Estimation
+Table&nbsp;48.1: Reduced Form vs.&nbsp;Structural Estimation
 </figcaption>
 <div aria-describedby="tbl-rf-vs-structural-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -977,23 +988,23 @@ Table&nbsp;45.1: Reduced Form vs.&nbsp;Structural Estimation
 </figure>
 </div>
 </section>
-<section id="identification-through-economic-primitives" class="level3" data-number="45.1.2">
-<h3 data-number="45.1.2" class="anchored" data-anchor-id="identification-through-economic-primitives"><span class="header-section-number">45.1.2</span> Identification Through Economic Primitives</h3>
+<section id="identification-through-economic-primitives" class="level3" data-number="48.1.2">
+<h3 data-number="48.1.2" class="anchored" data-anchor-id="identification-through-economic-primitives"><span class="header-section-number">48.1.2</span> Identification Through Economic Primitives</h3>
 <p>Structural identification relies on the economic model to convert observed outcomes into unobserved primitives. The classic example is the demand-supply system. Observing prices and quantities alone cannot identify demand and supply curves (the simultaneity problem). But if we know the functional form of demand and supply, and have instruments that shift one curve but not the other, the system is identified.</p>
 <p>In financial contexts, identification often comes from the model’s equilibrium conditions. In <span class="citation" data-cites="kyle1985continuous">Kyle (<a href="references.html#ref-kyle1985continuous" role="doc-biblioref">1985</a>)</span>, the informed trader’s strategy, the market maker’s pricing rule, and the noise trader’s demand jointly determine the equilibrium price impact coefficient <span class="math inline">\(\lambda\)</span>. The model maps the observable (i.e., the price impact of order flow) to the unobservable (i.e., the precision of private information). The identification is through the model’s structure, not through a conventional instrument.</p>
 <p>Formally, let <span class="math inline">\(\boldsymbol{\theta} \in \Theta\)</span> denote the vector of structural parameters and <span class="math inline">\(\mathbf{m}(\boldsymbol{\theta})\)</span> the model-implied moments. The data provide empirical moments <span class="math inline">\(\hat{\mathbf{m}}\)</span>. Identification requires that the mapping <span class="math inline">\(\boldsymbol{\theta} \mapsto \mathbf{m}(\boldsymbol{\theta})\)</span> is injective: different parameter values produce different observable implications.</p>
 <p><span id="eq-gmm-structural"><span class="math display">\[
 \hat{\boldsymbol{\theta}} = \arg\min_{\boldsymbol{\theta} \in \Theta} \left[\hat{\mathbf{m}} - \mathbf{m}(\boldsymbol{\theta})\right]' \mathbf{W} \left[\hat{\mathbf{m}} - \mathbf{m}(\boldsymbol{\theta})\right]
-\tag{45.3}\]</span></span></p>
+\tag{48.3}\]</span></span></p>
 <p>This is the Generalized Method of Moments (GMM) framework applied to structural estimation. The choice of weighting matrix <span class="math inline">\(\mathbf{W}\)</span> determines efficiency, and over-identifying restrictions (more moments than parameters) provide specification tests.</p>
 </section>
-<section id="tradeoffs-between-realism-and-tractability" class="level3" data-number="45.1.3">
-<h3 data-number="45.1.3" class="anchored" data-anchor-id="tradeoffs-between-realism-and-tractability"><span class="header-section-number">45.1.3</span> Tradeoffs Between Realism and Tractability</h3>
-<p>Every structural model involves choices about which features of reality to include and which to abstract from. <a href="#tbl-tradeoff" class="quarto-xref">Table&nbsp;<span>45.2</span></a> illustrates this for several canonical finance models.</p>
+<section id="tradeoffs-between-realism-and-tractability" class="level3" data-number="48.1.3">
+<h3 data-number="48.1.3" class="anchored" data-anchor-id="tradeoffs-between-realism-and-tractability"><span class="header-section-number">48.1.3</span> Tradeoffs Between Realism and Tractability</h3>
+<p>Every structural model involves choices about which features of reality to include and which to abstract from. <a href="#tbl-tradeoff" class="quarto-xref">Table&nbsp;<span>48.2</span></a> illustrates this for several canonical finance models.</p>
 <div id="tbl-tradeoff" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tradeoff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;45.2: Structural Model Tradeoffs
+Table&nbsp;48.2: Structural Model Tradeoffs
 </figcaption>
 <div aria-describedby="tbl-tradeoff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1044,33 +1055,33 @@ Table&nbsp;45.2: Structural Model Tradeoffs
 <p>The researcher’s task is to choose the simplest model that captures the economic mechanism of interest while remaining rich enough that its counterfactual predictions are credible. As <span class="citation" data-cites="rust1987optimal">Rust (<a href="references.html#ref-rust1987optimal" role="doc-biblioref">1987</a>)</span> emphasized, there is a tension between models that are “structurally correct” but computationally intractable and models that are tractable but potentially misspecified.</p>
 </section>
 </section>
-<section id="demand-estimation-for-financial-assets" class="level2" data-number="45.2">
-<h2 data-number="45.2" class="anchored" data-anchor-id="demand-estimation-for-financial-assets"><span class="header-section-number">45.2</span> Demand Estimation for Financial Assets</h2>
-<section id="the-demand-system-approach" class="level3" data-number="45.2.1">
-<h3 data-number="45.2.1" class="anchored" data-anchor-id="the-demand-system-approach"><span class="header-section-number">45.2.1</span> The Demand System Approach</h3>
-<p><span class="citation" data-cites="koijen2019demand">Koijen and Yogo (<a href="references.html#ref-koijen2019demand" role="doc-biblioref">2019</a>)</span> (hereafter KY) develop a demand system for financial assets that estimates the elasticity of institutional investor demand with respect to asset characteristics. The framework adapts the discrete-choice demand estimation methodology of <span class="citation" data-cites="berry1995automobile">Berry, Levinsohn, and Pakes (<a href="references.html#ref-berry1995automobile" role="doc-biblioref">1995</a>)</span> from industrial organization to financial markets.</p>
+<section id="demand-estimation-for-financial-assets" class="level2" data-number="48.2">
+<h2 data-number="48.2" class="anchored" data-anchor-id="demand-estimation-for-financial-assets"><span class="header-section-number">48.2</span> Demand Estimation for Financial Assets</h2>
+<section id="the-demand-system-approach" class="level3" data-number="48.2.1">
+<h3 data-number="48.2.1" class="anchored" data-anchor-id="the-demand-system-approach"><span class="header-section-number">48.2.1</span> The Demand System Approach</h3>
+<p><span class="citation" data-cites="koijen2019demand">Koijen and Yogo (<a href="references.html#ref-koijen2019demand" role="doc-biblioref">2019</a>)</span> (hereafter KY) develop a demand system for financial assets that estimates the elasticity of institutional investor demand with respect to asset characteristics. The framework adapts the discrete-choice demand estimation methodology of <span class="citation" data-cites="berry1995automobile">Berry et al. (<a href="references.html#ref-berry1995automobile" role="doc-biblioref">1995</a>)</span> from industrial organization to financial markets.</p>
 <p>Each investor <span class="math inline">\(i\)</span> holds a portfolio of <span class="math inline">\(N\)</span> assets. The demand for asset <span class="math inline">\(j\)</span> by investor <span class="math inline">\(i\)</span> at time <span class="math inline">\(t\)</span> is:</p>
 <p><span id="eq-ky-demand"><span class="math display">\[
 w_{ij,t} = \frac{\exp(\delta_{j,t} + \boldsymbol{\beta}_i' \mathbf{x}_{j,t})}{1 + \sum_{k=1}^{N} \exp(\delta_{k,t} + \boldsymbol{\beta}_i' \mathbf{x}_{k,t})}
-\tag{45.4}\]</span></span></p>
+\tag{48.4}\]</span></span></p>
 <p>where <span class="math inline">\(w_{ij,t}\)</span> is the portfolio weight of asset <span class="math inline">\(j\)</span> for investor <span class="math inline">\(i\)</span>, <span class="math inline">\(\delta_{j,t}\)</span> is the mean utility (common valuation), <span class="math inline">\(\mathbf{x}_{j,t}\)</span> is a vector of observable characteristics (market cap, book-to-market, momentum, etc.), and <span class="math inline">\(\boldsymbol{\beta}_i\)</span> captures investor-specific preferences (heterogeneous demand elasticities). The denominator includes 1 to represent the outside option (holding cash or non-equity assets).</p>
 <p>The key insight is that the market-clearing condition links demand to equilibrium prices:</p>
 <p><span id="eq-market-clearing"><span class="math display">\[
 \sum_i A_{i,t} \cdot w_{ij,t}(\boldsymbol{\theta}) = \text{ME}_{j,t} \qquad \forall j, t
-\tag{45.5}\]</span></span></p>
+\tag{48.5}\]</span></span></p>
 <p>where <span class="math inline">\(A_{i,t}\)</span> is investor <span class="math inline">\(i\)</span>’s total assets under management and <span class="math inline">\(\text{ME}_{j,t}\)</span> is the market capitalization of asset <span class="math inline">\(j\)</span>. This system of equations determines the equilibrium price impacts and demand elasticities.</p>
 </section>
-<section id="demand-elasticity-estimation" class="level3" data-number="45.2.2">
-<h3 data-number="45.2.2" class="anchored" data-anchor-id="demand-elasticity-estimation"><span class="header-section-number">45.2.2</span> Demand Elasticity Estimation</h3>
+<section id="demand-elasticity-estimation" class="level3" data-number="48.2.2">
+<h3 data-number="48.2.2" class="anchored" data-anchor-id="demand-elasticity-estimation"><span class="header-section-number">48.2.2</span> Demand Elasticity Estimation</h3>
 <p>The demand elasticity of asset <span class="math inline">\(j\)</span> with respect to its own price (or a characteristic that moves its price) is:</p>
 <p><span id="eq-demand-elasticity"><span class="math display">\[
 \varepsilon_{jj} = \frac{\partial \ln w_{ij}}{\partial \ln P_j} = \beta_{\text{price}} \cdot (1 - w_{ij})
-\tag{45.6}\]</span></span></p>
+\tag{48.6}\]</span></span></p>
 <p>In a frictionless market with perfectly elastic demand, a supply shock (e.g., an index addition) would have zero price impact. Empirically, demand curves for financial assets slope downward with finite elasticity, implying that supply shocks move equilibrium prices.</p>
 <div id="load-holdings-data" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># DataCore.vn API</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># DataCore.vn API</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datacore <span class="im">import</span> DataCore</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>dc <span class="op">=</span> DataCore()</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1094,13 +1105,13 @@ w_{ij,t} = \frac{\exp(\delta_{j,t} + \boldsymbol{\beta}_i' \mathbf{x}_{j,t})}{1 
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Holdings observations: </span><span class="sc">{</span><span class="bu">len</span>(holdings)<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique institutions: </span><span class="sc">{</span>holdings[<span class="st">'institution_id'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique stocks: </span><span class="sc">{</span>holdings[<span class="st">'ticker'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique stocks: </span><span class="sc">{</span>holdings[<span class="st">'ticker'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="demand-system-construction" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Construct demand system variables</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Construct demand system variables</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>demand <span class="op">=</span> holdings.merge(</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    firm_chars[[<span class="st">"ticker"</span>, <span class="st">"date"</span>, <span class="st">"market_cap"</span>, <span class="st">"book_to_market"</span>,</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>                <span class="st">"momentum_12m"</span>, <span class="st">"log_size"</span>, <span class="st">"profitability"</span>,</span>
@@ -1126,13 +1137,13 @@ w_{ij,t} = \frac{\exp(\delta_{j,t} + \boldsymbol{\beta}_i' \mathbf{x}_{j,t})}{1 
 <span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>demand[<span class="st">"log_weight_ratio"</span>] <span class="op">=</span> np.log(</span>
 <span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    demand[<span class="st">"port_weight"</span>] <span class="op">/</span> demand[<span class="st">"outside_weight"</span>]</span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="demand-estimation" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simplified KY demand estimation</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simplified KY demand estimation</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># log(w_ij / w_i0) = delta_j + beta_i' x_j + epsilon_ij</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># First stage: estimate mean utility delta_j via OLS with asset FE</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1176,18 +1187,18 @@ w_{ij,t} = \frac{\exp(\delta_{j,t} + \boldsymbol{\beta}_i' \mathbf{x}_{j,t})}{1 
 <span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">apply</span>(estimate_demand_cross_section)</span>
 <span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
 <span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>    .dropna()</span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="tbl-demand-params" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-demand-params-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;45.3: Demand Elasticities by Investor Type
+Table&nbsp;48.3: Demand Elasticities by Investor Type
 </figcaption>
 <div aria-describedby="tbl-demand-params-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>avg_params <span class="op">=</span> (</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>avg_params <span class="op">=</span> (</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    demand_params.groupby(<span class="st">"institution_type"</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        beta_size<span class="op">=</span>(<span class="st">"beta_size"</span>, <span class="st">"mean"</span>),</span>
@@ -1200,7 +1211,7 @@ Table&nbsp;45.3: Demand Elasticities by Investor Type
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">round</span>(<span class="dv">4</span>)</span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>avg_params</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>avg_params</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </figure>
@@ -1210,7 +1221,7 @@ Table&nbsp;45.3: Demand Elasticities by Investor Type
 <div aria-describedby="fig-demand-elasticity-time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>top_types <span class="op">=</span> demand_params.groupby(<span class="st">"institution_type"</span>).size().nlargest(<span class="dv">4</span>).index</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>top_types <span class="op">=</span> demand_params.groupby(<span class="st">"institution_type"</span>).size().nlargest(<span class="dv">4</span>).index</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>plot_data <span class="op">=</span> demand_params[</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    demand_params[<span class="st">"institution_type"</span>].isin(top_types)</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>].copy()</span>
@@ -1227,26 +1238,26 @@ Table&nbsp;45.3: Demand Elasticities by Investor Type
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.theme_minimal()</span>
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.theme(figure_size<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">5</span>), legend_position<span class="op">=</span><span class="st">"top"</span>)</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-demand-elasticity-time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;45.1
+Figure&nbsp;48.1
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="price-pressure-and-market-impact" class="level3" data-number="45.2.3">
-<h3 data-number="45.2.3" class="anchored" data-anchor-id="price-pressure-and-market-impact"><span class="header-section-number">45.2.3</span> Price Pressure and Market Impact</h3>
+<section id="price-pressure-and-market-impact" class="level3" data-number="48.2.3">
+<h3 data-number="48.2.3" class="anchored" data-anchor-id="price-pressure-and-market-impact"><span class="header-section-number">48.2.3</span> Price Pressure and Market Impact</h3>
 <p>The demand system framework directly yields price impact predictions. If investor <span class="math inline">\(i\)</span> receives an exogenous inflow <span class="math inline">\(\Delta A_i\)</span> (e.g., from a fund flow shock), the price of each stock must adjust to clear the market with the new demand. The equilibrium price impact of a demand shock is:</p>
 <p><span id="eq-price-impact-demand"><span class="math display">\[
 \frac{\Delta P_j}{P_j} = \frac{1}{\varepsilon_{jj}} \cdot \frac{\Delta D_j}{D_j}
-\tag{45.7}\]</span></span></p>
+\tag{48.7}\]</span></span></p>
 <p>where <span class="math inline">\(\varepsilon_{jj}\)</span> is the demand elasticity and <span class="math inline">\(\Delta D_j / D_j\)</span> is the percentage demand shock. Less elastic demand implies larger price impact for the same demand shock (a prediction with direct implications for the price impact of index rebalancing, fund flows, and forced selling).</p>
 <div id="price-pressure" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimate aggregate demand elasticity via index rebalancing events</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimate aggregate demand elasticity via index rebalancing events</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Use VN30 index reconstitutions as demand shocks</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>index_changes <span class="op">=</span> dc.get_index_changes(</span>
@@ -1337,7 +1348,7 @@ Figure&nbsp;45.1
 <span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a>    on<span class="op">=</span><span class="st">"date"</span>, how<span class="op">=</span><span class="st">"left"</span></span>
 <span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a>car_results <span class="op">=</span> event_study_car(index_changes, daily_data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a>car_results <span class="op">=</span> event_study_car(index_changes, daily_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-index-event-study" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="8">
@@ -1345,7 +1356,7 @@ Figure&nbsp;45.1
 <div aria-describedby="fig-index-event-study-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">len</span>(car_results) <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">len</span>(car_results) <span class="op">&gt;</span> <span class="dv">0</span>:</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Average AR by event day and type</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    avg_ar <span class="op">=</span> (</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        car_results.groupby([<span class="st">"event_type"</span>, <span class="st">"event_day"</span>])</span>
@@ -1380,51 +1391,51 @@ Figure&nbsp;45.1
 <span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>        )</span>
 <span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> p9.theme_minimal()</span>
 <span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> p9.theme(figure_size<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
-<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>    )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-index-event-study-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;45.2
+Figure&nbsp;48.2
 </figcaption>
 </figure>
 </div>
 <p>The permanent component of the CAR measures the information content of index inclusion, while the temporary component (reversal after the event) measures pure price pressure from demand. In a world with perfectly elastic demand, there would be no temporary price impact. The magnitude of the temporary component is inversely related to the demand elasticity, providing a second identification strategy (complementary to the holdings-based approach) for demand curves.</p>
 </section>
-<section id="demand-inelasticity-and-its-implications" class="level3" data-number="45.2.4">
-<h3 data-number="45.2.4" class="anchored" data-anchor-id="demand-inelasticity-and-its-implications"><span class="header-section-number">45.2.4</span> Demand Inelasticity and Its Implications</h3>
-<p><span class="citation" data-cites="gabaix2021search">Gabaix and Koijen (<a href="references.html#ref-gabaix2021search" role="doc-biblioref">2021</a>)</span> argue that the aggregate demand for equities is remarkably inelastic, with elasticity estimates on the order of 0.2 (meaning a 1% supply increase requires a 5% price decline to clear). The implications are profound: if demand is this inelastic, then flows (from index funds, foreign investors, retail traders) have outsized effects on prices. In Vietnamese markets, where foreign ownership caps create binding constraints on a key investor class, demand inelasticity may be even more severe.</p>
+<section id="demand-inelasticity-and-its-implications" class="level3" data-number="48.2.4">
+<h3 data-number="48.2.4" class="anchored" data-anchor-id="demand-inelasticity-and-its-implications"><span class="header-section-number">48.2.4</span> Demand Inelasticity and Its Implications</h3>
+<p><span class="citation" data-cites="gabaix2021search">Gabaix and Koijen (<a href="references.html#ref-gabaix2021search" role="doc-biblioref">2021</a>)</span> argue that the aggregate demand for equities is remarkably inelastic, with elasticity estimates on the order of 0.2 (meaning a 1% supply increase requires a 5% price decline to clear). The implications are profound: if demand is this inelastic, then flows (from index funds, foreign investors, retail traders) have outsized effects on prices. In Vietnamese markets, where foreign ownership caps create binding constraints on a key investor class, demand inelasticity may be even more severe. <span class="citation" data-cites="vanderbeck2026flow">Beck (<a href="references.html#ref-vanderbeck2026flow" role="doc-biblioref">2026</a>)</span> applies the same logic to the cross-section: the price effect of moving a dollar into an ESG portfolio is the inverse of the aggregate elasticity matrix applied to the portfolio’s tilt away from the market, and with inelastic holders it accounts for most of the outperformance of ESG stocks from 2012 to 2023. The <a href="./59_esg_driven_flows.html">chapter on ESG-driven flows</a> estimates this multiplier on simulated data with a foreign ownership limit.</p>
 <p>The inelasticity also generates a role for “the market portfolio” as an equilibrium concept: if most investors hold portfolios close to the market (as in CAPM), then deviations from market weights require someone to absorb the excess supply, and the compensation required is the inverse of demand elasticity.</p>
 </section>
 </section>
-<section id="structural-models-of-trading-strategies" class="level2" data-number="45.3">
-<h2 data-number="45.3" class="anchored" data-anchor-id="structural-models-of-trading-strategies"><span class="header-section-number">45.3</span> Structural Models of Trading Strategies</h2>
-<section id="optimal-execution-the-almgren-chriss-framework" class="level3" data-number="45.3.1">
-<h3 data-number="45.3.1" class="anchored" data-anchor-id="optimal-execution-the-almgren-chriss-framework"><span class="header-section-number">45.3.1</span> Optimal Execution: The Almgren-Chriss Framework</h3>
+<section id="structural-models-of-trading-strategies" class="level2" data-number="48.3">
+<h2 data-number="48.3" class="anchored" data-anchor-id="structural-models-of-trading-strategies"><span class="header-section-number">48.3</span> Structural Models of Trading Strategies</h2>
+<section id="optimal-execution-the-almgren-chriss-framework" class="level3" data-number="48.3.1">
+<h3 data-number="48.3.1" class="anchored" data-anchor-id="optimal-execution-the-almgren-chriss-framework"><span class="header-section-number">48.3.1</span> Optimal Execution: The Almgren-Chriss Framework</h3>
 <p>The optimal execution problem, formalized by <span class="citation" data-cites="almgren2001optimal">Almgren and Chriss (<a href="references.html#ref-almgren2001optimal" role="doc-biblioref">2001</a>)</span>, asks: given a large order to execute over a fixed horizon, what is the optimal trading schedule that minimizes the total execution cost? The problem is fundamental to institutional investing because large orders cannot be executed instantaneously without severe price impact.</p>
 <p>Let <span class="math inline">\(X_t\)</span> denote the remaining shares to sell at time <span class="math inline">\(t\)</span>, with <span class="math inline">\(X_0 = X\)</span> (total order) and <span class="math inline">\(X_T = 0\)</span> (completion). The trading rate is <span class="math inline">\(n_t = X_{t-1} - X_t\)</span>. The execution price for shares traded at <span class="math inline">\(t\)</span> is affected by both temporary and permanent price impact:</p>
 <p><span id="eq-almgren-chriss-price"><span class="math display">\[
 S_t = S_0 + \sigma W_t - g(n_t) - h\left(\frac{n_t}{\tau}\right)
-\tag{45.8}\]</span></span></p>
+\tag{48.8}\]</span></span></p>
 <p>where <span class="math inline">\(g(\cdot)\)</span> is the permanent impact function, <span class="math inline">\(h(\cdot)\)</span> is the temporary impact function, <span class="math inline">\(\sigma\)</span> is the volatility, <span class="math inline">\(W_t\)</span> is a Wiener process, and <span class="math inline">\(\tau\)</span> is the time interval. The total implementation shortfall (cost of execution relative to the arrival price <span class="math inline">\(S_0\)</span>) is:</p>
 <p><span id="eq-shortfall"><span class="math display">\[
 \text{IS} = \sum_{t=1}^{T} n_t (S_0 - S_t) = \sum_{t=1}^{T} n_t \left[\sigma W_t + g(n_t) + h\left(\frac{n_t}{\tau}\right)\right]
-\tag{45.9}\]</span></span></p>
+\tag{48.9}\]</span></span></p>
 <p>The trader minimizes a mean-variance objective:</p>
 <p><span id="eq-ac-objective"><span class="math display">\[
 \min_{\{n_t\}} \; E[\text{IS}] + \lambda \cdot \text{Var}(\text{IS})
-\tag{45.10}\]</span></span></p>
+\tag{48.10}\]</span></span></p>
 <p>where <span class="math inline">\(\lambda\)</span> is the risk aversion parameter. With linear impact functions <span class="math inline">\(g(n) = \gamma n\)</span> and <span class="math inline">\(h(v) = \eta v + \epsilon \text{sgn}(v)\)</span>, the optimal strategy has a closed-form solution.</p>
 <p><strong>TWAP (Time-Weighted Average Price):</strong> Trade uniformly: <span class="math inline">\(n_t = X / T\)</span> for all <span class="math inline">\(t\)</span>. Optimal when permanent impact dominates temporary impact.</p>
 <p><strong>VWAP (Volume-Weighted Average Price):</strong> Trade proportionally to expected volume: <span class="math inline">\(n_t \propto \hat{V}_t\)</span>. Approximates TWAP adjusted for intraday volume patterns.</p>
 <p><strong>Almgren-Chriss Optimal:</strong> The risk-averse optimal trajectory for linear impact is:</p>
 <p><span id="eq-ac-trajectory"><span class="math display">\[
 x_t^* = X \cdot \frac{\sinh(\kappa (T - t))}{\sinh(\kappa T)}
-\tag{45.11}\]</span></span></p>
+\tag{48.11}\]</span></span></p>
 <p>where <span class="math inline">\(\kappa = \sqrt{\lambda \sigma^2 / \eta}\)</span> governs the trade-off between urgency (trading quickly to reduce risk) and patience (trading slowly to reduce impact). High risk aversion (<span class="math inline">\(\lambda\)</span> large) implies front-loaded execution.</p>
 <div id="almgren-chriss" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> almgren_chriss_trajectory(X, T, sigma, eta, gamma, lam, n_steps<span class="op">=</span><span class="dv">100</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> almgren_chriss_trajectory(X, T, sigma, eta, gamma, lam, n_steps<span class="op">=</span><span class="dv">100</span>):</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Compute Almgren-Chriss optimal execution trajectory.</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1482,7 +1493,7 @@ x_t^* = X \cdot \frac{\sinh(\kappa (T - t))}{\sinh(\kappa T)}
 <span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a>    results.attrs[<span class="st">"cost_variance"</span>] <span class="op">=</span> var_cost</span>
 <span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a>    results.attrs[<span class="st">"kappa"</span>] <span class="op">=</span> kappa <span class="cf">if</span> kappa_sq <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="dv">0</span></span>
 <span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> results</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-execution-trajectories" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="10">
@@ -1490,7 +1501,7 @@ x_t^* = X \cdot \frac{\sinh(\kappa (T - t))}{\sinh(\kappa T)}
 <div aria-describedby="fig-execution-trajectories-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimate market impact parameters from Vietnamese data</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimate market impact parameters from Vietnamese data</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Typical values for mid-cap Vietnamese stocks</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>sigma_daily <span class="op">=</span> <span class="fl">0.025</span>  <span class="co"># 2.5% daily vol</span></span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>eta <span class="op">=</span> <span class="fl">2.5e-7</span>         <span class="co"># Temporary impact</span></span>
@@ -1528,26 +1539,26 @@ x_t^* = X \cdot \frac{\sinh(\kappa (T - t))}{\sinh(\kappa T)}
 <span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.theme_minimal()</span>
 <span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.theme(figure_size<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>), legend_position<span class="op">=</span><span class="st">"top"</span>)</span>
-<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-execution-trajectories-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;45.3
+Figure&nbsp;48.3
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="estimating-market-impact-from-transaction-data" class="level3" data-number="45.3.2">
-<h3 data-number="45.3.2" class="anchored" data-anchor-id="estimating-market-impact-from-transaction-data"><span class="header-section-number">45.3.2</span> Estimating Market Impact from Transaction Data</h3>
+<section id="estimating-market-impact-from-transaction-data" class="level3" data-number="48.3.2">
+<h3 data-number="48.3.2" class="anchored" data-anchor-id="estimating-market-impact-from-transaction-data"><span class="header-section-number">48.3.2</span> Estimating Market Impact from Transaction Data</h3>
 <p>The structural parameters <span class="math inline">\((\gamma, \eta, \sigma)\)</span> must be estimated from data. The standard approach uses the square-root law of market impact, documented empirically by <span class="citation" data-cites="kyle1985continuous">Kyle (<a href="references.html#ref-kyle1985continuous" role="doc-biblioref">1985</a>)</span> and <span class="citation" data-cites="hasbrouck1991measuring">Hasbrouck (<a href="references.html#ref-hasbrouck1991measuring" role="doc-biblioref">1991</a>)</span> and derived theoretically by <span class="citation" data-cites="gabaix2003theory">Gabaix et al. (<a href="references.html#ref-gabaix2003theory" role="doc-biblioref">2003</a>)</span>:</p>
 <p><span id="eq-impact-model"><span class="math display">\[
 \Delta P / P = c \cdot \text{sgn}(Q) \cdot |Q / V|^{\delta}
-\tag{45.12}\]</span></span></p>
+\tag{48.12}\]</span></span></p>
 <p>where <span class="math inline">\(Q\)</span> is the signed order flow, <span class="math inline">\(V\)</span> is daily volume, <span class="math inline">\(c\)</span> is the impact coefficient, and <span class="math inline">\(\delta \approx 0.5\)</span> is the impact exponent. The “square root” refers to <span class="math inline">\(\delta = 0.5\)</span>, which is remarkably robust across markets, time periods, and asset classes.</p>
 <div id="impact-estimation" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load intraday transaction data (or daily order flow proxy)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load intraday transaction data (or daily order flow proxy)</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>order_flow <span class="op">=</span> dc.get_order_flow(</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    start_date<span class="op">=</span><span class="st">"2018-01-01"</span>,</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    end_date<span class="op">=</span><span class="st">"2024-12-31"</span>,</span>
@@ -1602,35 +1613,35 @@ Figure&nbsp;45.3
 <span id="cb11-53"><a href="#cb11-53" aria-hidden="true" tabindex="-1"></a>        <span class="st">"n_obs"</span>: <span class="bu">int</span>(model.nobs)</span>
 <span id="cb11-54"><a href="#cb11-54" aria-hidden="true" tabindex="-1"></a>    })</span>
 <span id="cb11-55"><a href="#cb11-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-56"><a href="#cb11-56" aria-hidden="true" tabindex="-1"></a>impact_df <span class="op">=</span> pd.DataFrame(impact_results)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb11-56"><a href="#cb11-56" aria-hidden="true" tabindex="-1"></a>impact_df <span class="op">=</span> pd.DataFrame(impact_results)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="tbl-impact-by-size" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="12">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-impact-by-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;45.4: Market Impact Exponent by Firm Size Quintile
+Table&nbsp;48.4: Market Impact Exponent by Firm Size Quintile
 </figcaption>
 <div aria-describedby="tbl-impact-by-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>impact_df.<span class="bu">round</span>(<span class="dv">4</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>impact_df.<span class="bu">round</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </figure>
 </div>
 <p>The impact exponent <span class="math inline">\(\hat{\delta}\)</span> near 0.5 across size quintiles confirms the universality of the square-root law. Smaller firms typically exhibit higher impact coefficients (larger <span class="math inline">\(c\)</span>), consistent with lower liquidity.</p>
 </section>
-<section id="transaction-cost-decomposition" class="level3" data-number="45.3.3">
-<h3 data-number="45.3.3" class="anchored" data-anchor-id="transaction-cost-decomposition"><span class="header-section-number">45.3.3</span> Transaction Cost Decomposition</h3>
+<section id="transaction-cost-decomposition" class="level3" data-number="48.3.3">
+<h3 data-number="48.3.3" class="anchored" data-anchor-id="transaction-cost-decomposition"><span class="header-section-number">48.3.3</span> Transaction Cost Decomposition</h3>
 <p>Total transaction costs comprise multiple components, each with distinct economic content:</p>
 <p><span id="eq-tc-decomposition"><span class="math display">\[
 \text{TC} = \underbrace{\frac{s}{2}}_{\text{Half-spread}} + \underbrace{\gamma \cdot Q}_{\text{Permanent impact}} + \underbrace{\eta \cdot \frac{Q}{V}}_{\text{Temporary impact}} + \underbrace{\sigma \sqrt{T}}_{\text{Timing risk}}
-\tag{45.13}\]</span></span></p>
+\tag{48.13}\]</span></span></p>
 <p>We estimate each component separately, following the <span class="citation" data-cites="hasbrouck2009trading">Hasbrouck (<a href="references.html#ref-hasbrouck2009trading" role="doc-biblioref">2009</a>)</span> methodology for effective spread decomposition.</p>
 <div id="tc-decomposition" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Effective spread estimation</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Effective spread estimation</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>spreads <span class="op">=</span> dc.get_bid_ask_data(</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    start_date<span class="op">=</span><span class="st">"2020-01-01"</span>,</span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    end_date<span class="op">=</span><span class="st">"2024-12-31"</span></span>
@@ -1677,7 +1688,7 @@ Table&nbsp;45.4: Market Impact Exponent by Firm Size Quintile
 <span id="cb13-45"><a href="#cb13-45" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb13-46"><a href="#cb13-46" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
 <span id="cb13-47"><a href="#cb13-47" aria-hidden="true" tabindex="-1"></a>    .dropna(subset<span class="op">=</span>[<span class="st">"roll_spread"</span>])</span>
-<span id="cb13-48"><a href="#cb13-48" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb13-48"><a href="#cb13-48" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-spread-size" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="14">
@@ -1685,7 +1696,7 @@ Table&nbsp;45.4: Market Impact Exponent by Firm Size Quintile
 <div aria-describedby="fig-spread-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Bin by market cap deciles</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Bin by market cap deciles</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>roll_spreads[<span class="st">"size_decile"</span>] <span class="op">=</span> roll_spreads.groupby(<span class="st">"month"</span>)[</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"market_cap"</span></span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>].transform(<span class="kw">lambda</span> x: pd.qcut(x, <span class="dv">10</span>, labels<span class="op">=</span><span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">11</span>),</span>
@@ -1717,20 +1728,20 @@ Table&nbsp;45.4: Market Impact Exponent by Firm Size Quintile
 <span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.scale_y_continuous(labels<span class="op">=</span>percent_format())</span>
 <span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.theme_minimal()</span>
 <span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.theme(figure_size<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">5</span>))</span>
-<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-spread-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;45.4
+Figure&nbsp;48.4
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="auction-models-in-primary-markets" class="level2" data-number="45.4">
-<h2 data-number="45.4" class="anchored" data-anchor-id="auction-models-in-primary-markets"><span class="header-section-number">45.4</span> Auction Models in Primary Markets</h2>
-<section id="the-ipo-allocation-problem" class="level3" data-number="45.4.1">
-<h3 data-number="45.4.1" class="anchored" data-anchor-id="the-ipo-allocation-problem"><span class="header-section-number">45.4.1</span> The IPO Allocation Problem</h3>
+<section id="auction-models-in-primary-markets" class="level2" data-number="48.4">
+<h2 data-number="48.4" class="anchored" data-anchor-id="auction-models-in-primary-markets"><span class="header-section-number">48.4</span> Auction Models in Primary Markets</h2>
+<section id="the-ipo-allocation-problem" class="level3" data-number="48.4.1">
+<h3 data-number="48.4.1" class="anchored" data-anchor-id="the-ipo-allocation-problem"><span class="header-section-number">48.4.1</span> The IPO Allocation Problem</h3>
 <p>Initial public offerings present a classic information asymmetry problem. Issuers and underwriters do not know the true market-clearing price; informed investors do (approximately). The allocation mechanism (i.e., how shares are distributed and at what price) determines the IPO’s pricing efficiency, the degree of underpricing, and the distribution of surplus between issuers and investors.</p>
 <p><span class="citation" data-cites="rock1986new">Rock (<a href="references.html#ref-rock1986new" role="doc-biblioref">1986</a>)</span> provides the canonical model. There are two types of investors: informed (who know the true value <span class="math inline">\(v\)</span>) and uninformed (who know only the distribution <span class="math inline">\(v \sim F\)</span>). If the IPO is priced at <span class="math inline">\(P\)</span>:</p>
 <ul>
@@ -1740,22 +1751,22 @@ Figure&nbsp;45.4
 <p>The uninformed investor’s expected return, accounting for rationing, is:</p>
 <p><span id="eq-rock-return"><span class="math display">\[
 E[R_{\text{uninformed}}] = \alpha_g \cdot E\left[\frac{v - P}{P} \mid v &gt; P\right] \cdot \Pr(v &gt; P) + E\left[\frac{v - P}{P} \mid v \leq P\right] \cdot \Pr(v \leq P)
-\tag{45.14}\]</span></span></p>
+\tag{48.14}\]</span></span></p>
 <p>where <span class="math inline">\(\alpha_g &lt; 1\)</span> is the allocation probability in good IPOs (rationed) and allocation is 1 in bad IPOs. For uninformed investors to participate, <span class="math inline">\(E[R_{\text{uninformed}}] \geq 0\)</span>, which requires:</p>
 <p><span id="eq-underpricing-condition"><span class="math display">\[
 E\left[\frac{v - P}{P}\right] &gt; 0
-\tag{45.15}\]</span></span></p>
+\tag{48.15}\]</span></span></p>
 <p>That is, IPOs must be underpriced on average to compensate uninformed investors for the winner’s curse. The degree of required underpricing increases with the proportion of informed investors and the variance of the true value.</p>
 </section>
-<section id="book-building-vs.-auction-mechanisms" class="level3" data-number="45.4.2">
-<h3 data-number="45.4.2" class="anchored" data-anchor-id="book-building-vs.-auction-mechanisms"><span class="header-section-number">45.4.2</span> Book Building vs.&nbsp;Auction Mechanisms</h3>
+<section id="book-building-vs.-auction-mechanisms" class="level3" data-number="48.4.2">
+<h3 data-number="48.4.2" class="anchored" data-anchor-id="book-building-vs.-auction-mechanisms"><span class="header-section-number">48.4.2</span> Book Building vs.&nbsp;Auction Mechanisms</h3>
 <p>Vietnamese IPO history provides variation in allocation mechanisms. State-owned enterprise equitizations have used Dutch auctions, while private-sector IPOs have used book building. This institutional variation allows structural comparison of the mechanisms.</p>
 <p><strong>Book Building</strong> <span class="citation" data-cites="benveniste1989investment">(<a href="references.html#ref-benveniste1989investment" role="doc-biblioref">Benveniste and Spindt 1989</a>)</span>: The underwriter solicits indications of interest from institutional investors during the roadshow. Investors who reveal positive information (high valuations) receive favorable allocations as compensation. The mechanism aggregates information efficiently but grants discretion to the underwriter.</p>
 <p><strong>Uniform-Price Auction</strong>: All winning bidders pay the same market-clearing price. This eliminates the underwriter’s allocation discretion but may lead to free-riding on information revelation.</p>
 <div id="ipo-data" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load IPO data</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load IPO data</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>ipo_data <span class="op">=</span> dc.get_ipo_data(</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    start_date<span class="op">=</span><span class="st">"2005-01-01"</span>,</span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    end_date<span class="op">=</span><span class="st">"2024-12-31"</span></span>
@@ -1775,18 +1786,18 @@ E\left[\frac{v - P}{P}\right] &gt; 0
 <span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>})</span>
 <span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Total IPOs: </span><span class="sc">{</span><span class="bu">len</span>(ipo_data)<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"By mechanism:</span><span class="ch">\n</span><span class="sc">{</span>ipo_data[<span class="st">'mechanism'</span>]<span class="sc">.</span>value_counts()<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"By mechanism:</span><span class="ch">\n</span><span class="sc">{</span>ipo_data[<span class="st">'mechanism'</span>]<span class="sc">.</span>value_counts()<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="tbl-ipo-underpricing" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="16">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ipo-underpricing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;45.5: IPO Underpricing by Allocation Mechanism
+Table&nbsp;48.5: IPO Underpricing by Allocation Mechanism
 </figcaption>
 <div aria-describedby="tbl-ipo-underpricing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>ipo_summary <span class="op">=</span> (</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>ipo_summary <span class="op">=</span> (</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    ipo_data.groupby(<span class="st">"mechanism"</span>)</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>        n_ipos<span class="op">=</span>(<span class="st">"underpricing"</span>, <span class="st">"count"</span>),</span>
@@ -1798,14 +1809,14 @@ Table&nbsp;45.5: IPO Underpricing by Allocation Mechanism
 <span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">round</span>(<span class="dv">4</span>)</span>
 <span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>ipo_summary</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>ipo_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </figure>
 </div>
 </section>
-<section id="structural-estimation-of-information-asymmetry" class="level3" data-number="45.4.3">
-<h3 data-number="45.4.3" class="anchored" data-anchor-id="structural-estimation-of-information-asymmetry"><span class="header-section-number">45.4.3</span> Structural Estimation of Information Asymmetry</h3>
+<section id="structural-estimation-of-information-asymmetry" class="level3" data-number="48.4.3">
+<h3 data-number="48.4.3" class="anchored" data-anchor-id="structural-estimation-of-information-asymmetry"><span class="header-section-number">48.4.3</span> Structural Estimation of Information Asymmetry</h3>
 <p>We estimate the <span class="citation" data-cites="rock1986new">Rock (<a href="references.html#ref-rock1986new" role="doc-biblioref">1986</a>)</span> model parameters (i.e., the fraction of informed investors (<span class="math inline">\(\mu\)</span>) and the precision of their information (<span class="math inline">\(\sigma_v^2\)</span>)) using the method of simulated moments (MSM).</p>
 <p>The model predicts two key moments:</p>
 <p>1 . Average underpricing: <span class="math inline">\(E[U] = f(\mu, \sigma_v^2)\)</span> 2. Cross-sectional variance of underpricing: <span class="math inline">\(\text{Var}(U) = g(\mu, \sigma_v^2)\)</span></p>
@@ -1813,7 +1824,7 @@ Table&nbsp;45.5: IPO Underpricing by Allocation Mechanism
 <div id="rock-model-estimation" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rock_model_moments(params, n_sim<span class="op">=</span><span class="dv">10000</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rock_model_moments(params, n_sim<span class="op">=</span><span class="dv">10000</span>):</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Simulate Rock (1986) IPO model and compute moments.</span></span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1893,7 +1904,7 @@ Table&nbsp;45.5: IPO Underpricing by Allocation Mechanism
 <span id="cb17-78"><a href="#cb17-78" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Rock Model Estimates:"</span>)</span>
 <span id="cb17-79"><a href="#cb17-79" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Fraction informed (μ): </span><span class="sc">{</span>mu_hat<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
 <span id="cb17-80"><a href="#cb17-80" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Value uncertainty (σ_v): </span><span class="sc">{</span>sigma_v_hat<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
-<span id="cb17-81"><a href="#cb17-81" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Objective value: </span><span class="sc">{</span>result<span class="sc">.</span>fun<span class="sc">:.6f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb17-81"><a href="#cb17-81" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Objective value: </span><span class="sc">{</span>result<span class="sc">.</span>fun<span class="sc">:.6f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-ipo-underpricing-time" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="18">
@@ -1901,7 +1912,7 @@ Table&nbsp;45.5: IPO Underpricing by Allocation Mechanism
 <div aria-describedby="fig-ipo-underpricing-time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>ipo_plot <span class="op">=</span> ipo_data.dropna(subset<span class="op">=</span>[<span class="st">"underpricing"</span>, <span class="st">"mechanism"</span>]).copy()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>ipo_plot <span class="op">=</span> ipo_data.dropna(subset<span class="op">=</span>[<span class="st">"underpricing"</span>, <span class="st">"mechanism"</span>]).copy()</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>ipo_plot[<span class="st">"year"</span>] <span class="op">=</span> pd.to_datetime(ipo_plot[<span class="st">"ipo_date"</span>]).dt.year</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>annual_underpricing <span class="op">=</span> (</span>
@@ -1931,22 +1942,22 @@ Table&nbsp;45.5: IPO Underpricing by Allocation Mechanism
 <span id="cb18-28"><a href="#cb18-28" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb18-29"><a href="#cb18-29" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.theme_minimal()</span>
 <span id="cb18-30"><a href="#cb18-30" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.theme(figure_size<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">6</span>))</span>
-<span id="cb18-31"><a href="#cb18-31" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb18-31"><a href="#cb18-31" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-ipo-underpricing-time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;45.5
+Figure&nbsp;48.5
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="counterfactual-welfare-under-alternative-mechanisms" class="level3" data-number="45.4.4">
-<h3 data-number="45.4.4" class="anchored" data-anchor-id="counterfactual-welfare-under-alternative-mechanisms"><span class="header-section-number">45.4.4</span> Counterfactual: Welfare Under Alternative Mechanisms</h3>
+<section id="counterfactual-welfare-under-alternative-mechanisms" class="level3" data-number="48.4.4">
+<h3 data-number="48.4.4" class="anchored" data-anchor-id="counterfactual-welfare-under-alternative-mechanisms"><span class="header-section-number">48.4.4</span> Counterfactual: Welfare Under Alternative Mechanisms</h3>
 <p>With the structural parameters <span class="math inline">\((\hat{\mu}, \hat{\sigma}_v)\)</span> in hand, we can simulate counterfactual outcomes. For instance: if all Vietnamese IPOs used uniform-price auctions instead of book building, how would underpricing and welfare change?</p>
 <div id="counterfactual-ipo" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simulate_ipo_mechanism(mu, sigma_v, mechanism<span class="op">=</span><span class="st">"book_building"</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simulate_ipo_mechanism(mu, sigma_v, mechanism<span class="op">=</span><span class="st">"book_building"</span>,</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>                           n_sim<span class="op">=</span><span class="dv">50000</span>):</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Simulate IPO outcomes under different mechanisms.</span></span>
@@ -1995,15 +2006,15 @@ Figure&nbsp;45.5
 <span id="cb19-47"><a href="#cb19-47" aria-hidden="true" tabindex="-1"></a>    simulate_ipo_mechanism(mu_hat, sigma_v_hat, <span class="st">"fixed_price"</span>)</span>
 <span id="cb19-48"><a href="#cb19-48" aria-hidden="true" tabindex="-1"></a>]).set_index(<span class="st">"mechanism"</span>).<span class="bu">round</span>(<span class="dv">4</span>)</span>
 <span id="cb19-49"><a href="#cb19-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-50"><a href="#cb19-50" aria-hidden="true" tabindex="-1"></a>counterfactual</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb19-50"><a href="#cb19-50" aria-hidden="true" tabindex="-1"></a>counterfactual</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="limit-order-book-models" class="level2" data-number="45.5">
-<h2 data-number="45.5" class="anchored" data-anchor-id="limit-order-book-models"><span class="header-section-number">45.5</span> Limit Order Book Models</h2>
-<section id="order-submission-as-a-strategic-choice" class="level3" data-number="45.5.1">
-<h3 data-number="45.5.1" class="anchored" data-anchor-id="order-submission-as-a-strategic-choice"><span class="header-section-number">45.5.1</span> Order Submission as a Strategic Choice</h3>
+<section id="limit-order-book-models" class="level2" data-number="48.5">
+<h2 data-number="48.5" class="anchored" data-anchor-id="limit-order-book-models"><span class="header-section-number">48.5</span> Limit Order Book Models</h2>
+<section id="order-submission-as-a-strategic-choice" class="level3" data-number="48.5.1">
+<h3 data-number="48.5.1" class="anchored" data-anchor-id="order-submission-as-a-strategic-choice"><span class="header-section-number">48.5.1</span> Order Submission as a Strategic Choice</h3>
 <p>In a limit order market, every trader faces a fundamental tradeoff: submit a market order (immediate execution, but at an adverse price) or a limit order (better price, but risk of non-execution). <span class="citation" data-cites="parlour1998price">Parlour (<a href="references.html#ref-parlour1998price" role="doc-biblioref">1998</a>)</span> models this as a sequential game where each trader’s optimal strategy depends on the current state of the order book.</p>
 <p>Let <span class="math inline">\(a_t\)</span> and <span class="math inline">\(b_t\)</span> denote the best ask and bid prices at time <span class="math inline">\(t\)</span>, with the spread <span class="math inline">\(s_t = a_t - b_t\)</span>. A buyer who arrives at time <span class="math inline">\(t\)</span> chooses between:</p>
 <ul>
@@ -2013,36 +2024,36 @@ Figure&nbsp;45.5
 <p>The buyer submits a market order if:</p>
 <p><span id="eq-order-choice"><span class="math display">\[
 a_t - v_t &lt; (1 - \pi_t)(v_t - b_t) + \pi_t \cdot 0
-\tag{45.16}\]</span></span></p>
+\tag{48.16}\]</span></span></p>
 <p>Rearranging: market orders are optimal when the spread is narrow relative to the non-execution risk of limit orders. This generates the empirically observed pattern that limit orders are more attractive when spreads are wide and the book is thin.</p>
 </section>
-<section id="the-glosten-milgrom-model" class="level3" data-number="45.5.2">
-<h3 data-number="45.5.2" class="anchored" data-anchor-id="the-glosten-milgrom-model"><span class="header-section-number">45.5.2</span> The Glosten-Milgrom Model</h3>
+<section id="the-glosten-milgrom-model" class="level3" data-number="48.5.2">
+<h3 data-number="48.5.2" class="anchored" data-anchor-id="the-glosten-milgrom-model"><span class="header-section-number">48.5.2</span> The Glosten-Milgrom Model</h3>
 <p><span class="citation" data-cites="glosten1985bid">Glosten and Milgrom (<a href="references.html#ref-glosten1985bid" role="doc-biblioref">1985</a>)</span> provide the foundational structural model of bid-ask spread determination under asymmetric information. A competitive market maker sets bid and ask prices to break even in expectation, recognizing that some trades come from informed traders.</p>
 <p>Let <span class="math inline">\(\mu\)</span> denote the probability that an incoming order is from an informed trader, and let <span class="math inline">\(V^H\)</span> and <span class="math inline">\(V^L\)</span> denote the high and low values of the asset (<span class="math inline">\(\Pr(V = V^H) = p\)</span>). The zero-profit conditions yield:</p>
 <p><span id="eq-gm-ask"><span class="math display">\[
 a = E[V \mid \text{buy order}] = \frac{p(1-\mu) + p\mu}{(1-\mu) + p\mu} V^H + \frac{(1-p)(1-\mu)}{(1-\mu) + p\mu} V^L
-\tag{45.17}\]</span></span></p>
+\tag{48.17}\]</span></span></p>
 <p><span id="eq-gm-bid"><span class="math display">\[
 b = E[V \mid \text{sell order}] = \frac{p(1-\mu)}{(1-\mu) + (1-p)\mu} V^H + \frac{(1-p)(1-\mu) + (1-p)\mu}{(1-\mu) + (1-p)\mu} V^L
-\tag{45.18}\]</span></span></p>
+\tag{48.18}\]</span></span></p>
 <p>The spread <span class="math inline">\(s = a - b\)</span> is positive whenever <span class="math inline">\(\mu &gt; 0\)</span>, and increases in both the proportion of informed traders (<span class="math inline">\(\mu\)</span>) and the information asymmetry (<span class="math inline">\(V^H - V^L\)</span>). This decomposition is foundational: the spread compensates liquidity providers for the adverse selection cost of trading with informed counterparties.</p>
 </section>
-<section id="pin-probability-of-informed-trading" class="level3" data-number="45.5.3">
-<h3 data-number="45.5.3" class="anchored" data-anchor-id="pin-probability-of-informed-trading"><span class="header-section-number">45.5.3</span> PIN: Probability of Informed Trading</h3>
+<section id="pin-probability-of-informed-trading" class="level3" data-number="48.5.3">
+<h3 data-number="48.5.3" class="anchored" data-anchor-id="pin-probability-of-informed-trading"><span class="header-section-number">48.5.3</span> PIN: Probability of Informed Trading</h3>
 <p><span class="citation" data-cites="easley1996liquidity">Easley et al. (<a href="references.html#ref-easley1996liquidity" role="doc-biblioref">1996</a>)</span> extend the Glosten-Milgrom framework to a dynamic setting and develop the Probability of Informed Trading (PIN) measure, which can be estimated from trade data. The model assumes that on each trading day, an information event occurs with probability <span class="math inline">\(\alpha\)</span>. Conditional on an event, it is bad news with probability <span class="math inline">\(\delta\)</span>. Informed traders arrive at rate <span class="math inline">\(\mu\)</span>; uninformed buyers and sellers arrive at rates <span class="math inline">\(\varepsilon_b\)</span> and <span class="math inline">\(\varepsilon_s\)</span>, respectively.</p>
 <p>The likelihood of observing <span class="math inline">\(B_t\)</span> buys and <span class="math inline">\(S_t\)</span> sells on day <span class="math inline">\(t\)</span> is:</p>
 <p><span id="eq-pin-likelihood"><span class="math display">\[
 \mathcal{L}(B_t, S_t | \boldsymbol{\theta}) = (1-\alpha) f(B_t|\varepsilon_b) f(S_t|\varepsilon_s) + \alpha\delta \cdot f(B_t|\varepsilon_b) f(S_t|\varepsilon_s + \mu) + \alpha(1-\delta) \cdot f(B_t|\varepsilon_b + \mu) f(S_t|\varepsilon_s)
-\tag{45.19}\]</span></span></p>
+\tag{48.19}\]</span></span></p>
 <p>where <span class="math inline">\(f(\cdot|\lambda)\)</span> is the Poisson density with rate <span class="math inline">\(\lambda\)</span>, and <span class="math inline">\(\boldsymbol{\theta} = (\alpha, \delta, \mu, \varepsilon_b, \varepsilon_s)\)</span>. PIN is then:</p>
 <p><span id="eq-pin"><span class="math display">\[
 \text{PIN} = \frac{\alpha \mu}{\alpha \mu + \varepsilon_b + \varepsilon_s}
-\tag{45.20}\]</span></span></p>
+\tag{48.20}\]</span></span></p>
 <div id="pin-estimation" class="cell" data-execution_count="20">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pin_log_likelihood(params, data):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pin_log_likelihood(params, data):</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Compute negative log-likelihood for the Easley-Kiefer-O'Hara-Paperman</span></span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co">    (1996) PIN model.</span></span>
@@ -2156,13 +2167,13 @@ b = E[V \mid \text{sell order}] = \frac{p(1-\mu)}{(1-\mu) + (1-p)\mu} V^H + \fra
 <span id="cb20-112"><a href="#cb20-112" aria-hidden="true" tabindex="-1"></a>        <span class="st">"eps_s"</span>: eps_s,</span>
 <span id="cb20-113"><a href="#cb20-113" aria-hidden="true" tabindex="-1"></a>        <span class="st">"pin"</span>: pin,</span>
 <span id="cb20-114"><a href="#cb20-114" aria-hidden="true" tabindex="-1"></a>        <span class="st">"log_likelihood"</span>: <span class="op">-</span>best_nll</span>
-<span id="cb20-115"><a href="#cb20-115" aria-hidden="true" tabindex="-1"></a>    }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb20-115"><a href="#cb20-115" aria-hidden="true" tabindex="-1"></a>    }</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="pin-cross-section" class="cell" data-execution_count="21">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimate PIN for a cross-section of stocks</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimate PIN for a cross-section of stocks</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Using daily buy/sell counts from Lee-Ready classification</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>trade_counts <span class="op">=</span> dc.get_trade_counts(</span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    start_date<span class="op">=</span><span class="st">"2023-01-01"</span>,</span>
@@ -2191,7 +2202,7 @@ b = E[V \mid \text{sell order}] = \frac{p(1-\mu)}{(1-\mu) + (1-p)\mu} V^H + \fra
 <span id="cb21-27"><a href="#cb21-27" aria-hidden="true" tabindex="-1"></a>pin_df <span class="op">=</span> pd.DataFrame(pin_estimates).dropna(subset<span class="op">=</span>[<span class="st">"pin"</span>])</span>
 <span id="cb21-28"><a href="#cb21-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"PIN estimates for </span><span class="sc">{</span><span class="bu">len</span>(pin_df)<span class="sc">}</span><span class="ss"> stocks"</span>)</span>
 <span id="cb21-29"><a href="#cb21-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Mean PIN: </span><span class="sc">{</span>pin_df[<span class="st">'pin'</span>]<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
-<span id="cb21-30"><a href="#cb21-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Median PIN: </span><span class="sc">{</span>pin_df[<span class="st">'pin'</span>]<span class="sc">.</span>median()<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb21-30"><a href="#cb21-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Median PIN: </span><span class="sc">{</span>pin_df[<span class="st">'pin'</span>]<span class="sc">.</span>median()<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-pin-distribution" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="22">
@@ -2199,7 +2210,7 @@ b = E[V \mid \text{sell order}] = \frac{p(1-\mu)}{(1-\mu) + (1-p)\mu} V^H + \fra
 <div aria-describedby="fig-pin-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    p9.ggplot(pin_df, p9.aes(x<span class="op">=</span><span class="st">"pin"</span>))</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.geom_histogram(bins<span class="op">=</span><span class="dv">25</span>, fill<span class="op">=</span><span class="st">"#2E5090"</span>, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
 <span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.geom_vline(</span>
@@ -2213,22 +2224,22 @@ b = E[V \mid \text{sell order}] = \frac{p(1-\mu)}{(1-\mu) + (1-p)\mu} V^H + \fra
 <span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.theme_minimal()</span>
 <span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.theme(figure_size<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">5</span>))</span>
-<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-pin-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;45.6
+Figure&nbsp;48.6
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="pin-and-asset-pricing" class="level3" data-number="45.5.4">
-<h3 data-number="45.5.4" class="anchored" data-anchor-id="pin-and-asset-pricing"><span class="header-section-number">45.5.4</span> PIN and Asset Pricing</h3>
-<p><span class="citation" data-cites="easley2002information">Easley, Hvidkjaer, and O’hara (<a href="references.html#ref-easley2002information" role="doc-biblioref">2002</a>)</span> argue that PIN should be priced in the cross-section of expected returns: stocks with higher information asymmetry require a risk premium to compensate uninformed investors. We test this prediction using Fama-MacBeth regressions.</p>
+<section id="pin-and-asset-pricing" class="level3" data-number="48.5.4">
+<h3 data-number="48.5.4" class="anchored" data-anchor-id="pin-and-asset-pricing"><span class="header-section-number">48.5.4</span> PIN and Asset Pricing</h3>
+<p><span class="citation" data-cites="easley2002information">Easley et al. (<a href="references.html#ref-easley2002information" role="doc-biblioref">2002</a>)</span> argue that PIN should be priced in the cross-section of expected returns: stocks with higher information asymmetry require a risk premium to compensate uninformed investors. We test this prediction using Fama-MacBeth regressions.</p>
 <div id="pin-asset-pricing" class="cell" data-execution_count="23">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge PIN with firm characteristics and forward returns</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge PIN with firm characteristics and forward returns</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>pin_chars <span class="op">=</span> pin_df[[<span class="st">"ticker"</span>, <span class="st">"pin"</span>]].merge(</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    dc.get_firm_characteristics(</span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>        start_date<span class="op">=</span><span class="st">"2023-01-01"</span>,</span>
@@ -2264,28 +2275,28 @@ Figure&nbsp;45.6
 <span id="cb23-34"><a href="#cb23-34" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Cross-Sectional Return Regression with PIN:"</span>)</span>
 <span id="cb23-35"><a href="#cb23-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> var <span class="kw">in</span> [<span class="st">"pin"</span>, <span class="st">"log_size"</span>, <span class="st">"book_to_market"</span>, <span class="st">"momentum_12m"</span>]:</span>
 <span id="cb23-36"><a href="#cb23-36" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>var<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>cs_model<span class="sc">.</span>params[var]<span class="sc">:.4f}</span><span class="ss"> "</span></span>
-<span id="cb23-37"><a href="#cb23-37" aria-hidden="true" tabindex="-1"></a>              <span class="ss">f"(t = </span><span class="sc">{</span>cs_model<span class="sc">.</span>tvalues[var]<span class="sc">:.3f}</span><span class="ss">)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb23-37"><a href="#cb23-37" aria-hidden="true" tabindex="-1"></a>              <span class="ss">f"(t = </span><span class="sc">{</span>cs_model<span class="sc">.</span>tvalues[var]<span class="sc">:.3f}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="estimation-challenges-in-limit-order-book-models" class="level3" data-number="45.5.5">
-<h3 data-number="45.5.5" class="anchored" data-anchor-id="estimation-challenges-in-limit-order-book-models"><span class="header-section-number">45.5.5</span> Estimation Challenges in Limit Order Book Models</h3>
+<section id="estimation-challenges-in-limit-order-book-models" class="level3" data-number="48.5.5">
+<h3 data-number="48.5.5" class="anchored" data-anchor-id="estimation-challenges-in-limit-order-book-models"><span class="header-section-number">48.5.5</span> Estimation Challenges in Limit Order Book Models</h3>
 <p>Structural estimation of limit order book models faces several challenges specific to Vietnamese markets:</p>
-<p><strong>Tick size effects.</strong> Vietnamese exchanges use discrete tick sizes that vary with price level. At low prices, the minimum tick size represents a large fraction of the price, artificially widening the spread and distorting the structural parameters. The standard Glosten-Milgrom and PIN models assume continuous prices; adapting them to discrete price grids requires the modifications proposed by <span class="citation" data-cites="bollen2004modeling">Bollen, Smith, and Whaley (<a href="references.html#ref-bollen2004modeling" role="doc-biblioref">2004</a>)</span>.</p>
+<p><strong>Tick size effects.</strong> Vietnamese exchanges use discrete tick sizes that vary with price level. At low prices, the minimum tick size represents a large fraction of the price, artificially widening the spread and distorting the structural parameters. The standard Glosten-Milgrom and PIN models assume continuous prices; adapting them to discrete price grids requires the modifications proposed by <span class="citation" data-cites="bollen2004modeling">Bollen et al. (<a href="references.html#ref-bollen2004modeling" role="doc-biblioref">2004</a>)</span>.</p>
 <p><strong>Price limits.</strong> When a stock hits its price limit, the order book is effectively frozen at one side. Orders accumulate but cannot execute until the limit is lifted. This creates a censoring problem analogous to the price limit censoring in return distributions: the observed order flow is a truncated version of the latent flow.</p>
 <p><strong>Missing data.</strong> Full order book snapshots at high frequency are not universally available for Vietnamese stocks. PIN estimation requires only daily buy/sell counts, making it feasible with lower-frequency data. But richer models (<span class="citation" data-cites="foucault1999order">Foucault (<a href="references.html#ref-foucault1999order" role="doc-biblioref">1999</a>)</span> dynamic limit order book, <span class="citation" data-cites="rocsu2009dynamic">Roşu (<a href="references.html#ref-rocsu2009dynamic" role="doc-biblioref">2009</a>)</span> continuous-time model) require tick-by-tick order book data that may be unavailable for smaller stocks.</p>
 <p><strong>Institutional features.</strong> The coexistence of HOSE (continuous auction) and HNX (with periodic call auctions for less liquid stocks) creates heterogeneity in the appropriate structural model. A model estimated on HOSE continuous trading data does not directly apply to HNX call auction stocks.</p>
 </section>
 </section>
-<section id="when-structural-models-are-worth-it" class="level2" data-number="45.6">
-<h2 data-number="45.6" class="anchored" data-anchor-id="when-structural-models-are-worth-it"><span class="header-section-number">45.6</span> When Structural Models Are Worth It</h2>
-<section id="decision-framework" class="level3" data-number="45.6.1">
-<h3 data-number="45.6.1" class="anchored" data-anchor-id="decision-framework"><span class="header-section-number">45.6.1</span> Decision Framework</h3>
-<p>Structural estimation is not always the right tool. The additional complexity, data requirements, and model risk must be justified by the research question. <a href="#tbl-when-structural" class="quarto-xref">Table&nbsp;<span>45.6</span></a> provides a decision framework.</p>
+<section id="when-structural-models-are-worth-it" class="level2" data-number="48.6">
+<h2 data-number="48.6" class="anchored" data-anchor-id="when-structural-models-are-worth-it"><span class="header-section-number">48.6</span> When Structural Models Are Worth It</h2>
+<section id="decision-framework" class="level3" data-number="48.6.1">
+<h3 data-number="48.6.1" class="anchored" data-anchor-id="decision-framework"><span class="header-section-number">48.6.1</span> Decision Framework</h3>
+<p>Structural estimation is not always the right tool. The additional complexity, data requirements, and model risk must be justified by the research question. <a href="#tbl-when-structural" class="quarto-xref">Table&nbsp;<span>48.6</span></a> provides a decision framework.</p>
 <div id="tbl-when-structural" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-when-structural-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;45.6: When to Choose Structural vs.&nbsp;Reduced Form
+Table&nbsp;48.6: When to Choose Structural vs.&nbsp;Reduced Form
 </figcaption>
 <div aria-describedby="tbl-when-structural-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2338,13 +2349,13 @@ Table&nbsp;45.6: When to Choose Structural vs.&nbsp;Reduced Form
 </figure>
 </div>
 </section>
-<section id="data-requirements" class="level3" data-number="45.6.2">
-<h3 data-number="45.6.2" class="anchored" data-anchor-id="data-requirements"><span class="header-section-number">45.6.2</span> Data Requirements</h3>
-<p>Structural models are data-hungry. <a href="#tbl-data-requirements" class="quarto-xref">Table&nbsp;<span>45.7</span></a> summarizes the minimum data needs for each model class covered in this chapter.</p>
+<section id="data-requirements" class="level3" data-number="48.6.2">
+<h3 data-number="48.6.2" class="anchored" data-anchor-id="data-requirements"><span class="header-section-number">48.6.2</span> Data Requirements</h3>
+<p>Structural models are data-hungry. <a href="#tbl-data-requirements" class="quarto-xref">Table&nbsp;<span>48.7</span></a> summarizes the minimum data needs for each model class covered in this chapter.</p>
 <div id="tbl-data-requirements" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-requirements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;45.7: Data Requirements for Structural Estimation
+Table&nbsp;48.7: Data Requirements for Structural Estimation
 </figcaption>
 <div aria-describedby="tbl-data-requirements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2399,8 +2410,8 @@ Table&nbsp;45.7: Data Requirements for Structural Estimation
 </figure>
 </div>
 </section>
-<section id="computational-cost" class="level3" data-number="45.6.3">
-<h3 data-number="45.6.3" class="anchored" data-anchor-id="computational-cost"><span class="header-section-number">45.6.3</span> Computational Cost</h3>
+<section id="computational-cost" class="level3" data-number="48.6.3">
+<h3 data-number="48.6.3" class="anchored" data-anchor-id="computational-cost"><span class="header-section-number">48.6.3</span> Computational Cost</h3>
 <p>Structural estimation is orders of magnitude more expensive than reduced-form regression. The cost arises from three sources:</p>
 <p><strong>Likelihood evaluation.</strong> Each evaluation of the structural likelihood or moment function requires solving the model for given parameters. For dynamic models (e.g., inventory models, dynamic discrete choice), this involves solving a dynamic programming problem at each iteration.</p>
 <p><strong>Optimization.</strong> The GMM or MLE objective is typically non-convex, requiring multiple starting points and global optimization algorithms. The PIN model with 5 parameters requires <span class="math inline">\(\sim 10\)</span> random starts; a richer model with <span class="math inline">\(\sim 20\)</span> parameters might require hundreds.</p>
@@ -2408,7 +2419,7 @@ Table&nbsp;45.7: Data Requirements for Structural Estimation
 <div id="computational-cost-comparison" class="cell" data-execution_count="24">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Illustration: computational cost comparison</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Illustration: computational cost comparison</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Reduced form: OLS regression</span></span>
@@ -2432,26 +2443,26 @@ Table&nbsp;45.7: Data Requirements for Structural Estimation
 <span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Computational Cost Comparison:"</span>)</span>
 <span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  OLS (100k obs): </span><span class="sc">{</span>ols_time<span class="op">*</span><span class="dv">1000</span><span class="sc">:.1f}</span><span class="ss"> ms per estimation"</span>)</span>
 <span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  PIN (250 days, 5 starts): </span><span class="sc">{</span>pin_time<span class="sc">:.1f}</span><span class="ss"> s per stock"</span>)</span>
-<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Ratio: </span><span class="sc">{</span>pin_time <span class="op">/</span> ols_time<span class="sc">:.0f}</span><span class="ss">x"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Ratio: </span><span class="sc">{</span>pin_time <span class="op">/</span> ols_time<span class="sc">:.0f}</span><span class="ss">x"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Computational Cost Comparison:
-  OLS (100k obs): 42.7 ms per estimation
-  PIN (250 days, 5 starts): 26.9 s per stock
-  Ratio: 632x</code></pre>
+  OLS (100k obs): 39.0 ms per estimation
+  PIN (250 days, 5 starts): 18.2 s per stock
+  Ratio: 466x</code></pre>
 </div>
 </div>
 </section>
-<section id="interpretation-risks" class="level3" data-number="45.6.4">
-<h3 data-number="45.6.4" class="anchored" data-anchor-id="interpretation-risks"><span class="header-section-number">45.6.4</span> Interpretation Risks</h3>
+<section id="interpretation-risks" class="level3" data-number="48.6.4">
+<h3 data-number="48.6.4" class="anchored" data-anchor-id="interpretation-risks"><span class="header-section-number">48.6.4</span> Interpretation Risks</h3>
 <p>The primary risk of structural estimation is model misspecification. If the model is wrong, the estimated parameters have no economic meaning and the counterfactual predictions are unreliable. Several strategies mitigate this risk:</p>
 <p><strong>Specification tests.</strong> Over-identifying restrictions (more moments than parameters) provide the Hansen <span class="math inline">\(J\)</span>-test for model fit. A rejection suggests misspecification, though the test has low power in small samples.</p>
 <p><strong>Model comparison.</strong> Estimate multiple nested or non-nested models and compare fit. If a simpler model fits the data equally well, prefer it (Occam’s razor).</p>
 <p><strong>Sensitivity analysis.</strong> Report how structural parameters change under plausible alternative assumptions (e.g., different functional forms for the impact function, different distributional assumptions for valuations).</p>
 <p><strong>Out-of-sample validation.</strong> Estimate the model on one sample period and test its predictions on a holdout sample. Structural models that fit in-sample but fail out-of-sample are likely overfit.</p>
 </section>
-<section id="journal-expectations" class="level3" data-number="45.6.5">
-<h3 data-number="45.6.5" class="anchored" data-anchor-id="journal-expectations"><span class="header-section-number">45.6.5</span> Journal Expectations</h3>
+<section id="journal-expectations" class="level3" data-number="48.6.5">
+<h3 data-number="48.6.5" class="anchored" data-anchor-id="journal-expectations"><span class="header-section-number">48.6.5</span> Journal Expectations</h3>
 <p>Structural papers in top finance journals are held to specific standards:</p>
 <p><strong>Identification clarity.</strong> The paper must clearly state which parameters are identified, from which moments, and what variation in the data provides identification. The <span class="citation" data-cites="rust1987optimal">Rust (<a href="references.html#ref-rust1987optimal" role="doc-biblioref">1987</a>)</span> critique that without clear identification, structural estimation is curve-fitting, must be addressed head-on.</p>
 <p><strong>Counterfactual credibility.</strong> Counterfactual exercises should be economically motivated and the range of counterfactual scenarios should not extrapolate far beyond the data.</p>
@@ -2472,8 +2483,8 @@ Table&nbsp;45.7: Data Requirements for Structural Estimation
 6.  **Structural Break in Market Microstructure.** Vietnam implemented tick size changes and trading hour extensions at various points. Using the PIN model and the Roll spread, estimate structural breaks in information asymmetry and transaction costs around these regulatory changes. Do the structural parameters change in the direction predicted by market microstructure theory? Use the @bai1998estimating sequential breakpoint methodology to formally test for and date the breaks. -->
 </section>
 </section>
-<section id="summary" class="level2" data-number="45.7">
-<h2 data-number="45.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">45.7</span> Summary</h2>
+<section id="summary" class="level2" data-number="48.7">
+<h2 data-number="48.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">48.7</span> Summary</h2>
 <p>This chapter introduced structural estimation as a distinct methodology for financial economics, one that trades the simplicity and transparency of reduced-form analysis for the ability to estimate economic primitives and conduct counterfactual policy evaluation. We implemented four classes of structural models: demand systems for financial assets, optimal execution and transaction cost models, IPO auction models, and limit order book models of informed trading.</p>
 <p>The demand system approach of <span class="citation" data-cites="koijen2019demand">Koijen and Yogo (<a href="references.html#ref-koijen2019demand" role="doc-biblioref">2019</a>)</span> reveals that institutional investors in Vietnam exhibit heterogeneous demand elasticities across characteristics, with foreign investors showing different sensitivity patterns than domestic institutions. Market impact estimation confirms the universality of the square-root law, while the Almgren-Chriss framework provides the optimal execution benchmark for large institutional orders. The Rock IPO model quantifies the information asymmetry premium embedded in Vietnamese IPO underpricing, and the PIN model estimates the probability of informed trading across the cross-section.</p>
 <p>Each model involves a tradeoff between the economic questions it can answer and the assumptions it requires. The decision to use structural estimation should be driven by the research question (specifically, whether counterfactual analysis is essential) and tempered by honest assessment of whether the model’s assumptions are sufficiently credible in the Vietnamese institutional environment. When they are, structural models provide insights that no amount of reduced-form regression can deliver.</p>
@@ -2515,9 +2526,12 @@ document.addEventListener("click", function (e) {
 });
 </script>
 </div>
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-almgren2001optimal" class="csl-entry" role="listitem">
 Almgren, Robert, and Neil Chriss. 2001. <span>“Optimal Execution of Portfolio Transactions.”</span> <em>Journal of Risk</em> 3: 5–40.
+</div>
+<div id="ref-vanderbeck2026flow" class="csl-entry" role="listitem">
+Beck, Philippe van der. 2026. <span>“Flow-Driven <span>ESG</span> Returns.”</span> <em>The Journal of Finance</em> 81 (6): 3275–324. <a href="https://doi.org/10.1111/jofi.70083">https://doi.org/10.1111/jofi.70083</a>.
 </div>
 <div id="ref-benveniste1989investment" class="csl-entry" role="listitem">
 Benveniste, Lawrence M, and Paul A Spindt. 1989. <span>“How Investment Bankers Determine the Offer Price and Allocation of New Issues.”</span> <em>Journal of Financial Economics</em> 24 (2): 343–61.
@@ -2529,7 +2543,7 @@ Berry, Steven, James Levinsohn, and Ariel Pakes. 1995. <span>“Automobile Price
 Bollen, Nicolas PB, Tom Smith, and Robert E Whaley. 2004. <span>“Modeling the Bid/Ask Spread: Measuring the Inventory-Holding Premium.”</span> <em>Journal of Financial Economics</em> 72 (1): 97–141.
 </div>
 <div id="ref-easley2002information" class="csl-entry" role="listitem">
-Easley, David, Soeren Hvidkjaer, and Maureen O’hara. 2002. <span>“Is Information Risk a Determinant of Asset Returns?”</span> <em>The Journal of Finance</em> 57 (5): 2185–2221.
+Easley, David, Soeren Hvidkjaer, and Maureen O’hara. 2002. <span>“Is Information Risk a Determinant of Asset Returns?”</span> <em>The Journal of Finance</em> 57 (5): 2185–221.
 </div>
 <div id="ref-easley1996liquidity" class="csl-entry" role="listitem">
 Easley, David, Nicholas M Kiefer, Maureen O’hara, and Joseph B Paperman. 1996. <span>“Liquidity, Information, and Infrequently Traded Stocks.”</span> <em>The Journal of Finance</em> 51 (4): 1405–36.
@@ -2541,7 +2555,7 @@ Foucault, Thierry. 1999. <span>“Order Flow Composition and Trading Costs in a 
 Gabaix, Xavier, Parameswaran Gopikrishnan, Vasiliki Plerou, and H Eugene Stanley. 2003. <span>“A Theory of Power-Law Distributions in Financial Market Fluctuations.”</span> <em>Nature</em> 423 (6937): 267–70.
 </div>
 <div id="ref-gabaix2021search" class="csl-entry" role="listitem">
-Gabaix, Xavier, and Ralph SJ Koijen. 2021. <span>“In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis.”</span> National Bureau of Economic Research.
+Gabaix, Xavier, and Ralph SJ Koijen. 2021. <em>In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis</em>. National Bureau of Economic Research.
 </div>
 <div id="ref-glosten1985bid" class="csl-entry" role="listitem">
 Glosten, Lawrence R, and Paul R Milgrom. 1985. <span>“Bid, Ask and Transaction Prices in a Specialist Market with Heterogeneously Informed Traders.”</span> <em>Journal of Financial Economics</em> 14 (1): 71–100. <a href="https://doi.org/10.1016/0304-405X(85)90044-3">https://doi.org/10.1016/0304-405X(85)90044-3</a>.
@@ -2550,7 +2564,7 @@ Glosten, Lawrence R, and Paul R Milgrom. 1985. <span>“Bid, Ask and Transaction
 Hasbrouck, Joel. 1991. <span>“Measuring the Information Content of Stock Trades.”</span> <em>The Journal of Finance</em> 46 (1): 179–207.
 </div>
 <div id="ref-hasbrouck2009trading" class="csl-entry" role="listitem">
-———. 2009. <span>“Trading Costs and Returns for US Equities: Estimating Effective Costs from Daily Data.”</span> <em>The Journal of Finance</em> 64 (3): 1445–77. <a href="https://doi.org/10.1111/j.1540-6261.2009.01469.x">https://doi.org/10.1111/j.1540-6261.2009.01469.x</a>.
+Hasbrouck, Joel. 2009. <span>“Trading Costs and Returns for US Equities: Estimating Effective Costs from Daily Data.”</span> <em>The Journal of Finance</em> 64 (3): 1445–77. <a href="https://doi.org/10.1111/j.1540-6261.2009.01469.x">https://doi.org/10.1111/j.1540-6261.2009.01469.x</a>.
 </div>
 <div id="ref-koijen2019demand" class="csl-entry" role="listitem">
 Koijen, Ralph SJ, and Motohiro Yogo. 2019. <span>“A Demand System Approach to Asset Pricing.”</span> <em>Journal of Political Economy</em> 127 (4): 1475–515.
@@ -2657,15 +2671,50 @@ document.addEventListener("DOMContentLoaded", function () {
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -2717,13 +2766,14 @@ document.addEventListener("DOMContentLoaded", function () {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -2757,16 +2807,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -2794,7 +2844,8 @@ document.addEventListener("DOMContentLoaded", function () {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -2803,8 +2854,69 @@ document.addEventListener("DOMContentLoaded", function () {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -2818,6 +2930,7 @@ document.addEventListener("DOMContentLoaded", function () {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -2980,44 +3093,54 @@ document.addEventListener("DOMContentLoaded", function () {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3116,19 +3239,22 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./62_corporate_finance_estimators.html" class="pagination-link" aria-label="Corporate Finance Estimators and Identification">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Corporate Finance Estimators and Identification</span></span>
+      <a href="./65_interest_deduction_caps.html" class="pagination-link" aria-label="Removing the Tax Benefits of Debt: Interest Deduction Caps">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Removing the Tax Benefits of Debt: Interest Deduction Caps</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./70_textual.html" class="pagination-link" aria-label="Textual Analysis">
-        <span class="nav-page-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="sourceCode" id="cb26" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Structural Models in Finance</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Structural Models in Finance</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>Most of empirical finance is reduced-form: regress returns on characteristics, estimate risk premia from factor portfolios, test whether a coefficient is significantly different from zero. Structural estimation takes a fundamentally different approach. It begins with an explicit economic model (i.e., specifying agents' preferences, information sets, constraints, and optimization problems) and estimates the model's primitive parameters directly from observed data. The payoff is the ability to perform counterfactual analysis: what would happen to prices if trading costs fell by half? How would IPO underpricing change if the allocation mechanism switched from book building to a uniform-price auction? What is the welfare cost of a particular market design choice? These questions are unanswerable within a reduced-form framework because they require knowledge of the data-generating process, not merely statistical associations within a single regime.</span>
 <span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -3563,7 +3689,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb26-449"><a href="#cb26-449" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-450"><a href="#cb26-450" aria-hidden="true" tabindex="-1"></a><span class="fu">### Demand Inelasticity and Its Implications</span></span>
 <span id="cb26-451"><a href="#cb26-451" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-452"><a href="#cb26-452" aria-hidden="true" tabindex="-1"></a>@gabaix2021search argue that the aggregate demand for equities is remarkably inelastic, with elasticity estimates on the order of 0.2 (meaning a 1% supply increase requires a 5% price decline to clear). The implications are profound: if demand is this inelastic, then flows (from index funds, foreign investors, retail traders) have outsized effects on prices. In Vietnamese markets, where foreign ownership caps create binding constraints on a key investor class, demand inelasticity may be even more severe.</span>
+<span id="cb26-452"><a href="#cb26-452" aria-hidden="true" tabindex="-1"></a>@gabaix2021search argue that the aggregate demand for equities is remarkably inelastic, with elasticity estimates on the order of 0.2 (meaning a 1% supply increase requires a 5% price decline to clear). The implications are profound: if demand is this inelastic, then flows (from index funds, foreign investors, retail traders) have outsized effects on prices. In Vietnamese markets, where foreign ownership caps create binding constraints on a key investor class, demand inelasticity may be even more severe. @vanderbeck2026flow applies the same logic to the cross-section: the price effect of moving a dollar into an ESG portfolio is the inverse of the aggregate elasticity matrix applied to the portfolio's tilt away from the market, and with inelastic holders it accounts for most of the outperformance of ESG stocks from 2012 to 2023. The <span class="co">[</span><span class="ot">chapter on ESG-driven flows</span><span class="co">](59_esg_driven_flows.qmd)</span> estimates this multiplier on simulated data with a foreign ownership limit.</span>
 <span id="cb26-453"><a href="#cb26-453" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-454"><a href="#cb26-454" aria-hidden="true" tabindex="-1"></a>The inelasticity also generates a role for "the market portfolio" as an equilibrium concept: if most investors hold portfolios close to the market (as in CAPM), then deviations from market weights require someone to absorb the excess supply, and the compensation required is the inverse of demand elasticity.</span>
 <span id="cb26-455"><a href="#cb26-455" aria-hidden="true" tabindex="-1"></a></span>
@@ -4583,7 +4709,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb26-1501"><a href="#cb26-1501" aria-hidden="true" tabindex="-1"></a>The demand system approach of @koijen2019demand reveals that institutional investors in Vietnam exhibit heterogeneous demand elasticities across characteristics, with foreign investors showing different sensitivity patterns than domestic institutions. Market impact estimation confirms the universality of the square-root law, while the Almgren-Chriss framework provides the optimal execution benchmark for large institutional orders. The Rock IPO model quantifies the information asymmetry premium embedded in Vietnamese IPO underpricing, and the PIN model estimates the probability of informed trading across the cross-section.</span>
 <span id="cb26-1502"><a href="#cb26-1502" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-1503"><a href="#cb26-1503" aria-hidden="true" tabindex="-1"></a>Each model involves a tradeoff between the economic questions it can answer and the assumptions it requires. The decision to use structural estimation should be driven by the research question (specifically, whether counterfactual analysis is essential) and tempered by honest assessment of whether the model's assumptions are sufficiently credible in the Vietnamese institutional environment. When they are, structural models provide insights that no amount of reduced-form regression can deliver.</span>
-</code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

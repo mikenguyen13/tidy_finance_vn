@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -10,10 +10,16 @@
 
 <title>35&nbsp; Institutional Trades, Flows, and Turnover Ratios – Applying Tidy Finance with Python to Vietnam</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -60,7 +66,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -91,18 +96,19 @@ div.csl-indent {
 <link href="./favicon.ico" rel="icon">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-bc185b5c5bdbcb35c2eb49d8a876ef70.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1776ed5e610a858552a3b6811fac5435.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5ee5e5a16e06a4aa31defda297eed821.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-1776ed5e610a858552a3b6811fac5435.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5ad3f0dc12840ecfd73dbe643b7b7aab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fc20c249b6966d7174585a5de817f1e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-5ad3f0dc12840ecfd73dbe643b7b7aab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -165,7 +171,7 @@ div.csl-indent {
 <meta name="citation_pdf_url" content="https://mikenguyen13.github.io/tidy_finance_vn/Applying-Tidy-Finance-with-Python-to-Vietnam.pdf">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -178,7 +184,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -207,7 +213,7 @@ window.Quarto = {
 <link rel="alternate" hreflang="x-default" href="https://mikenguyen13.github.io/tidy_finance_vn/52_institutional_trade_flow.html">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -230,6 +236,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -259,13 +266,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -359,6 +372,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -373,15 +387,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Applying Tidy Finance with Python to Vietnam</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -402,17 +415,18 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
     <a href="https://github.com/mikenguyen13/tidy_finance_vn" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./52_institutional_trade_flow.html"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Institutional Trades, Flows, and Turnover Ratios</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./52_institutional_trade_flow.html"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Institutional Trades, Flows, and Turnover Ratios</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -420,7 +434,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -431,13 +445,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Vietnam Financial Markets, Institutions, and Data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Vietnam Financial Markets, Institutions, and Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./00_institutional_background.html" class="sidebar-item-text sidebar-link">
@@ -484,13 +495,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Portfolio Construction, Risk, and Empirical Mechanics</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Portfolio Construction, Risk, and Empirical Mechanics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10_modern_portfolio_theory.html" class="sidebar-item-text sidebar-link">
@@ -543,13 +551,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Asset Pricing Models and Cross-Sectional Tests</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Asset Pricing Models and Cross-Sectional Tests</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./20_capm.html" class="sidebar-item-text sidebar-link">
@@ -596,13 +601,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Firm Fundamentals, Valuation, and Corporate Signals</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Firm Fundamentals, Valuation, and Corporate Signals</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./30_financial_statement_analysis.html" class="sidebar-item-text sidebar-link">
@@ -673,13 +675,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Ownership, Market Frictions, and International Exposure</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Ownership, Market Frictions, and International Exposure</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./50_institutional_ownership.html" class="sidebar-item-text sidebar-link">
@@ -706,96 +705,108 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./59_esg_driven_flows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">ESG Preferences Revealed by Fund Flows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./55_price_limits_and_volatility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span></a>
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./56_market_integration_and_segmentation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./57_exchange_rate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./58_deposit_franchise_branching.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Deposit Franchise and Bank Branch Restructuring</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Advanced Financial Modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Advanced Financial Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./60_event_studies.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Event Studies in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Event Studies in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./64_industrial_park_anchors.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Industrial Park Anchors and Developer Value</span></span></a>
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Industrial Park Anchors and Developer Value</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./61_tail_risk_extreme_events.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Tail Risk and Extreme Events</span></span></a>
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Tail Risk and Extreme Events</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./62_corporate_finance_estimators.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Corporate Finance Estimators and Identification</span></span></a>
+ <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Corporate Finance Estimators and Identification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./65_interest_deduction_caps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Removing the Tax Benefits of Debt: Interest Deduction Caps</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./63_structural_models_finance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">Alternative Data and AI for Finance</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Alternative Data and AI for Finance</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./70_textual.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./71_image.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./73_networks_graphs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">51</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./74_multimodel.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Multimodal Models in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">52</span>&nbsp; <span class="chapter-title">Multimodal Models in Finance</span></span></a>
   </div>
 </li>
       </ul>
@@ -803,7 +814,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./99_conclusion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+ <span class="menu-text"><span class="chapter-number">53</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -818,7 +829,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="-1">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="-1">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -904,10 +915,10 @@ window.Quarto = {
 <div class="toc-actions"><ul><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/edit/main/52_institutional_trade_flow.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./52_institutional_trade_flow.html"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Institutional Trades, Flows, and Turnover Ratios</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./50_institutional_ownership.html">Ownership, Market Frictions, and International Exposure</a></li><li class="breadcrumb-item"><a href="./52_institutional_trade_flow.html"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Institutional Trades, Flows, and Turnover Ratios</span></a></li></ol></nav>
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Institutional Trades, Flows, and Turnover Ratios</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
@@ -926,7 +937,7 @@ window.Quarto = {
 </header>
 
 
-<p>Institutional investors play a pivotal role in price discovery, corporate governance, and market liquidity. Understanding <em>how</em> institutions trade and <em>how much</em> they trade provides insights into both asset pricing dynamics and the real effects of institutional monitoring. The seminal work of <span class="citation" data-cites="grinblatt1995momentum">Grinblatt, Titman, and Wermers (<a href="references.html#ref-grinblatt1995momentum" role="doc-biblioref">1995</a>)</span> on mutual fund momentum trading, <span class="citation" data-cites="wermers2000mutual">Wermers (<a href="references.html#ref-wermers2000mutual" role="doc-biblioref">2000</a>)</span> on fund performance decomposition, and <span class="citation" data-cites="yan2008liquidity">Yan (<a href="references.html#ref-yan2008liquidity" role="doc-biblioref">2008</a>)</span> on the relationship between turnover and future returns all rely on accurately measured institutional trades, flows, and turnover.</p>
+<p>Institutional investors play a pivotal role in price discovery, corporate governance, and market liquidity. Understanding <em>how</em> institutions trade and <em>how much</em> they trade provides insights into both asset pricing dynamics and the real effects of institutional monitoring. The seminal work of <span class="citation" data-cites="grinblatt1995momentum">Grinblatt et al. (<a href="references.html#ref-grinblatt1995momentum" role="doc-biblioref">1995</a>)</span> on mutual fund momentum trading, <span class="citation" data-cites="wermers2000mutual">Wermers (<a href="references.html#ref-wermers2000mutual" role="doc-biblioref">2000</a>)</span> on fund performance decomposition, and <span class="citation" data-cites="yan2008liquidity">Yan (<a href="references.html#ref-yan2008liquidity" role="doc-biblioref">2008</a>)</span> on the relationship between turnover and future returns all rely on accurately measured institutional trades, flows, and turnover.</p>
 <p>In the United States, this research is enabled by the mandatory quarterly 13F filing system administered by the Securities and Exchange Commission (SEC). Every institutional investment manager with at least $100 million in qualifying assets must disclose their equity holdings within 45 days of each calendar quarter end. The Thomson-Reuters (now Refinitiv) 13F database, accessible through WRDS, provides the canonical data infrastructure for this literature.</p>
 <p>Vietnam’s equity market presents a fundamentally different institutional landscape. This chapter adapts the core methodology for the Vietnamese context, addressing five critical differences:</p>
 <ol type="1">
@@ -938,12 +949,12 @@ window.Quarto = {
 </ol>
 <section id="measuring-institutional-ownership-and-trading" class="level2" data-number="35.1">
 <h2 data-number="35.1" class="anchored" data-anchor-id="measuring-institutional-ownership-and-trading"><span class="header-section-number">35.1</span> Measuring Institutional Ownership and Trading</h2>
-<p>The measurement of institutional ownership and trading activity has been a central concern in empirical finance since <span class="citation" data-cites="gompers2003corporate">Gompers, Ishii, and Metrick (<a href="references.html#ref-gompers2003corporate" role="doc-biblioref">2003</a>)</span> documented the rise of institutional investors. The approach relies on comparing holdings snapshots across consecutive reporting periods to infer trades. If manager <span class="math inline">\(j\)</span> holds <span class="math inline">\(h_{j,i,t}\)</span> shares of stock <span class="math inline">\(i\)</span> at time <span class="math inline">\(t\)</span>, then the inferred trade is:</p>
+<p>The measurement of institutional ownership and trading activity has been a central concern in empirical finance since <span class="citation" data-cites="gompers2003corporate">Gompers et al. (<a href="references.html#ref-gompers2003corporate" role="doc-biblioref">2003</a>)</span> documented the rise of institutional investors. The approach relies on comparing holdings snapshots across consecutive reporting periods to infer trades. If manager <span class="math inline">\(j\)</span> holds <span class="math inline">\(h_{j,i,t}\)</span> shares of stock <span class="math inline">\(i\)</span> at time <span class="math inline">\(t\)</span>, then the inferred trade is:</p>
 <p><span id="eq-trade-simple"><span class="math display">\[
 \Delta h_{j,i,t} = h_{j,i,t} - h_{j,i,t-1}
 \tag{35.1}\]</span></span></p>
 <p>where <span class="math inline">\(\Delta h_{j,i,t} &gt; 0\)</span> indicates a buy and <span class="math inline">\(\Delta h_{j,i,t} &lt; 0\)</span> indicates a sale. This simple differencing approach requires that holdings are observed at regular intervals (e.g., quarterly), share counts are adjusted for corporate actions between reporting dates, and entry and exit from the dataset are handled appropriately.</p>
-<p><span class="citation" data-cites="chen2000value">Chen, Jegadeesh, and Wermers (<a href="references.html#ref-chen2000value" role="doc-biblioref">2000</a>)</span> introduced the concept of ownership <em>breadth</em> (i.e., the number of institutions holding a stock) and showed that changes in breadth predict future returns. <span class="citation" data-cites="sias2004institutional">Sias (<a href="references.html#ref-sias2004institutional" role="doc-biblioref">2004</a>)</span> decomposed institutional demand into a herding component and an information component. <span class="citation" data-cites="yan2008liquidity">Yan (<a href="references.html#ref-yan2008liquidity" role="doc-biblioref">2008</a>)</span> linked fund turnover to information-based trading and documented that high-turnover funds outperform, challenging the view that turnover reflects noise trading.</p>
+<p><span class="citation" data-cites="chen2000value">Chen et al. (<a href="references.html#ref-chen2000value" role="doc-biblioref">2000</a>)</span> introduced the concept of ownership <em>breadth</em> (i.e., the number of institutions holding a stock) and showed that changes in breadth predict future returns. <span class="citation" data-cites="sias2004institutional">Sias (<a href="references.html#ref-sias2004institutional" role="doc-biblioref">2004</a>)</span> decomposed institutional demand into a herding component and an information component. <span class="citation" data-cites="yan2008liquidity">Yan (<a href="references.html#ref-yan2008liquidity" role="doc-biblioref">2008</a>)</span> linked fund turnover to information-based trading and documented that high-turnover funds outperform, challenging the view that turnover reflects noise trading.</p>
 </section>
 <section id="trade-classification" class="level2" data-number="35.2">
 <h2 data-number="35.2" class="anchored" data-anchor-id="trade-classification"><span class="header-section-number">35.2</span> Trade Classification</h2>
@@ -988,7 +999,7 @@ Table&nbsp;35.1: Trade Classification Taxonomy
 </div>
 </figure>
 </div>
-<p>This classification is informative because initiating buys and terminating sales represent discrete portfolio decisions with different information content from marginal position adjustments <span class="citation" data-cites="alexander2007does">(<a href="references.html#ref-alexander2007does" role="doc-biblioref">Alexander, Cici, and Gibson 2007</a>)</span>.</p>
+<p>This classification is informative because initiating buys and terminating sales represent discrete portfolio decisions with different information content from marginal position adjustments <span class="citation" data-cites="alexander2007does">(<a href="references.html#ref-alexander2007does" role="doc-biblioref">Alexander et al. 2007</a>)</span>.</p>
 </section>
 <section id="turnover-measures" class="level2" data-number="35.3">
 <h2 data-number="35.3" class="anchored" data-anchor-id="turnover-measures"><span class="header-section-number">35.3</span> Turnover Measures</h2>
@@ -1025,10 +1036,10 @@ Table&nbsp;35.1: Trade Classification Taxonomy
 </section>
 <section id="sec-institutional-flow-pressure" class="level2" data-number="35.6">
 <h2 data-number="35.6" class="anchored" data-anchor-id="sec-institutional-flow-pressure"><span class="header-section-number">35.6</span> Flow-Induced Price Pressure and the Arithmetic of Measuring It</h2>
-<p>The <span class="citation" data-cites="coval2007asset">Coval and Stafford (<a href="references.html#ref-coval2007asset" role="doc-biblioref">2007</a>)</span> result did not stay a fact about fire sales for long; it became an identification strategy. If a mutual fund facing large redemptions must raise cash, and if the redemption decisions of that fund’s own investors are unrelated to the fundamentals of any individual stock it happens to hold, then the selling pressure transmitted to those stocks is a source of price variation that is plausibly orthogonal to firm value. <span class="citation" data-cites="edmans2012real">Edmans, Goldstein, and Jiang (<a href="references.html#ref-edmans2012real" role="doc-biblioref">2012</a>)</span> turned this logic into an instrument for non-fundamental price movement and used it to show that depressed prices attract takeover bids. <span class="citation" data-cites="khan2012mutual">Khan, Kogan, and Serafeim (<a href="references.html#ref-khan2012mutual" role="doc-biblioref">2012</a>)</span> applied it to the timing of seasoned equity offerings, <span class="citation" data-cites="lou2012flow">D. Lou (<a href="references.html#ref-lou2012flow" role="doc-biblioref">2012</a>)</span> built the closely related flow-induced trading (FIT) measure and used it to explain return predictability, and <span class="citation" data-cites="lou2018flow">X. Lou and Wang (<a href="references.html#ref-lou2018flow" role="doc-biblioref">2018</a>)</span> and <span class="citation" data-cites="dessaint2019noisy">Dessaint et al. (<a href="references.html#ref-dessaint2019noisy" role="doc-biblioref">2019</a>)</span> used outflow-induced pressure to ask whether managers learn from prices when setting investment. Within a decade the measure had become one of the most heavily used instruments in empirical corporate finance, appearing in work on investment, innovation, disclosure, payout, CEO turnover, and governance.</p>
+<p>The <span class="citation" data-cites="coval2007asset">Coval and Stafford (<a href="references.html#ref-coval2007asset" role="doc-biblioref">2007</a>)</span> result did not stay a fact about fire sales for long; it became an identification strategy. If a mutual fund facing large redemptions must raise cash, and if the redemption decisions of that fund’s own investors are unrelated to the fundamentals of any individual stock it happens to hold, then the selling pressure transmitted to those stocks is a source of price variation that is plausibly orthogonal to firm value. <span class="citation" data-cites="edmans2012real">Edmans et al. (<a href="references.html#ref-edmans2012real" role="doc-biblioref">2012</a>)</span> turned this logic into an instrument for non-fundamental price movement and used it to show that depressed prices attract takeover bids. <span class="citation" data-cites="khan2012mutual">Khan et al. (<a href="references.html#ref-khan2012mutual" role="doc-biblioref">2012</a>)</span> applied it to the timing of seasoned equity offerings, <span class="citation" data-cites="lou2012flow">Lou (<a href="references.html#ref-lou2012flow" role="doc-biblioref">2012</a>)</span> built the closely related flow-induced trading (FIT) measure and used it to explain return predictability, and <span class="citation" data-cites="lou2018flow">Lou and Wang (<a href="references.html#ref-lou2018flow" role="doc-biblioref">2018</a>)</span> and <span class="citation" data-cites="dessaint2019noisy">Dessaint et al. (<a href="references.html#ref-dessaint2019noisy" role="doc-biblioref">2019</a>)</span> used outflow-induced pressure to ask whether managers learn from prices when setting investment. Within a decade the measure had become one of the most heavily used instruments in empirical corporate finance, appearing in work on investment, innovation, disclosure, payout, CEO turnover, and governance.</p>
 <section id="sec-institutional-mfflow" class="level3" data-number="35.6.1">
 <h3 data-number="35.6.1" class="anchored" data-anchor-id="sec-institutional-mfflow"><span class="header-section-number">35.6.1</span> The Standard Measure</h3>
-<p>The workhorse construction is the mutual fund price pressure variable of <span class="citation" data-cites="edmans2012real">Edmans, Goldstein, and Jiang (<a href="references.html#ref-edmans2012real" role="doc-biblioref">2012</a>)</span>:</p>
+<p>The workhorse construction is the mutual fund price pressure variable of <span class="citation" data-cites="edmans2012real">Edmans et al. (<a href="references.html#ref-edmans2012real" role="doc-biblioref">2012</a>)</span>:</p>
 <p><span id="eq-mfflow"><span class="math display">\[
 \text{MFFlow}_{i,t} = \sum_{j} \frac{F_{j,t} \times \text{SHARES}_{i,j,t-1} \times \text{PRC}_{i,t-1}}{\text{TA}_{j,t-1} \times \text{VOL}_{i,t}}
 \tag{35.6}\]</span></span></p>
@@ -1053,17 +1064,17 @@ Table&nbsp;35.1: Trade Classification Taxonomy
 <h3 data-number="35.6.4" class="anchored" data-anchor-id="sec-institutional-flow-pressure-vietnam"><span class="header-section-number">35.6.4</span> What This Means for Vietnamese Research</h3>
 <p>The US design is hard to transplant directly, for the reason set out at the start of this chapter: there is no 13F analogue, so the quarterly holdings panel that <a href="#eq-mfflow" class="quarto-xref">Equation&nbsp;<span>35.6</span></a> requires does not exist for most institutional investors. The domestic open-ended fund industry that does disclose holdings is small relative to market capitalization, so even a correctly constructed hypothetical sale would be a negligible fraction of a typical HOSE stock’s trading volume. That is a recipe for a weak instrument no matter how carefully it is scaled.</p>
 <p>The more promising observation is that Vietnam offers a setting in which flow-induced trading does not have to be imputed at all. The exchange-traded funds tracking Vietnamese indices, domestically the DCVFMVN30, DCVFM VNDIAMOND and SSIAM VNFIN LEAD funds and offshore the VanEck Vietnam and Fubon FTSE Vietnam ETFs, publish creations and redemptions at daily frequency against disclosed, rule-based baskets. The trade that a creation or redemption forces is therefore <em>observable and mechanical</em> rather than assumed: the fund must transact the basket, in the index weights, on a known schedule. This removes the pro-rata assumption that <span class="citation" data-cites="berger2023selection">Berger (<a href="references.html#ref-berger2023selection" role="doc-biblioref">2023</a>)</span> attacks, because for an index ETF the pro-rata trade is what genuinely happens, and it removes the quarterly-approximation problem, because the flow is daily. The large Taiwanese retail-driven inflows into the Fubon FTSE Vietnam ETF over 2021 to 2023 are an especially clean demand shock, in that the appetite of Taiwanese retail investors for a Vietnam product is difficult to link to the fundamentals of any individual Vietnamese firm. The VNDIAMOND family is interesting for the opposite reason: its constituents are selected precisely because they sit at or near their foreign ownership limits, so ETF-driven demand interacts directly with the binding constraint analyzed in <a href="#sec-institutionalfol-util" class="quarto-xref"><span>Section 42.1</span></a> and <a href="#sec-institutionalroom-premium" class="quarto-xref"><span>Section 42.2</span></a>.</p>
-<p>Vietnam’s price limits give one further reason to keep volume out of the denominator, and it is specific to this market. Trading volume collapses on limit days and can approach zero when a stock locks at the band with an unfilled order queue, which is exactly when the day’s return is most extreme. A volume-scaled pressure measure therefore explodes on precisely the observations that dominate the return regression, giving the denominator a second channel through which it imports the outcome variable. How often this happens on HOSE and HNX is documented in <a href="55_price_limits_and_volatility.html#sec-price-limit-prevalence" class="quarto-xref"><span>Section 38.2</span></a>, and the censoring it induces in returns is analyzed in <a href="55_price_limits_and_volatility.html#sec-price-limit-distortion" class="quarto-xref"><span>Section 38.3</span></a>. Shares outstanding, which no amount of trading on a given day can change, is the safer scaling variable here for the same reason it is safer in US data.</p>
+<p>Vietnam’s price limits give one further reason to keep volume out of the denominator, and it is specific to this market. Trading volume collapses on limit days and can approach zero when a stock locks at the band with an unfilled order queue, which is exactly when the day’s return is most extreme. A volume-scaled pressure measure therefore explodes on precisely the observations that dominate the return regression, giving the denominator a second channel through which it imports the outcome variable. How often this happens on HOSE and HNX is documented in <a href="55_price_limits_and_volatility.html#sec-price-limit-prevalence" class="quarto-xref"><span>Section 39.2</span></a>, and the censoring it induces in returns is analyzed in <a href="55_price_limits_and_volatility.html#sec-price-limit-distortion" class="quarto-xref"><span>Section 39.3</span></a>. Shares outstanding, which no amount of trading on a given day can change, is the safer scaling variable here for the same reason it is safer in US data.</p>
 <p>Six practical rules follow for anyone building a flow-pressure measure on Vietnamese data.</p>
 <ol type="1">
 <li><strong>Construct the measure in shares and scale by shares outstanding at <span class="math inline">\(t-1\)</span>.</strong> Do not scale by contemporaneous dollar volume.</li>
 <li><strong>Date every price in the construction at <span class="math inline">\(t-1\)</span>.</strong> If a price from period <span class="math inline">\(t\)</span> appears anywhere in the formula, the measure contains the period-<span class="math inline">\(t\)</span> return.</li>
 <li><strong>Report the reversal test as a headline result, not a robustness check.</strong> It is the only evidence separating non-fundamental pressure from information, and after <span class="citation" data-cites="wardlaw2020measuring">Wardlaw (<a href="references.html#ref-wardlaw2020measuring" role="doc-biblioref">2020</a>)</span> a flow-pressure result without it should not be believed.</li>
 <li><strong>Validate the imputed trade against an observed one wherever possible.</strong> Vietnam publishes daily foreign net buy and sell values by ticker, and ETF baskets are disclosed; both offer a check on whether assumed trading behaviour matches realized trades.</li>
-<li><strong>Run the expected-flow placebo.</strong> Replacing realized flows with predicted flows, in the spirit of the expected flow-induced trading construction in <span class="citation" data-cites="lou2012flow">D. Lou (<a href="references.html#ref-lou2012flow" role="doc-biblioref">2012</a>)</span>, tests whether the result is driven by the flow shock or by the holdings pattern.</li>
+<li><strong>Run the expected-flow placebo.</strong> Replacing realized flows with predicted flows, in the spirit of the expected flow-induced trading construction in <span class="citation" data-cites="lou2012flow">Lou (<a href="references.html#ref-lou2012flow" role="doc-biblioref">2012</a>)</span>, tests whether the result is driven by the flow shock or by the holdings pattern.</li>
 <li><strong>Report first-stage strength.</strong> With institutional ownership as shallow as it is in Vietnam, a weak instrument is the default expectation and has to be ruled out explicitly.</li>
 </ol>
-<p>It is worth noting where this literature has moved. The measurement debate above is, at bottom, about how much price a given quantity of forced trading moves, which is the slope of the aggregate demand curve. That question is now attacked directly by the demand-system approach of <span class="citation" data-cites="koijen2019demand">Koijen and Yogo (<a href="references.html#ref-koijen2019demand" role="doc-biblioref">2019</a>)</span> and the inelastic markets hypothesis of <span class="citation" data-cites="gabaix2021search">Gabaix and Koijen (<a href="references.html#ref-gabaix2021search" role="doc-biblioref">2021</a>)</span>, which infer the price impact of flows from the structure of investor demand rather than from a single instrument. <span class="citation" data-cites="greenwood2011stock">Greenwood and Thesmar (<a href="references.html#ref-greenwood2011stock" role="doc-biblioref">2011</a>)</span>, whose fragility measure aggregates the volatility of a stock’s owners’ flows rather than one quarter’s realization, and <span class="citation" data-cites="frazzini2008dumb">Frazzini and Lamont (<a href="references.html#ref-frazzini2008dumb" role="doc-biblioref">2008</a>)</span>, on the return consequences of flow-chasing by retail investors, are useful complements from the earlier tradition. For a researcher entering the field now, the sequence worth reading is <span class="citation" data-cites="coval2007asset">Coval and Stafford (<a href="references.html#ref-coval2007asset" role="doc-biblioref">2007</a>)</span> and <span class="citation" data-cites="edmans2012real">Edmans, Goldstein, and Jiang (<a href="references.html#ref-edmans2012real" role="doc-biblioref">2012</a>)</span> for the original design, <span class="citation" data-cites="wardlaw2020measuring">Wardlaw (<a href="references.html#ref-wardlaw2020measuring" role="doc-biblioref">2020</a>)</span> and <span class="citation" data-cites="berger2023selection">Berger (<a href="references.html#ref-berger2023selection" role="doc-biblioref">2023</a>)</span> for what went wrong with it, and <span class="citation" data-cites="koijen2019demand">Koijen and Yogo (<a href="references.html#ref-koijen2019demand" role="doc-biblioref">2019</a>)</span> and <span class="citation" data-cites="gabaix2021search">Gabaix and Koijen (<a href="references.html#ref-gabaix2021search" role="doc-biblioref">2021</a>)</span> for the framework that has largely displaced it.</p>
+<p>It is worth noting where this literature has moved. The measurement debate above is, at bottom, about how much price a given quantity of forced trading moves, which is the slope of the aggregate demand curve. That question is now attacked directly by the demand-system approach of <span class="citation" data-cites="koijen2019demand">Koijen and Yogo (<a href="references.html#ref-koijen2019demand" role="doc-biblioref">2019</a>)</span> and the inelastic markets hypothesis of <span class="citation" data-cites="gabaix2021search">Gabaix and Koijen (<a href="references.html#ref-gabaix2021search" role="doc-biblioref">2021</a>)</span>, which infer the price impact of flows from the structure of investor demand rather than from a single instrument. <span class="citation" data-cites="greenwood2011stock">Greenwood and Thesmar (<a href="references.html#ref-greenwood2011stock" role="doc-biblioref">2011</a>)</span>, whose fragility measure aggregates the volatility of a stock’s owners’ flows rather than one quarter’s realization, and <span class="citation" data-cites="frazzini2008dumb">Frazzini and Lamont (<a href="references.html#ref-frazzini2008dumb" role="doc-biblioref">2008</a>)</span>, on the return consequences of flow-chasing by retail investors, are useful complements from the earlier tradition. For a researcher entering the field now, the sequence worth reading is <span class="citation" data-cites="coval2007asset">Coval and Stafford (<a href="references.html#ref-coval2007asset" role="doc-biblioref">2007</a>)</span> and <span class="citation" data-cites="edmans2012real">Edmans et al. (<a href="references.html#ref-edmans2012real" role="doc-biblioref">2012</a>)</span> for the original design, <span class="citation" data-cites="wardlaw2020measuring">Wardlaw (<a href="references.html#ref-wardlaw2020measuring" role="doc-biblioref">2020</a>)</span> and <span class="citation" data-cites="berger2023selection">Berger (<a href="references.html#ref-berger2023selection" role="doc-biblioref">2023</a>)</span> for what went wrong with it, and <span class="citation" data-cites="koijen2019demand">Koijen and Yogo (<a href="references.html#ref-koijen2019demand" role="doc-biblioref">2019</a>)</span> and <span class="citation" data-cites="gabaix2021search">Gabaix and Koijen (<a href="references.html#ref-gabaix2021search" role="doc-biblioref">2021</a>)</span> for the framework that has largely displaced it.</p>
 </section>
 </section>
 <section id="sec-institutionaldata" class="level1" data-number="36">
@@ -1144,7 +1155,7 @@ Table&nbsp;36.1: DataCore.vn Datasets Used in This Chapter
 <div id="datacore-reader" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>DataCoreReader: Unified Data Access Layer</summary>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@dataclass</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@dataclass</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> DataCoreReader:</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Unified reader for DataCore.vn datasets stored locally.</span></span>
@@ -1259,7 +1270,7 @@ Table&nbsp;36.1: DataCore.vn Datasets Used in This Chapter
 <span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  Cleared </span><span class="sc">{</span>n<span class="sc">}</span><span class="ss"> cached datasets"</span>)</span>
 <span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a><span class="co"># Initialize:</span></span>
-<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a><span class="co"># dc = DataCoreReader('/path/to/datacore_data', file_format='parquet')</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a><span class="co"># dc = DataCoreReader('/path/to/datacore_data', file_format='parquet')</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1276,7 +1287,7 @@ Table&nbsp;36.1: DataCore.vn Datasets Used in This Chapter
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Vietnamese Corporate Actions
+<span class="screen-reader-only">Note</span>Vietnamese Corporate Actions
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1292,7 +1303,7 @@ Vietnamese Corporate Actions
 <div id="corporate-action-adjustment" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Corporate Action Adjustment Factor Construction</summary>
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_adjustment_factors(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_adjustment_factors(</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    corporate_actions: pd.DataFrame,</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> pd.DataFrame:</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
@@ -1390,7 +1401,7 @@ Vietnamese Corporate Actions
 <span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>    factor_from <span class="op">=</span> get_cfacshr_at_date(ticker, date_from, adj_factors)</span>
 <span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>    factor_to <span class="op">=</span> get_cfacshr_at_date(ticker, date_to, adj_factors)</span>
 <span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>    relative_factor <span class="op">=</span> factor_to <span class="op">/</span> factor_from</span>
-<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> shares <span class="op">*</span> relative_factor</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> shares <span class="op">*</span> relative_factor</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1399,7 +1410,7 @@ Vietnamese Corporate Actions
 <div id="price-processing" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Step 1: Price Data Processing</summary>
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> process_prices(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> process_prices(</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    prices: pd.DataFrame,</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    adj_factors: pd.DataFrame,</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    begdate: <span class="bu">str</span> <span class="op">=</span> <span class="st">'2010-01-01'</span>,</span>
@@ -1489,7 +1500,7 @@ Vietnamese Corporate Actions
 <span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>        axis<span class="op">=</span><span class="dv">1</span></span>
 <span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> price_q, qret</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> price_q, qret</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -1498,19 +1509,19 @@ Vietnamese Corporate Actions
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Performance Optimization
+<span class="screen-reader-only">Tip</span>Performance Optimization
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>The <code>get_cfacshr_at_date</code> function uses a row-wise lookup which can be slow for large datasets. For production use with millions of rows, vectorize using <code>pd.merge_asof()</code>:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>price_q <span class="op">=</span> pd.merge_asof(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>price_q <span class="op">=</span> pd.merge_asof(</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    price_q.sort_values(<span class="st">'qdate'</span>),</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    adj_factors.sort_values(<span class="st">'ex_date'</span>),</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    by<span class="op">=</span><span class="st">'ticker'</span>,</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    left_on<span class="op">=</span><span class="st">'qdate'</span>,</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    right_on<span class="op">=</span><span class="st">'ex_date'</span>,</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    direction<span class="op">=</span><span class="st">'backward'</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>).fillna({<span class="st">'cfacshr'</span>: <span class="fl">1.0</span>})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>).fillna({<span class="st">'cfacshr'</span>: <span class="fl">1.0</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <p>The output is a quarterly panel of stock-level observations (@tbl-institutional-price-vars)</p>
@@ -1571,7 +1582,7 @@ Table&nbsp;37.1: Quarter-End Price Panel Variables
 <div id="ownership-taxonomy" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Vietnamese Ownership Type Classification</summary>
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OwnershipType:</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OwnershipType:</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Vietnamese ownership type classification.</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">    </span></span>
@@ -1628,7 +1639,7 @@ Table&nbsp;37.1: Quarter-End Price Panel Variables
 <span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">any</span>(kw <span class="kw">in</span> name <span class="cf">for</span> kw <span class="kw">in</span> cls.FOREIGN_KEYWORDS):</span>
 <span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> cls.FOREIGN_INST</span>
 <span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>        </span>
-<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> cls.INDIVIDUAL</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> cls.INDIVIDUAL</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1644,7 +1655,7 @@ Table&nbsp;37.1: Quarter-End Price Panel Variables
 <div id="holdings-panel" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Steps 2–4: Holdings Panel Construction</summary>
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_holdings_panel(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_holdings_panel(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    ownership: pd.DataFrame,</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    adj_factors: pd.DataFrame,</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    price_q: pd.DataFrame,</span>
@@ -1769,7 +1780,7 @@ Table&nbsp;37.1: Quarter-End Price Panel Variables
 <span id="cb6-123"><a href="#cb6-123" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Stocks: </span><span class="sc">{</span>holdings[<span class="st">'ticker'</span>]<span class="sc">.</span>nunique()<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb6-124"><a href="#cb6-124" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Quarters: </span><span class="sc">{</span>holdings[<span class="st">'rdate'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb6-125"><a href="#cb6-125" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb6-126"><a href="#cb6-126" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> holdings</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-126"><a href="#cb6-126" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> holdings</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1791,7 +1802,7 @@ IO_{i,t}^{\text{type}} = \frac{\sum_{j \in \mathcal{J}^{\text{type}}} h_{j,i,t}}
 <div id="io-ratio-computation" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Institutional Ownership Ratio Computation</summary>
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_io_ratios(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_io_ratios(</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    holdings: pd.DataFrame,</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    price_q: pd.DataFrame,</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> pd.DataFrame:</span>
@@ -1838,7 +1849,7 @@ IO_{i,t}^{\text{type}} = \frac{\sum_{j \in \mathcal{J}^{\text{type}}} h_{j,i,t}}
 <span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>        io_wide[inst_cols].<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> io_wide[<span class="st">'tso'</span>]</span>
 <span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> io_wide</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> io_wide</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1852,7 +1863,7 @@ HHI_{i,t} = \sum_{j=1}^{N_{i,t}} \left(\frac{h_{j,i,t}}{\sum_{k=1}^{N_{i,t}} h_{
 <div id="hhi-computation" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Ownership Concentration (HHI)</summary>
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_hhi(holdings: pd.DataFrame) <span class="op">-&gt;</span> pd.DataFrame:</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_hhi(holdings: pd.DataFrame) <span class="op">-&gt;</span> pd.DataFrame:</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Compute HHI for each stock-quarter, overall and institutional."""</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> _hhi(shares: pd.Series) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        total <span class="op">=</span> shares.<span class="bu">sum</span>()</span>
@@ -1876,13 +1887,13 @@ HHI_{i,t} = \sum_{j=1}^{N_{i,t}} \left(\frac{h_{j,i,t}}{\sum_{k=1}^{N_{i,t}} h_{
 <span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>        .rename(columns<span class="op">=</span>{<span class="st">'shares_adj'</span>: <span class="st">'hhi_institutional'</span>})</span>
 <span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> hhi_overall.merge(hhi_inst, on<span class="op">=</span>[<span class="st">'ticker'</span>, <span class="st">'rdate'</span>], how<span class="op">=</span><span class="st">'left'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> hhi_overall.merge(hhi_inst, on<span class="op">=</span>[<span class="st">'ticker'</span>, <span class="st">'rdate'</span>], how<span class="op">=</span><span class="st">'left'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 <section id="sec-institutionalbreadth" class="level2" data-number="39.3">
 <h2 data-number="39.3" class="anchored" data-anchor-id="sec-institutionalbreadth"><span class="header-section-number">39.3</span> Ownership Breadth</h2>
-<p>Following <span class="citation" data-cites="chen2000value">Chen, Jegadeesh, and Wermers (<a href="references.html#ref-chen2000value" role="doc-biblioref">2000</a>)</span>, ownership breadth is the number of institutional holders:</p>
+<p>Following <span class="citation" data-cites="chen2000value">Chen et al. (<a href="references.html#ref-chen2000value" role="doc-biblioref">2000</a>)</span>, ownership breadth is the number of institutional holders:</p>
 <p><span id="eq-breadth"><span class="math display">\[
 \text{Breadth}_{i,t} = \#\{j : h_{j,i,t} &gt; 0, \, j \in \mathcal{J}\}
 \tag{39.4}\]</span></span></p>
@@ -1893,7 +1904,7 @@ HHI_{i,t} = \sum_{j=1}^{N_{i,t}} \left(\frac{h_{j,i,t}}{\sum_{k=1}^{N_{i,t}} h_{
 <div id="breadth-computation" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Ownership Breadth and Breadth Changes</summary>
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_breadth(holdings: pd.DataFrame) <span class="op">-&gt;</span> pd.DataFrame:</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_breadth(holdings: pd.DataFrame) <span class="op">-&gt;</span> pd.DataFrame:</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Compute ownership breadth and changes by type."""</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    breadth <span class="op">=</span> (</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        holdings[</span>
@@ -1927,7 +1938,7 @@ HHI_{i,t} = \sum_{j=1}^{N_{i,t}} \left(\frac{h_{j,i,t}}{\sum_{k=1}^{N_{i,t}} h_{
 <span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>            breadth_wide.groupby(<span class="st">'ticker'</span>)[col].diff()</span>
 <span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>        )</span>
 <span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> breadth_wide</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> breadth_wide</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>(<span class="math inline">\(\text{BS} = -1\)</span>) is generated for the prior position, dated to the quarter after the last report.</p>
@@ -1942,7 +1953,7 @@ HHI_{i,t} = \sum_{j=1}^{N_{i,t}} \left(\frac{h_{j,i,t}}{\sum_{k=1}^{N_{i,t}} h_{
 <div id="trade-computation" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Step 5: Institutional Trade Computation</summary>
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_trades(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_trades(</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    holdings: pd.DataFrame,</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    adj_factors: pd.DataFrame,</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> pd.DataFrame:</span>
@@ -2052,7 +2063,7 @@ HHI_{i,t} = \sum_{j=1}^{N_{i,t}} \left(\frac{h_{j,i,t}}{\sum_{k=1}^{N_{i,t}} h_{
 <span id="cb10-108"><a href="#cb10-108" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Terminating sales:</span><span class="sc">{</span>(trades[<span class="st">'buysale'</span>] <span class="op">==</span> <span class="op">-</span><span class="dv">1</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb10-109"><a href="#cb10-109" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Regular sales:    </span><span class="sc">{</span>(trades[<span class="st">'buysale'</span>] <span class="op">==</span> <span class="op">-</span><span class="dv">2</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb10-110"><a href="#cb10-110" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb10-111"><a href="#cb10-111" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> trades</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb10-111"><a href="#cb10-111" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> trades</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <section id="sec-institutionaltrade-viz" class="level3" data-number="39.4.1">
@@ -2062,7 +2073,7 @@ HHI_{i,t} = \sum_{j=1}^{N_{i,t}} \left(\frac{h_{j,i,t}}{\sum_{k=1}^{N_{i,t}} h_{
 <div aria-describedby="fig-trade-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_trade_distribution(trades: pd.DataFrame):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_trade_distribution(trades: pd.DataFrame):</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Plot time series of trade types by quarter."""</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    bs_labels <span class="op">=</span> {</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>        <span class="dv">1</span>: <span class="st">'Initiating Buy'</span>, <span class="dv">2</span>: <span class="st">'Incremental Buy'</span>,</span>
@@ -2105,7 +2116,7 @@ HHI_{i,t} = \sum_{j=1}^{N_{i,t}} \left(\frac{h_{j,i,t}}{\sum_{k=1}^{N_{i,t}} h_{
 <span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
 <span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
 <span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a><span class="co"># plot_trade_distribution(trades)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a><span class="co"># plot_trade_distribution(trades)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-trade-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2118,7 +2129,7 @@ Figure&nbsp;39.1
 <div aria-describedby="fig-net-trading-by-type-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_net_trading_by_type(trades: pd.DataFrame, price_q: pd.DataFrame):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_net_trading_by_type(trades: pd.DataFrame, price_q: pd.DataFrame):</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Plot net trading volume by owner type over time."""</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    _t <span class="op">=</span> trades.merge(</span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>        price_q[[<span class="st">'ticker'</span>, <span class="st">'qdate'</span>, <span class="st">'p'</span>]],</span>
@@ -2147,7 +2158,7 @@ Figure&nbsp;39.1
 <span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
 <span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
 <span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a><span class="co"># plot_net_trading_by_type(trades, price_q)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a><span class="co"># plot_net_trading_by_type(trades, price_q)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-net-trading-by-type-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2175,7 +2186,7 @@ R_{j,t}^{p} = \frac{\sum_{i=1}^{N_{j,t}} h_{j,i,t} \cdot P_{i,t} \cdot r_{i,t+1}
 <div id="assets-computation" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Step 6a: Portfolio Assets and Returns</summary>
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_assets_and_returns(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_assets_and_returns(</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    holdings: pd.DataFrame,</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    price_q: pd.DataFrame,</span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> pd.DataFrame:</span>
@@ -2208,7 +2219,7 @@ R_{j,t}^{p} = \frac{\sum_{i=1}^{N_{j,t}} h_{j,i,t} \cdot P_{i,t} \cdot r_{i,t+1}
 <span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>    assets[<span class="st">'pret'</span>] <span class="op">=</span> assets[<span class="st">'total_next'</span>] <span class="op">/</span> assets[<span class="st">'total_curr'</span>]</span>
 <span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>    assets <span class="op">=</span> assets.drop(columns<span class="op">=</span>[<span class="st">'total_next'</span>, <span class="st">'total_curr'</span>])</span>
-<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> assets</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> assets</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -2226,7 +2237,7 @@ G_{j,t} = \sum_{i=1}^{N_{j,t}} \Delta h_{j,i,t} \cdot P_{i,t} \cdot r_{i,t+1}
 <div id="buys-sales-computation" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Step 6b: Aggregate Buys, Sales, and Trade Gains</summary>
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_buys_sales(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_buys_sales(</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    trades: pd.DataFrame,</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    price_q: pd.DataFrame,</span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> pd.DataFrame:</span>
@@ -2260,7 +2271,7 @@ G_{j,t} = \sum_{i=1}^{N_{j,t}} \Delta h_{j,i,t} \cdot P_{i,t} \cdot r_{i,t+1}
 <span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>        )</span>
 <span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>        .reset_index()</span>
 <span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> flows</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> flows</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -2279,7 +2290,7 @@ G_{j,t} = \sum_{i=1}^{N_{j,t}} \Delta h_{j,i,t} \cdot P_{i,t} \cdot r_{i,t+1}
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Interpreting Net Flows in Vietnam
+<span class="screen-reader-only">Warning</span>Interpreting Net Flows in Vietnam
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -2292,7 +2303,7 @@ Interpreting Net Flows in Vietnam
 <div id="turnover-computation" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Step 7: Net Flows and Turnover Ratios</summary>
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_aggregates(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_aggregates(</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    holdings: pd.DataFrame,</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    assets: pd.DataFrame,</span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    flows: pd.DataFrame,</span>
@@ -2366,7 +2377,7 @@ Interpreting Net Flows in Vietnam
 <span id="cb15-72"><a href="#cb15-72" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Turnover2 mean: </span><span class="sc">{</span>agg[<span class="st">'turnover2'</span>]<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
 <span id="cb15-73"><a href="#cb15-73" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Turnover3 mean: </span><span class="sc">{</span>agg[<span class="st">'turnover3'</span>]<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
 <span id="cb15-74"><a href="#cb15-74" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb15-75"><a href="#cb15-75" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> agg</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb15-75"><a href="#cb15-75" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> agg</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <section id="sec-institutionalturnover-stats" class="level3" data-number="41.2.1">
@@ -2379,7 +2390,7 @@ Table&nbsp;41.1: Summary statistics for three turnover measures across instituti
 <div aria-describedby="tbl-turnover-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> turnover_summary_table(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> turnover_summary_table(</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    aggregates: pd.DataFrame,</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    holdings: pd.DataFrame,</span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> pd.DataFrame:</span>
@@ -2405,7 +2416,7 @@ Table&nbsp;41.1: Summary statistics for three turnover measures across instituti
 <span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(results).<span class="bu">round</span>(<span class="dv">4</span>)</span>
 <span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a><span class="co"># turnover_summary_table(aggregates, holdings)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a><span class="co"># turnover_summary_table(aggregates, holdings)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </figure>
@@ -2415,7 +2426,7 @@ Table&nbsp;41.1: Summary statistics for three turnover measures across instituti
 <div aria-describedby="fig-turnover-timeseries-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_turnover_timeseries(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_turnover_timeseries(</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    aggregates: pd.DataFrame, holdings: pd.DataFrame</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>):</span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Plot turnover time series by ownership type."""</span></span>
@@ -2444,7 +2455,7 @@ Table&nbsp;41.1: Summary statistics for three turnover measures across instituti
 <span id="cb17-27"><a href="#cb17-27" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
 <span id="cb17-28"><a href="#cb17-28" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
 <span id="cb17-29"><a href="#cb17-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-30"><a href="#cb17-30" aria-hidden="true" tabindex="-1"></a><span class="co"># plot_turnover_timeseries(aggregates, holdings)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb17-30"><a href="#cb17-30" aria-hidden="true" tabindex="-1"></a><span class="co"># plot_turnover_timeseries(aggregates, holdings)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-turnover-timeseries-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2467,7 +2478,7 @@ Figure&nbsp;41.1
 <div id="fol-analytics" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Foreign Ownership Limit Analytics</summary>
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_fol_analytics(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_fol_analytics(</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    foreign_ownership: pd.DataFrame,</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    company_profile: pd.DataFrame,</span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> pd.DataFrame:</span>
@@ -2487,7 +2498,7 @@ Figure&nbsp;41.1
 <span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>        labels<span class="op">=</span>[<span class="st">'&lt;25%'</span>, <span class="st">'25-50%'</span>, <span class="st">'50-75%'</span>, <span class="st">'75-95%'</span>,</span>
 <span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>                <span class="st">'95-100%'</span>, <span class="st">'&gt;100%'</span>]</span>
 <span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fo</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fo</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -2502,7 +2513,7 @@ r_{i,t+1} = \alpha + \beta_1 \cdot \text{FOL\_Util}_{i,t} +
 <div id="room-premium-regression" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>FOL Room Premium Regression</summary>
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> estimate_room_premium(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> estimate_room_premium(</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    fol_analytics: pd.DataFrame,</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    price_q: pd.DataFrame,</span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
@@ -2534,7 +2545,7 @@ r_{i,t+1} = \alpha + \beta_1 \cdot \text{FOL\_Util}_{i,t} +
 <span id="cb19-30"><a href="#cb19-30" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb19-31"><a href="#cb19-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">'model'</span>: model, <span class="st">'n_obs'</span>: <span class="bu">len</span>(panel)}</span>
 <span id="cb19-32"><a href="#cb19-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-33"><a href="#cb19-33" aria-hidden="true" tabindex="-1"></a><span class="co"># results = estimate_room_premium(fol_analytics, price_q)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb19-33"><a href="#cb19-33" aria-hidden="true" tabindex="-1"></a><span class="co"># results = estimate_room_premium(fol_analytics, price_q)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-fol-distribution" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="20">
@@ -2542,7 +2553,7 @@ r_{i,t+1} = \alpha + \beta_1 \cdot \text{FOL\_Util}_{i,t} +
 <div aria-describedby="fig-fol-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_fol_utilization(fol_analytics: pd.DataFrame):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_fol_utilization(fol_analytics: pd.DataFrame):</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Plot FOL utilization distribution."""</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    latest <span class="op">=</span> (</span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>        fol_analytics.sort_values([<span class="st">'ticker'</span>, <span class="st">'date'</span>])</span>
@@ -2574,7 +2585,7 @@ r_{i,t+1} = \alpha + \beta_1 \cdot \text{FOL\_Util}_{i,t} +
 <span id="cb20-30"><a href="#cb20-30" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
 <span id="cb20-31"><a href="#cb20-31" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
 <span id="cb20-32"><a href="#cb20-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-33"><a href="#cb20-33" aria-hidden="true" tabindex="-1"></a><span class="co"># plot_fol_utilization(fol_analytics)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb20-33"><a href="#cb20-33" aria-hidden="true" tabindex="-1"></a><span class="co"># plot_fol_utilization(fol_analytics)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-fol-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2590,7 +2601,7 @@ Figure&nbsp;42.1
 <div id="complete-pipeline" class="cell" data-execution_count="21">
 <details class="code-fold">
 <summary>Complete End-to-End Pipeline</summary>
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_complete_pipeline(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_complete_pipeline(</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    dc: <span class="st">'DataCoreReader'</span>,</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    begdate: <span class="bu">str</span> <span class="op">=</span> <span class="st">'2010-01-01'</span>,</span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    enddate: <span class="bu">str</span> <span class="op">=</span> <span class="st">'2024-12-31'</span>,</span>
@@ -2665,7 +2676,7 @@ Figure&nbsp;42.1
 <span id="cb21-73"><a href="#cb21-73" aria-hidden="true" tabindex="-1"></a>    }</span>
 <span id="cb21-74"><a href="#cb21-74" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-75"><a href="#cb21-75" aria-hidden="true" tabindex="-1"></a><span class="co"># dc = DataCoreReader('/path/to/datacore_data', file_format='parquet')</span></span>
-<span id="cb21-76"><a href="#cb21-76" aria-hidden="true" tabindex="-1"></a><span class="co"># results = run_complete_pipeline(dc, '2010-01-01', '2024-12-31')</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb21-76"><a href="#cb21-76" aria-hidden="true" tabindex="-1"></a><span class="co"># results = run_complete_pipeline(dc, '2010-01-01', '2024-12-31')</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -2682,7 +2693,7 @@ HM_{i,t} = \left|\frac{B_{i,t}}{B_{i,t} + S_{i,t}} - p_t\right|
 <div id="herding-measure" class="cell" data-execution_count="22">
 <details class="code-fold">
 <summary>LSV Herding Measure</summary>
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_lsv_herding(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_lsv_herding(</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    trades: pd.DataFrame,</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    min_traders: <span class="bu">int</span> <span class="op">=</span> <span class="dv">5</span>,</span>
 <span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> pd.DataFrame:</span>
@@ -2723,7 +2734,7 @@ HM_{i,t} = \left|\frac{B_{i,t}}{B_{i,t} + S_{i,t}} - p_t\right|
 <span id="cb22-39"><a href="#cb22-39" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb22-40"><a href="#cb22-40" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb22-41"><a href="#cb22-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> tc[[<span class="st">'ticker'</span>, <span class="st">'rdate'</span>, <span class="st">'n_buyers'</span>, <span class="st">'n_sellers'</span>,</span>
-<span id="cb22-42"><a href="#cb22-42" aria-hidden="true" tabindex="-1"></a>               <span class="st">'n_traders'</span>, <span class="st">'herding'</span>, <span class="st">'buy_herding'</span>, <span class="st">'sell_herding'</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb22-42"><a href="#cb22-42" aria-hidden="true" tabindex="-1"></a>               <span class="st">'n_traders'</span>, <span class="st">'herding'</span>, <span class="st">'buy_herding'</span>, <span class="st">'sell_herding'</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -2736,7 +2747,7 @@ HM_{i,t} = \left|\frac{B_{i,t}}{B_{i,t} + S_{i,t}} - p_t\right|
 <div id="demand-persistence" class="cell" data-execution_count="23">
 <details class="code-fold">
 <summary>Institutional Demand Persistence</summary>
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_demand_persistence(io_ratios: pd.DataFrame) <span class="op">-&gt;</span> pd.DataFrame:</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_demand_persistence(io_ratios: pd.DataFrame) <span class="op">-&gt;</span> pd.DataFrame:</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Rolling cross-sectional correlation of IO changes."""</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    io <span class="op">=</span> io_ratios[[<span class="st">'ticker'</span>, <span class="st">'rdate'</span>, <span class="st">'io_total_inst'</span>]].copy()</span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    io <span class="op">=</span> io.sort_values([<span class="st">'ticker'</span>, <span class="st">'rdate'</span>])</span>
@@ -2754,7 +2765,7 @@ HM_{i,t} = \left|\frac{B_{i,t}}{B_{i,t} + S_{i,t}} - p_t\right|
 <span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>    persistence[<span class="st">'persistence_ma'</span>] <span class="op">=</span> (</span>
 <span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>        persistence[<span class="st">'persistence'</span>].rolling(window<span class="op">=</span><span class="dv">20</span>, min_periods<span class="op">=</span><span class="dv">4</span>).mean()</span>
 <span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> persistence</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> persistence</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-persistence" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="24">
@@ -2762,7 +2773,7 @@ HM_{i,t} = \left|\frac{B_{i,t}}{B_{i,t} + S_{i,t}} - p_t\right|
 <div aria-describedby="fig-persistence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_demand_persistence(persistence: pd.DataFrame):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_demand_persistence(persistence: pd.DataFrame):</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">5</span>))</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    ax.bar(persistence[<span class="st">'rdate'</span>], persistence[<span class="st">'persistence'</span>],</span>
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>           width<span class="op">=</span><span class="dv">80</span>, alpha<span class="op">=</span><span class="fl">0.3</span>, color<span class="op">=</span><span class="st">'#1f77b4'</span>, label<span class="op">=</span><span class="st">'Quarterly'</span>)</span>
@@ -2773,7 +2784,7 @@ HM_{i,t} = \left|\frac{B_{i,t}}{B_{i,t} + S_{i,t}} - p_t\right|
 <span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">'Cross-Sectional Correlation'</span>)</span>
 <span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>    ax.legend()</span>
 <span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
-<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-persistence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2784,7 +2795,7 @@ Figure&nbsp;44.1
 </section>
 <section id="sec-institutionalinfo-content" class="level2" data-number="44.3">
 <h2 data-number="44.3" class="anchored" data-anchor-id="sec-institutionalinfo-content"><span class="header-section-number">44.3</span> Information Content of Trades</h2>
-<p>Following <span class="citation" data-cites="alexander2007does">Alexander, Cici, and Gibson (<a href="references.html#ref-alexander2007does" role="doc-biblioref">2007</a>)</span>, the InfoTrade ratio measures the proportion of dollar trading from entry/exit decisions vs.&nbsp;position adjustments:</p>
+<p>Following <span class="citation" data-cites="alexander2007does">Alexander et al. (<a href="references.html#ref-alexander2007does" role="doc-biblioref">2007</a>)</span>, the InfoTrade ratio measures the proportion of dollar trading from entry/exit decisions vs.&nbsp;position adjustments:</p>
 <p><span id="eq-info-trade"><span class="math display">\[
 \text{InfoTrade}_{i,t} = \frac{
 \sum_{j: BS \in \{+1,-1\}} |\Delta h_{j,i,t}| \cdot P_{i,t}
@@ -2795,7 +2806,7 @@ Figure&nbsp;44.1
 <div id="info-trade-ratio" class="cell" data-execution_count="25">
 <details class="code-fold">
 <summary>Information Content of Trades</summary>
-<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_info_trade_ratio(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_info_trade_ratio(</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    trades: pd.DataFrame, price_q: pd.DataFrame</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> pd.DataFrame:</span>
 <span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Compute info trade ratio for each stock-quarter."""</span></span>
@@ -2818,7 +2829,7 @@ Figure&nbsp;44.1
 <span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>    info[<span class="st">'info_trade_ratio'</span>] <span class="op">=</span> (</span>
 <span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>        info[<span class="st">'discrete_vol'</span>] <span class="op">/</span> info[<span class="st">'total_vol'</span>]</span>
 <span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>    ).clip(<span class="dv">0</span>, <span class="dv">1</span>)</span>
-<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> info</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> info</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -2827,7 +2838,7 @@ Figure&nbsp;44.1
 <h1 data-number="45"><span class="header-section-number">45</span> Empirical Applications</h1>
 <section id="sec-institutionalapp-returns" class="level2" data-number="45.1">
 <h2 data-number="45.1" class="anchored" data-anchor-id="sec-institutionalapp-returns"><span class="header-section-number">45.1</span> Application 1: Institutional Ownership Changes and Future Returns</h2>
-<p>We test whether changes in institutional ownership predict future stock returns <span class="citation" data-cites="chen2000value">(<a href="references.html#ref-chen2000value" role="doc-biblioref">Chen, Jegadeesh, and Wermers 2000</a>)</span> via Fama-MacBeth regressions:</p>
+<p>We test whether changes in institutional ownership predict future stock returns <span class="citation" data-cites="chen2000value">(<a href="references.html#ref-chen2000value" role="doc-biblioref">Chen et al. 2000</a>)</span> via Fama-MacBeth regressions:</p>
 <p><span id="eq-fama-macbeth"><span class="math display">\[
 r_{i,t+1} = \alpha_t + \beta_{1,t} \cdot \Delta IO_{i,t} + \beta_{2,t} \cdot
 \Delta\text{Breadth}_{i,t} + \gamma_t \cdot X_{i,t} + \varepsilon_{i,t}
@@ -2835,7 +2846,7 @@ r_{i,t+1} = \alpha_t + \beta_{1,t} \cdot \Delta IO_{i,t} + \beta_{2,t} \cdot
 <div id="fama-macbeth" class="cell" data-execution_count="26">
 <details class="code-fold">
 <summary>Fama-MacBeth: IO Changes and Future Returns</summary>
-<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fama_macbeth_io_returns(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fama_macbeth_io_returns(</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    io_ratios: pd.DataFrame,</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    breadth: pd.DataFrame,</span>
 <span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    price_q: pd.DataFrame,</span>
@@ -2892,7 +2903,7 @@ r_{i,t+1} = \alpha_t + \beta_{1,t} \cdot \Delta IO_{i,t} + \beta_{2,t} \cdot
 <span id="cb26-55"><a href="#cb26-55" aria-hidden="true" tabindex="-1"></a>        t <span class="op">=</span> mean_c <span class="op">/</span> nw_se <span class="cf">if</span> nw_se <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> np.nan</span>
 <span id="cb26-56"><a href="#cb26-56" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>var<span class="sc">:20s}</span><span class="ss">: coef=</span><span class="sc">{</span>mean_c<span class="sc">:8.4f}</span><span class="ss">, t=</span><span class="sc">{</span>t<span class="sc">:6.2f}</span><span class="ss">"</span>)</span>
 <span id="cb26-57"><a href="#cb26-57" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb26-58"><a href="#cb26-58" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fm</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb26-58"><a href="#cb26-58" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -2906,7 +2917,7 @@ r_{i,t+1} = \alpha_t + \beta_{1,t} \cdot \Delta IO_{i,t} + \beta_{2,t} \cdot
 <div id="turnover-performance" class="cell" data-execution_count="27">
 <details class="code-fold">
 <summary>Turnover-Performance Relationship</summary>
-<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> turnover_performance_regression(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> turnover_performance_regression(</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    aggregates: pd.DataFrame,</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
 <span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Test turnover-performance relationship."""</span></span>
@@ -2932,7 +2943,7 @@ r_{i,t+1} = \alpha_t + \beta_{1,t} \cdot \Delta IO_{i,t} + \beta_{2,t} \cdot
 <span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a>        cov_type<span class="op">=</span><span class="st">'cluster'</span>,</span>
 <span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a>        cov_kwds<span class="op">=</span>{<span class="st">'groups'</span>: panel[<span class="st">'shareholder_name'</span>]}</span>
 <span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb27-27"><a href="#cb27-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">'model'</span>: model, <span class="st">'n'</span>: <span class="bu">len</span>(panel)}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb27-27"><a href="#cb27-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">'model'</span>: model, <span class="st">'n'</span>: <span class="bu">len</span>(panel)}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -2941,7 +2952,7 @@ r_{i,t+1} = \alpha_t + \beta_{1,t} \cdot \Delta IO_{i,t} + \beta_{2,t} \cdot
 <div id="foreign-domestic-comparison" class="cell" data-execution_count="28">
 <details class="code-fold">
 <summary>Foreign vs.&nbsp;Domestic Trading Comparison</summary>
-<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compare_foreign_domestic(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compare_foreign_domestic(</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    trades: pd.DataFrame, price_q: pd.DataFrame,</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> pd.DataFrame:</span>
 <span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Compare trading patterns between foreign and domestic institutions."""</span></span>
@@ -2965,7 +2976,7 @@ r_{i,t+1} = \alpha_t + \beta_{1,t} \cdot \Delta IO_{i,t} + \beta_{2,t} \cdot
 <span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a>            pct_initiating<span class="op">=</span>(<span class="st">'buysale'</span>, <span class="kw">lambda</span> x: (x.<span class="bu">abs</span>() <span class="op">==</span> <span class="dv">1</span>).mean()),</span>
 <span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a>        )</span>
 <span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a>        .reset_index()</span>
-<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a>    )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-cumulative-net-buying" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="29">
@@ -2973,7 +2984,7 @@ r_{i,t+1} = \alpha_t + \beta_{1,t} \cdot \Delta IO_{i,t} + \beta_{2,t} \cdot
 <div aria-describedby="fig-cumulative-net-buying-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_cumulative_net_buying(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_cumulative_net_buying(</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    trades: pd.DataFrame, price_q: pd.DataFrame</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>):</span>
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    _t <span class="op">=</span> trades.merge(</span>
@@ -3001,7 +3012,7 @@ r_{i,t+1} = \alpha_t + \beta_{1,t} \cdot \Delta IO_{i,t} + \beta_{2,t} \cdot
 <span id="cb29-26"><a href="#cb29-26" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">'Billions VND'</span>)</span>
 <span id="cb29-27"><a href="#cb29-27" aria-hidden="true" tabindex="-1"></a>    ax.legend(loc<span class="op">=</span><span class="st">'best'</span>)</span>
 <span id="cb29-28"><a href="#cb29-28" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
-<span id="cb29-29"><a href="#cb29-29" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb29-29"><a href="#cb29-29" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-cumulative-net-buying-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -3023,7 +3034,7 @@ Figure&nbsp;45.1
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Example: Phantom Trade from Unadjusted Stock Dividend
+<span class="screen-reader-only">Caution</span>Example: Phantom Trade from Unadjusted Stock Dividend
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -3051,7 +3062,7 @@ Example: Phantom Trade from Unadjusted Stock Dividend
 <div id="validation" class="cell" data-execution_count="30">
 <details class="code-fold">
 <summary>Data Quality Validation Suite</summary>
-<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> validate_pipeline_outputs(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> validate_pipeline_outputs(</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    results: Dict[<span class="bu">str</span>, pd.DataFrame],</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> pd.DataFrame:</span>
 <span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Run comprehensive validation on pipeline outputs."""</span></span>
@@ -3101,7 +3112,7 @@ Example: Phantom Trade from Unadjusted Stock Dividend
 <span id="cb30-48"><a href="#cb30-48" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb30-49"><a href="#cb30-49" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(checks)</span>
 <span id="cb30-50"><a href="#cb30-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-51"><a href="#cb30-51" aria-hidden="true" tabindex="-1"></a><span class="co"># validate_pipeline_outputs(results)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb30-51"><a href="#cb30-51" aria-hidden="true" tabindex="-1"></a><span class="co"># validate_pipeline_outputs(results)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -3224,7 +3235,7 @@ document.addEventListener("click", function (e) {
 });
 </script>
 </div>
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-aggarwal2011does" class="csl-entry" role="listitem">
 Aggarwal, Reena, Isil Erel, Miguel Ferreira, and Pedro Matos. 2011. <span>“Does Governance Travel Around the World? Evidence from Institutional Investors.”</span> <em>Journal of Financial Economics</em> 100 (1): 154–81.
 </div>
@@ -3235,7 +3246,7 @@ Alexander, Gordon J, Gjergji Cici, and Scott Gibson. 2007. <span>“Does Motivat
 Berger, Elizabeth A. 2023. <span>“Selection Bias in Mutual Fund Fire Sales.”</span> <em>Journal of Financial and Quantitative Analysis</em> 58 (3): 1039–77. <a href="https://doi.org/10.1017/S0022109022001223">https://doi.org/10.1017/S0022109022001223</a>.
 </div>
 <div id="ref-Carhart1997" class="csl-entry" role="listitem">
-Carhart, Mark M. 1997. <span>“<span class="nocase">On persistence in mutual fund performance</span>.”</span> <em><span>The Journal of Finance</span></em> 52 (1): 57–82. <a href="https://doi.org/10.1111/j.1540-6261.1997.tb03808.x">https://doi.org/10.1111/j.1540-6261.1997.tb03808.x</a>.
+Carhart, Mark M. 1997. <span>“<span class="nocase">On persistence in mutual fund performance</span>.”</span> <em><span class="nocase">The Journal of Finance</span></em> 52 (1): 57–82. <a href="https://doi.org/10.1111/j.1540-6261.1997.tb03808.x">https://doi.org/10.1111/j.1540-6261.1997.tb03808.x</a>.
 </div>
 <div id="ref-chen2000value" class="csl-entry" role="listitem">
 Chen, Hsiu-Lang, Narasimhan Jegadeesh, and Russ Wermers. 2000. <span>“The Value of Active Mutual Fund Management: An Examination of the Stockholdings and Trades of Fund Managers.”</span> <em>Journal of Financial and Quantitative Analysis</em> 35 (3): 343–68.
@@ -3253,7 +3264,7 @@ Edmans, Alex, Itay Goldstein, and Wei Jiang. 2012. <span>“The Real Effects of 
 Frazzini, Andrea, and Owen A. Lamont. 2008. <span>“Dumb Money: <span>M</span>utual Fund Flows and the Cross-Section of Stock Returns.”</span> <em>Journal of Financial Economics</em> 88 (2): 299–322. <a href="https://doi.org/10.1016/j.jfineco.2007.07.001">https://doi.org/10.1016/j.jfineco.2007.07.001</a>.
 </div>
 <div id="ref-gabaix2021search" class="csl-entry" role="listitem">
-Gabaix, Xavier, and Ralph SJ Koijen. 2021. <span>“In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis.”</span> National Bureau of Economic Research.
+Gabaix, Xavier, and Ralph SJ Koijen. 2021. <em>In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis</em>. National Bureau of Economic Research.
 </div>
 <div id="ref-gompers2003corporate" class="csl-entry" role="listitem">
 Gompers, Paul, Joy Ishii, and Andrew Metrick. 2003. <span>“Corporate Governance and Equity Prices.”</span> <em>The Quarterly Journal of Economics</em> 118 (1): 107–56. <a href="https://doi.org/10.1162/00335530360535162">https://doi.org/10.1162/00335530360535162</a>.
@@ -3262,7 +3273,7 @@ Gompers, Paul, Joy Ishii, and Andrew Metrick. 2003. <span>“Corporate Governanc
 Greenwood, Robin, and David Thesmar. 2011. <span>“Stock Price Fragility.”</span> <em>Journal of Financial Economics</em> 102 (3): 471–90. <a href="https://doi.org/10.1016/j.jfineco.2011.06.003">https://doi.org/10.1016/j.jfineco.2011.06.003</a>.
 </div>
 <div id="ref-grinblatt1995momentum" class="csl-entry" role="listitem">
-Grinblatt, Mark, Sheridan Titman, and Russ Wermers. 1995. <span>“Momentum Investment Strategies, Portfolio Performance, and Herding: A Study of Mutual Fund Behavior.”</span> <em>American Economic Review</em> 85 (5): 1088–1105.
+Grinblatt, Mark, Sheridan Titman, and Russ Wermers. 1995. <span>“Momentum Investment Strategies, Portfolio Performance, and Herding: A Study of Mutual Fund Behavior.”</span> <em>American Economic Review</em> 85 (5): 1088–105.
 </div>
 <div id="ref-khan2012mutual" class="csl-entry" role="listitem">
 Khan, Mozaffar, Leonid Kogan, and George Serafeim. 2012. <span>“Mutual Fund Trading Pressure: <span>F</span>irm-Level Stock Price Impact and Timing of <span>SEO</span>s.”</span> <em>The Journal of Finance</em> 67 (4): 1371–95. <a href="https://doi.org/10.1111/j.1540-6261.2012.01750.x">https://doi.org/10.1111/j.1540-6261.2012.01750.x</a>.
@@ -3289,7 +3300,7 @@ Phung, Duc Nam, and Anil V Mishra. 2016. <span>“Ownership Structure and Firm P
 Sias, Richard W. 2004. <span>“Institutional Herding.”</span> <em>The Review of Financial Studies</em> 17 (1): 165–206.
 </div>
 <div id="ref-sirri1998costly" class="csl-entry" role="listitem">
-Sirri, Erik R, and Peter Tufano. 1998. <span>“Costly Search and Mutual Fund Flows.”</span> <em>The Journal of Finance</em> 53 (5): 1589–1622.
+Sirri, Erik R, and Peter Tufano. 1998. <span>“Costly Search and Mutual Fund Flows.”</span> <em>The Journal of Finance</em> 53 (5): 1589–622.
 </div>
 <div id="ref-vo2015foreign" class="csl-entry" role="listitem">
 Vo, Xuan Vinh. 2015. <span>“Foreign Ownership and Stock Return Volatility–Evidence from Vietnam.”</span> <em>Journal of Multinational Financial Management</em> 30: 101–9.
@@ -3387,15 +3398,50 @@ document.addEventListener("DOMContentLoaded", function () {
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -3447,13 +3493,14 @@ document.addEventListener("DOMContentLoaded", function () {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -3487,16 +3534,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -3524,7 +3571,8 @@ document.addEventListener("DOMContentLoaded", function () {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3533,8 +3581,69 @@ document.addEventListener("DOMContentLoaded", function () {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3548,6 +3657,7 @@ document.addEventListener("DOMContentLoaded", function () {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3710,44 +3820,54 @@ document.addEventListener("DOMContentLoaded", function () {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3846,7 +3966,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./50_institutional_ownership.html" class="pagination-link" aria-label="Institutional Ownership Analytics in Vietnam">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Institutional Ownership Analytics in Vietnam</span></span>
@@ -3858,7 +3981,7 @@ document.addEventListener("DOMContentLoaded", function () {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="sourceCode" id="cb31" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Institutional Trades, Flows, and Turnover Ratios</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Institutional Trades, Flows, and Turnover Ratios</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
@@ -4057,7 +4180,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb31-199"><a href="#cb31-199" aria-hidden="true" tabindex="-1"></a><span class="ss">5.  </span>**Run the expected-flow placebo.** Replacing realized flows with predicted flows, in the spirit of the expected flow-induced trading construction in @lou2012flow, tests whether the result is driven by the flow shock or by the holdings pattern.</span>
 <span id="cb31-200"><a href="#cb31-200" aria-hidden="true" tabindex="-1"></a><span class="ss">6.  </span>**Report first-stage strength.** With institutional ownership as shallow as it is in Vietnam, a weak instrument is the default expectation and has to be ruled out explicitly.</span>
 <span id="cb31-201"><a href="#cb31-201" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-202"><a href="#cb31-202" aria-hidden="true" tabindex="-1"></a>It is worth noting where this literature has moved. The measurement debate above is, at bottom, about how much price a given quantity of forced trading moves, which is the slope of the aggregate demand curve. That question is now attacked directly by the demand-system approach of @koijen2019demand and the inelastic markets hypothesis of @gabaix2021search, which infer the price impact of flows from the structure of investor demand rather than from a single instrument. @greenwood2011stock, whose fragility measure aggregates the volatility of a stock's owners' flows rather than one quarter's realization, and @frazzini2008dumb, on the return consequences of flow-chasing by retail investors, are useful complements from the earlier tradition. For a researcher entering the field now, the sequence worth reading is @coval2007asset and @edmans2012real for the original design, @wardlaw2020measuring and @berger2023selection for what went wrong with it, and @koijen2019demand and @gabaix2021search for the framework that has largely displaced it.</span>
+<span id="cb31-202"><a href="#cb31-202" aria-hidden="true" tabindex="-1"></a>It is worth noting where this literature has moved. The measurement debate above is, at bottom, about how much price a given quantity of forced trading moves, which is the slope of the aggregate demand curve. That question is now attacked directly by the demand-system approach of @koijen2019demand and the inelastic markets hypothesis of @gabaix2021search, which infer the price impact of flows from the structure of investor demand rather than from a single instrument. @vanderbeck2026flow is an application that bridges the two traditions: it estimates elasticities from institutions' quarterly trades, instrumented with mechanical fund trades, and uses them to show that flows into ESG portfolios drove much of the realized return on ESG stocks (see the <span class="co">[</span><span class="ot">chapter on ESG-driven flows</span><span class="co">](59_esg_driven_flows.qmd)</span>). @greenwood2011stock, whose fragility measure aggregates the volatility of a stock's owners' flows rather than one quarter's realization, and @frazzini2008dumb, on the return consequences of flow-chasing by retail investors, are useful complements from the earlier tradition. For a researcher entering the field now, the sequence worth reading is @coval2007asset and @edmans2012real for the original design, @wardlaw2020measuring and @berger2023selection for what went wrong with it, and @koijen2019demand and @gabaix2021search for the framework that has largely displaced it.</span>
 <span id="cb31-203"><a href="#cb31-203" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-204"><a href="#cb31-204" aria-hidden="true" tabindex="-1"></a><span class="fu"># Data Infrastructure {#sec-institutionaldata}</span></span>
 <span id="cb31-205"><a href="#cb31-205" aria-hidden="true" tabindex="-1"></a></span>
@@ -6019,7 +6142,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb31-2219"><a href="#cb31-2219" aria-hidden="true" tabindex="-1"></a><span class="co">5.  **Turnover Quintile Portfolios.** Sort investors by lagged Carhart turnover into quintiles. Compare returns: is the turnover-performance relation positive (information) or negative (costs) in Vietnam?</span></span>
 <span id="cb31-2220"><a href="#cb31-2220" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-2221"><a href="#cb31-2221" aria-hidden="true" tabindex="-1"></a><span class="co">6.  **Replication Exercise.** Replicate @chen2000value: do breadth changes predict future returns in the Vietnamese market? --&gt;</span></span>
-</code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

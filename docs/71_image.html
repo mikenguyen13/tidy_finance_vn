@@ -2,18 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="description" content="An open-source, code-first guide to empirical finance on Vietnamese market data with Python: portfolio sorts, factor models, asset pricing tests, valuation, and machine learning.">
 
-<title>47&nbsp; Image and Visual Data in Finance – Applying Tidy Finance with Python to Vietnam</title>
+<title>50&nbsp; Image and Visual Data in Finance – Applying Tidy Finance with Python to Vietnam</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -60,7 +66,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -91,18 +96,19 @@ div.csl-indent {
 <link href="./favicon.ico" rel="icon">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-bc185b5c5bdbcb35c2eb49d8a876ef70.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1776ed5e610a858552a3b6811fac5435.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5ee5e5a16e06a4aa31defda297eed821.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-1776ed5e610a858552a3b6811fac5435.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5ad3f0dc12840ecfd73dbe643b7b7aab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fc20c249b6966d7174585a5de817f1e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-5ad3f0dc12840ecfd73dbe643b7b7aab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -165,7 +171,7 @@ div.csl-indent {
 <meta name="citation_pdf_url" content="https://mikenguyen13.github.io/tidy_finance_vn/Applying-Tidy-Finance-with-Python-to-Vietnam.pdf">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -178,7 +184,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -195,10 +201,10 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="styles.css">
-<meta property="og:title" content="47&nbsp; Image and Visual Data in Finance – Applying Tidy Finance with Python to Vietnam">
+<meta property="og:title" content="50&nbsp; Image and Visual Data in Finance – Applying Tidy Finance with Python to Vietnam">
 <meta property="og:description" content="An open-source, code-first guide to empirical finance on Vietnamese market data with Python: portfolio sorts, factor models, asset pricing tests, valuation, and machine learning.">
 <meta property="og:site_name" content="Applying Tidy Finance with Python to Vietnam">
-<meta name="twitter:title" content="47&nbsp; Image and Visual Data in Finance – Applying Tidy Finance with Python to Vietnam">
+<meta name="twitter:title" content="50&nbsp; Image and Visual Data in Finance – Applying Tidy Finance with Python to Vietnam">
 <meta name="twitter:description" content="An open-source, code-first guide to empirical finance on Vietnamese market data with Python: portfolio sorts, factor models, asset pricing tests, valuation, and machine learning.">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mikenguyen13.github.io/tidy_finance_vn/71_image.html">
@@ -207,7 +213,7 @@ window.Quarto = {
 <link rel="alternate" hreflang="x-default" href="https://mikenguyen13.github.io/tidy_finance_vn/71_image.html">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -230,6 +236,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -259,13 +266,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -359,6 +372,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -373,15 +387,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Applying Tidy Finance with Python to Vietnam</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -402,17 +415,18 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
     <a href="https://github.com/mikenguyen13/tidy_finance_vn" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./70_textual.html">Alternative Data and AI for Finance</a></li><li class="breadcrumb-item"><a href="./71_image.html"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./70_textual.html">Alternative Data and AI for Finance</a></li><li class="breadcrumb-item"><a href="./71_image.html"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -420,7 +434,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -431,13 +445,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Vietnam Financial Markets, Institutions, and Data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Vietnam Financial Markets, Institutions, and Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./00_institutional_background.html" class="sidebar-item-text sidebar-link">
@@ -484,13 +495,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Portfolio Construction, Risk, and Empirical Mechanics</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Portfolio Construction, Risk, and Empirical Mechanics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10_modern_portfolio_theory.html" class="sidebar-item-text sidebar-link">
@@ -543,13 +551,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Asset Pricing Models and Cross-Sectional Tests</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Asset Pricing Models and Cross-Sectional Tests</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./20_capm.html" class="sidebar-item-text sidebar-link">
@@ -596,13 +601,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Firm Fundamentals, Valuation, and Corporate Signals</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Firm Fundamentals, Valuation, and Corporate Signals</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./30_financial_statement_analysis.html" class="sidebar-item-text sidebar-link">
@@ -673,13 +675,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Ownership, Market Frictions, and International Exposure</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Ownership, Market Frictions, and International Exposure</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./50_institutional_ownership.html" class="sidebar-item-text sidebar-link">
@@ -706,96 +705,108 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./59_esg_driven_flows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">ESG Preferences Revealed by Fund Flows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./55_price_limits_and_volatility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span></a>
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Price Limits and Volatility</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./56_market_integration_and_segmentation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Market Integration and Segmentation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./57_exchange_rate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Exchange Rate Dynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./58_deposit_franchise_branching.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Deposit Franchise and Bank Branch Restructuring</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Advanced Financial Modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Advanced Financial Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./60_event_studies.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Event Studies in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Event Studies in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./64_industrial_park_anchors.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Industrial Park Anchors and Developer Value</span></span></a>
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Industrial Park Anchors and Developer Value</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./61_tail_risk_extreme_events.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Tail Risk and Extreme Events</span></span></a>
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Tail Risk and Extreme Events</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./62_corporate_finance_estimators.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Corporate Finance Estimators and Identification</span></span></a>
+ <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Corporate Finance Estimators and Identification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./65_interest_deduction_caps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Removing the Tax Benefits of Debt: Interest Deduction Caps</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./63_structural_models_finance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Structural Models in Finance</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">Alternative Data and AI for Finance</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Alternative Data and AI for Finance</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./70_textual.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./71_image.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./73_networks_graphs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">51</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./74_multimodel.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Multimodal Models in Finance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">52</span>&nbsp; <span class="chapter-title">Multimodal Models in Finance</span></span></a>
   </div>
 </li>
       </ul>
@@ -803,7 +814,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./99_conclusion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+ <span class="menu-text"><span class="chapter-number">53</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -818,57 +829,57 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="-1">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="-1">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#foundations-from-pixels-to-financial-signals" id="toc-foundations-from-pixels-to-financial-signals" class="nav-link active" data-scroll-target="#foundations-from-pixels-to-financial-signals"><span class="header-section-number">47.1</span> Foundations: From Pixels to Financial Signals</a>
+  <li><a href="#foundations-from-pixels-to-financial-signals" id="toc-foundations-from-pixels-to-financial-signals" class="nav-link active" data-scroll-target="#foundations-from-pixels-to-financial-signals"><span class="header-section-number">50.1</span> Foundations: From Pixels to Financial Signals</a>
   <ul class="collapse">
-  <li><a href="#image-representation" id="toc-image-representation" class="nav-link" data-scroll-target="#image-representation"><span class="header-section-number">47.1.1</span> Image Representation</a></li>
-  <li><a href="#transfer-learning-for-finance" id="toc-transfer-learning-for-finance" class="nav-link" data-scroll-target="#transfer-learning-for-finance"><span class="header-section-number">47.1.2</span> Transfer Learning for Finance</a></li>
+  <li><a href="#image-representation" id="toc-image-representation" class="nav-link" data-scroll-target="#image-representation"><span class="header-section-number">50.1.1</span> Image Representation</a></li>
+  <li><a href="#transfer-learning-for-finance" id="toc-transfer-learning-for-finance" class="nav-link" data-scroll-target="#transfer-learning-for-finance"><span class="header-section-number">50.1.2</span> Transfer Learning for Finance</a></li>
   </ul></li>
-  <li><a href="#satellite-and-geospatial-imagery" id="toc-satellite-and-geospatial-imagery" class="nav-link" data-scroll-target="#satellite-and-geospatial-imagery"><span class="header-section-number">47.2</span> Satellite and Geospatial Imagery</a>
+  <li><a href="#satellite-and-geospatial-imagery" id="toc-satellite-and-geospatial-imagery" class="nav-link" data-scroll-target="#satellite-and-geospatial-imagery"><span class="header-section-number">50.2</span> Satellite and Geospatial Imagery</a>
   <ul class="collapse">
-  <li><a href="#economic-activity-from-space" id="toc-economic-activity-from-space" class="nav-link" data-scroll-target="#economic-activity-from-space"><span class="header-section-number">47.2.1</span> Economic Activity from Space</a></li>
-  <li><a href="#application-1-nighttime-luminosity-and-provincial-gdp" id="toc-application-1-nighttime-luminosity-and-provincial-gdp" class="nav-link" data-scroll-target="#application-1-nighttime-luminosity-and-provincial-gdp"><span class="header-section-number">47.2.2</span> Application 1: Nighttime Luminosity and Provincial GDP</a></li>
-  <li><a href="#application-2-satellite-imagery-for-sector-nowcasting" id="toc-application-2-satellite-imagery-for-sector-nowcasting" class="nav-link" data-scroll-target="#application-2-satellite-imagery-for-sector-nowcasting"><span class="header-section-number">47.2.3</span> Application 2: Satellite Imagery for Sector Nowcasting</a></li>
-  <li><a href="#satellite-feature-extraction-with-cnns" id="toc-satellite-feature-extraction-with-cnns" class="nav-link" data-scroll-target="#satellite-feature-extraction-with-cnns"><span class="header-section-number">47.2.4</span> Satellite Feature Extraction with CNNs</a></li>
+  <li><a href="#economic-activity-from-space" id="toc-economic-activity-from-space" class="nav-link" data-scroll-target="#economic-activity-from-space"><span class="header-section-number">50.2.1</span> Economic Activity from Space</a></li>
+  <li><a href="#application-1-nighttime-luminosity-and-provincial-gdp" id="toc-application-1-nighttime-luminosity-and-provincial-gdp" class="nav-link" data-scroll-target="#application-1-nighttime-luminosity-and-provincial-gdp"><span class="header-section-number">50.2.2</span> Application 1: Nighttime Luminosity and Provincial GDP</a></li>
+  <li><a href="#application-2-satellite-imagery-for-sector-nowcasting" id="toc-application-2-satellite-imagery-for-sector-nowcasting" class="nav-link" data-scroll-target="#application-2-satellite-imagery-for-sector-nowcasting"><span class="header-section-number">50.2.3</span> Application 2: Satellite Imagery for Sector Nowcasting</a></li>
+  <li><a href="#satellite-feature-extraction-with-cnns" id="toc-satellite-feature-extraction-with-cnns" class="nav-link" data-scroll-target="#satellite-feature-extraction-with-cnns"><span class="header-section-number">50.2.4</span> Satellite Feature Extraction with CNNs</a></li>
   </ul></li>
-  <li><a href="#document-image-analysis" id="toc-document-image-analysis" class="nav-link" data-scroll-target="#document-image-analysis"><span class="header-section-number">47.3</span> Document Image Analysis</a>
+  <li><a href="#document-image-analysis" id="toc-document-image-analysis" class="nav-link" data-scroll-target="#document-image-analysis"><span class="header-section-number">50.3</span> Document Image Analysis</a>
   <ul class="collapse">
-  <li><a href="#the-vietnamese-filing-problem" id="toc-the-vietnamese-filing-problem" class="nav-link" data-scroll-target="#the-vietnamese-filing-problem"><span class="header-section-number">47.3.1</span> The Vietnamese Filing Problem</a></li>
-  <li><a href="#ocr-for-vietnamese-financial-documents" id="toc-ocr-for-vietnamese-financial-documents" class="nav-link" data-scroll-target="#ocr-for-vietnamese-financial-documents"><span class="header-section-number">47.3.2</span> OCR for Vietnamese Financial Documents</a></li>
-  <li><a href="#table-extraction-from-financial-statements" id="toc-table-extraction-from-financial-statements" class="nav-link" data-scroll-target="#table-extraction-from-financial-statements"><span class="header-section-number">47.3.3</span> Table Extraction from Financial Statements</a></li>
-  <li><a href="#layout-aware-document-understanding" id="toc-layout-aware-document-understanding" class="nav-link" data-scroll-target="#layout-aware-document-understanding"><span class="header-section-number">47.3.4</span> Layout-Aware Document Understanding</a></li>
+  <li><a href="#the-vietnamese-filing-problem" id="toc-the-vietnamese-filing-problem" class="nav-link" data-scroll-target="#the-vietnamese-filing-problem"><span class="header-section-number">50.3.1</span> The Vietnamese Filing Problem</a></li>
+  <li><a href="#ocr-for-vietnamese-financial-documents" id="toc-ocr-for-vietnamese-financial-documents" class="nav-link" data-scroll-target="#ocr-for-vietnamese-financial-documents"><span class="header-section-number">50.3.2</span> OCR for Vietnamese Financial Documents</a></li>
+  <li><a href="#table-extraction-from-financial-statements" id="toc-table-extraction-from-financial-statements" class="nav-link" data-scroll-target="#table-extraction-from-financial-statements"><span class="header-section-number">50.3.3</span> Table Extraction from Financial Statements</a></li>
+  <li><a href="#layout-aware-document-understanding" id="toc-layout-aware-document-understanding" class="nav-link" data-scroll-target="#layout-aware-document-understanding"><span class="header-section-number">50.3.4</span> Layout-Aware Document Understanding</a></li>
   </ul></li>
-  <li><a href="#chart-and-figure-digitization" id="toc-chart-and-figure-digitization" class="nav-link" data-scroll-target="#chart-and-figure-digitization"><span class="header-section-number">47.4</span> Chart and Figure Digitization</a>
+  <li><a href="#chart-and-figure-digitization" id="toc-chart-and-figure-digitization" class="nav-link" data-scroll-target="#chart-and-figure-digitization"><span class="header-section-number">50.4</span> Chart and Figure Digitization</a>
   <ul class="collapse">
-  <li><a href="#motivation-why-images-carry-financial-information" id="toc-motivation-why-images-carry-financial-information" class="nav-link" data-scroll-target="#motivation-why-images-carry-financial-information"><span class="header-section-number">47.4.1</span> Motivation: Why Images Carry Financial Information</a></li>
-  <li><a href="#chart-type-classification" id="toc-chart-type-classification" class="nav-link" data-scroll-target="#chart-type-classification"><span class="header-section-number">47.4.2</span> Chart Type Classification</a></li>
-  <li><a href="#line-chart-digitization" id="toc-line-chart-digitization" class="nav-link" data-scroll-target="#line-chart-digitization"><span class="header-section-number">47.4.3</span> Line Chart Digitization</a></li>
+  <li><a href="#motivation-why-images-carry-financial-information" id="toc-motivation-why-images-carry-financial-information" class="nav-link" data-scroll-target="#motivation-why-images-carry-financial-information"><span class="header-section-number">50.4.1</span> Motivation: Why Images Carry Financial Information</a></li>
+  <li><a href="#chart-type-classification" id="toc-chart-type-classification" class="nav-link" data-scroll-target="#chart-type-classification"><span class="header-section-number">50.4.2</span> Chart Type Classification</a></li>
+  <li><a href="#line-chart-digitization" id="toc-line-chart-digitization" class="nav-link" data-scroll-target="#line-chart-digitization"><span class="header-section-number">50.4.3</span> Line Chart Digitization</a></li>
   </ul></li>
-  <li><a href="#visual-sentiment-analysis" id="toc-visual-sentiment-analysis" class="nav-link" data-scroll-target="#visual-sentiment-analysis"><span class="header-section-number">47.5</span> Visual Sentiment Analysis</a>
+  <li><a href="#visual-sentiment-analysis" id="toc-visual-sentiment-analysis" class="nav-link" data-scroll-target="#visual-sentiment-analysis"><span class="header-section-number">50.5</span> Visual Sentiment Analysis</a>
   <ul class="collapse">
-  <li><a href="#image-sentiment-in-financial-news" id="toc-image-sentiment-in-financial-news" class="nav-link" data-scroll-target="#image-sentiment-in-financial-news"><span class="header-section-number">47.5.1</span> Image Sentiment in Financial News</a></li>
-  <li><a href="#cnn-based-visual-sentiment" id="toc-cnn-based-visual-sentiment" class="nav-link" data-scroll-target="#cnn-based-visual-sentiment"><span class="header-section-number">47.5.2</span> CNN-Based Visual Sentiment</a></li>
-  <li><a href="#vision-language-models-for-financial-image-understanding" id="toc-vision-language-models-for-financial-image-understanding" class="nav-link" data-scroll-target="#vision-language-models-for-financial-image-understanding"><span class="header-section-number">47.5.3</span> Vision-Language Models for Financial Image Understanding</a></li>
+  <li><a href="#image-sentiment-in-financial-news" id="toc-image-sentiment-in-financial-news" class="nav-link" data-scroll-target="#image-sentiment-in-financial-news"><span class="header-section-number">50.5.1</span> Image Sentiment in Financial News</a></li>
+  <li><a href="#cnn-based-visual-sentiment" id="toc-cnn-based-visual-sentiment" class="nav-link" data-scroll-target="#cnn-based-visual-sentiment"><span class="header-section-number">50.5.2</span> CNN-Based Visual Sentiment</a></li>
+  <li><a href="#vision-language-models-for-financial-image-understanding" id="toc-vision-language-models-for-financial-image-understanding" class="nav-link" data-scroll-target="#vision-language-models-for-financial-image-understanding"><span class="header-section-number">50.5.3</span> Vision-Language Models for Financial Image Understanding</a></li>
   </ul></li>
-  <li><a href="#multimodal-fusion-combining-image-and-text" id="toc-multimodal-fusion-combining-image-and-text" class="nav-link" data-scroll-target="#multimodal-fusion-combining-image-and-text"><span class="header-section-number">47.6</span> Multimodal Fusion: Combining Image and Text</a>
+  <li><a href="#multimodal-fusion-combining-image-and-text" id="toc-multimodal-fusion-combining-image-and-text" class="nav-link" data-scroll-target="#multimodal-fusion-combining-image-and-text"><span class="header-section-number">50.6</span> Multimodal Fusion: Combining Image and Text</a>
   <ul class="collapse">
-  <li><a href="#why-multimodal" id="toc-why-multimodal" class="nav-link" data-scroll-target="#why-multimodal"><span class="header-section-number">47.6.1</span> Why Multimodal?</a></li>
-  <li><a href="#practical-considerations-for-vietnamese-markets" id="toc-practical-considerations-for-vietnamese-markets" class="nav-link" data-scroll-target="#practical-considerations-for-vietnamese-markets"><span class="header-section-number">47.6.2</span> Practical Considerations for Vietnamese Markets</a></li>
+  <li><a href="#why-multimodal" id="toc-why-multimodal" class="nav-link" data-scroll-target="#why-multimodal"><span class="header-section-number">50.6.1</span> Why Multimodal?</a></li>
+  <li><a href="#practical-considerations-for-vietnamese-markets" id="toc-practical-considerations-for-vietnamese-markets" class="nav-link" data-scroll-target="#practical-considerations-for-vietnamese-markets"><span class="header-section-number">50.6.2</span> Practical Considerations for Vietnamese Markets</a></li>
   </ul></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">47.7</span> Summary</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">50.7</span> Summary</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/edit/main/71_image.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./70_textual.html">Alternative Data and AI for Finance</a></li><li class="breadcrumb-item"><a href="./71_image.html"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./70_textual.html">Alternative Data and AI for Finance</a></li><li class="breadcrumb-item"><a href="./71_image.html"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Image and Visual Data in Finance</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
 
@@ -892,7 +903,7 @@ window.Quarto = {
 <div id="setup" class="cell" data-message="false" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
@@ -917,24 +928,24 @@ window.Quarto = {
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> linearmodels.panel <span class="im">import</span> PanelOLS</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> linearmodels.panel <span class="im">import</span> PanelOLS</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<section id="foundations-from-pixels-to-financial-signals" class="level2" data-number="47.1">
-<h2 data-number="47.1" class="anchored" data-anchor-id="foundations-from-pixels-to-financial-signals"><span class="header-section-number">47.1</span> Foundations: From Pixels to Financial Signals</h2>
-<section id="image-representation" class="level3" data-number="47.1.1">
-<h3 data-number="47.1.1" class="anchored" data-anchor-id="image-representation"><span class="header-section-number">47.1.1</span> Image Representation</h3>
+<section id="foundations-from-pixels-to-financial-signals" class="level2" data-number="50.1">
+<h2 data-number="50.1" class="anchored" data-anchor-id="foundations-from-pixels-to-financial-signals"><span class="header-section-number">50.1</span> Foundations: From Pixels to Financial Signals</h2>
+<section id="image-representation" class="level3" data-number="50.1.1">
+<h3 data-number="50.1.1" class="anchored" data-anchor-id="image-representation"><span class="header-section-number">50.1.1</span> Image Representation</h3>
 <p>A digital image is a function <span class="math inline">\(I: \{1, \ldots, H\} \times \{1, \ldots, W\} \times \{1, \ldots, C\} \rightarrow [0, 255]\)</span> mapping spatial coordinates and color channels to intensity values. For an RGB image of height <span class="math inline">\(H\)</span> and width <span class="math inline">\(W\)</span>, the representation is a tensor <span class="math inline">\(\mathbf{I} \in \mathbb{R}^{H \times W \times 3}\)</span>. A single <span class="math inline">\(224 \times 224\)</span> RGB image (i.e., the standard input for modern CNNs) contains <span class="math inline">\(224 \times 224 \times 3 = 150{,}528\)</span> dimensions. This extreme dimensionality, combined with spatial structure (nearby pixels are correlated), makes images fundamentally different from tabular financial data and demands specialized architectures.</p>
 <p>The key insight of convolutional neural networks is parameter sharing via local filters. A convolutional layer applies a kernel <span class="math inline">\(\mathbf{K} \in \mathbb{R}^{k \times k \times C_{\text{in}}}\)</span> to produce a feature map:</p>
 <p><span id="eq-convolution"><span class="math display">\[
 (\mathbf{I} * \mathbf{K})(i, j) = \sum_{m=0}^{k-1} \sum_{n=0}^{k-1} \sum_{c=1}^{C_{\text{in}}} I(i+m, j+n, c) \cdot K(m, n, c)
-\tag{47.1}\]</span></span></p>
+\tag{50.1}\]</span></span></p>
 <p>By stacking convolutional layers with nonlinearities and pooling operations, the network builds a hierarchy of representations: early layers detect edges and textures; middle layers detect parts and patterns; deep layers detect objects and scenes. The final layer output <span class="math inline">\(\mathbf{z} \in \mathbb{R}^{d}\)</span> (with <span class="math inline">\(d\)</span> typically 512-2048) is a compact representation of the image’s semantic content, which can be used directly as a feature vector for financial prediction.</p>
 <p>Financial images span a wide range of resolutions and modalities:</p>
 <div id="tbl-image-sources" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-image-sources-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;47.1: Image Data Sources for Vietnamese Financial Markets
+Table&nbsp;50.1: Image Data Sources for Vietnamese Financial Markets
 </figcaption>
 <div aria-describedby="tbl-image-sources-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1010,8 +1021,8 @@ Table&nbsp;47.1: Image Data Sources for Vietnamese Financial Markets
 </figure>
 </div>
 </section>
-<section id="transfer-learning-for-finance" class="level3" data-number="47.1.2">
-<h3 data-number="47.1.2" class="anchored" data-anchor-id="transfer-learning-for-finance"><span class="header-section-number">47.1.2</span> Transfer Learning for Finance</h3>
+<section id="transfer-learning-for-finance" class="level3" data-number="50.1.2">
+<h3 data-number="50.1.2" class="anchored" data-anchor-id="transfer-learning-for-finance"><span class="header-section-number">50.1.2</span> Transfer Learning for Finance</h3>
 <p>Training a CNN from scratch requires millions of labeled images, which is far more than any financial application can provide. Transfer learning solves this by using networks pre-trained on ImageNet (1.2 million images, 1,000 classes) as feature extractors. The pre-trained network has already learned generic visual representations (edges, textures, shapes, objects); we simply replace the final classification layer with a task-specific head.</p>
 <p>Formally, let <span class="math inline">\(f_{\boldsymbol{\theta}}(\mathbf{I})\)</span> denote a pre-trained network with parameters <span class="math inline">\(\boldsymbol{\theta}\)</span> partitioned into feature extractor <span class="math inline">\(\boldsymbol{\theta}_{\text{feat}}\)</span> and classifier <span class="math inline">\(\boldsymbol{\theta}_{\text{cls}}\)</span>. For financial applications, we:</p>
 <ol type="1">
@@ -1021,11 +1032,11 @@ Table&nbsp;47.1: Image Data Sources for Vietnamese Financial Markets
 <p>The key architectural families are:</p>
 <p><strong>ResNet</strong> [<span class="citation" data-cites="he2016deep">He et al. (<a href="references.html#ref-he2016deep" role="doc-biblioref">2016</a>)</span>]. Residual connections (<span class="math inline">\(y = F(x) + x\)</span>) enable training of very deep networks (50-152 layers). The skip connection solves the vanishing gradient problem. ResNet-50 produces a 2,048-dimensional feature vector from the penultimate layer.</p>
 <p><strong>EfficientNet</strong> [<span class="citation" data-cites="tan2019efficientnet">Tan and Le (<a href="references.html#ref-tan2019efficientnet" role="doc-biblioref">2019</a>)</span>]. Compound scaling of depth, width, and resolution simultaneously. EfficientNet-B0 achieves ResNet-50 accuracy with 5.3M parameters (vs.&nbsp;25.6M), making it practical for processing thousands of satellite tiles.</p>
-<p><strong>Vision Transformer (ViT)</strong> [<span class="citation" data-cites="dosovitskiy2020image">Dosovitskiy et al. (<a href="references.html#ref-dosovitskiy2020image" role="doc-biblioref">2020</a>)</span>]. Treats an image as a sequence of <span class="math inline">\(16 \times 16\)</span> patches, processes them through a standard Transformer encoder. ViT-B/16 produces a 768-dimensional embedding. Particularly effective for document images where spatial relationships between elements (tables, headers, text blocks) matter.</p>
+<p><strong>Vision Transformer (ViT)</strong> [<span class="citation" data-cites="dosovitskiy2020image"><span class="nocase">Dosovitskiy et al.</span> (<a href="references.html#ref-dosovitskiy2020image" role="doc-biblioref">2020</a>)</span>]. Treats an image as a sequence of <span class="math inline">\(16 \times 16\)</span> patches, processes them through a standard Transformer encoder. ViT-B/16 produces a 768-dimensional embedding. Particularly effective for document images where spatial relationships between elements (tables, headers, text blocks) matter.</p>
 <div id="feature-extractor" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># DataCore.vn API</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># DataCore.vn API</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datacore <span class="im">import</span> DataCore</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>dc <span class="op">=</span> DataCore()</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1117,26 +1128,26 @@ Table&nbsp;47.1: Image Data Sources for Vietnamese Financial Markets
 <span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>        features.append(batch_features)</span>
 <span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.vstack(features)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.vstack(features)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="satellite-and-geospatial-imagery" class="level2" data-number="47.2">
-<h2 data-number="47.2" class="anchored" data-anchor-id="satellite-and-geospatial-imagery"><span class="header-section-number">47.2</span> Satellite and Geospatial Imagery</h2>
-<section id="economic-activity-from-space" class="level3" data-number="47.2.1">
-<h3 data-number="47.2.1" class="anchored" data-anchor-id="economic-activity-from-space"><span class="header-section-number">47.2.1</span> Economic Activity from Space</h3>
-<p>Satellite imagery provides high-frequency, spatially granular measurements of economic activity that are independent of and often lead official statistics. The foundational work of <span class="citation" data-cites="henderson2012measuring">Henderson, Storeygard, and Weil (<a href="references.html#ref-henderson2012measuring" role="doc-biblioref">2012</a>)</span> demonstrated that nighttime luminosity, measured by the Defense Meteorological Satellite Program (DMSP), is a reliable proxy for GDP, particularly in countries where official statistics are noisy or delayed. <span class="citation" data-cites="donaldson2016view">Donaldson and Storeygard (<a href="references.html#ref-donaldson2016view" role="doc-biblioref">2016</a>)</span> survey the broad applications of satellite data in economics, from agricultural productivity to urban growth to conflict measurement. <span class="citation" data-cites="donaldson2018railroads">Donaldson (<a href="references.html#ref-donaldson2018railroads" role="doc-biblioref">2018</a>)</span> use satellite-derived agricultural output measures to study the welfare gains from railroads in colonial India. <span class="citation" data-cites="jean2016combining">Jean et al. (<a href="references.html#ref-jean2016combining" role="doc-biblioref">2016</a>)</span> combine daytime satellite imagery with CNNs to predict poverty from space with <span class="math inline">\(r^2 &gt; 0.7\)</span>.</p>
+<section id="satellite-and-geospatial-imagery" class="level2" data-number="50.2">
+<h2 data-number="50.2" class="anchored" data-anchor-id="satellite-and-geospatial-imagery"><span class="header-section-number">50.2</span> Satellite and Geospatial Imagery</h2>
+<section id="economic-activity-from-space" class="level3" data-number="50.2.1">
+<h3 data-number="50.2.1" class="anchored" data-anchor-id="economic-activity-from-space"><span class="header-section-number">50.2.1</span> Economic Activity from Space</h3>
+<p>Satellite imagery provides high-frequency, spatially granular measurements of economic activity that are independent of and often lead official statistics. The foundational work of <span class="citation" data-cites="henderson2012measuring">Henderson et al. (<a href="references.html#ref-henderson2012measuring" role="doc-biblioref">2012</a>)</span> demonstrated that nighttime luminosity, measured by the Defense Meteorological Satellite Program (DMSP), is a reliable proxy for GDP, particularly in countries where official statistics are noisy or delayed. <span class="citation" data-cites="donaldson2016view">Donaldson and Storeygard (<a href="references.html#ref-donaldson2016view" role="doc-biblioref">2016</a>)</span> survey the broad applications of satellite data in economics, from agricultural productivity to urban growth to conflict measurement. <span class="citation" data-cites="donaldson2018railroads">Donaldson (<a href="references.html#ref-donaldson2018railroads" role="doc-biblioref">2018</a>)</span> use satellite-derived agricultural output measures to study the welfare gains from railroads in colonial India. <span class="citation" data-cites="jean2016combining">Jean et al. (<a href="references.html#ref-jean2016combining" role="doc-biblioref">2016</a>)</span> combine daytime satellite imagery with CNNs to predict poverty from space with <span class="math inline">\(r^2 &gt; 0.7\)</span>.</p>
 <p>The political economy literature exploits satellite data to answer questions impossible with official statistics. <span class="citation" data-cites="hodler2014regional">Hodler and Raschky (<a href="references.html#ref-hodler2014regional" role="doc-biblioref">2014</a>)</span> use nighttime lights to show that subnational regions politically aligned with the national leader receive differentially more economic activity (e.g., a finding on regional favoritism that has direct relevance for Vietnam’s province-level investment allocation). <span class="citation" data-cites="henderson2018global">Henderson et al. (<a href="references.html#ref-henderson2018global" role="doc-biblioref">2018</a>)</span> extend the lights framework to study the global distribution of economic activity, showing how geography, history, and trade jointly determine the spatial pattern of prosperity.</p>
 <p>For financial applications, the key insight is that satellite data arrives faster than corporate earnings or government statistics. A retailer’s quarterly revenue is reported 4-8 weeks after the quarter ends; satellite imagery of its parking lots is available within days. This temporal advantage creates a natural use case for nowcasting (i.e., estimating current economic conditions before official data arrives) and for constructing trading signals based on information that is public but costly to process.</p>
 </section>
-<section id="application-1-nighttime-luminosity-and-provincial-gdp" class="level3" data-number="47.2.2">
-<h3 data-number="47.2.2" class="anchored" data-anchor-id="application-1-nighttime-luminosity-and-provincial-gdp"><span class="header-section-number">47.2.2</span> Application 1: Nighttime Luminosity and Provincial GDP</h3>
+<section id="application-1-nighttime-luminosity-and-provincial-gdp" class="level3" data-number="50.2.2">
+<h3 data-number="50.2.2" class="anchored" data-anchor-id="application-1-nighttime-luminosity-and-provincial-gdp"><span class="header-section-number">50.2.2</span> Application 1: Nighttime Luminosity and Provincial GDP</h3>
 <p>Vietnam’s General Statistics Office (GSO) publishes provincial GDP with a lag of several months. Nighttime luminosity from the VIIRS (Visible Infrared Imaging Radiometer Suite) sensor provides a near-real-time alternative. We construct a firm-level exposure measure by linking each listed firm’s registered location to the luminosity of its province.</p>
 <div id="nightlight-data" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load nighttime luminosity data (VIIRS monthly composites)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load nighttime luminosity data (VIIRS monthly composites)</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Source: Earth Observation Group (EOG) / NOAA</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>nightlights <span class="op">=</span> dc.get_nightlight_data(</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    start_date<span class="op">=</span><span class="st">"2014-01-01"</span>,</span>
@@ -1155,13 +1166,13 @@ Table&nbsp;47.1: Image Data Sources for Vietnamese Financial Markets
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Nightlight observations: </span><span class="sc">{</span><span class="bu">len</span>(nightlights)<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Provinces covered: </span><span class="sc">{</span>nightlights[<span class="st">'province'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Firms with location: </span><span class="sc">{</span>firm_locations[<span class="st">'ticker'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Firms with location: </span><span class="sc">{</span>firm_locations[<span class="st">'ticker'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="nightlight-gdp-validation" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Validate: does nightlight predict provincial GDP?</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Validate: does nightlight predict provincial GDP?</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>nl_gdp <span class="op">=</span> nightlights.merge(</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    provincial_gdp,</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    on<span class="op">=</span>[<span class="st">"province"</span>, <span class="st">"year"</span>, <span class="st">"quarter"</span>],</span>
@@ -1192,7 +1203,7 @@ Table&nbsp;47.1: Image Data Sources for Vietnamese Financial Markets
 <span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    })</span>
 <span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>validation_df <span class="op">=</span> pd.DataFrame(validation_results)</span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Avg R² (ln GDP ~ ln Luminosity): </span><span class="sc">{</span>validation_df[<span class="st">'r_squared'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Avg R² (ln GDP ~ ln Luminosity): </span><span class="sc">{</span>validation_df[<span class="st">'r_squared'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-nightlight-gdp" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5">
@@ -1200,7 +1211,7 @@ Table&nbsp;47.1: Image Data Sources for Vietnamese Financial Markets
 <div aria-describedby="fig-nightlight-gdp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    p9.ggplot(nl_gdp[nl_gdp[<span class="st">"year"</span>] <span class="op">==</span> <span class="dv">2023</span>],</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>              p9.aes(x<span class="op">=</span><span class="st">"ln_luminosity"</span>, y<span class="op">=</span><span class="st">"ln_gdp"</span>))</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.geom_point(color<span class="op">=</span><span class="st">"#2E5090"</span>, alpha<span class="op">=</span><span class="fl">0.6</span>, size<span class="op">=</span><span class="dv">2</span>)</span>
@@ -1212,18 +1223,18 @@ Table&nbsp;47.1: Image Data Sources for Vietnamese Financial Markets
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.theme_minimal()</span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.theme(figure_size<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-nightlight-gdp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;47.1
+Figure&nbsp;50.1
 </figcaption>
 </figure>
 </div>
 <div id="nightlight-firm-signal" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Construct firm-level nightlight signal</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Construct firm-level nightlight signal</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Logic: firms in provinces with accelerating luminosity</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># are experiencing positive local economic conditions</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1256,13 +1267,13 @@ Figure&nbsp;47.1
 <span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>    firm_nl,</span>
 <span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>    on<span class="op">=</span>[<span class="st">"ticker"</span>, <span class="st">"year"</span>, <span class="st">"quarter"</span>],</span>
 <span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>    how<span class="op">=</span><span class="st">"inner"</span></span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="nightlight-portfolio" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Portfolio sort: quintiles on provincial nightlight growth</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Portfolio sort: quintiles on provincial nightlight growth</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>returns_with_nl[<span class="st">"nl_quintile"</span>] <span class="op">=</span> returns_with_nl.groupby(<span class="st">"date"</span>)[</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"nl_growth"</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>].transform(<span class="kw">lambda</span> x: pd.qcut(x, <span class="dv">5</span>, labels<span class="op">=</span>[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>],</span>
@@ -1277,18 +1288,18 @@ Figure&nbsp;47.1
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>nl_wide <span class="op">=</span> nl_port_returns.pivot(</span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="st">"date"</span>, columns<span class="op">=</span><span class="st">"nl_quintile"</span>, values<span class="op">=</span><span class="st">"port_ret"</span></span>
 <span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>nl_wide[<span class="st">"L-S"</span>] <span class="op">=</span> nl_wide[<span class="dv">5</span>] <span class="op">-</span> nl_wide[<span class="dv">1</span>]  <span class="co"># High NL growth - Low</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>nl_wide[<span class="st">"L-S"</span>] <span class="op">=</span> nl_wide[<span class="dv">5</span>] <span class="op">-</span> nl_wide[<span class="dv">1</span>]  <span class="co"># High NL growth - Low</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="tbl-nightlight-portfolios" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="8">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nightlight-portfolios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;47.2: Nighttime Luminosity Growth Quintile Portfolio Returns
+Table&nbsp;50.2: Nighttime Luminosity Growth Quintile Portfolio Returns
 </figcaption>
 <div aria-describedby="tbl-nightlight-portfolios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>nl_summary <span class="op">=</span> nl_wide.describe().T[[<span class="st">"mean"</span>, <span class="st">"std"</span>]].copy()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>nl_summary <span class="op">=</span> nl_wide.describe().T[[<span class="st">"mean"</span>, <span class="st">"std"</span>]].copy()</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>nl_summary[<span class="st">"mean_ann"</span>] <span class="op">=</span> nl_summary[<span class="st">"mean"</span>] <span class="op">*</span> <span class="dv">12</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>nl_summary[<span class="st">"sharpe"</span>] <span class="op">=</span> (</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    nl_summary[<span class="st">"mean_ann"</span>] <span class="op">/</span> (nl_summary[<span class="st">"std"</span>] <span class="op">*</span> np.sqrt(<span class="dv">12</span>))</span>
@@ -1301,26 +1312,26 @@ Table&nbsp;47.2: Nighttime Luminosity Growth Quintile Portfolio Returns
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>nl_summary <span class="op">=</span> nl_summary[[<span class="st">"mean_ann"</span>, <span class="st">"sharpe"</span>, <span class="st">"t_stat"</span>]].<span class="bu">round</span>(<span class="dv">4</span>)</span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>nl_summary.columns <span class="op">=</span> [<span class="st">"Ann. Return"</span>, <span class="st">"Sharpe"</span>, <span class="st">"t-stat"</span>]</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>nl_summary</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>nl_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </figure>
 </div>
 </section>
-<section id="application-2-satellite-imagery-for-sector-nowcasting" class="level3" data-number="47.2.3">
-<h3 data-number="47.2.3" class="anchored" data-anchor-id="application-2-satellite-imagery-for-sector-nowcasting"><span class="header-section-number">47.2.3</span> Application 2: Satellite Imagery for Sector Nowcasting</h3>
+<section id="application-2-satellite-imagery-for-sector-nowcasting" class="level3" data-number="50.2.3">
+<h3 data-number="50.2.3" class="anchored" data-anchor-id="application-2-satellite-imagery-for-sector-nowcasting"><span class="header-section-number">50.2.3</span> Application 2: Satellite Imagery for Sector Nowcasting</h3>
 <p>Beyond luminosity, daytime satellite imagery provides sector-specific signals. We implement three channels relevant to the Vietnamese economy.</p>
 <p><strong>Port activity.</strong> Vietnam is a major export-oriented economy. Satellite imagery of container ports (Cát Lái, Hải Phòng) captures trade throughput before customs statistics are released. Ship detection algorithms applied to synthetic aperture radar (SAR) imagery count vessels and estimate cargo volumes.</p>
 <p><strong>Construction progress.</strong> Real estate and construction constitute a significant fraction of Vietnamese GDP and market capitalization. Change detection algorithms applied to high-resolution optical imagery identify construction starts, completion rates, and land-use conversion.</p>
 <p><strong>Agricultural monitoring.</strong> Vietnam is a leading exporter of rice, coffee, rubber, and seafood. The Normalized Difference Vegetation Index (NDVI), computed from multispectral satellite data, provides crop health assessments:</p>
 <p><span id="eq-ndvi"><span class="math display">\[
 \text{NDVI} = \frac{\rho_{\text{NIR}} - \rho_{\text{Red}}}{\rho_{\text{NIR}} + \rho_{\text{Red}}}
-\tag{47.2}\]</span></span></p>
+\tag{50.2}\]</span></span></p>
 <p>where <span class="math inline">\(\rho_{\text{NIR}}\)</span> and <span class="math inline">\(\rho_{\text{Red}}\)</span> are reflectance in the near-infrared and red bands. NDVI ranges from <span class="math inline">\(-1\)</span> to <span class="math inline">\(+1\)</span>, with values above 0.3 indicating healthy vegetation. Deviations from seasonal norms proxy for crop yield surprises.</p>
 <div id="ndvi-agriculture" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load NDVI data for Vietnamese agricultural regions</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load NDVI data for Vietnamese agricultural regions</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Source: MODIS/Terra (MOD13Q1, 250m resolution, 16-day composites)</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>ndvi_data <span class="op">=</span> dc.get_ndvi_data(</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    start_date<span class="op">=</span><span class="st">"2014-01-01"</span>,</span>
@@ -1360,7 +1371,7 @@ Table&nbsp;47.2: Nighttime Luminosity Growth Quintile Portfolio Returns
 <span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    mekong_ndvi.groupby([<span class="st">"year"</span>, <span class="st">"month"</span>])</span>
 <span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>    .agg(ndvi_anomaly<span class="op">=</span>(<span class="st">"ndvi_anomaly"</span>, <span class="st">"mean"</span>))</span>
 <span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
-<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="fig-ndvi-timeseries" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="10">
@@ -1368,7 +1379,7 @@ Table&nbsp;47.2: Nighttime Luminosity Growth Quintile Portfolio Returns
 <div aria-describedby="fig-ndvi-timeseries-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>ndvi_plot <span class="op">=</span> ndvi_data[ndvi_data[<span class="st">"region"</span>] <span class="op">==</span> <span class="st">"mekong_delta"</span>].copy()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>ndvi_plot <span class="op">=</span> ndvi_data[ndvi_data[<span class="st">"region"</span>] <span class="op">==</span> <span class="st">"mekong_delta"</span>].copy()</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    p9.ggplot(ndvi_plot, p9.aes(x<span class="op">=</span><span class="st">"date"</span>, y<span class="op">=</span><span class="st">"ndvi_anomaly"</span>))</span>
@@ -1382,18 +1393,18 @@ Table&nbsp;47.2: Nighttime Luminosity Growth Quintile Portfolio Returns
 <span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.theme_minimal()</span>
 <span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> p9.theme(figure_size<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">5</span>))</span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-ndvi-timeseries-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;47.2
+Figure&nbsp;50.2
 </figcaption>
 </figure>
 </div>
 <div id="ndvi-return-prediction" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel regression: agricultural firm returns on NDVI anomaly</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel regression: agricultural firm returns on NDVI anomaly</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>agri_panel <span class="op">=</span> agri_returns.merge(</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    mekong_monthly,</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    on<span class="op">=</span>[<span class="st">"year"</span>, <span class="st">"month"</span>],</span>
@@ -1423,17 +1434,17 @@ Figure&nbsp;47.2
 <span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"NDVI → Agricultural Returns:"</span>)</span>
 <span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  β(NDVI_lag): </span><span class="sc">{</span>model_ndvi<span class="sc">.</span>params[<span class="st">'ndvi_lag1'</span>]<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
 <span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  t-stat: </span><span class="sc">{</span>model_ndvi<span class="sc">.</span>tstats[<span class="st">'ndvi_lag1'</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  R² (within): </span><span class="sc">{</span>model_ndvi<span class="sc">.</span>rsquared_within<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  R² (within): </span><span class="sc">{</span>model_ndvi<span class="sc">.</span>rsquared_within<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="satellite-feature-extraction-with-cnns" class="level3" data-number="47.2.4">
-<h3 data-number="47.2.4" class="anchored" data-anchor-id="satellite-feature-extraction-with-cnns"><span class="header-section-number">47.2.4</span> Satellite Feature Extraction with CNNs</h3>
+<section id="satellite-feature-extraction-with-cnns" class="level3" data-number="50.2.4">
+<h3 data-number="50.2.4" class="anchored" data-anchor-id="satellite-feature-extraction-with-cnns"><span class="header-section-number">50.2.4</span> Satellite Feature Extraction with CNNs</h3>
 <p>For raw satellite imagery (rather than pre-computed indices like NDVI), we use transfer learning from CNNs to extract spatial features. The approach follows <span class="citation" data-cites="jean2016combining">Jean et al. (<a href="references.html#ref-jean2016combining" role="doc-biblioref">2016</a>)</span>: use a CNN pre-trained on ImageNet to extract feature vectors from satellite tiles, then regress economic outcomes on these features.</p>
 <div id="satellite-cnn-pipeline" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> satellite_feature_pipeline(image_dir, model_name<span class="op">=</span><span class="st">"resnet50"</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> satellite_feature_pipeline(image_dir, model_name<span class="op">=</span><span class="st">"resnet50"</span>):</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Extract CNN features from satellite image tiles.</span></span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1520,15 +1531,15 @@ Figure&nbsp;47.2
 <span id="cb12-85"><a href="#cb12-85" aria-hidden="true" tabindex="-1"></a>        <span class="st">"pca_var_explained"</span>: var_explained,</span>
 <span id="cb12-86"><a href="#cb12-86" aria-hidden="true" tabindex="-1"></a>        <span class="st">"optimal_alpha"</span>: ridge.alpha_,</span>
 <span id="cb12-87"><a href="#cb12-87" aria-hidden="true" tabindex="-1"></a>        <span class="st">"n_images"</span>: <span class="bu">len</span>(merged)</span>
-<span id="cb12-88"><a href="#cb12-88" aria-hidden="true" tabindex="-1"></a>    }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb12-88"><a href="#cb12-88" aria-hidden="true" tabindex="-1"></a>    }</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="document-image-analysis" class="level2" data-number="47.3">
-<h2 data-number="47.3" class="anchored" data-anchor-id="document-image-analysis"><span class="header-section-number">47.3</span> Document Image Analysis</h2>
-<section id="the-vietnamese-filing-problem" class="level3" data-number="47.3.1">
-<h3 data-number="47.3.1" class="anchored" data-anchor-id="the-vietnamese-filing-problem"><span class="header-section-number">47.3.1</span> The Vietnamese Filing Problem</h3>
+<section id="document-image-analysis" class="level2" data-number="50.3">
+<h2 data-number="50.3" class="anchored" data-anchor-id="document-image-analysis"><span class="header-section-number">50.3</span> Document Image Analysis</h2>
+<section id="the-vietnamese-filing-problem" class="level3" data-number="50.3.1">
+<h3 data-number="50.3.1" class="anchored" data-anchor-id="the-vietnamese-filing-problem"><span class="header-section-number">50.3.1</span> The Vietnamese Filing Problem</h3>
 <p>A substantial fraction of Vietnamese corporate disclosures (e.g., annual reports, financial statements, board resolutions, shareholder meeting minutes) are distributed as scanned PDF images rather than machine-readable text. This creates a data extraction bottleneck: the information exists but is trapped in pixel format. Unlike filings in more developed markets (where XBRL mandates ensure machine readability), Vietnamese filings require Optical Character Recognition (OCR) and layout analysis before any quantitative analysis can begin.</p>
 <p>The document AI pipeline for Vietnamese financial filings involves four stages:</p>
 <ol type="1">
@@ -1538,13 +1549,13 @@ Figure&nbsp;47.2
 <li><strong>Structured extraction</strong>: Parse the recognized text into structured data (e.g., revenue figures, balance sheet items).</li>
 </ol>
 </section>
-<section id="ocr-for-vietnamese-financial-documents" class="level3" data-number="47.3.2">
-<h3 data-number="47.3.2" class="anchored" data-anchor-id="ocr-for-vietnamese-financial-documents"><span class="header-section-number">47.3.2</span> OCR for Vietnamese Financial Documents</h3>
+<section id="ocr-for-vietnamese-financial-documents" class="level3" data-number="50.3.2">
+<h3 data-number="50.3.2" class="anchored" data-anchor-id="ocr-for-vietnamese-financial-documents"><span class="header-section-number">50.3.2</span> OCR for Vietnamese Financial Documents</h3>
 <p>Standard OCR engines (Tesseract, Google Cloud Vision) struggle with Vietnamese financial documents due to the combination of Vietnamese diacritics (ă, ơ, ư, ê, etc.), mixed Vietnamese-English content, and complex table layouts. We implement a pipeline using PaddleOCR (which has strong CJK and Southeast Asian language support) and VietOCR (a Vietnamese-specific model based on the transformer architecture of <span class="citation" data-cites="baek2019wrong">Baek et al. (<a href="references.html#ref-baek2019wrong" role="doc-biblioref">2019</a>)</span>).</p>
 <div id="ocr-pipeline" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ocr_financial_document(pdf_path, language<span class="op">=</span><span class="st">"vi"</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ocr_financial_document(pdf_path, language<span class="op">=</span><span class="st">"vi"</span>,</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>                           engine<span class="op">=</span><span class="st">"paddleocr"</span>):</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co">    OCR a Vietnamese financial document (scanned PDF).</span></span>
@@ -1636,17 +1647,17 @@ Figure&nbsp;47.2
 <span id="cb13-90"><a href="#cb13-90" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-91"><a href="#cb13-91" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">max</span>(scores.values()) <span class="op">==</span> <span class="dv">0</span>:</span>
 <span id="cb13-92"><a href="#cb13-92" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"other"</span></span>
-<span id="cb13-93"><a href="#cb13-93" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">max</span>(scores, key<span class="op">=</span>scores.get)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb13-93"><a href="#cb13-93" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">max</span>(scores, key<span class="op">=</span>scores.get)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="table-extraction-from-financial-statements" class="level3" data-number="47.3.3">
-<h3 data-number="47.3.3" class="anchored" data-anchor-id="table-extraction-from-financial-statements"><span class="header-section-number">47.3.3</span> Table Extraction from Financial Statements</h3>
+<section id="table-extraction-from-financial-statements" class="level3" data-number="50.3.3">
+<h3 data-number="50.3.3" class="anchored" data-anchor-id="table-extraction-from-financial-statements"><span class="header-section-number">50.3.3</span> Table Extraction from Financial Statements</h3>
 <p>The highest-value extraction task is recovering structured tables from financial statements. We implement a two-stage approach: first detect table regions using a layout analysis model, then parse the detected regions into row-column structure.</p>
 <div id="table-extraction" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> extract_tables_from_page(page_image, ocr_results, page_num):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> extract_tables_from_page(page_image, ocr_results, page_num):</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Extract structured tables from a document page.</span></span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1738,17 +1749,17 @@ Figure&nbsp;47.2
 <span id="cb14-90"><a href="#cb14-90" aria-hidden="true" tabindex="-1"></a>        value <span class="op">=</span> <span class="bu">float</span>(text)</span>
 <span id="cb14-91"><a href="#cb14-91" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="op">-</span>value <span class="cf">if</span> negative <span class="cf">else</span> value</span>
 <span id="cb14-92"><a href="#cb14-92" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">ValueError</span>:</span>
-<span id="cb14-93"><a href="#cb14-93" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> np.nan</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb14-93"><a href="#cb14-93" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> np.nan</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="layout-aware-document-understanding" class="level3" data-number="47.3.4">
-<h3 data-number="47.3.4" class="anchored" data-anchor-id="layout-aware-document-understanding"><span class="header-section-number">47.3.4</span> Layout-Aware Document Understanding</h3>
+<section id="layout-aware-document-understanding" class="level3" data-number="50.3.4">
+<h3 data-number="50.3.4" class="anchored" data-anchor-id="layout-aware-document-understanding"><span class="header-section-number">50.3.4</span> Layout-Aware Document Understanding</h3>
 <p>Modern document AI goes beyond OCR by jointly modeling text content and spatial layout. LayoutLM <span class="citation" data-cites="huang2022layoutlmv3">(<a href="references.html#ref-huang2022layoutlmv3" role="doc-biblioref">Huang et al. 2022</a>)</span> and its successors treat each token as having both a text embedding and a positional embedding derived from its bounding box coordinates. This allows the model to understand that a number positioned below a “Revenue” header and to the right of “2023” is the 2023 revenue figure, even without explicit table detection.</p>
 <div id="layoutlm-extraction" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> layoutlm_extract(document_pages, model_name<span class="op">=</span><span class="st">"layoutlmv3"</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> layoutlm_extract(document_pages, model_name<span class="op">=</span><span class="st">"layoutlmv3"</span>):</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Extract structured financial data using LayoutLM.</span></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1834,15 +1845,15 @@ Figure&nbsp;47.2
 <span id="cb15-84"><a href="#cb15-84" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">if</span> <span class="kw">not</span> np.isnan(value):</span>
 <span id="cb15-85"><a href="#cb15-85" aria-hidden="true" tabindex="-1"></a>                        extracted[field] <span class="op">=</span> value</span>
 <span id="cb15-86"><a href="#cb15-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-87"><a href="#cb15-87" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> extracted</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb15-87"><a href="#cb15-87" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> extracted</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="chart-and-figure-digitization" class="level2" data-number="47.4">
-<h2 data-number="47.4" class="anchored" data-anchor-id="chart-and-figure-digitization"><span class="header-section-number">47.4</span> Chart and Figure Digitization</h2>
-<section id="motivation-why-images-carry-financial-information" class="level3" data-number="47.4.1">
-<h3 data-number="47.4.1" class="anchored" data-anchor-id="motivation-why-images-carry-financial-information"><span class="header-section-number">47.4.1</span> Motivation: Why Images Carry Financial Information</h3>
+<section id="chart-and-figure-digitization" class="level2" data-number="50.4">
+<h2 data-number="50.4" class="anchored" data-anchor-id="chart-and-figure-digitization"><span class="header-section-number">50.4</span> Chart and Figure Digitization</h2>
+<section id="motivation-why-images-carry-financial-information" class="level3" data-number="50.4.1">
+<h3 data-number="50.4.1" class="anchored" data-anchor-id="motivation-why-images-carry-financial-information"><span class="header-section-number">50.4.1</span> Motivation: Why Images Carry Financial Information</h3>
 <p>Financial charts (e.g., price time series, bar charts of earnings, scatter plots of risk-return tradeoffs) embed information that analysts process visually. For systematic strategies, this information must be converted to numerical form. Three use cases motivate chart digitization:</p>
 <ol type="1">
 <li><strong>Historical data recovery.</strong> Pre-digital financial data often exists only in printed charts. Digitizing these charts extends historical time series beyond the electronic era.</li>
@@ -1850,13 +1861,13 @@ Figure&nbsp;47.2
 <li><strong>Regulatory filings.</strong> Vietnamese regulatory filings sometimes embed data as images (charts, scanned tables) rather than as machine-readable values.</li>
 </ol>
 </section>
-<section id="chart-type-classification" class="level3" data-number="47.4.2">
-<h3 data-number="47.4.2" class="anchored" data-anchor-id="chart-type-classification"><span class="header-section-number">47.4.2</span> Chart Type Classification</h3>
+<section id="chart-type-classification" class="level3" data-number="50.4.2">
+<h3 data-number="50.4.2" class="anchored" data-anchor-id="chart-type-classification"><span class="header-section-number">50.4.2</span> Chart Type Classification</h3>
 <p>The first step is classifying the chart type (line, bar, scatter, pie, candlestick), which determines the appropriate digitization algorithm.</p>
 <div id="chart-classification" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_chart_classifier(n_classes<span class="op">=</span><span class="dv">5</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_chart_classifier(n_classes<span class="op">=</span><span class="dv">5</span>):</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Build a CNN-based chart type classifier.</span></span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1896,17 +1907,17 @@ Figure&nbsp;47.2
 <span id="cb16-38"><a href="#cb16-38" aria-hidden="true" tabindex="-1"></a>            name: probs[i].item()</span>
 <span id="cb16-39"><a href="#cb16-39" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> i, name <span class="kw">in</span> <span class="bu">enumerate</span>(class_names)</span>
 <span id="cb16-40"><a href="#cb16-40" aria-hidden="true" tabindex="-1"></a>        }</span>
-<span id="cb16-41"><a href="#cb16-41" aria-hidden="true" tabindex="-1"></a>    }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb16-41"><a href="#cb16-41" aria-hidden="true" tabindex="-1"></a>    }</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="line-chart-digitization" class="level3" data-number="47.4.3">
-<h3 data-number="47.4.3" class="anchored" data-anchor-id="line-chart-digitization"><span class="header-section-number">47.4.3</span> Line Chart Digitization</h3>
+<section id="line-chart-digitization" class="level3" data-number="50.4.3">
+<h3 data-number="50.4.3" class="anchored" data-anchor-id="line-chart-digitization"><span class="header-section-number">50.4.3</span> Line Chart Digitization</h3>
 <p>For line charts, the digitization task is to recover the <span class="math inline">\((x, y)\)</span> data series from the image. The pipeline involves axis detection, scale calibration, and curve tracing.</p>
 <div id="line-chart-digitizer" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> digitize_line_chart(image_path, x_range<span class="op">=</span><span class="va">None</span>, y_range<span class="op">=</span><span class="va">None</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> digitize_line_chart(image_path, x_range<span class="op">=</span><span class="va">None</span>, y_range<span class="op">=</span><span class="va">None</span>):</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Digitize a line chart image to recover the data series.</span></span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1972,24 +1983,24 @@ Figure&nbsp;47.2
 <span id="cb17-64"><a href="#cb17-64" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-65"><a href="#cb17-65" aria-hidden="true" tabindex="-1"></a>            data_points.append({<span class="st">"x"</span>: x_val, <span class="st">"y"</span>: y_val})</span>
 <span id="cb17-66"><a href="#cb17-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-67"><a href="#cb17-67" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(data_points)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb17-67"><a href="#cb17-67" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(data_points)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="visual-sentiment-analysis" class="level2" data-number="47.5">
-<h2 data-number="47.5" class="anchored" data-anchor-id="visual-sentiment-analysis"><span class="header-section-number">47.5</span> Visual Sentiment Analysis</h2>
-<section id="image-sentiment-in-financial-news" class="level3" data-number="47.5.1">
-<h3 data-number="47.5.1" class="anchored" data-anchor-id="image-sentiment-in-financial-news"><span class="header-section-number">47.5.1</span> Image Sentiment in Financial News</h3>
+<section id="visual-sentiment-analysis" class="level2" data-number="50.5">
+<h2 data-number="50.5" class="anchored" data-anchor-id="visual-sentiment-analysis"><span class="header-section-number">50.5</span> Visual Sentiment Analysis</h2>
+<section id="image-sentiment-in-financial-news" class="level3" data-number="50.5.1">
+<h3 data-number="50.5.1" class="anchored" data-anchor-id="image-sentiment-in-financial-news"><span class="header-section-number">50.5.1</span> Image Sentiment in Financial News</h3>
 <p>News articles are accompanied by images that carry sentiment independent of the text. A photograph of a CEO smiling at a press conference conveys different information than the same CEO facing protesters. <span class="citation" data-cites="obaid2022picture">Obaid and Pukthuanthong (<a href="references.html#ref-obaid2022picture" role="doc-biblioref">2022</a>)</span> demonstrate that the visual sentiment of Wall Street Journal photographs predicts market returns: days with more negative imagery precede lower returns.</p>
 <p>We implement visual sentiment analysis using two approaches: a pre-trained sentiment classifier and a vision-language model that interprets images in financial context.</p>
 </section>
-<section id="cnn-based-visual-sentiment" class="level3" data-number="47.5.2">
-<h3 data-number="47.5.2" class="anchored" data-anchor-id="cnn-based-visual-sentiment"><span class="header-section-number">47.5.2</span> CNN-Based Visual Sentiment</h3>
+<section id="cnn-based-visual-sentiment" class="level3" data-number="50.5.2">
+<h3 data-number="50.5.2" class="anchored" data-anchor-id="cnn-based-visual-sentiment"><span class="header-section-number">50.5.2</span> CNN-Based Visual Sentiment</h3>
 <div id="visual-sentiment" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_visual_sentiment(image_paths, model_name<span class="op">=</span><span class="st">"resnet50"</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_visual_sentiment(image_paths, model_name<span class="op">=</span><span class="st">"resnet50"</span>):</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Compute visual sentiment scores using a fine-tuned CNN.</span></span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -2039,17 +2050,17 @@ Figure&nbsp;47.2
 <span id="cb18-48"><a href="#cb18-48" aria-hidden="true" tabindex="-1"></a>        <span class="st">"positive_score"</span>: pos_norm,</span>
 <span id="cb18-49"><a href="#cb18-49" aria-hidden="true" tabindex="-1"></a>        <span class="st">"negative_score"</span>: neg_norm,</span>
 <span id="cb18-50"><a href="#cb18-50" aria-hidden="true" tabindex="-1"></a>        <span class="st">"net_sentiment"</span>: sentiment</span>
-<span id="cb18-51"><a href="#cb18-51" aria-hidden="true" tabindex="-1"></a>    })</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb18-51"><a href="#cb18-51" aria-hidden="true" tabindex="-1"></a>    })</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="vision-language-models-for-financial-image-understanding" class="level3" data-number="47.5.3">
-<h3 data-number="47.5.3" class="anchored" data-anchor-id="vision-language-models-for-financial-image-understanding"><span class="header-section-number">47.5.3</span> Vision-Language Models for Financial Image Understanding</h3>
+<section id="vision-language-models-for-financial-image-understanding" class="level3" data-number="50.5.3">
+<h3 data-number="50.5.3" class="anchored" data-anchor-id="vision-language-models-for-financial-image-understanding"><span class="header-section-number">50.5.3</span> Vision-Language Models for Financial Image Understanding</h3>
 <p>The most powerful approach to financial image analysis uses vision-language models (VLMs), which jointly process images and text. Models such as CLIP <span class="citation" data-cites="radford2021learning">(<a href="references.html#ref-radford2021learning" role="doc-biblioref">Radford et al. 2021</a>)</span>, BLIP-2 <span class="citation" data-cites="li2023blip">(<a href="references.html#ref-li2023blip" role="doc-biblioref">Li et al. 2023</a>)</span>, and GPT-4V can be prompted to interpret financial images in context. For instance, given an aerial photograph of a factory, a VLM can answer “Is this factory operating at full capacity?” or “Is there visible construction of additional facilities?”</p>
 <div id="vlm-analysis" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> vlm_financial_analysis(image_path, prompt, model_name<span class="op">=</span><span class="st">"clip"</span>):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> vlm_financial_analysis(image_path, prompt, model_name<span class="op">=</span><span class="st">"clip"</span>):</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Use a vision-language model to analyze a financial image.</span></span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -2129,13 +2140,13 @@ Figure&nbsp;47.2
 <span id="cb19-78"><a href="#cb19-78" aria-hidden="true" tabindex="-1"></a>                generated_ids[<span class="dv">0</span>], skip_special_tokens<span class="op">=</span><span class="va">True</span></span>
 <span id="cb19-79"><a href="#cb19-79" aria-hidden="true" tabindex="-1"></a>            )</span>
 <span id="cb19-80"><a href="#cb19-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-81"><a href="#cb19-81" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {<span class="st">"answer"</span>: answer}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb19-81"><a href="#cb19-81" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {<span class="st">"answer"</span>: answer}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="visual-sentiment-market" class="cell" data-execution_count="20">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Construct daily visual sentiment index from news images</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Construct daily visual sentiment index from news images</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Source: Vietnamese financial news sites (VnExpress, CafeF, etc.)</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>news_images <span class="op">=</span> dc.get_news_images(</span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    start_date<span class="op">=</span><span class="st">"2018-01-01"</span>,</span>
@@ -2169,18 +2180,18 @@ Figure&nbsp;47.2
 <span id="cb20-32"><a href="#cb20-32" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-33"><a href="#cb20-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Lead-lag analysis: does visual sentiment predict next-day returns?</span></span>
 <span id="cb20-34"><a href="#cb20-34" aria-hidden="true" tabindex="-1"></a>sentiment_returns <span class="op">=</span> sentiment_returns.sort_values(<span class="st">"date"</span>)</span>
-<span id="cb20-35"><a href="#cb20-35" aria-hidden="true" tabindex="-1"></a>sentiment_returns[<span class="st">"mkt_ret_lead1"</span>] <span class="op">=</span> sentiment_returns[<span class="st">"mkt_ret"</span>].shift(<span class="op">-</span><span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb20-35"><a href="#cb20-35" aria-hidden="true" tabindex="-1"></a>sentiment_returns[<span class="st">"mkt_ret_lead1"</span>] <span class="op">=</span> sentiment_returns[<span class="st">"mkt_ret"</span>].shift(<span class="op">-</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="tbl-visual-sentiment-predictability" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="21">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-visual-sentiment-predictability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;47.3: Visual Sentiment and Market Return Predictability
+Table&nbsp;50.3: Visual Sentiment and Market Return Predictability
 </figcaption>
 <div aria-describedby="tbl-visual-sentiment-predictability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Regression: next-day return on today's visual sentiment</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Regression: next-day return on today's visual sentiment</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>sr_clean <span class="op">=</span> sentiment_returns.dropna(</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    subset<span class="op">=</span>[<span class="st">"mkt_ret_lead1"</span>, <span class="st">"visual_sentiment"</span>, <span class="st">"mkt_ret"</span>]</span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>)</span>
@@ -2196,17 +2207,17 @@ Table&nbsp;47.3: Visual Sentiment and Market Return Predictability
 <span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"t-stat"</span>: model_sent.tvalues.<span class="bu">round</span>(<span class="dv">3</span>),</span>
 <span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"p-value"</span>: model_sent.pvalues.<span class="bu">round</span>(<span class="dv">4</span>)</span>
 <span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>sent_results</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>sent_results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </figure>
 </div>
 </section>
 </section>
-<section id="multimodal-fusion-combining-image-and-text" class="level2" data-number="47.6">
-<h2 data-number="47.6" class="anchored" data-anchor-id="multimodal-fusion-combining-image-and-text"><span class="header-section-number">47.6</span> Multimodal Fusion: Combining Image and Text</h2>
-<section id="why-multimodal" class="level3" data-number="47.6.1">
-<h3 data-number="47.6.1" class="anchored" data-anchor-id="why-multimodal"><span class="header-section-number">47.6.1</span> Why Multimodal?</h3>
+<section id="multimodal-fusion-combining-image-and-text" class="level2" data-number="50.6">
+<h2 data-number="50.6" class="anchored" data-anchor-id="multimodal-fusion-combining-image-and-text"><span class="header-section-number">50.6</span> Multimodal Fusion: Combining Image and Text</h2>
+<section id="why-multimodal" class="level3" data-number="50.6.1">
+<h3 data-number="50.6.1" class="anchored" data-anchor-id="why-multimodal"><span class="header-section-number">50.6.1</span> Why Multimodal?</h3>
 <p>Text and images capture different dimensions of the same underlying economic reality. An earnings report describes financial performance in words and numbers; the accompanying photographs show factories, products, and management. A news article about a port describes trade volumes in text; the satellite image shows actual ship positions. Combining both modalities yields a richer representation than either alone.</p>
 <p>The fusion architecture depends on the application:</p>
 <p><strong>Early fusion.</strong> Concatenate image features <span class="math inline">\(\mathbf{z}^{\text{img}}\)</span> and text features <span class="math inline">\(\mathbf{z}^{\text{txt}}\)</span> into a single vector <span class="math inline">\([\mathbf{z}^{\text{img}}; \mathbf{z}^{\text{txt}}]\)</span> before prediction. Simple but ignores cross-modal interactions.</p>
@@ -2214,11 +2225,11 @@ Table&nbsp;47.3: Visual Sentiment and Market Return Predictability
 <p><strong>Cross-attention fusion.</strong> Use transformer cross-attention to let each modality attend to the other. Most powerful but requires more data and computation.</p>
 <p><span id="eq-cross-attention"><span class="math display">\[
 \mathbf{z}^{\text{fused}} = \text{CrossAttention}(\mathbf{z}^{\text{img}}, \mathbf{z}^{\text{txt}}) = \text{softmax}\left(\frac{\mathbf{Q}^{\text{img}} (\mathbf{K}^{\text{txt}})^\top}{\sqrt{d}}\right) \mathbf{V}^{\text{txt}}
-\tag{47.3}\]</span></span></p>
+\tag{50.3}\]</span></span></p>
 <div id="multimodal-fusion" class="cell" data-execution_count="22">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> MultimodalFusionModel(nn.Module):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> MultimodalFusionModel(nn.Module):</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Multimodal fusion model combining image and text features</span></span>
 <span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="co">    for financial prediction.</span></span>
@@ -2290,13 +2301,13 @@ Table&nbsp;47.3: Visual Sentiment and Market Return Predictability
 <span id="cb22-70"><a href="#cb22-70" aria-hidden="true" tabindex="-1"></a>            attn_out, _ <span class="op">=</span> <span class="va">self</span>.cross_attn(</span>
 <span id="cb22-71"><a href="#cb22-71" aria-hidden="true" tabindex="-1"></a>                img_h_unsq, txt_h_unsq, txt_h_unsq</span>
 <span id="cb22-72"><a href="#cb22-72" aria-hidden="true" tabindex="-1"></a>            )</span>
-<span id="cb22-73"><a href="#cb22-73" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">self</span>.head(attn_out.squeeze(<span class="dv">1</span>)).squeeze(<span class="op">-</span><span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb22-73"><a href="#cb22-73" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">self</span>.head(attn_out.squeeze(<span class="dv">1</span>)).squeeze(<span class="op">-</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="multimodal-experiment" class="cell" data-execution_count="23">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_multimodal_experiment(image_features, text_features, returns,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_multimodal_experiment(image_features, text_features, returns,</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>                               fusion_types<span class="op">=</span>[<span class="st">"early"</span>, <span class="st">"late"</span>,</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>                                             <span class="st">"cross_attention"</span>]):</span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
@@ -2402,12 +2413,12 @@ Table&nbsp;47.3: Visual Sentiment and Market Return Predictability
 <span id="cb23-104"><a href="#cb23-104" aria-hidden="true" tabindex="-1"></a>            <span class="st">"r2_std"</span>: np.std(fold_r2s)</span>
 <span id="cb23-105"><a href="#cb23-105" aria-hidden="true" tabindex="-1"></a>        })</span>
 <span id="cb23-106"><a href="#cb23-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-107"><a href="#cb23-107" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(results)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb23-107"><a href="#cb23-107" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(results)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="practical-considerations-for-vietnamese-markets" class="level3" data-number="47.6.2">
-<h3 data-number="47.6.2" class="anchored" data-anchor-id="practical-considerations-for-vietnamese-markets"><span class="header-section-number">47.6.2</span> Practical Considerations for Vietnamese Markets</h3>
+<section id="practical-considerations-for-vietnamese-markets" class="level3" data-number="50.6.2">
+<h3 data-number="50.6.2" class="anchored" data-anchor-id="practical-considerations-for-vietnamese-markets"><span class="header-section-number">50.6.2</span> Practical Considerations for Vietnamese Markets</h3>
 <p>Multimodal analysis in Vietnamese markets faces several practical considerations:</p>
 <p><strong>Data alignment.</strong> Satellite images, news articles, and market data operate on different temporal frequencies and spatial resolutions. Satellite composites are available weekly or biweekly; news is daily; trading is intraday. Proper alignment requires specifying the information set available to an investor at the time of the trading decision to avoid look-ahead bias.</p>
 <p><strong>Label scarcity.</strong> Supervised learning requires labeled data (e.g., images annotated with economic outcomes). In Vietnam, ground-truth labels (actual retail sales, actual crop yields, actual port throughput) arrive with significant lags and often lack the granularity to match satellite resolution. Semi-supervised and self-supervised approaches are therefore essential.</p>
@@ -2416,7 +2427,7 @@ Table&nbsp;47.3: Visual Sentiment and Market Return Predictability
 <div id="tbl-image-sources" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-image-sources-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;47.4: Image Data Sources for Vietnamese Financial Applications
+Table&nbsp;50.4: Image Data Sources for Vietnamese Financial Applications
 </figcaption>
 <div aria-describedby="tbl-image-sources-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2506,8 +2517,8 @@ Table&nbsp;47.4: Image Data Sources for Vietnamese Financial Applications
 6.  **Chart Digitization for Historical Vietnamese Market Data.** Obtain scanned charts of the VN-Index from pre-2005 sources (before electronic data was widely available). Digitize the index level time series using the line chart digitization algorithm. Cross-validate against any available electronic data for overlapping periods. Estimate the digitization error and assess whether the recovered time series is sufficiently accurate for computing return statistics (mean, volatility, maximum drawdown). -->
 </section>
 </section>
-<section id="summary" class="level2" data-number="47.7">
-<h2 data-number="47.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">47.7</span> Summary</h2>
+<section id="summary" class="level2" data-number="50.7">
+<h2 data-number="50.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">50.7</span> Summary</h2>
 <p>This chapter extended the alternative data toolkit from text (the previous chapter) to images. We demonstrated five distinct application domains for visual data in Vietnamese financial markets.</p>
 <p>First, satellite and geospatial imagery provides high-frequency, spatially granular economic signals that lead official statistics. Nighttime luminosity serves as a provincial GDP proxy with cross-sectional <span class="math inline">\(R^2\)</span> exceeding 0.7; NDVI crop health indices predict agricultural firm returns; and CNN features extracted from satellite tiles enable rich spatial representations of economic activity.</p>
 <p>Second, document image analysis solves the practical problem of extracting structured data from Vietnamese financial filings that arrive as scanned images. The pipeline (e.g., OCR with Vietnamese-optimized engines, layout analysis, table extraction, and LayoutLM-based document understanding) converts unstructured pixels into the structured financial data that all downstream analyses require.</p>
@@ -2552,9 +2563,9 @@ document.addEventListener("click", function (e) {
 });
 </script>
 </div>
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-baek2019wrong" class="csl-entry" role="listitem">
-Baek, Jeonghun, Geewook Kim, Junyeop Lee, Sungrae Park, Dongyoon Han, Sangdoo Yun, Seong Joon Oh, and Hwalsuk Lee. 2019. <span>“What Is Wrong with Scene Text Recognition Model Comparisons? Dataset and Model Analysis.”</span> In <em>Proceedings of the IEEE/CVF International Conference on Computer Vision</em>, 4715–23.
+Baek, Jeonghun, Geewook Kim, Junyeop Lee, et al. 2019. <span>“What Is Wrong with Scene Text Recognition Model Comparisons? Dataset and Model Analysis.”</span> <em>Proceedings of the IEEE/CVF International Conference on Computer Vision</em>, 4715–23.
 </div>
 <div id="ref-donaldson2018railroads" class="csl-entry" role="listitem">
 Donaldson, Dave. 2018. <span>“Railroads of the Raj: Estimating the Impact of Transportation Infrastructure.”</span> <em>American Economic Review</em> 108 (4-5): 899–934.
@@ -2563,10 +2574,10 @@ Donaldson, Dave. 2018. <span>“Railroads of the Raj: Estimating the Impact of T
 Donaldson, Dave, and Adam Storeygard. 2016. <span>“The View from Above: Applications of Satellite Data in Economics.”</span> <em>Journal of Economic Perspectives</em> 30 (4): 171–98.
 </div>
 <div id="ref-dosovitskiy2020image" class="csl-entry" role="listitem">
-Dosovitskiy, Alexey, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, et al. 2020. <span>“An Image Is Worth 16x16 Words: Transformers for Image Recognition at Scale.”</span> <em>arXiv Preprint arXiv:2010.11929</em>.
+<span class="nocase">Dosovitskiy, Alexey, Lucas Beyer, Alexander Kolesnikov, et al.</span> 2020. <span>“An Image Is Worth 16x16 Words: Transformers for Image Recognition at Scale.”</span> <em>arXiv Preprint arXiv:2010.11929</em>.
 </div>
 <div id="ref-he2016deep" class="csl-entry" role="listitem">
-He, Kaiming, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. 2016. <span>“Deep Residual Learning for Image Recognition.”</span> In <em>Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition</em>, 770–78.
+He, Kaiming, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. 2016. <span>“Deep Residual Learning for Image Recognition.”</span> <em>Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition</em>, 770–78.
 </div>
 <div id="ref-henderson2018global" class="csl-entry" role="listitem">
 Henderson, J Vernon, Tim Squires, Adam Storeygard, and David Weil. 2018. <span>“The Global Distribution of Economic Activity: Nature, History, and the Role of Trade.”</span> <em>The Quarterly Journal of Economics</em> 133 (1): 357–406.
@@ -2578,22 +2589,22 @@ Henderson, J Vernon, Adam Storeygard, and David N Weil. 2012. <span>“Measuring
 Hodler, Roland, and Paul A Raschky. 2014. <span>“Regional Favoritism.”</span> <em>The Quarterly Journal of Economics</em> 129 (2): 995–1033.
 </div>
 <div id="ref-huang2022layoutlmv3" class="csl-entry" role="listitem">
-Huang, Yupan, Tengchao Lv, Lei Cui, Yutong Lu, and Furu Wei. 2022. <span>“Layoutlmv3: Pre-Training for Document Ai with Unified Text and Image Masking.”</span> In <em>Proceedings of the 30th ACM International Conference on Multimedia</em>, 4083–91.
+Huang, Yupan, Tengchao Lv, Lei Cui, Yutong Lu, and Furu Wei. 2022. <span>“Layoutlmv3: Pre-Training for Document Ai with Unified Text and Image Masking.”</span> <em>Proceedings of the 30th ACM International Conference on Multimedia</em>, 4083–91.
 </div>
 <div id="ref-jean2016combining" class="csl-entry" role="listitem">
 Jean, Neal, Marshall Burke, Michael Xie, W Matthew Alampay Davis, David B Lobell, and Stefano Ermon. 2016. <span>“Combining Satellite Imagery and Machine Learning to Predict Poverty.”</span> <em>Science</em> 353 (6301): 790–94.
 </div>
 <div id="ref-li2023blip" class="csl-entry" role="listitem">
-Li, Junnan, Dongxu Li, Silvio Savarese, and Steven Hoi. 2023. <span>“Blip-2: Bootstrapping Language-Image Pre-Training with Frozen Image Encoders and Large Language Models.”</span> In <em>International Conference on Machine Learning</em>, 19730–42. PMLR.
+Li, Junnan, Dongxu Li, Silvio Savarese, and Steven Hoi. 2023. <span>“Blip-2: Bootstrapping Language-Image Pre-Training with Frozen Image Encoders and Large Language Models.”</span> <em>International Conference on Machine Learning</em>, 19730–42.
 </div>
 <div id="ref-obaid2022picture" class="csl-entry" role="listitem">
 Obaid, Khaled, and Kuntara Pukthuanthong. 2022. <span>“A Picture Is Worth a Thousand Words: Measuring Investor Sentiment by Combining Machine Learning and Photos from News.”</span> <em>Journal of Financial Economics</em> 144 (1): 273–97.
 </div>
 <div id="ref-radford2021learning" class="csl-entry" role="listitem">
-Radford, Alec, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, et al. 2021. <span>“Learning Transferable Visual Models from Natural Language Supervision.”</span> In <em>International Conference on Machine Learning</em>, 139:8748–63. Proceedings of Machine Learning Research. PMLR.
+Radford, Alec, Jong Wook Kim, Chris Hallacy, et al. 2021. <span>“Learning Transferable Visual Models from Natural Language Supervision.”</span> <em>International Conference on Machine Learning</em>, Proceedings of machine learning research, vol. 139: 8748–63.
 </div>
 <div id="ref-tan2019efficientnet" class="csl-entry" role="listitem">
-Tan, Mingxing, and Quoc Le. 2019. <span>“Efficientnet: Rethinking Model Scaling for Convolutional Neural Networks.”</span> In <em>International Conference on Machine Learning</em>, 6105–14. PMLR.
+Tan, Mingxing, and Quoc Le. 2019. <span>“Efficientnet: Rethinking Model Scaling for Convolutional Neural Networks.”</span> <em>International Conference on Machine Learning</em>, 6105–14.
 </div>
 </div>
 </section>
@@ -2679,15 +2690,50 @@ document.addEventListener("DOMContentLoaded", function () {
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -2739,13 +2785,14 @@ document.addEventListener("DOMContentLoaded", function () {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -2779,16 +2826,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -2816,7 +2863,8 @@ document.addEventListener("DOMContentLoaded", function () {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -2825,8 +2873,69 @@ document.addEventListener("DOMContentLoaded", function () {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -2840,6 +2949,7 @@ document.addEventListener("DOMContentLoaded", function () {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3002,44 +3112,54 @@ document.addEventListener("DOMContentLoaded", function () {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3138,19 +3258,22 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./70_textual.html" class="pagination-link" aria-label="Textual Analysis">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Textual Analysis</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./73_networks_graphs.html" class="pagination-link" aria-label="Networks and Graphs in Finance">
-        <span class="nav-page-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">51</span>&nbsp; <span class="chapter-title">Networks and Graphs in Finance</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="sourceCode" id="cb24" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Image and Visual Data in Finance</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Image and Visual Data in Finance</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>The previous chapter demonstrated how unstructured text (e.g., earnings reports, news articles, business descriptions) can be transformed into structured signals for financial analysis. This chapter extends the alternative data toolkit to a second modality: images. Visual data is abundant in financial contexts yet systematically underexploited. Satellite photographs reveal real economic activity (e.g., parking lot occupancy at retail locations, construction progress at industrial sites, nighttime luminosity as a proxy for regional GDP, ship traffic at port terminals, crop health across agricultural zones). Corporate documents arrive as scanned PDFs whose tables and figures resist standard text extraction. Financial charts encode information that analysts interpret visually but that systematic strategies cannot consume without digitization. And the visual content of social media, advertising, and product imagery carries sentiment and brand signals that complement textual analysis.</span>
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -4679,7 +4802,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb24-1573"><a href="#cb24-1573" aria-hidden="true" tabindex="-1"></a>Fifth, multimodal fusion (combining image and text representations via early, late, or cross-attention architectures) yields richer predictive models than either modality alone. The practical benefit of multimodal approaches scales with the diversity and quality of available data, making it increasingly relevant as Vietnamese alternative data ecosystems mature.</span>
 <span id="cb24-1574"><a href="#cb24-1574" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-1575"><a href="#cb24-1575" aria-hidden="true" tabindex="-1"></a>The common thread across all applications is the transformation pipeline: raw pixel tensor $\to$ feature representation (via CNN, ViT, or VLM) $\to$ financial signal $\to$ economic interpretation. The choice of architecture and the quality of the domain adaptation determine whether the resulting signal has genuine predictive content or merely captures noise.</span>
-</code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
