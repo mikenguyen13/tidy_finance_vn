@@ -1278,6 +1278,77 @@ plt.tight_layout()
 plt.show()
 ```
 
+## Dealers, Order Flow, and Information Barriers {#sec-fx-china-walls}
+
+So far this chapter has treated the exchange rate as a price series. Behind that price is a dealer market. Currencies trade over the counter: each trade is between a dealer and a client or between two dealers, and the dealer knows who its clients are. @evans2002order show that order flow, the signed volume that dealers see, explains a large share of daily exchange-rate changes. A dealer that handles a large client order therefore learns something about where the rate is going before the market does.
+
+That creates a conflict inside banking groups that own both an FX dealer and investment funds. The dealer could pass what it learns to its sister funds. Regulators respond with information barriers inside the group, usually called Chinese walls. @lee2026china, who call them "China Walls", ask whether the barriers hold once a regulator enforces them.
+
+::: {.callout-note title="Source version"}
+The magnitudes below are from the authors' version of August 2026. The published version is @lee2026china, *Journal of Financial Economics* 186 (December 2026).
+:::
+
+### The Setting {#sec-fx-cw-setting}
+
+The data are the near universe of Israeli shekel FX trades from the Bank of Israel, January 2018 to March 2024: about 25 million trades, each with the legal names of both counterparties. The shekel market turns over about USD 13 billion a day, 83% of it against the dollar, and its largest dealers are the same banks that dominate the global dollar market. Israeli law bars Israeli banks from controlling investment funds, so every dealer and fund in the same group belongs to a foreign conglomerate.
+
+The enforcement shock is a US case. Under Exchange Act §15(g), the Securities and Exchange Commission (SEC) can charge a registered broker-dealer for failing to maintain information barriers, whether or not anyone traded on the information, and its authority covers the broker-dealer's worldwide activity. On 23 July 2018 the SEC settled with Mizuho Securities for \$1.25 million over a trading desk's barriers. Every earlier §15(g) case against a trading desk had alleged either trading on the information or a long-running, systemic violation. This one alleged neither, which signalled that weak barriers alone would be punished.
+
+The raw data already show the change. Before the settlement, dealers traded regularly with funds in their own group. From 2019 through 2024 they made four such trades.
+
+### The Design {#sec-fx-cw-design}
+
+The design rests on three ideas.
+
+1.  **Look where the incentive is largest.** An *event* is a dealer-day on which the dealer makes a trade in the top 0.1% of its own trades by dollar value. Larger orders carry more information [@kyle1985continuous], so if the barriers leak anywhere, they should leak around these days. A placebo built from smaller trade-size bins checks two things: that event trades, and not smaller trades, predict the exchange rate, and that leaks are not hidden among smaller trades.
+2.  **Compare the dealer's own funds with unrelated funds.** The treated group is the funds in the event dealer's conglomerate (*affiliate* funds). The control group is funds that never trade with that dealer (*unrelated* funds). A large trade moves prices and liquidity, the dealer lays off inventory, and macroeconomic news arrives. All of these reach both groups, so the difference removes them. Any fund that trades with the event dealer on the event day or in the next five days is dropped, so a direct trade cannot raise its volume mechanically.
+3.  **Include a group where sharing is legal.** Dealers may legally share aggregated, anonymized "market color" with their clients. Funds that trade with the dealer at least ten times (*connected* funds) should therefore respond to events. If the design found no response there, it would lack power, and a null for affiliate funds would mean nothing.
+
+The outcomes are a fund's gross dollar volume, its net volume in the direction *opposite* to the dealer's event trade, and its one-week profit and loss. The sign of net volume separates information from inventory. A fund that has learned what the informed client knows trades with the client, against the dealer. A fund that absorbs the dealer's inventory trades on the dealer's side. Each outcome is divided by the fund's own standard deviation.
+
+The estimator is a stacked difference-in-differences [@cengiz2019effect]. Each event forms a stack: the affiliate (or connected) funds and the unrelated funds over the eleven trading days around the event. The stacks are appended and estimated jointly:
+
+$$
+Y_{eft} = \sum_{\tau=-5,\ \tau\neq-1}^{5} \delta_\tau\, \mathbb{1}[t = e+\tau] \times \text{Affiliate}_{ef} + \sum_{\tau=-5,\ \tau\neq-1}^{5} \lambda_\tau\, \mathbb{1}[t = e+\tau] + \alpha_{ef} + \alpha_t + \varepsilon_{eft} ,
+$$ {#eq-fx-china-walls}
+
+where $e$ indexes events, $f$ funds, and $t$ calendar days. The event-by-fund effects $\alpha_{ef}$ mean that identification comes from changes within a fund around an event, and the calendar-day effects $\alpha_t$ absorb anything common to all funds on a day. The $\delta_\tau$ trace out the affiliate funds' response relative to unrelated funds, with the day before the event as the base. Standard errors are clustered by event-by-fund and by calendar day.
+
+One detail matters for any stacked design. Events overlap, so a fund that is unrelated to one dealer may be an affiliate or a connected fund in another event a few days away. Using it as a control would subtract part of the effect. The paper drops any such fund from the control group whenever it is treated in another event within ten trading days on either side, which keeps the controls clean, the same concern that motivates the estimators of @callaway2021difference.
+
+### Results {#sec-fx-cw-results}
+
+-   **After the settlement, the barriers hold.** From 2019 to 2024 the event-day change in gross volume for affiliate funds differs from that of unrelated funds by 0.017 standard deviations (standard error 0.011). Connected funds increase their gross volume by 1.95 standard deviations relative to unrelated funds. Neither group shows a pre-trend, and net volume and profit tell the same story.
+-   **Before it, they leaked.** In the first quarter of 2018 affiliate funds' event-day volume exceeded that of unrelated funds by 0.42 standard deviations, and by 0.31 in the second. Their profit exceeded that of unrelated funds by 0.18 and 0.22. The difference shrank in the third quarter and was gone by the fourth. Affiliates of US-domiciled dealers, which are more exposed to the SEC, stopped responding at once. Affiliates of non-US dealers stopped a quarter later. The connected-fund response stayed the same throughout.
+-   **The economic size is small but complete.** A back-of-the-envelope calculation puts the affiliate funds' event-day profits at \$8.9 million, of which enforcement removed \$8.8 million (99.0%).
+-   **Prices and costs moved.** After the settlement, event trades predicted the exchange rate several days ahead. Before it, the predicted move happened on the event day. Price discovery slowed. Effective spreads fell by 4.5 basis points for conglomerate-affiliated funds, which lost their informational edge, and rose by 2.9 basis points for other funds, because dealers compete less for order flow they can no longer use through their own funds.
+
+The authors stress a limit of the method: it detects sharing in aggregate, over many events and at least a quarter of data. A single suspicious trade between one dealer and one fund remains deniable. That is consistent with the SEC's choice to charge firms for weak barriers rather than for sharing itself.
+
+### Vietnam Research Design {#sec-fx-cw-vietnam}
+
+#### What Carries Over and What Does Not {#sec-fx-cw-vn-transfer}
+
+1.  **The conglomerates exist.** Several Vietnamese banks own both a securities company and a fund manager, for example Vietcombank (VCBS and VCBF), MB (MBS and MB Capital), and Techcombank (TCBS and Techcom Capital). The parent bank is also an FX dealer and often a custodian. The dealer-and-affiliate structure the paper studies is therefore present in both the FX and the equity market.
+2.  **The rule is a duty, not a specification.** Circular 121/2020/TT-BTC, which implements the 2019 Law on Securities for securities companies, requires them to set up internal control and risk management that prevent conflicts of interest inside the company and in transactions with related persons. Fund managers operate under Circular 99/2020/TT-BTC. What matters for the design is an enforcement *event* like Mizuho: a sanction or rule change that signals barriers will be policed. We have not found one, and finding it is the first step. Without it, a null result is only a null.
+3.  **Foreign investors' money passes through banks.** Foreign portfolio investors must route their money through an indirect investment capital account at a licensed bank, so a large conversion into dong is visible to that bank, often before the related equity orders reach the exchange. That is the counterpart of the paper's event trade.
+4.  **The data are aggregate.** No trade-level FX data with counterparty names are public. The SBV collects them but does not release them. The equity data that are public, such as daily foreign net flows by stock (see the [institutional trade-flow chapter](52_institutional_trade_flow.qmd)), are summed across investors and cannot be attributed to one dealer. Open-ended funds publish their net asset value on every valuation date and their holdings in periodic reports.
+
+#### Research Designs {#sec-fx-cw-vn-designs}
+
+1.  **Supervisory-data replication.** With account-level trading data from the regulator or the depository, define events as the largest client orders routed through a bank-owned securities company. The treated group is funds run by the same group's fund manager, the control group is funds that never trade through that broker, and the falsification group is funds that trade through it regularly. Estimate @eq-fx-china-walls with the same three outcomes.
+2.  **Public-data version on fund returns.** Define events as days on which a stock's foreign net flow is in the top 0.1% of its own history, and compare the next-day and next-week net asset value returns of funds in the custodian bank's group with those of independent funds holding the same stocks. This is far weaker than the paper's design: holdings are observed only periodically, and the event cannot be tied to one bank. It should be presented as a screen, not a test.
+3.  **Enforcement event study.** Once an enforcement event is found, test whether the response of bank-group funds changes after it, while that of independent funds does not.
+
+#### Practical Rules {#sec-fx-cw-vn-rules}
+
+-   Find the enforcement event first. It is what turns a null into evidence that barriers work.
+-   Always include a group for whom sharing is legal, to show the design can detect it.
+-   Sign trades relative to the dealer's side: trading against the dealer suggests information, trading with it suggests inventory.
+-   In stacked designs, drop controls that are treated in nearby events.
+-   Standardize outcomes within fund, so that large funds do not dominate.
+-   Report the result as an aggregate test. It says nothing about any one firm.
+
 ## Summary {#sec-fx-summary}
 
 This chapter has developed a comprehensive toolkit for working with exchange rate data in the Vietnamese context. The key findings and methods are in @tbl-fx-summary.
@@ -1293,6 +1364,7 @@ This chapter has developed a comprehensive toolkit for working with exchange rat
 | Firm exposure | \~15-25% significant; systematic industry patterns | Exporters benefit from depreciation; importers hurt |
 | Hedging | Full hedge eliminates FX risk but costs \~3-5% p.a. | Optimal partial hedge depends on equity-FX correlation |
 | ASEAN comparison | VND has lowest volatility but steady depreciation | Managed float compresses vol; does not eliminate trend risk |
+| Dealer information barriers | Barriers between FX dealers and affiliated funds held once the SEC enforced them [@lee2026china] | Test leakage against unrelated funds, with a legal-sharing group to show power |
 
 : Summary of findings on VND exchange rate dynamics. {#tbl-fx-summary}
 
