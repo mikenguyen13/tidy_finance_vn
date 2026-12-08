@@ -883,7 +883,14 @@ window.Quarto = {
   </ul></li>
   <li><a href="#sec-fx-asean" id="toc-sec-fx-asean" class="nav-link" data-scroll-target="#sec-fx-asean"><span class="header-section-number">41.9</span> ASEAN Currency Comparison</a></li>
   <li><a href="#sec-fx-comovement" id="toc-sec-fx-comovement" class="nav-link" data-scroll-target="#sec-fx-comovement"><span class="header-section-number">41.10</span> Exchange Rate and Equity Market Co-Movement</a></li>
-  <li><a href="#sec-fx-summary" id="toc-sec-fx-summary" class="nav-link" data-scroll-target="#sec-fx-summary"><span class="header-section-number">41.11</span> Summary</a></li>
+  <li><a href="#sec-fx-china-walls" id="toc-sec-fx-china-walls" class="nav-link" data-scroll-target="#sec-fx-china-walls"><span class="header-section-number">41.11</span> Dealers, Order Flow, and Information Barriers</a>
+  <ul class="collapse">
+  <li><a href="#sec-fx-cw-setting" id="toc-sec-fx-cw-setting" class="nav-link" data-scroll-target="#sec-fx-cw-setting"><span class="header-section-number">41.11.1</span> The Setting</a></li>
+  <li><a href="#sec-fx-cw-design" id="toc-sec-fx-cw-design" class="nav-link" data-scroll-target="#sec-fx-cw-design"><span class="header-section-number">41.11.2</span> The Design</a></li>
+  <li><a href="#sec-fx-cw-results" id="toc-sec-fx-cw-results" class="nav-link" data-scroll-target="#sec-fx-cw-results"><span class="header-section-number">41.11.3</span> Results</a></li>
+  <li><a href="#sec-fx-cw-vietnam" id="toc-sec-fx-cw-vietnam" class="nav-link" data-scroll-target="#sec-fx-cw-vietnam"><span class="header-section-number">41.11.4</span> Vietnam Research Design</a></li>
+  </ul></li>
+  <li><a href="#sec-fx-summary" id="toc-sec-fx-summary" class="nav-link" data-scroll-target="#sec-fx-summary"><span class="header-section-number">41.12</span> Summary</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/edit/main/57_exchange_rate.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mikenguyen13/tidy_finance_vn/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -1030,7 +1037,7 @@ Table&nbsp;41.1: Evolution of the VND/USD exchange rate regime.
 <h2 data-number="41.3" class="anchored" data-anchor-id="sec-fx-data"><span class="header-section-number">41.3</span> Data Construction</h2>
 <section id="loading-libraries" class="level3" data-number="41.3.1">
 <h3 data-number="41.3.1" class="anchored" data-anchor-id="loading-libraries"><span class="header-section-number">41.3.1</span> Loading Libraries</h3>
-<div id="setup" class="cell" data-execution_count="1">
+<div id="setup" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Import libraries and configure environment</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -1058,7 +1065,7 @@ Table&nbsp;41.1: Evolution of the VND/USD exchange rate regime.
 <section id="retrieving-exchange-rate-data" class="level3" data-number="41.3.2">
 <h3 data-number="41.3.2" class="anchored" data-anchor-id="retrieving-exchange-rate-data"><span class="header-section-number">41.3.2</span> Retrieving Exchange Rate Data</h3>
 <p>We extract daily spot rates for the VND against all major currencies, along with the SBV reference rate and forward rates where available.</p>
-<div id="data-load" class="cell" data-execution_count="2">
+<div id="data-load" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Load exchange rate data</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datacore <span class="im">import</span> DataCoreClient</span>
@@ -1103,7 +1110,7 @@ Table&nbsp;41.1: Evolution of the VND/USD exchange rate regime.
 <section id="constructing-the-vndusd-time-series" class="level3" data-number="41.3.3">
 <h3 data-number="41.3.3" class="anchored" data-anchor-id="constructing-the-vndusd-time-series"><span class="header-section-number">41.3.3</span> Constructing the VND/USD Time Series</h3>
 <p>We focus primarily on the VND/USD pair, the dominant bilateral rate for Vietnam, while using other pairs for cross-rate analysis.</p>
-<div id="construct-vnd-usd" class="cell" data-execution_count="3">
+<div id="construct-vnd-usd" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Construct clean VND/USD spot rate series with log returns</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter VND/USD</span></span>
@@ -1143,7 +1150,7 @@ Table&nbsp;41.1: Evolution of the VND/USD exchange rate regime.
 <section id="multi-currency-panel" class="level3" data-number="41.3.4">
 <h3 data-number="41.3.4" class="anchored" data-anchor-id="multi-currency-panel"><span class="header-section-number">41.3.4</span> Multi-Currency Panel</h3>
 <p>For cross-rate analysis and ASEAN comparisons, we construct a panel of log returns for all currency pairs.</p>
-<div id="multi-currency" class="cell" data-execution_count="4">
+<div id="multi-currency" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Construct multi-currency return panel</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pivot to wide format: one column per currency pair</span></span>
@@ -1176,7 +1183,7 @@ Table&nbsp;41.1: Evolution of the VND/USD exchange rate regime.
 <section id="return-distribution" class="level3" data-number="41.4.1">
 <h3 data-number="41.4.1" class="anchored" data-anchor-id="return-distribution"><span class="header-section-number">41.4.1</span> Return Distribution</h3>
 <p>The distribution of VND/USD log returns deviates sharply from normality. The managed float regime produces a return distribution that is leptokurtic (fat-tailed) and concentrated near zero, with occasional large discrete jumps from reference rate adjustments.</p>
-<div id="fig-return-distribution" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5">
+<div id="fig-return-distribution" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="6">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-return-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
@@ -1223,7 +1230,7 @@ Figure&nbsp;41.1
 <section id="autocorrelation-structure" class="level3" data-number="41.4.2">
 <h3 data-number="41.4.2" class="anchored" data-anchor-id="autocorrelation-structure"><span class="header-section-number">41.4.2</span> Autocorrelation Structure</h3>
 <p>Freely floating exchange rate returns are approximately uncorrelated (consistent with the random walk result of <span class="citation" data-cites="meese1983empirical">Meese and Rogoff (<a href="references.html#ref-meese1983empirical" role="doc-biblioref">1983</a>)</span>). Managed exchange rates, however, may exhibit serial correlation because the central bank smooths adjustments over multiple days.</p>
-<div id="fig-autocorrelation" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="6">
+<div id="fig-autocorrelation" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="7">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-autocorrelation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
@@ -1268,7 +1275,7 @@ Figure&nbsp;41.2
 <section id="reference-rate-adjustments-and-structural-breaks" class="level3" data-number="41.4.3">
 <h3 data-number="41.4.3" class="anchored" data-anchor-id="reference-rate-adjustments-and-structural-breaks"><span class="header-section-number">41.4.3</span> Reference Rate Adjustments and Structural Breaks</h3>
 <p>The SBV periodically adjusts the reference rate or the trading band width, events that create structural breaks in the exchange rate series. Identifying these breaks is essential for accurate modeling.</p>
-<div id="fig-structural-breaks" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="7">
+<div id="fig-structural-breaks" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="8">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-structural-breaks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
@@ -1334,7 +1341,7 @@ Figure&nbsp;41.3
 <section id="cross-currency-correlations" class="level3" data-number="41.4.4">
 <h3 data-number="41.4.4" class="anchored" data-anchor-id="cross-currency-correlations"><span class="header-section-number">41.4.4</span> Cross-Currency Correlations</h3>
 <p>Understanding how VND co-moves with other currencies is important for diversification and for identifying common drivers (e.g., USD strength affects all Asian currencies).</p>
-<div id="fig-cross-correlations" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="8">
+<div id="fig-cross-correlations" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="9">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cross-correlations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
@@ -1371,7 +1378,7 @@ Figure&nbsp;41.4
 \text{CIP Deviation}_t = f_{t,k} - s_t - (r^{VND}_{t,k} - r^{USD}_{t,k})
 \tag{41.3}\]</span></span></p>
 <p>where <span class="math inline">\(f_{t,k} = \ln F_{t,t+k}\)</span> and <span class="math inline">\(s_t = \ln S_t\)</span> are log forward and spot rates. Under exact CIP, this deviation is zero.</p>
-<div id="cip-test" class="cell" data-execution_count="9">
+<div id="cip-test" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Compute CIP deviations for VND/USD</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge spot, forward, and interest rate data</span></span>
@@ -1420,7 +1427,7 @@ Figure&nbsp;41.4
 <span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"One-sample t-test: t = </span><span class="sc">{</span>t_stat<span class="sc">:.2f}</span><span class="ss">, p = </span><span class="sc">{</span>p_val<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="fig-cip-deviation" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="10">
+<div id="fig-cip-deviation" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="11">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cip-deviation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
@@ -1470,7 +1477,7 @@ Figure&nbsp;41.5
 \Delta s_{t+k} = \alpha + \beta (r^{VND}_{t,k} - r^{USD}_{t,k}) + \varepsilon_{t+k}
 \tag{41.4}\]</span></span></p>
 <p>Under UIP, <span class="math inline">\(\alpha = 0\)</span> and <span class="math inline">\(\beta = 1\)</span>. The <span class="citation" data-cites="fama1984forward">Fama (<a href="references.html#ref-fama1984forward" role="doc-biblioref">1984</a>)</span> anomaly corresponds to <span class="math inline">\(\beta &lt; 1\)</span> (often <span class="math inline">\(\beta &lt; 0\)</span>), implying that high-interest-rate currencies appreciate rather than depreciate.</p>
-<div id="uip-test" class="cell" data-execution_count="11">
+<div id="uip-test" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Fama regression test of UIP for VND/USD</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Monthly exchange rate changes</span></span>
@@ -1519,7 +1526,7 @@ Figure&nbsp;41.5
 \text{Carry}_{t \to t+k} = (r^{VND}_{t,k} - r^{USD}_{t,k}) - \Delta s_{t+k}
 \tag{41.5}\]</span></span></p>
 <p>A positive carry return means the interest rate differential more than compensated for any VND depreciation.</p>
-<div id="carry-trade" class="cell" data-execution_count="12">
+<div id="carry-trade" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Compute and analyze VND carry trade returns</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>carry <span class="op">=</span> cip_data.copy()</span>
@@ -1541,7 +1548,7 @@ Figure&nbsp;41.5
 <span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Max quarterly gain: </span><span class="sc">{</span>carry[<span class="st">'carry_return'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="fig-carry-cumulative" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="13">
+<div id="fig-carry-cumulative" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="14">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-carry-cumulative-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
@@ -1592,7 +1599,7 @@ r_t = \mu + \varepsilon_t, \quad \varepsilon_t = \sigma_t z_t, \quad z_t \sim D(
 \sigma_t^2 = \omega + \alpha \varepsilon_{t-1}^2 + \beta \sigma_{t-1}^2
 \tag{41.7}\]</span></span></p>
 <p>where <span class="math inline">\(\alpha\)</span> captures the ARCH effect (impact of yesterday’s shock on today’s variance) and <span class="math inline">\(\beta\)</span> captures persistence (how slowly volatility reverts to its long-run mean). The unconditional variance is <span class="math inline">\(\bar{\sigma}^2 = \omega / (1 - \alpha - \beta)\)</span>.</p>
-<div id="garch-estimation" class="cell" data-execution_count="14">
+<div id="garch-estimation" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Estimate GARCH(1,1) models with normal and Student-t innovations</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>returns_bps <span class="op">=</span> vnd_usd[<span class="st">'log_return'</span>] <span class="op">*</span> <span class="dv">10000</span>  <span class="co"># Scale to basis points</span></span>
@@ -1640,7 +1647,7 @@ r_t = \mu + \varepsilon_t, \quad \varepsilon_t = \sigma_t z_t, \quad z_t \sim D(
 <span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>res<span class="sc">.</span>loglikelihood<span class="sc">:&gt;12.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="fig-garch-volatility" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="15">
+<div id="fig-garch-volatility" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="16">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-garch-volatility-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
@@ -1674,7 +1681,7 @@ Figure&nbsp;41.7
 <section id="volatility-regime-identification" class="level3" data-number="41.6.2">
 <h3 data-number="41.6.2" class="anchored" data-anchor-id="volatility-regime-identification"><span class="header-section-number">41.6.2</span> Volatility Regime Identification</h3>
 <p>We classify the VND/USD market into volatility regimes using the GARCH conditional volatility:</p>
-<div id="volatility-regimes" class="cell" data-execution_count="16">
+<div id="volatility-regimes" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Classify volatility regimes and analyze their properties</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge conditional volatility back to main DataFrame</span></span>
@@ -1708,7 +1715,7 @@ Figure&nbsp;41.7
 <span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(regime_stats)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="fig-regime-scatter" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="17">
+<div id="fig-regime-scatter" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="18">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-regime-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
@@ -1750,7 +1757,7 @@ R_{i,t} = \alpha_i + \beta_i^{MKT} R_{m,t} + \gamma_i \Delta s_t + \varepsilon_{
 \tag{41.8}\]</span></span></p>
 <p>where <span class="math inline">\(R_{i,t}\)</span> is the stock return of firm <span class="math inline">\(i\)</span>, <span class="math inline">\(R_{m,t}\)</span> is the market return, and <span class="math inline">\(\Delta s_t\)</span> is the exchange rate change (VND/USD log return, where positive = VND depreciation). The coefficient <span class="math inline">\(\gamma_i\)</span> is the <strong>residual exchange rate exposure</strong>, the sensitivity of firm <span class="math inline">\(i\)</span>’s returns to currency movements after controlling for market-wide effects.</p>
 <p>A positive <span class="math inline">\(\gamma_i\)</span> means the firm benefits from VND depreciation (typical for exporters), while a negative <span class="math inline">\(\gamma_i\)</span> means the firm is hurt by depreciation (typical for importers or firms with USD-denominated debt).</p>
-<div id="exposure-estimation" class="cell" data-execution_count="18">
+<div id="exposure-estimation" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>Estimate firm-level exchange rate exposure using the Jorion model</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load equity returns</span></span>
@@ -1823,7 +1830,7 @@ R_{i,t} = \alpha_i + \beta_i^{MKT} R_{m,t} + \gamma_i \Delta s_t + \varepsilon_{
 <span id="cb18-68"><a href="#cb18-68" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(</span><span class="sc">{</span>(exposures[<span class="st">'gamma_p'</span>] <span class="op">&lt;</span> <span class="fl">0.05</span>)<span class="sc">.</span>mean()<span class="sc">:.1%}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="fig-exposure-distribution" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="19">
+<div id="fig-exposure-distribution" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="20">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-exposure-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
@@ -1869,7 +1876,7 @@ Figure&nbsp;41.9
 <section id="industry-level-exposure" class="level3" data-number="41.7.2">
 <h3 data-number="41.7.2" class="anchored" data-anchor-id="industry-level-exposure"><span class="header-section-number">41.7.2</span> Industry-Level Exposure</h3>
 <p>Exchange rate exposure varies systematically across industries. Export-oriented sectors (textiles, seafood, electronics) should have positive exposure (benefiting from VND weakness), while import-dependent sectors (oil and gas, machinery, consumer goods) should have negative exposure.</p>
-<div id="industry-exposure" class="cell" data-execution_count="20">
+<div id="industry-exposure" class="cell" data-execution_count="21">
 <details class="code-fold">
 <summary>Compute and compare exposure by industry</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get industry classification</span></span>
@@ -1900,7 +1907,7 @@ Figure&nbsp;41.9
 <span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(industry_avg.to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="fig-industry-exposure" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="21">
+<div id="fig-industry-exposure" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="22">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-industry-exposure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
@@ -1935,7 +1942,7 @@ Figure&nbsp;41.10
 <section id="time-varying-exposure" class="level3" data-number="41.7.3">
 <h3 data-number="41.7.3" class="anchored" data-anchor-id="time-varying-exposure"><span class="header-section-number">41.7.3</span> Time-Varying Exposure</h3>
 <p>Exchange rate exposure is not constant, firms adjust hedging strategies, trade patterns shift, and the exchange rate regime itself evolves. We estimate rolling 36-month exposures:</p>
-<div id="rolling-exposure" class="cell" data-execution_count="22">
+<div id="rolling-exposure" class="cell" data-execution_count="23">
 <details class="code-fold">
 <summary>Estimate rolling 36-month exchange rate exposures</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rolling_exposure(group, window<span class="op">=</span><span class="dv">36</span>, min_obs<span class="op">=</span><span class="dv">24</span>):</span>
@@ -1979,7 +1986,7 @@ Figure&nbsp;41.10
 <span id="cb22-39"><a href="#cb22-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Rolling exposures computed for </span><span class="sc">{</span><span class="bu">len</span>(rolling_results)<span class="sc">}</span><span class="ss"> firms"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="fig-rolling-exposure" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="23">
+<div id="fig-rolling-exposure" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="24">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-rolling-exposure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
@@ -2028,7 +2035,7 @@ R^{USD,\text{hedged}}_{i,t} \approx R^{VND}_{i,t} + (f_t - s_t)
 \tag{41.10}\]</span></span></p>
 <p>where <span class="math inline">\(f_t - s_t\)</span> is the forward premium (which, by CIP, approximately equals <span class="math inline">\(r^{USD}_t - r^{VND}_t\)</span>). In Vietnam, where VND rates exceed USD rates, the forward premium is negative, hedging costs money because the investor forgoes the interest rate differential.</p>
 <p><span class="citation" data-cites="campbell2010global">Campbell et al. (<a href="references.html#ref-campbell2010global" role="doc-biblioref">2010</a>)</span> show that the optimal hedge ratio depends on the correlation between equity returns and currency returns. When the correlation is positive (VND depreciation coincides with equity losses), hedging reduces overall portfolio variance more effectively.</p>
-<div id="hedging-analysis" class="cell" data-execution_count="24">
+<div id="hedging-analysis" class="cell" data-execution_count="25">
 <details class="code-fold">
 <summary>Compare hedged vs unhedged portfolio returns for a foreign investor</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Construct VW equity index in VND</span></span>
@@ -2093,7 +2100,7 @@ R^{USD,\text{hedged}}_{i,t} \approx R^{VND}_{i,t} + (f_t - s_t)
 <span id="cb24-60"><a href="#cb24-60" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"Sharpe: </span><span class="sc">{</span>sharpe<span class="sc">:&gt;5.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="fig-hedging-comparison" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="25">
+<div id="fig-hedging-comparison" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="26">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-hedging-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
@@ -2134,7 +2141,7 @@ Figure&nbsp;41.12
 h^* = \frac{\text{Cov}(R^{VND}_t, \Delta s_t)}{\text{Var}(\Delta s_t)}
 \tag{41.11}\]</span></span></p>
 <p>This is the OLS slope from regressing local equity returns on exchange rate changes. When the correlation between equity and currency is positive (bad for unhedged investors), <span class="math inline">\(h^* &gt; 0\)</span> and hedging reduces variance.</p>
-<div id="optimal-hedge" class="cell" data-execution_count="26">
+<div id="optimal-hedge" class="cell" data-execution_count="27">
 <details class="code-fold">
 <summary>Estimate optimal hedge ratio and rolling hedge ratio</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Full-sample optimal hedge ratio</span></span>
@@ -2165,7 +2172,7 @@ h^* = \frac{\text{Cov}(R^{VND}_t, \Delta s_t)}{\text{Var}(\Delta s_t)}
 <section id="sec-fx-asean" class="level2" data-number="41.9">
 <h2 data-number="41.9" class="anchored" data-anchor-id="sec-fx-asean"><span class="header-section-number">41.9</span> ASEAN Currency Comparison</h2>
 <p>To put the VND in perspective, we compare its properties with other ASEAN currencies and the Chinese Yuan.</p>
-<div id="fig-asean-comparison" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="27">
+<div id="fig-asean-comparison" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="28">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-asean-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
@@ -2219,7 +2226,7 @@ Figure&nbsp;41.13
 <section id="sec-fx-comovement" class="level2" data-number="41.10">
 <h2 data-number="41.10" class="anchored" data-anchor-id="sec-fx-comovement"><span class="header-section-number">41.10</span> Exchange Rate and Equity Market Co-Movement</h2>
 <p>The relationship between VND/USD movements and the Vietnamese equity market is central to portfolio construction. We examine this at both the aggregate and conditional levels.</p>
-<div id="fig-equity-fx-comovement" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="28">
+<div id="fig-equity-fx-comovement" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="29">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-equity-fx-comovement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <details class="code-fold">
@@ -2279,8 +2286,89 @@ Figure&nbsp;41.14
 </figure>
 </div>
 </section>
-<section id="sec-fx-summary" class="level2" data-number="41.11">
-<h2 data-number="41.11" class="anchored" data-anchor-id="sec-fx-summary"><span class="header-section-number">41.11</span> Summary</h2>
+<section id="sec-fx-china-walls" class="level2" data-number="41.11">
+<h2 data-number="41.11" class="anchored" data-anchor-id="sec-fx-china-walls"><span class="header-section-number">41.11</span> Dealers, Order Flow, and Information Barriers</h2>
+<p>So far this chapter has treated the exchange rate as a price series. Behind that price is a dealer market. Currencies trade over the counter: each trade is between a dealer and a client or between two dealers, and the dealer knows who its clients are. <span class="citation" data-cites="evans2002order">Evans and Lyons (<a href="references.html#ref-evans2002order" role="doc-biblioref">2002</a>)</span> show that order flow, the signed volume that dealers see, explains a large share of daily exchange-rate changes. A dealer that handles a large client order therefore learns something about where the rate is going before the market does.</p>
+<p>That creates a conflict inside banking groups that own both an FX dealer and investment funds. The dealer could pass what it learns to its sister funds. Regulators respond with information barriers inside the group, usually called Chinese walls. <span class="citation" data-cites="lee2026china">Lee et al. (<a href="references.html#ref-lee2026china" role="doc-biblioref">2026</a>)</span>, who call them “China Walls”, ask whether the barriers hold once a regulator enforces them.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Source version
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The magnitudes below are from the authors’ version of August 2026. The published version is <span class="citation" data-cites="lee2026china">Lee et al. (<a href="references.html#ref-lee2026china" role="doc-biblioref">2026</a>)</span>, <em>Journal of Financial Economics</em> 186 (December 2026).</p>
+</div>
+</div>
+<section id="sec-fx-cw-setting" class="level3" data-number="41.11.1">
+<h3 data-number="41.11.1" class="anchored" data-anchor-id="sec-fx-cw-setting"><span class="header-section-number">41.11.1</span> The Setting</h3>
+<p>The data are the near universe of Israeli shekel FX trades from the Bank of Israel, January 2018 to March 2024: about 25 million trades, each with the legal names of both counterparties. The shekel market turns over about USD 13 billion a day, 83% of it against the dollar, and its largest dealers are the same banks that dominate the global dollar market. Israeli law bars Israeli banks from controlling investment funds, so every dealer and fund in the same group belongs to a foreign conglomerate.</p>
+<p>The enforcement shock is a US case. Under Exchange Act §15(g), the Securities and Exchange Commission (SEC) can charge a registered broker-dealer for failing to maintain information barriers, whether or not anyone traded on the information, and its authority covers the broker-dealer’s worldwide activity. On 23 July 2018 the SEC settled with Mizuho Securities for $1.25 million over a trading desk’s barriers. Every earlier §15(g) case against a trading desk had alleged either trading on the information or a long-running, systemic violation. This one alleged neither, which signalled that weak barriers alone would be punished.</p>
+<p>The raw data already show the change. Before the settlement, dealers traded regularly with funds in their own group. From 2019 through 2024 they made four such trades.</p>
+</section>
+<section id="sec-fx-cw-design" class="level3" data-number="41.11.2">
+<h3 data-number="41.11.2" class="anchored" data-anchor-id="sec-fx-cw-design"><span class="header-section-number">41.11.2</span> The Design</h3>
+<p>The design rests on three ideas.</p>
+<ol type="1">
+<li><strong>Look where the incentive is largest.</strong> An <em>event</em> is a dealer-day on which the dealer makes a trade in the top 0.1% of its own trades by dollar value. Larger orders carry more information <span class="citation" data-cites="kyle1985continuous">(<a href="references.html#ref-kyle1985continuous" role="doc-biblioref">Kyle 1985</a>)</span>, so if the barriers leak anywhere, they should leak around these days. A placebo built from smaller trade-size bins checks two things: that event trades, and not smaller trades, predict the exchange rate, and that leaks are not hidden among smaller trades.</li>
+<li><strong>Compare the dealer’s own funds with unrelated funds.</strong> The treated group is the funds in the event dealer’s conglomerate (<em>affiliate</em> funds). The control group is funds that never trade with that dealer (<em>unrelated</em> funds). A large trade moves prices and liquidity, the dealer lays off inventory, and macroeconomic news arrives. All of these reach both groups, so the difference removes them. Any fund that trades with the event dealer on the event day or in the next five days is dropped, so a direct trade cannot raise its volume mechanically.</li>
+<li><strong>Include a group where sharing is legal.</strong> Dealers may legally share aggregated, anonymized “market color” with their clients. Funds that trade with the dealer at least ten times (<em>connected</em> funds) should therefore respond to events. If the design found no response there, it would lack power, and a null for affiliate funds would mean nothing.</li>
+</ol>
+<p>The outcomes are a fund’s gross dollar volume, its net volume in the direction <em>opposite</em> to the dealer’s event trade, and its one-week profit and loss. The sign of net volume separates information from inventory. A fund that has learned what the informed client knows trades with the client, against the dealer. A fund that absorbs the dealer’s inventory trades on the dealer’s side. Each outcome is divided by the fund’s own standard deviation.</p>
+<p>The estimator is a stacked difference-in-differences <span class="citation" data-cites="cengiz2019effect">(<a href="references.html#ref-cengiz2019effect" role="doc-biblioref">Cengiz et al. 2019</a>)</span>. Each event forms a stack: the affiliate (or connected) funds and the unrelated funds over the eleven trading days around the event. The stacks are appended and estimated jointly:</p>
+<p><span id="eq-fx-china-walls"><span class="math display">\[
+Y_{eft} = \sum_{\tau=-5,\ \tau\neq-1}^{5} \delta_\tau\, \mathbb{1}[t = e+\tau] \times \text{Affiliate}_{ef} + \sum_{\tau=-5,\ \tau\neq-1}^{5} \lambda_\tau\, \mathbb{1}[t = e+\tau] + \alpha_{ef} + \alpha_t + \varepsilon_{eft} ,
+\tag{41.12}\]</span></span></p>
+<p>where <span class="math inline">\(e\)</span> indexes events, <span class="math inline">\(f\)</span> funds, and <span class="math inline">\(t\)</span> calendar days. The event-by-fund effects <span class="math inline">\(\alpha_{ef}\)</span> mean that identification comes from changes within a fund around an event, and the calendar-day effects <span class="math inline">\(\alpha_t\)</span> absorb anything common to all funds on a day. The <span class="math inline">\(\delta_\tau\)</span> trace out the affiliate funds’ response relative to unrelated funds, with the day before the event as the base. Standard errors are clustered by event-by-fund and by calendar day.</p>
+<p>One detail matters for any stacked design. Events overlap, so a fund that is unrelated to one dealer may be an affiliate or a connected fund in another event a few days away. Using it as a control would subtract part of the effect. The paper drops any such fund from the control group whenever it is treated in another event within ten trading days on either side, which keeps the controls clean, the same concern that motivates the estimators of <span class="citation" data-cites="callaway2021difference">Callaway and Sant’Anna (<a href="references.html#ref-callaway2021difference" role="doc-biblioref">2021</a>)</span>.</p>
+</section>
+<section id="sec-fx-cw-results" class="level3" data-number="41.11.3">
+<h3 data-number="41.11.3" class="anchored" data-anchor-id="sec-fx-cw-results"><span class="header-section-number">41.11.3</span> Results</h3>
+<ul>
+<li><strong>After the settlement, the barriers hold.</strong> From 2019 to 2024 the event-day change in gross volume for affiliate funds differs from that of unrelated funds by 0.017 standard deviations (standard error 0.011). Connected funds increase their gross volume by 1.95 standard deviations relative to unrelated funds. Neither group shows a pre-trend, and net volume and profit tell the same story.</li>
+<li><strong>Before it, they leaked.</strong> In the first quarter of 2018 affiliate funds’ event-day volume exceeded that of unrelated funds by 0.42 standard deviations, and by 0.31 in the second. Their profit exceeded that of unrelated funds by 0.18 and 0.22. The difference shrank in the third quarter and was gone by the fourth. Affiliates of US-domiciled dealers, which are more exposed to the SEC, stopped responding at once. Affiliates of non-US dealers stopped a quarter later. The connected-fund response stayed the same throughout.</li>
+<li><strong>The economic size is small but complete.</strong> A back-of-the-envelope calculation puts the affiliate funds’ event-day profits at $8.9 million, of which enforcement removed $8.8 million (99.0%).</li>
+<li><strong>Prices and costs moved.</strong> After the settlement, event trades predicted the exchange rate several days ahead. Before it, the predicted move happened on the event day. Price discovery slowed. Effective spreads fell by 4.5 basis points for conglomerate-affiliated funds, which lost their informational edge, and rose by 2.9 basis points for other funds, because dealers compete less for order flow they can no longer use through their own funds.</li>
+</ul>
+<p>The authors stress a limit of the method: it detects sharing in aggregate, over many events and at least a quarter of data. A single suspicious trade between one dealer and one fund remains deniable. That is consistent with the SEC’s choice to charge firms for weak barriers rather than for sharing itself.</p>
+</section>
+<section id="sec-fx-cw-vietnam" class="level3" data-number="41.11.4">
+<h3 data-number="41.11.4" class="anchored" data-anchor-id="sec-fx-cw-vietnam"><span class="header-section-number">41.11.4</span> Vietnam Research Design</h3>
+<section id="sec-fx-cw-vn-transfer" class="level4" data-number="41.11.4.1">
+<h4 data-number="41.11.4.1" class="anchored" data-anchor-id="sec-fx-cw-vn-transfer"><span class="header-section-number">41.11.4.1</span> What Carries Over and What Does Not</h4>
+<ol type="1">
+<li><strong>The conglomerates exist.</strong> Several Vietnamese banks own both a securities company and a fund manager, for example Vietcombank (VCBS and VCBF), MB (MBS and MB Capital), and Techcombank (TCBS and Techcom Capital). The parent bank is also an FX dealer and often a custodian. The dealer-and-affiliate structure the paper studies is therefore present in both the FX and the equity market.</li>
+<li><strong>The rule is a duty, not a specification.</strong> Circular 121/2020/TT-BTC, which implements the 2019 Law on Securities for securities companies, requires them to set up internal control and risk management that prevent conflicts of interest inside the company and in transactions with related persons. Fund managers operate under Circular 99/2020/TT-BTC. What matters for the design is an enforcement <em>event</em> like Mizuho: a sanction or rule change that signals barriers will be policed. We have not found one, and finding it is the first step. Without it, a null result is only a null.</li>
+<li><strong>Foreign investors’ money passes through banks.</strong> Foreign portfolio investors must route their money through an indirect investment capital account at a licensed bank, so a large conversion into dong is visible to that bank, often before the related equity orders reach the exchange. That is the counterpart of the paper’s event trade.</li>
+<li><strong>The data are aggregate.</strong> No trade-level FX data with counterparty names are public. The SBV collects them but does not release them. The equity data that are public, such as daily foreign net flows by stock (see the <a href="./52_institutional_trade_flow.html">institutional trade-flow chapter</a>), are summed across investors and cannot be attributed to one dealer. Open-ended funds publish their net asset value on every valuation date and their holdings in periodic reports.</li>
+</ol>
+</section>
+<section id="sec-fx-cw-vn-designs" class="level4" data-number="41.11.4.2">
+<h4 data-number="41.11.4.2" class="anchored" data-anchor-id="sec-fx-cw-vn-designs"><span class="header-section-number">41.11.4.2</span> Research Designs</h4>
+<ol type="1">
+<li><strong>Supervisory-data replication.</strong> With account-level trading data from the regulator or the depository, define events as the largest client orders routed through a bank-owned securities company. The treated group is funds run by the same group’s fund manager, the control group is funds that never trade through that broker, and the falsification group is funds that trade through it regularly. Estimate <a href="#eq-fx-china-walls" class="quarto-xref">Equation&nbsp;<span>41.12</span></a> with the same three outcomes.</li>
+<li><strong>Public-data version on fund returns.</strong> Define events as days on which a stock’s foreign net flow is in the top 0.1% of its own history, and compare the next-day and next-week net asset value returns of funds in the custodian bank’s group with those of independent funds holding the same stocks. This is far weaker than the paper’s design: holdings are observed only periodically, and the event cannot be tied to one bank. It should be presented as a screen, not a test.</li>
+<li><strong>Enforcement event study.</strong> Once an enforcement event is found, test whether the response of bank-group funds changes after it, while that of independent funds does not.</li>
+</ol>
+</section>
+<section id="sec-fx-cw-vn-rules" class="level4" data-number="41.11.4.3">
+<h4 data-number="41.11.4.3" class="anchored" data-anchor-id="sec-fx-cw-vn-rules"><span class="header-section-number">41.11.4.3</span> Practical Rules</h4>
+<ul>
+<li>Find the enforcement event first. It is what turns a null into evidence that barriers work.</li>
+<li>Always include a group for whom sharing is legal, to show the design can detect it.</li>
+<li>Sign trades relative to the dealer’s side: trading against the dealer suggests information, trading with it suggests inventory.</li>
+<li>In stacked designs, drop controls that are treated in nearby events.</li>
+<li>Standardize outcomes within fund, so that large funds do not dominate.</li>
+<li>Report the result as an aggregate test. It says nothing about any one firm.</li>
+</ul>
+</section>
+</section>
+</section>
+<section id="sec-fx-summary" class="level2" data-number="41.12">
+<h2 data-number="41.12" class="anchored" data-anchor-id="sec-fx-summary"><span class="header-section-number">41.12</span> Summary</h2>
 <p>This chapter has developed a comprehensive toolkit for working with exchange rate data in the Vietnamese context. The key findings and methods are in <a href="#tbl-fx-summary" class="quarto-xref">Table&nbsp;<span>41.2</span></a>.</p>
 <div id="tbl-fx-summary" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -2346,6 +2434,11 @@ Table&nbsp;41.2: Summary of findings on VND exchange rate dynamics.
 <td>ASEAN comparison</td>
 <td>VND has lowest volatility but steady depreciation</td>
 <td>Managed float compresses vol; does not eliminate trend risk</td>
+</tr>
+<tr class="even">
+<td>Dealer information barriers</td>
+<td>Barriers between FX dealers and affiliated funds held once the SEC enforced them <span class="citation" data-cites="lee2026china">(<a href="references.html#ref-lee2026china" role="doc-biblioref">Lee et al. 2026</a>)</span></td>
+<td>Test leakage against unrelated funds, with a legal-sharing group to show power</td>
 </tr>
 </tbody>
 </table>
@@ -2415,14 +2508,23 @@ Bollerslev, Tim. 1986. <span>“Generalized Autoregressive Conditional Heteroske
 <div id="ref-brunnermeier2008carry" class="csl-entry" role="listitem">
 Brunnermeier, Markus K, Stefan Nagel, and Lasse H Pedersen. 2008. <span>“Carry Trades and Currency Crashes.”</span> <em>NBER Macroeconomics Annual</em> 23 (1): 313–48.
 </div>
+<div id="ref-callaway2021difference" class="csl-entry" role="listitem">
+Callaway, Brantly, and Pedro H. C. Sant’Anna. 2021. <span>“Difference-in-Differences with Multiple Time Periods.”</span> <em>Journal of Econometrics</em> 225 (2): 200–230. <a href="https://doi.org/10.1016/j.jeconom.2020.12.001">https://doi.org/10.1016/j.jeconom.2020.12.001</a>.
+</div>
 <div id="ref-campbell2010global" class="csl-entry" role="listitem">
 Campbell, John Y, Karine Serfaty-De Medeiros, and Luis M Viceira. 2010. <span>“Global Currency Hedging.”</span> <em>The Journal of Finance</em> 65 (1): 87–121.
+</div>
+<div id="ref-cengiz2019effect" class="csl-entry" role="listitem">
+Cengiz, Doruk, Arindrajit Dube, Attila Lindner, and Ben Zipperer. 2019. <span>“The Effect of Minimum Wages on Low-Wage Jobs.”</span> <em>The Quarterly Journal of Economics</em> 134 (3): 1405–54. <a href="https://doi.org/10.1093/qje/qjz014">https://doi.org/10.1093/qje/qjz014</a>.
 </div>
 <div id="ref-dornbusch1976expectations" class="csl-entry" role="listitem">
 Dornbusch, Rudiger. 1976. <span>“Expectations and Exchange Rate Dynamics.”</span> <em>Journal of Political Economy</em> 84 (6): 1161–76.
 </div>
 <div id="ref-du2018deviations" class="csl-entry" role="listitem">
 Du, Wenxin, Alexander Tepper, and Adrien Verdelhan. 2018. <span>“Deviations from Covered Interest Rate Parity.”</span> <em>The Journal of Finance</em> 73 (3): 915–57.
+</div>
+<div id="ref-evans2002order" class="csl-entry" role="listitem">
+Evans, Martin D. D., and Richard K. Lyons. 2002. <span>“Order Flow and Exchange Rate Dynamics.”</span> <em>Journal of Political Economy</em> 110 (1): 170–80. <a href="https://doi.org/10.1086/324391">https://doi.org/10.1086/324391</a>.
 </div>
 <div id="ref-fama1984forward" class="csl-entry" role="listitem">
 Fama, Eugene F. 1984. <span>“Forward and Spot Exchange Rates.”</span> <em>Journal of Monetary Economics</em> 14 (3): 319–38.
@@ -2432,6 +2534,12 @@ Frankel, Jeffrey A. 1979. <span>“On the Mark: A Theory of Floating Exchange Ra
 </div>
 <div id="ref-jorion1990exchange" class="csl-entry" role="listitem">
 Jorion, Philippe. 1990. <span>“The Exchange-Rate Exposure of US Multinationals.”</span> <em>Journal of Business</em>, 331–45.
+</div>
+<div id="ref-kyle1985continuous" class="csl-entry" role="listitem">
+Kyle, Albert S. 1985. <span>“Continuous Auctions and Insider Trading.”</span> <em>Econometrica: Journal of the Econometric Society</em> 53 (6): 1315–35. <a href="https://doi.org/10.2307/1913210">https://doi.org/10.2307/1913210</a>.
+</div>
+<div id="ref-lee2026china" class="csl-entry" role="listitem">
+Lee, Tomy, Daniel Nathan, and Chaojun Wang. 2026. <span>“China Walls.”</span> <em>Journal of Financial Economics</em> 186: 104403. <a href="https://doi.org/10.1016/j.jfineco.2026.104403">https://doi.org/10.1016/j.jfineco.2026.104403</a>.
 </div>
 <div id="ref-lustig2007cross" class="csl-entry" role="listitem">
 Lustig, Hanno, and Adrien Verdelhan. 2007. <span>“The Cross Section of Foreign Currency Risk Premia and Consumption Growth Risk.”</span> <em>American Economic Review</em> 97 (1): 89–117.
@@ -4395,45 +4503,117 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb29-1334"><a href="#cb29-1334" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
 <span id="cb29-1335"><a href="#cb29-1335" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb29-1336"><a href="#cb29-1336" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-1337"><a href="#cb29-1337" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary {#sec-fx-summary}</span></span>
+<span id="cb29-1337"><a href="#cb29-1337" aria-hidden="true" tabindex="-1"></a><span class="fu">## Dealers, Order Flow, and Information Barriers {#sec-fx-china-walls}</span></span>
 <span id="cb29-1338"><a href="#cb29-1338" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-1339"><a href="#cb29-1339" aria-hidden="true" tabindex="-1"></a>This chapter has developed a comprehensive toolkit for working with exchange rate data in the Vietnamese context. The key findings and methods are in @tbl-fx-summary.</span>
+<span id="cb29-1339"><a href="#cb29-1339" aria-hidden="true" tabindex="-1"></a>So far this chapter has treated the exchange rate as a price series. Behind that price is a dealer market. Currencies trade over the counter: each trade is between a dealer and a client or between two dealers, and the dealer knows who its clients are. @evans2002order show that order flow, the signed volume that dealers see, explains a large share of daily exchange-rate changes. A dealer that handles a large client order therefore learns something about where the rate is going before the market does.</span>
 <span id="cb29-1340"><a href="#cb29-1340" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-1341"><a href="#cb29-1341" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Topic <span class="pp">|</span> Finding <span class="pp">|</span> Implication <span class="pp">|</span></span>
-<span id="cb29-1342"><a href="#cb29-1342" aria-hidden="true" tabindex="-1"></a><span class="pp">|-------------------|------------------------|------------------------|</span></span>
-<span id="cb29-1343"><a href="#cb29-1343" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> VND regime <span class="pp">|</span> Managed float with +/-3% band, daily reference rate <span class="pp">|</span> Returns are non-normal; clustered near zero with discrete jumps <span class="pp">|</span></span>
-<span id="cb29-1344"><a href="#cb29-1344" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Return distribution <span class="pp">|</span> Fat tails, excess kurtosis, positive skewness <span class="pp">|</span> Standard normal-based risk models underestimate tail risk <span class="pp">|</span></span>
-<span id="cb29-1345"><a href="#cb29-1345" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> CIP <span class="pp">|</span> Persistent positive deviations (\~50-200 bps) <span class="pp">|</span> Capital controls and limited arbitrage; hedging is expensive <span class="pp">|</span></span>
-<span id="cb29-1346"><a href="#cb29-1346" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> UIP <span class="pp">|</span> beta <span class="sc">\&lt;</span> 1 in Fama regression <span class="pp">|</span> Carry trade is profitable on average; crash risk in devaluations <span class="pp">|</span></span>
-<span id="cb29-1347"><a href="#cb29-1347" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Carry trade <span class="pp">|</span> Positive Sharpe but negative skewness <span class="pp">|</span> Steady gains punctuated by sharp losses during devaluations <span class="pp">|</span></span>
-<span id="cb29-1348"><a href="#cb29-1348" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> GARCH <span class="pp">|</span> Strong persistence (alpha + beta approx 0.99); Student-t preferred <span class="pp">|</span> Volatility clustering; regime switches around policy events <span class="pp">|</span></span>
-<span id="cb29-1349"><a href="#cb29-1349" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Firm exposure <span class="pp">|</span> \~15-25% significant; systematic industry patterns <span class="pp">|</span> Exporters benefit from depreciation; importers hurt <span class="pp">|</span></span>
-<span id="cb29-1350"><a href="#cb29-1350" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Hedging <span class="pp">|</span> Full hedge eliminates FX risk but costs \~3-5% p.a. <span class="pp">|</span> Optimal partial hedge depends on equity-FX correlation <span class="pp">|</span></span>
-<span id="cb29-1351"><a href="#cb29-1351" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> ASEAN comparison <span class="pp">|</span> VND has lowest volatility but steady depreciation <span class="pp">|</span> Managed float compresses vol; does not eliminate trend risk <span class="pp">|</span></span>
+<span id="cb29-1341"><a href="#cb29-1341" aria-hidden="true" tabindex="-1"></a>That creates a conflict inside banking groups that own both an FX dealer and investment funds. The dealer could pass what it learns to its sister funds. Regulators respond with information barriers inside the group, usually called Chinese walls. @lee2026china, who call them "China Walls", ask whether the barriers hold once a regulator enforces them.</span>
+<span id="cb29-1342"><a href="#cb29-1342" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1343"><a href="#cb29-1343" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="Source version"}</span>
+<span id="cb29-1344"><a href="#cb29-1344" aria-hidden="true" tabindex="-1"></a>The magnitudes below are from the authors' version of August 2026. The published version is @lee2026china, *Journal of Financial Economics* 186 (December 2026).</span>
+<span id="cb29-1345"><a href="#cb29-1345" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb29-1346"><a href="#cb29-1346" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1347"><a href="#cb29-1347" aria-hidden="true" tabindex="-1"></a><span class="fu">### The Setting {#sec-fx-cw-setting}</span></span>
+<span id="cb29-1348"><a href="#cb29-1348" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1349"><a href="#cb29-1349" aria-hidden="true" tabindex="-1"></a>The data are the near universe of Israeli shekel FX trades from the Bank of Israel, January 2018 to March 2024: about 25 million trades, each with the legal names of both counterparties. The shekel market turns over about USD 13 billion a day, 83% of it against the dollar, and its largest dealers are the same banks that dominate the global dollar market. Israeli law bars Israeli banks from controlling investment funds, so every dealer and fund in the same group belongs to a foreign conglomerate.</span>
+<span id="cb29-1350"><a href="#cb29-1350" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1351"><a href="#cb29-1351" aria-hidden="true" tabindex="-1"></a>The enforcement shock is a US case. Under Exchange Act §15(g), the Securities and Exchange Commission (SEC) can charge a registered broker-dealer for failing to maintain information barriers, whether or not anyone traded on the information, and its authority covers the broker-dealer's worldwide activity. On 23 July 2018 the SEC settled with Mizuho Securities for \$1.25 million over a trading desk's barriers. Every earlier §15(g) case against a trading desk had alleged either trading on the information or a long-running, systemic violation. This one alleged neither, which signalled that weak barriers alone would be punished.</span>
 <span id="cb29-1352"><a href="#cb29-1352" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-1353"><a href="#cb29-1353" aria-hidden="true" tabindex="-1"></a>: Summary of findings on VND exchange rate dynamics. {#tbl-fx-summary}</span>
+<span id="cb29-1353"><a href="#cb29-1353" aria-hidden="true" tabindex="-1"></a>The raw data already show the change. Before the settlement, dealers traded regularly with funds in their own group. From 2019 through 2024 they made four such trades.</span>
 <span id="cb29-1354"><a href="#cb29-1354" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-1355"><a href="#cb29-1355" aria-hidden="true" tabindex="-1"></a>For researchers using Vietnamese equity data, the exchange rate dimension is not optional. Any study that converts VND returns to USD, uses international factor models, or examines firms with trade exposure must account for the distinctive properties of the VND regime. The tools developed in this chapter, from GARCH volatility modeling to rolling exposure estimation, provide the building blocks for incorporating exchange rate dynamics into broader empirical asset pricing work.</span>
+<span id="cb29-1355"><a href="#cb29-1355" aria-hidden="true" tabindex="-1"></a><span class="fu">### The Design {#sec-fx-cw-design}</span></span>
 <span id="cb29-1356"><a href="#cb29-1356" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-1357"><a href="#cb29-1357" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
-<span id="cb29-1358"><a href="#cb29-1358" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;!-- ## Exercises {#sec-fx-exercises}</span></span>
-<span id="cb29-1359"><a href="#cb29-1359" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-1360"><a href="#cb29-1360" aria-hidden="true" tabindex="-1"></a><span class="in">1. **Real effective exchange rate.** Construct a trade-weighted real exchange rate for Vietnam using bilateral rates against the top 10 trading partners, weighted by trade shares, and deflated by relative CPI. Does the REER predict future VND/USD movements?</span></span>
-<span id="cb29-1361"><a href="#cb29-1361" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-1362"><a href="#cb29-1362" aria-hidden="true" tabindex="-1"></a><span class="in">2. **SBV intervention detection.** Using reserve data from the SBV (or proxies from the balance of payments), estimate a probit model for the probability of SBV intervention as a function of the deviation from the reference rate, reserve levels, and global risk indicators. How do intervention episodes affect subsequent exchange rate volatility?</span></span>
-<span id="cb29-1363"><a href="#cb29-1363" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-1364"><a href="#cb29-1364" aria-hidden="true" tabindex="-1"></a><span class="in">3. **Currency factor in asset pricing.** Add a currency factor (VND/USD return) to the Vietnamese Fama-French model. Does the currency factor carry a significant risk premium in the cross-section of Vietnamese stocks? Use Fama-MacBeth cross-sectional regressions.</span></span>
-<span id="cb29-1365"><a href="#cb29-1365" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-1366"><a href="#cb29-1366" aria-hidden="true" tabindex="-1"></a><span class="in">4. **Regime-switching GARCH.** Estimate a Markov-switching GARCH model with two states (high and low volatility). Do the regime probabilities align with known SBV policy changes? How does the model compare to standard GARCH in out-of-sample volatility forecasting?</span></span>
-<span id="cb29-1367"><a href="#cb29-1367" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-1368"><a href="#cb29-1368" aria-hidden="true" tabindex="-1"></a><span class="in">5. **Carry trade with risk management.** Augment the simple carry trade with a stop-loss rule: close the position when the trailing 20-day realized volatility exceeds the 90th percentile of its historical distribution. How does this rule affect the return, volatility, and Sharpe ratio of the carry trade?</span></span>
-<span id="cb29-1369"><a href="#cb29-1369" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-1370"><a href="#cb29-1370" aria-hidden="true" tabindex="-1"></a><span class="in">6. **Cross-listing premium and FX exposure.** Some Vietnamese firms issue depositary receipts or are cross-listed abroad. Compare their exchange rate exposure to purely domestic-listed peers. Does cross-listing reduce exposure, consistent with broader hedging opportunities?</span></span>
-<span id="cb29-1371"><a href="#cb29-1371" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-1372"><a href="#cb29-1372" aria-hidden="true" tabindex="-1"></a><span class="in">7. **Forward premium decomposition.** Decompose the VND/USD forward premium into an expected depreciation component (from a survey or random walk forecast) and a risk premium component (the residual). How does the risk premium vary with global risk aversion proxies (VIX, MOVE)?</span></span>
-<span id="cb29-1373"><a href="#cb29-1373" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-1374"><a href="#cb29-1374" aria-hidden="true" tabindex="-1"></a><span class="in">8. **Conditional exposure.** Estimate @jorion1990exchange exposures separately in appreciation months (VND strengthens) and depreciation months. Is exposure asymmetric, do firms react differently to appreciation vs. depreciation? What industries show the strongest asymmetry? --&gt;</span></span>
-<span id="cb29-1375"><a href="#cb29-1375" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb29-1357"><a href="#cb29-1357" aria-hidden="true" tabindex="-1"></a>The design rests on three ideas.</span>
+<span id="cb29-1358"><a href="#cb29-1358" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1359"><a href="#cb29-1359" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>**Look where the incentive is largest.** An *event* is a dealer-day on which the dealer makes a trade in the top 0.1% of its own trades by dollar value. Larger orders carry more information <span class="co">[</span><span class="ot">@kyle1985continuous</span><span class="co">]</span>, so if the barriers leak anywhere, they should leak around these days. A placebo built from smaller trade-size bins checks two things: that event trades, and not smaller trades, predict the exchange rate, and that leaks are not hidden among smaller trades.</span>
+<span id="cb29-1360"><a href="#cb29-1360" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>**Compare the dealer's own funds with unrelated funds.** The treated group is the funds in the event dealer's conglomerate (*affiliate* funds). The control group is funds that never trade with that dealer (*unrelated* funds). A large trade moves prices and liquidity, the dealer lays off inventory, and macroeconomic news arrives. All of these reach both groups, so the difference removes them. Any fund that trades with the event dealer on the event day or in the next five days is dropped, so a direct trade cannot raise its volume mechanically.</span>
+<span id="cb29-1361"><a href="#cb29-1361" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>**Include a group where sharing is legal.** Dealers may legally share aggregated, anonymized "market color" with their clients. Funds that trade with the dealer at least ten times (*connected* funds) should therefore respond to events. If the design found no response there, it would lack power, and a null for affiliate funds would mean nothing.</span>
+<span id="cb29-1362"><a href="#cb29-1362" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1363"><a href="#cb29-1363" aria-hidden="true" tabindex="-1"></a>The outcomes are a fund's gross dollar volume, its net volume in the direction *opposite* to the dealer's event trade, and its one-week profit and loss. The sign of net volume separates information from inventory. A fund that has learned what the informed client knows trades with the client, against the dealer. A fund that absorbs the dealer's inventory trades on the dealer's side. Each outcome is divided by the fund's own standard deviation.</span>
+<span id="cb29-1364"><a href="#cb29-1364" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1365"><a href="#cb29-1365" aria-hidden="true" tabindex="-1"></a>The estimator is a stacked difference-in-differences <span class="co">[</span><span class="ot">@cengiz2019effect</span><span class="co">]</span>. Each event forms a stack: the affiliate (or connected) funds and the unrelated funds over the eleven trading days around the event. The stacks are appended and estimated jointly:</span>
+<span id="cb29-1366"><a href="#cb29-1366" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1367"><a href="#cb29-1367" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb29-1368"><a href="#cb29-1368" aria-hidden="true" tabindex="-1"></a>Y_{eft} = \sum_{\tau=-5,\ \tau\neq-1}^{5} \delta_\tau\, \mathbb{1}<span class="co">[</span><span class="ot">t = e+\tau</span><span class="co">]</span> \times \text{Affiliate}_{ef} + \sum_{\tau=-5,\ \tau\neq-1}^{5} \lambda_\tau\, \mathbb{1}[t = e+\tau] + \alpha_{ef} + \alpha_t + \varepsilon_{eft} ,</span>
+<span id="cb29-1369"><a href="#cb29-1369" aria-hidden="true" tabindex="-1"></a>$$ {#eq-fx-china-walls}</span>
+<span id="cb29-1370"><a href="#cb29-1370" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1371"><a href="#cb29-1371" aria-hidden="true" tabindex="-1"></a>where $e$ indexes events, $f$ funds, and $t$ calendar days. The event-by-fund effects $\alpha_{ef}$ mean that identification comes from changes within a fund around an event, and the calendar-day effects $\alpha_t$ absorb anything common to all funds on a day. The $\delta_\tau$ trace out the affiliate funds' response relative to unrelated funds, with the day before the event as the base. Standard errors are clustered by event-by-fund and by calendar day.</span>
+<span id="cb29-1372"><a href="#cb29-1372" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1373"><a href="#cb29-1373" aria-hidden="true" tabindex="-1"></a>One detail matters for any stacked design. Events overlap, so a fund that is unrelated to one dealer may be an affiliate or a connected fund in another event a few days away. Using it as a control would subtract part of the effect. The paper drops any such fund from the control group whenever it is treated in another event within ten trading days on either side, which keeps the controls clean, the same concern that motivates the estimators of @callaway2021difference.</span>
+<span id="cb29-1374"><a href="#cb29-1374" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1375"><a href="#cb29-1375" aria-hidden="true" tabindex="-1"></a><span class="fu">### Results {#sec-fx-cw-results}</span></span>
+<span id="cb29-1376"><a href="#cb29-1376" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1377"><a href="#cb29-1377" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**After the settlement, the barriers hold.** From 2019 to 2024 the event-day change in gross volume for affiliate funds differs from that of unrelated funds by 0.017 standard deviations (standard error 0.011). Connected funds increase their gross volume by 1.95 standard deviations relative to unrelated funds. Neither group shows a pre-trend, and net volume and profit tell the same story.</span>
+<span id="cb29-1378"><a href="#cb29-1378" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Before it, they leaked.** In the first quarter of 2018 affiliate funds' event-day volume exceeded that of unrelated funds by 0.42 standard deviations, and by 0.31 in the second. Their profit exceeded that of unrelated funds by 0.18 and 0.22. The difference shrank in the third quarter and was gone by the fourth. Affiliates of US-domiciled dealers, which are more exposed to the SEC, stopped responding at once. Affiliates of non-US dealers stopped a quarter later. The connected-fund response stayed the same throughout.</span>
+<span id="cb29-1379"><a href="#cb29-1379" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**The economic size is small but complete.** A back-of-the-envelope calculation puts the affiliate funds' event-day profits at \$8.9 million, of which enforcement removed \$8.8 million (99.0%).</span>
+<span id="cb29-1380"><a href="#cb29-1380" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Prices and costs moved.** After the settlement, event trades predicted the exchange rate several days ahead. Before it, the predicted move happened on the event day. Price discovery slowed. Effective spreads fell by 4.5 basis points for conglomerate-affiliated funds, which lost their informational edge, and rose by 2.9 basis points for other funds, because dealers compete less for order flow they can no longer use through their own funds.</span>
+<span id="cb29-1381"><a href="#cb29-1381" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1382"><a href="#cb29-1382" aria-hidden="true" tabindex="-1"></a>The authors stress a limit of the method: it detects sharing in aggregate, over many events and at least a quarter of data. A single suspicious trade between one dealer and one fund remains deniable. That is consistent with the SEC's choice to charge firms for weak barriers rather than for sharing itself.</span>
+<span id="cb29-1383"><a href="#cb29-1383" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1384"><a href="#cb29-1384" aria-hidden="true" tabindex="-1"></a><span class="fu">### Vietnam Research Design {#sec-fx-cw-vietnam}</span></span>
+<span id="cb29-1385"><a href="#cb29-1385" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1386"><a href="#cb29-1386" aria-hidden="true" tabindex="-1"></a><span class="fu">#### What Carries Over and What Does Not {#sec-fx-cw-vn-transfer}</span></span>
+<span id="cb29-1387"><a href="#cb29-1387" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1388"><a href="#cb29-1388" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>**The conglomerates exist.** Several Vietnamese banks own both a securities company and a fund manager, for example Vietcombank (VCBS and VCBF), MB (MBS and MB Capital), and Techcombank (TCBS and Techcom Capital). The parent bank is also an FX dealer and often a custodian. The dealer-and-affiliate structure the paper studies is therefore present in both the FX and the equity market.</span>
+<span id="cb29-1389"><a href="#cb29-1389" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>**The rule is a duty, not a specification.** Circular 121/2020/TT-BTC, which implements the 2019 Law on Securities for securities companies, requires them to set up internal control and risk management that prevent conflicts of interest inside the company and in transactions with related persons. Fund managers operate under Circular 99/2020/TT-BTC. What matters for the design is an enforcement *event* like Mizuho: a sanction or rule change that signals barriers will be policed. We have not found one, and finding it is the first step. Without it, a null result is only a null.</span>
+<span id="cb29-1390"><a href="#cb29-1390" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>**Foreign investors' money passes through banks.** Foreign portfolio investors must route their money through an indirect investment capital account at a licensed bank, so a large conversion into dong is visible to that bank, often before the related equity orders reach the exchange. That is the counterpart of the paper's event trade.</span>
+<span id="cb29-1391"><a href="#cb29-1391" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>**The data are aggregate.** No trade-level FX data with counterparty names are public. The SBV collects them but does not release them. The equity data that are public, such as daily foreign net flows by stock (see the <span class="co">[</span><span class="ot">institutional trade-flow chapter</span><span class="co">](52_institutional_trade_flow.qmd)</span>), are summed across investors and cannot be attributed to one dealer. Open-ended funds publish their net asset value on every valuation date and their holdings in periodic reports.</span>
+<span id="cb29-1392"><a href="#cb29-1392" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1393"><a href="#cb29-1393" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Research Designs {#sec-fx-cw-vn-designs}</span></span>
+<span id="cb29-1394"><a href="#cb29-1394" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1395"><a href="#cb29-1395" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>**Supervisory-data replication.** With account-level trading data from the regulator or the depository, define events as the largest client orders routed through a bank-owned securities company. The treated group is funds run by the same group's fund manager, the control group is funds that never trade through that broker, and the falsification group is funds that trade through it regularly. Estimate @eq-fx-china-walls with the same three outcomes.</span>
+<span id="cb29-1396"><a href="#cb29-1396" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>**Public-data version on fund returns.** Define events as days on which a stock's foreign net flow is in the top 0.1% of its own history, and compare the next-day and next-week net asset value returns of funds in the custodian bank's group with those of independent funds holding the same stocks. This is far weaker than the paper's design: holdings are observed only periodically, and the event cannot be tied to one bank. It should be presented as a screen, not a test.</span>
+<span id="cb29-1397"><a href="#cb29-1397" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>**Enforcement event study.** Once an enforcement event is found, test whether the response of bank-group funds changes after it, while that of independent funds does not.</span>
+<span id="cb29-1398"><a href="#cb29-1398" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1399"><a href="#cb29-1399" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Practical Rules {#sec-fx-cw-vn-rules}</span></span>
+<span id="cb29-1400"><a href="#cb29-1400" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1401"><a href="#cb29-1401" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Find the enforcement event first. It is what turns a null into evidence that barriers work.</span>
+<span id="cb29-1402"><a href="#cb29-1402" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Always include a group for whom sharing is legal, to show the design can detect it.</span>
+<span id="cb29-1403"><a href="#cb29-1403" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Sign trades relative to the dealer's side: trading against the dealer suggests information, trading with it suggests inventory.</span>
+<span id="cb29-1404"><a href="#cb29-1404" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>In stacked designs, drop controls that are treated in nearby events.</span>
+<span id="cb29-1405"><a href="#cb29-1405" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Standardize outcomes within fund, so that large funds do not dominate.</span>
+<span id="cb29-1406"><a href="#cb29-1406" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Report the result as an aggregate test. It says nothing about any one firm.</span>
+<span id="cb29-1407"><a href="#cb29-1407" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1408"><a href="#cb29-1408" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary {#sec-fx-summary}</span></span>
+<span id="cb29-1409"><a href="#cb29-1409" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1410"><a href="#cb29-1410" aria-hidden="true" tabindex="-1"></a>This chapter has developed a comprehensive toolkit for working with exchange rate data in the Vietnamese context. The key findings and methods are in @tbl-fx-summary.</span>
+<span id="cb29-1411"><a href="#cb29-1411" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1412"><a href="#cb29-1412" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Topic <span class="pp">|</span> Finding <span class="pp">|</span> Implication <span class="pp">|</span></span>
+<span id="cb29-1413"><a href="#cb29-1413" aria-hidden="true" tabindex="-1"></a><span class="pp">|-------------------|------------------------|------------------------|</span></span>
+<span id="cb29-1414"><a href="#cb29-1414" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> VND regime <span class="pp">|</span> Managed float with +/-3% band, daily reference rate <span class="pp">|</span> Returns are non-normal; clustered near zero with discrete jumps <span class="pp">|</span></span>
+<span id="cb29-1415"><a href="#cb29-1415" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Return distribution <span class="pp">|</span> Fat tails, excess kurtosis, positive skewness <span class="pp">|</span> Standard normal-based risk models underestimate tail risk <span class="pp">|</span></span>
+<span id="cb29-1416"><a href="#cb29-1416" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> CIP <span class="pp">|</span> Persistent positive deviations (\~50-200 bps) <span class="pp">|</span> Capital controls and limited arbitrage; hedging is expensive <span class="pp">|</span></span>
+<span id="cb29-1417"><a href="#cb29-1417" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> UIP <span class="pp">|</span> beta <span class="sc">\&lt;</span> 1 in Fama regression <span class="pp">|</span> Carry trade is profitable on average; crash risk in devaluations <span class="pp">|</span></span>
+<span id="cb29-1418"><a href="#cb29-1418" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Carry trade <span class="pp">|</span> Positive Sharpe but negative skewness <span class="pp">|</span> Steady gains punctuated by sharp losses during devaluations <span class="pp">|</span></span>
+<span id="cb29-1419"><a href="#cb29-1419" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> GARCH <span class="pp">|</span> Strong persistence (alpha + beta approx 0.99); Student-t preferred <span class="pp">|</span> Volatility clustering; regime switches around policy events <span class="pp">|</span></span>
+<span id="cb29-1420"><a href="#cb29-1420" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Firm exposure <span class="pp">|</span> \~15-25% significant; systematic industry patterns <span class="pp">|</span> Exporters benefit from depreciation; importers hurt <span class="pp">|</span></span>
+<span id="cb29-1421"><a href="#cb29-1421" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Hedging <span class="pp">|</span> Full hedge eliminates FX risk but costs \~3-5% p.a. <span class="pp">|</span> Optimal partial hedge depends on equity-FX correlation <span class="pp">|</span></span>
+<span id="cb29-1422"><a href="#cb29-1422" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> ASEAN comparison <span class="pp">|</span> VND has lowest volatility but steady depreciation <span class="pp">|</span> Managed float compresses vol; does not eliminate trend risk <span class="pp">|</span></span>
+<span id="cb29-1423"><a href="#cb29-1423" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Dealer information barriers <span class="pp">|</span> Barriers between FX dealers and affiliated funds held once the SEC enforced them <span class="co">[</span><span class="ot">@lee2026china</span><span class="co">]</span> <span class="pp">|</span> Test leakage against unrelated funds, with a legal-sharing group to show power <span class="pp">|</span></span>
+<span id="cb29-1424"><a href="#cb29-1424" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1425"><a href="#cb29-1425" aria-hidden="true" tabindex="-1"></a>: Summary of findings on VND exchange rate dynamics. {#tbl-fx-summary}</span>
+<span id="cb29-1426"><a href="#cb29-1426" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1427"><a href="#cb29-1427" aria-hidden="true" tabindex="-1"></a>For researchers using Vietnamese equity data, the exchange rate dimension is not optional. Any study that converts VND returns to USD, uses international factor models, or examines firms with trade exposure must account for the distinctive properties of the VND regime. The tools developed in this chapter, from GARCH volatility modeling to rolling exposure estimation, provide the building blocks for incorporating exchange rate dynamics into broader empirical asset pricing work.</span>
+<span id="cb29-1428"><a href="#cb29-1428" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1429"><a href="#cb29-1429" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
+<span id="cb29-1430"><a href="#cb29-1430" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;!-- ## Exercises {#sec-fx-exercises}</span></span>
+<span id="cb29-1431"><a href="#cb29-1431" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1432"><a href="#cb29-1432" aria-hidden="true" tabindex="-1"></a><span class="in">1. **Real effective exchange rate.** Construct a trade-weighted real exchange rate for Vietnam using bilateral rates against the top 10 trading partners, weighted by trade shares, and deflated by relative CPI. Does the REER predict future VND/USD movements?</span></span>
+<span id="cb29-1433"><a href="#cb29-1433" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1434"><a href="#cb29-1434" aria-hidden="true" tabindex="-1"></a><span class="in">2. **SBV intervention detection.** Using reserve data from the SBV (or proxies from the balance of payments), estimate a probit model for the probability of SBV intervention as a function of the deviation from the reference rate, reserve levels, and global risk indicators. How do intervention episodes affect subsequent exchange rate volatility?</span></span>
+<span id="cb29-1435"><a href="#cb29-1435" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1436"><a href="#cb29-1436" aria-hidden="true" tabindex="-1"></a><span class="in">3. **Currency factor in asset pricing.** Add a currency factor (VND/USD return) to the Vietnamese Fama-French model. Does the currency factor carry a significant risk premium in the cross-section of Vietnamese stocks? Use Fama-MacBeth cross-sectional regressions.</span></span>
+<span id="cb29-1437"><a href="#cb29-1437" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1438"><a href="#cb29-1438" aria-hidden="true" tabindex="-1"></a><span class="in">4. **Regime-switching GARCH.** Estimate a Markov-switching GARCH model with two states (high and low volatility). Do the regime probabilities align with known SBV policy changes? How does the model compare to standard GARCH in out-of-sample volatility forecasting?</span></span>
+<span id="cb29-1439"><a href="#cb29-1439" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1440"><a href="#cb29-1440" aria-hidden="true" tabindex="-1"></a><span class="in">5. **Carry trade with risk management.** Augment the simple carry trade with a stop-loss rule: close the position when the trailing 20-day realized volatility exceeds the 90th percentile of its historical distribution. How does this rule affect the return, volatility, and Sharpe ratio of the carry trade?</span></span>
+<span id="cb29-1441"><a href="#cb29-1441" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1442"><a href="#cb29-1442" aria-hidden="true" tabindex="-1"></a><span class="in">6. **Cross-listing premium and FX exposure.** Some Vietnamese firms issue depositary receipts or are cross-listed abroad. Compare their exchange rate exposure to purely domestic-listed peers. Does cross-listing reduce exposure, consistent with broader hedging opportunities?</span></span>
+<span id="cb29-1443"><a href="#cb29-1443" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1444"><a href="#cb29-1444" aria-hidden="true" tabindex="-1"></a><span class="in">7. **Forward premium decomposition.** Decompose the VND/USD forward premium into an expected depreciation component (from a survey or random walk forecast) and a risk premium component (the residual). How does the risk premium vary with global risk aversion proxies (VIX, MOVE)?</span></span>
+<span id="cb29-1445"><a href="#cb29-1445" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-1446"><a href="#cb29-1446" aria-hidden="true" tabindex="-1"></a><span class="in">8. **Conditional exposure.** Estimate @jorion1990exchange exposures separately in appreciation months (VND strengthens) and depreciation months. Is exposure asymmetric, do firms react differently to appreciation vs. depreciation? What industries show the strongest asymmetry? --&gt;</span></span>
+<span id="cb29-1447"><a href="#cb29-1447" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
