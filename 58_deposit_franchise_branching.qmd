@@ -10,9 +10,10 @@ This chapter does three things with the paper, and then looks beyond banks:
 2.  @sec-dfb-sim builds the design on simulated data with a known answer. The simulation shows what goes wrong when the design is moved to a banking system with few banks and nationwide branch networks, which describes Vietnam.
 3.  @sec-dfb-vietnam turns that into a research design for Vietnamese banks: what data exist, what differs institutionally, and which parts of the US design carry over.
 4.  @sec-dfb-shadow turns to the lenders that take no deposits. @cramer2026shadow show that shadow banks win unsecured lending through technology and secured lending through lighter regulation and local offices.
+5.  @sec-dfb-pr follows lending onto the payment rail. @rishabh2026programmable show that when a payment platform collects repayment as a share of the sales it processes, borrowers move sales off the platform, most of all the merchants with volatile sales who value the contract most.
 
 ::: {.callout-note title="Sources used in this chapter"}
-The paper is @narayanan2025decline, NBER Working Paper 33773 (May 2025). As of October 2026 we found no journal version, so the design details and magnitudes below are from that working paper and may change in a published version. @sec-dfb-shadow draws on @cramer2026shadow, published in the *Journal of Financial Economics* in December 2026.
+The paper is @narayanan2025decline, NBER Working Paper 33773 (May 2025). As of October 2026 we found no journal version, so the design details and magnitudes below are from that working paper and may change in a published version. @sec-dfb-shadow draws on @cramer2026shadow, published in the *Journal of Financial Economics* in December 2026. @sec-dfb-pr draws on @rishabh2026programmable, published in the *Review of Finance* in November 2026.
 :::
 
 ## The Paper {#sec-dfb-paper}
@@ -507,6 +508,85 @@ For this chapter, the last result is the useful one. In @narayanan2025decline, b
 -   Check whether a weather shock also cut supply before reading a response as demand.
 -   Fix one geography, mapped to the post-2025 provinces, before merging the weather grid.
 
+## Lending Through the Payment Rail: Programmable Repayment {#sec-dfb-pr}
+
+@cramer2026shadow find that technology gives Fintechs their edge in unsecured lending, and that UPI data sharing is part of that technology. Payment data help a lender decide whom to lend to. A lender that also processes the borrower's payments can go one step further and collect from them. @rishabh2026programmable study this arrangement, which they call **programmable repayment**. At settlement, the platform withholds a fixed share of each customer payment and applies it to the loan. Repayment then moves with sales, so the lender bears part of the merchant's cash-flow risk, and collection needs no action from the borrower. PayPal Working Capital and Square Loans work this way in the United States.
+
+The weakness is at the edge of the platform. The deduction reaches only sales that the platform processes. A merchant who takes cash, or routes customers to another provider, keeps those sales out of the deduction base while still owing the loan. Risk-sharing and enforcement therefore both depend on a routing choice the borrower controls.
+
+::: {.callout-note title="Source version"}
+The paper is @rishabh2026programmable, published in the *Review of Finance* in November 2026. The numbers below are from the revised SSRN version (abstract 6729024, last revised 26 November 2026). The replication package on the Review of Finance Dataverse contains the code, synthetic data in the layout of the confidential files, and the logs of the run on the real data.
+:::
+
+### Setting and Data {#sec-dfb-pr-data}
+
+The lender is an Indian fintech that rents card terminals to micro, small, and medium enterprises and processes their card payments. It launched loans in early 2017, after the November 2016 demonetization had pushed many merchants onto card payments. The contract has four features that matter.
+
+-   **Deduction.** The fintech withholds 10% of each card payment at settlement and passes on the rest.
+-   **Price.** Interest is 2% per month on the original principal, a stated 24% a year, plus an origination fee from the fourth quarter of 2017. No collateral is required.
+-   **No maturity.** Deductions continue until principal and accrued interest are repaid. There is no late fee, but interest keeps accruing, so slower repayment costs more.
+-   **Screening on payment data.** Offers are based on the level and volatility of card sales, not on credit bureau scores.
+
+The records cover 99.4 million card payments for 267,182 merchants from April 2015 to February 2019, every loan offer and whether it was accepted, and 16,176 loans to 8,346 merchants disbursed between February 2017 and February 2019. The median loan is INR 24,000, and the median closed loan is repaid in 100 days. Credit histories from TransUnion CIBIL, the same bureau @cramer2026shadow use, show each merchant's borrowing and arrears with other lenders. What the data cannot show is the merchant's cash receipts or payments through other providers. Throughout, "sales" means sales processed by the fintech.
+
+### A Simple Framework {#sec-dfb-pr-framework}
+
+Let $Y_i$ be merchant $i$'s sales over the repayment period and $v_i = \operatorname{Var}(Y_i)/E[Y_i]^2$ its squared coefficient of variation. Compare programmable repayment, which collects $\theta Y_i$ with $\theta = 0.10$, with a fixed installment $R_i^F$ for the same principal. Programmable repayment costs a premium $p = (\theta E[Y_i] - R_i^F)/E[Y_i] > 0$ per rupee of expected sales. With constant relative risk aversion $\gamma_i$, a mean-variance approximation gives the condition for choosing programmable repayment:
+
+$$
+\frac{1}{2}\left(2\theta - \theta^2\right)\gamma_i v_i \geq p .
+$$ {#eq-dfb-pr-adopt}
+
+The left side is the value of repayment that falls when sales fall. It rises with sales risk $v_i$ and with risk aversion, and firm size drops out when loan size is proportional to expected sales. After borrowing, the same sales risk raises the value of keeping cash as a buffer, so it also strengthens the incentive to route payments elsewhere. Experience with the contract, or setting up another payment channel, lowers the cost of doing so. The framework thus predicts that the merchants who value the contract most are also the ones most likely to shrink its deduction base.
+
+### Design and Results {#sec-dfb-pr-results}
+
+**Who borrows.** The adoption analysis is a linear probability model of accepting an offer, with merchant and month fixed effects, on the 91,954 offer-months of merchants who borrow at least once. Standard errors are clustered by merchant. Within a merchant, a one standard deviation rise in the coefficient of variation of daily sales over the 90 days before the offer raises acceptance by 2.2 percentage points, against an acceptance rate of 17.9%. The effect is 1.9 points before a merchant's first loan and 3.0 points afterwards. Acceptance is also 2.2 to 4.3 points higher when the merchant is behind on loans from other lenders, rising with the depth of the arrears.
+
+**Platform sales after disbursal.** Each borrower is matched to the five merchants who declined an offer in the same month, received no loan from the fintech within 90 days of the borrower's disbursal, and had the closest log weekly sales and sales trend over the five weeks before. The event study is
+
+$$
+Y_{ijw} = \sum_{k=-5,\ k\neq -1,0}^{8} \beta_k\, \text{Borrower}_{ij} \times \mathbf{1}[w = k] + \alpha_{ij} + \alpha_{iw} + \varepsilon_{ijw},
+$$ {#eq-dfb-pr-event}
+
+where $i$ is the loan event, $j$ the merchant, $w$ the week relative to disbursal, and $Y$ the weekly outcome as a percentage of the merchant's own mean over the eight weeks before disbursal. Merchant-by-loan effects absorb level differences within each matched set, and loan-by-week effects absorb shocks common to a borrower and its controls. Standard errors are two-way clustered by loan event and by merchant, because the same merchant can serve as a control for many loans. This is the same matching-plus-event-study logic as in @sec-dfb-shadow-design, with the matched set playing the role of the ZIP-by-month cell.
+
+-   **Sales fall 12.3%.** Over the eight weeks after disbursal, borrowers' platform sales fall by 12.3% of their pre-disbursal mean relative to controls. The gap widens from 9.1% in weeks 1 to 4 to 15.5% in weeks 5 to 8, and it is 13.2% when controls are also matched on credit score and outside loans. At placebo dates with no loan, the same procedure gives 1.4% with no widening.
+-   **Fewer sales per day, not fewer days.** Active selling days fall by only 3.3%, about a quarter of the sales decline. Borrowers keep using the terminal but put less through it. The authors call this diversion.
+-   **Riskier merchants divert more.** A one standard deviation rise in the pre-loan coefficient of variation of weekly sales adds a further 8.3% decline, with no further loss of active days.
+-   **Borrowers learn.** Among the 61% of borrowers who take more than one loan, the decline after the second loan is 10.6 points larger than after the first. Third and later loans show no further increase.
+-   **Not distress.** Borrowers' arrears with other lenders rise after disbursal, but the extra declines for high-volatility merchants and second loans come without a larger arrears gap or less new outside borrowing. Distress should show up in both. Diversion need not.
+-   **Cash is the channel.** In March and April 2018, ATMs in several Indian states ran out of cash. The authors measure the severity in each district from unusually high card activity among merchants who never borrow, and control for local card activity. Each unit of the severity index shrinks the post-disbursal decline by 9.2% of the pre-disbursal mean. The effect is 13.4 points weaker on repeat loans, and more so where UPI arrived earlier, consistent with experienced borrowers having moved to digital alternatives.
+
+**What the lender earns.** From realized repayment flows, the portfolio internal rate of return is 16.1% a year, or 9.6% when every loan is given the same 305-day collection horizon. Both are before funding and operating costs and above the 6.5% yield on Indian Treasury bills. Merchants who borrow again had earned the lender 13.3 points more net present value per rupee on their first loan than merchants offered credit who did not, and later loans earn 5.6 points less than those first loans. Merchants with above-median sales volatility do not earn the lender detectably less. They also stay longer on the platform and pay about 8% more terminal rent.
+
+Two lessons follow for this chapter. First, pre-loan sales overstate the income a merchant can pledge through the platform, because the pledge itself changes how much the merchant routes through it. Second, UPI cuts both ways. In @cramer2026shadow, it gives Fintechs data to screen borrowers. Here, it gives borrowers another rail to route payments around the lender. As the authors put it in their conclusion, a platform's power to collect then rests on competing for the merchant's payments rather than controlling them.
+
+### A Vietnam Design {#sec-dfb-pr-vietnam}
+
+#### What Carries Over and What Does Not {#sec-dfb-pr-vn-transfer}
+
+1.  **Who can lend.** Vietnamese intermediary payment service providers, the licensed e-wallets and payment gateways, cannot lend on their own account. Wallet apps distribute loans for partner banks and finance companies (@sec-dfb-shadow-vn-transfer). A programmable-repayment contract therefore needs either a bank that is also the merchant's acquirer and settles the merchant's card and QR receipts, or a three-way arrangement in which the wallet splits settlement for a partner lender. Identify which of the two a product uses before treating the lender's data as complete.
+2.  **The diversion channels are cheaper.** Many household businesses take payment by VietQR transfer straight into a personal bank account, and cash is still common. A merchant can divert by displaying a different QR code at the counter. The Indian design's cash-shortage test has a counterpart in the opposite direction, because Vietnam's frictions mostly vary the cost of the digital alternative.
+3.  **Tax reform raises the cost of hiding sales.** Moving household businesses from lump-sum taxation to declared revenue, and the e-invoice requirement for cash registers under Decree 70/2025/ND-CP, make unrecorded sales costlier for affected merchants. A diversion response that is smaller where these rules bind is the counterpart of the paper's cash-shortage result.
+4.  **The credit bureau is the same kind of check.** CIC records of arrears and new borrowing with other credit institutions play the role of CIBIL in separating diversion from distress, subject to the access limits noted in @sec-dfb-shadow-vn-transfer.
+
+#### Research Designs {#sec-dfb-pr-vn-designs}
+
+1.  **Event study with offer-declining controls.** With a lender's offer, loan, and settlement records, replicate @eq-dfb-pr-event. Controls must be merchants who were offered a loan in the same month and declined, matched on pre-disbursal sales paths. Merchants who were never offered a loan were screened out for a reason.
+2.  **Adoption and volatility.** Estimate the within-merchant acceptance regression, adding the merchant's share of receipts that arrive by QR transfer rather than card, as a proxy for how cheaply it can divert.
+3.  **Rule changes as cost shifters.** Interact the post-disbursal decline with exposure to the tax and e-invoice reforms in point 3, for example by sector and revenue threshold. The prediction is a smaller decline for merchants whose off-platform sales became costlier to hide.
+4.  **Lender returns.** Compute the internal rate of return from dated collections, report it with a common collection horizon as the paper does, and compare it with the yield on Vietnamese government bills and with the lender's deposit cost.
+
+#### Practical Rules {#sec-dfb-pr-vn-rules}
+
+-   Treat platform sales after a loan as an outcome of the loan, not as a measure of the business.
+-   Build controls from merchants who were offered credit and declined, not from all merchants.
+-   Normalize each merchant's outcome by its own pre-loan mean, and cluster by both event and merchant when controls are reused.
+-   Split the sales decline into fewer active days and less per day before calling it diversion.
+-   Use outside arrears to separate diversion from distress.
+-   Report lender returns on a common collection horizon, before and after funding costs.
+
 ## Summary {#sec-dfb-summary}
 
 -   @narayanan2025decline explain the decline of US bank branching through the deposit franchise. Branches are closed where depositors are rate sensitive and banks earn little on their deposits; new branches open in the same kind of place, because rate-sensitive depositors are the ones an entrant can win. Local lending explains little.
@@ -515,3 +595,4 @@ For this chapter, the last result is the useful one. In @narayanan2025decline, b
 -   Stage 1 needs variation across banks and stage 3 needs variation within banks. A banking system with few banks and nationwide networks, like Vietnam's, has plenty of the second and little of the first. In simulation, the full two-step estimate is attenuated almost to zero in such a system, while the reduced form keeps its power.
 -   For Vietnam, run the reduced form, measure betas on uncapped tenors, treat openings as licensed, separate state-owned banks, and fix the post-2025 geography first. Online-versus-counter deposit rates offer a direct measure of the franchise that the US design lacks.
 -   On the lending side, @cramer2026shadow use weather shocks to Indian credit demand to show that Fintechs win unsecured lending through technology and other shadow banks win secured lending through lighter regulation, bank funding, and local offices. In Vietnam the counterparts are finance companies, many owned by banks, and a fintech sector still largely in the SBV's sandbox.
+-   @rishabh2026programmable study loans repaid as 10% of the card sales an Indian payment platform processes. Merchants with volatile sales accept more often and then route more sales off the platform, so the deduction base shrinks with risk and with experience. The lender still earns 9.6% a year before costs. In Vietnam, VietQR transfers and cash make diversion cheap, and tax and e-invoice reforms for household businesses are the natural cost shifters.
