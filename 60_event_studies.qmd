@@ -2326,6 +2326,193 @@ With roughly 8 reviews, cluster-robust standard errors are unreliable. Report th
 
 Two extensions sharpen the identification. If HOSE's sustainability scores or rankings can be obtained, compare stocks just inside and just outside the top 20 in a regression-discontinuity design; that separates the label from the score. A text-based ESG measure built from the same reports (@sec-textual-esg) helps separate the second channel, information about disclosure quality, from a taste for sustainability. Finally, long-horizon performance of VNSI members against the VN100 does not answer the question of whether investors value sustainability. As @pastor2022dissecting show, realized returns on green assets mostly reflect unexpected changes in concern, not the expected-return discount that a genuine taste would imply.
 
+## Who Chose the Event? Voluntary and Involuntary Events {#sec-event-voluntary}
+
+The pipeline in this chapter takes a list of events and dates as given. Where that list comes from matters as much as how normal returns are modeled. A dividend increase, a rights issue, an acquisition, and a share buyback are chosen by the firm, which picks both the action and the moment to announce it. A penalty from the State Securities Commission, a move onto the exchange's warning list, the arrest of a chairman, and a deletion from the VN30 are imposed on the firm by someone else. Both kinds of event often sit in the same sample, and the abnormal return measures something different for each. This section summarizes how the literature treats the distinction and what it implies for Vietnamese event studies. A longer treatment, with derivations and an R implementation, is in the event-study chapter of [A Guide on Data Analysis](https://mikenguyen13.github.io/data_analysis/sec-event-studies.html#sec-voluntary-involuntary-events).
+
+### Two Layers of Discretion
+
+Every event can be coded twice. The first code records who set off the underlying event, the firm or an outside party. The second records who controlled its disclosure, a rule that fixes the timing and content or the firm itself. @tbl-event-discretion places common Vietnamese events in the resulting grid.
+
+|  | Disclosure fixed by a rule | Disclosure at the firm's discretion |
+|------------------------|------------------------|------------------------|
+| **Firm sets off the event** | Board resolutions on cash dividends, rights issues, private placements, and treasury share purchases, which must be disclosed within 24 hours (@sec-dis-qual-regulation) | Business plans presented at the annual general meeting, investor presentations, earnings previews, and sustainability reports, whose timing the firm picks (@sec-dis-qual-strategic-timing) |
+| **Outside party sets off the event** | Moves onto the warning, control, or suspension lists, SSC penalty decisions, mandatory delisting, and index changes under published rules (@sec-event-vnsi-discretion), all announced by the exchange or the regulator | Inspection findings, lawsuits, the loss of a major customer or license, and investigations of executives, which the firm may learn of before investors do and can report late or not at all |
+
+: Two layers of discretion in Vietnamese corporate events: who set off the event (rows) and who controlled its disclosure (columns). {#tbl-event-discretion}
+
+The bottom-right cell is the one that disclosure regulation tries to empty. The 24-hour rule covers many of these events on paper, but the firm decides when an event has become material, and SSC fines for late or missing disclosure are common. Price limits add a second problem for imposed events. A large shock, such as the arrest of a chairman, can hold a stock at its lower limit for several sessions with little trading, so the reaction is spread over days. The event window then has to run until the stock first trades off the limit, as discussed under the price-limit caveats above.
+
+### What the Abnormal Return Measures
+
+For an imposed event that no one expected, the abnormal return estimates the value of the shock. Anticipation scales it down. If investors gave the event probability $p_i$ before the announcement and the event changes firm value by $\delta_i$, the expected announcement return is
+
+$$
+E[\text{CAR}_i] = (1 - p_i)\,\delta_i,
+$$ {#eq-event-anticipation}
+
+so the CAR understates the value at stake whenever the event was partly expected [@malatesta1985partially].
+
+For a chosen event the problem runs deeper. The firm acts when its private information makes acting worthwhile, so the announcement tells investors about the action and about the information behind it. Under this kind of self-selection, the expected abnormal return given observable firm characteristics $X_i$ takes the form
+
+$$
+E[\text{CAR}_i \mid \text{announce}_i, X_i] = X_i'\beta + \pi\,\lambda(W_i'\gamma),
+$$ {#eq-event-selection}
+
+where $\lambda(\cdot)$ is the inverse Mills ratio from a probit model of the decision to announce with covariates $W_i$, and $\pi$ measures how much the private information that drives the decision is worth [@acharya1993value; @eckbo1990consistent; @prabhala1997conditional; @li2007selfselection]. Two consequences follow. First, the average CAR is a valid estimate of how the market reacts when firms choose to act, but it is not the effect the action would have on a firm picked at random [@prabhala1997conditional]. Second, a regression of CARs on firm characteristics omits the selection term. The same characteristics predict the decision, so the slopes mix the effect of a characteristic with what the decision reveals. Interpreting them needs a model of the decision and, ideally, a variable that moves the decision without moving value.
+
+A third kind of event combines the two: a shock forces the firm to respond, and the firm chooses how. A bank hit by bad loans may raise equity, cut its dividend, or wait. Comparing the firms that chose different responses compares shocks of different severity, because each firm's response depends on what it knows about the damage.
+
+### Who Revealed the Event?
+
+The disclosure layer matters even when the event itself is imposed. Disclosure theory predicts that a manager who can withhold bad news will disclose it only when it is not too bad, because investors cannot tell a firm that is hiding bad news from a firm that has none to report [@verrecchia1983discretionary; @dye1985disclosure]. Managers do appear to delay bad news relative to good news [@kothari2009managers], and they release negative non-earnings news after trading hours and bundle negative with positive items [@segal2016managers]. @amir2018firms show what this does to an event study. Among cyberattacks on U.S. firms, attacks that the firms withheld and outsiders later revealed were followed by an equity decline of about 3.6% in the month of discovery, against about 0.7% for attacks the firms disclosed themselves. A sample built only from the firm's own announcements, which is what an exchange disclosure portal provides, therefore understates what the event costs.
+
+The simulation below makes the mechanism concrete. Each of 2,000 imposed events changes firm value by an amount drawn from a normal distribution with mean $-2\%$ and standard deviation $1.5\%$. The firm discloses an event itself when the loss is smaller than $2.5\%$ and withholds it otherwise. An outsider, such as the regulator, the police, or the press, reveals a withheld event with probability $q = 0.4$, and the remaining withheld events never reach the sample. When an outsider reveals an event, investors also learn that the firm hid it, which can cost an extra penalty.
+
+```{python}
+#| label: event-disclosure-selection
+#| code-summary: "Mean CAR of imposed events when the firm chooses what to disclose"
+def simulate_disclosure(q=0.4, penalty=0.0, n_events=2000, mean_value=-2.0,
+                        sd_value=1.5, threshold=-2.5, noise=2.0, n_sims=500,
+                        seed=0):
+    """
+    Mean CAR (in %) of imposed events under four sampling rules.
+
+    Each event changes firm value by v_i ~ N(mean_value, sd_value). The firm
+    learns v_i first and discloses the event itself when the loss is mild
+    (v_i > threshold). An outsider reveals a withheld event with probability
+    q, and the rest never reach the sample. An outsider-revealed event also
+    costs `penalty` percentage points, because investors learn that the firm
+    hid it.
+    """
+    rng = np.random.default_rng(seed)
+    rows = []
+    for _ in range(n_sims):
+        v = rng.normal(mean_value, sd_value, n_events)
+        disclosed = v > threshold
+        revealed = ~disclosed & (rng.random(n_events) < q)
+        car = v + penalty * revealed + rng.normal(0, noise, n_events)
+        seen = disclosed | revealed
+        weight = np.where(revealed, 1 / q, 1.0)
+        rows.append({
+            "Firm-disclosed only": car[disclosed].mean(),
+            "Outsider-revealed only": car[revealed].mean(),
+            "All observed": car[seen].mean(),
+            "All observed, 1/q weights":
+                np.average(car[seen], weights=weight[seen]),
+            "True mean value": v.mean(),
+        })
+    return pd.DataFrame(rows).mean()
+
+
+disclosure_sims = pd.DataFrame({
+    "No penalty": simulate_disclosure(penalty=0.0),
+    "Penalty of 1 pp": simulate_disclosure(penalty=-1.0, seed=1),
+})
+disclosure_sims.index.name = "Mean CAR (%), 500 samples"
+print(disclosure_sims.round(2))
+```
+
+The firm-disclosed sample puts the average loss at about 1.1%, roughly half the true 2%. Outsider-revealed events look far worse, at about 3.5%, and pooling every observed event still understates the loss (1.6%), because most of the severe events are never revealed. Weighting each outsider-revealed event by $1/q$ stands in for the withheld events that were never revealed and recovers the true mean when there is no concealment penalty. With a penalty, the weighted estimate includes it, so it measures what the events cost shareholders, including the cost of having been misled, rather than the value of the events alone. The weighting needs two things the researcher rarely has. The first is $q$ itself, which can be bounded by a sensitivity analysis over plausible values or estimated where a later shock reveals every event, such as an inspection campaign or a new mandatory-disclosure rule. The second is that outsiders are as likely to uncover a mild withheld event as a severe one. If severe events are easier to find, the revealed events overstate how bad the withheld events are, and a single weight overcorrects. The safe minimum is to record who revealed each event and to report the two groups separately.
+
+### A Firm-Event Control from Disclosure Records
+
+@bochkay2026capturing address a related problem. Many studies relate a disclosure measure, such as the tone of a conference call or the readability of an annual report, to an outcome. But disclosure changes when something happens to the firm, so the disclosure measure also picks up the underlying events. Their measure of what is happening to a firm is the number of event-driven Form 8-K items it filed over the previous four quarters. They classify 27 of the 31 items in their sample period as event-driven and leave out the earnings release (Item 2.02), Regulation FD disclosures (Item 7.01), other events (Item 8.01), and exhibits (Item 9.01), because the first three carry a large voluntary component. In a sample of 90,051 firm-quarters from 2005 to 2018, a one standard deviation increase in the count goes with a 5% change in management's prepared remarks on the next earnings call, relative to the median, and the count predicts changes in the business description, risk factors, and MD&A of periodic reports. Adding it as a control shrinks the effect of accounting changes on MD&A modifications by 28% to 43%, and the effect of 10-K readability on analyst forecast errors and dispersion by 32% and 30%.
+
+Vietnam has no Form 8-K, but the ad hoc disclosures that listed firms must post within 24 hours play the same role. The disclosure portals of the exchanges and the SSC post each one with a title and a timestamp, without the standardized item codes of Form 8-K, so the classification has to be built from the titles, in Vietnamese, and checked by hand on a random sample. The code below shows the steps on a toy disclosure log: a coding of disclosure types, a trailing four-quarter count of event disclosures for each firm-quarter, and a screen that flags events with another firm event within one day.
+
+```{python}
+#| label: event-disclosure-count
+#| code-summary: "Trailing count of event disclosures and a confound screen"
+# Coding of ad hoc disclosure types. "Event" types report something that
+# happened to the firm, "Periodic" types are scheduled, and "Discretionary"
+# types are releases the firm chooses to make. The coding is illustrative.
+disclosure_types = pd.DataFrame(
+    [("Dividend resolution",       "Event",         "Firm"),
+     ("Share issuance",            "Event",         "Firm"),
+     ("Treasury share purchase",   "Event",         "Firm"),
+     ("Acquisition or divestment", "Event",         "Firm"),
+     ("Management change",         "Event",         "Either"),
+     ("Lawsuit or arbitration",    "Event",         "Either"),
+     ("Penalty decision",          "Event",         "Outside party"),
+     ("Trading status change",     "Event",         "Outside party"),
+     ("Financial statements",      "Periodic",      "Not applicable"),
+     ("Profit change explanation", "Periodic",      "Not applicable"),
+     ("Business plan",             "Discretionary", "Firm"),
+     ("Investor presentation",     "Discretionary", "Firm"),
+     ("Press release",             "Discretionary", "Firm")],
+    columns=["category", "type", "initiator"])
+print(disclosure_types.to_string(index=False))
+
+# Toy disclosure log: one row per posting, with the date on the document and
+# the date it was posted. Most postings follow within a day, a few are late.
+rng = np.random.default_rng(11)
+n_posts = 4000
+tickers = [f"F{i:02d}" for i in range(60)]
+doc_date = (pd.Timestamp("2016-01-01")
+            + pd.to_timedelta(rng.integers(0, 4 * 365, n_posts), unit="D"))
+lag_days = np.where(rng.random(n_posts) < 0.9,
+                    rng.integers(0, 2, n_posts), rng.integers(2, 15, n_posts))
+log = pd.DataFrame({
+    "post_id": np.arange(n_posts),
+    "ticker": rng.choice(tickers, n_posts),
+    "category": rng.choice(disclosure_types["category"], n_posts),
+    "doc_date": doc_date,
+    "post_date": doc_date + pd.to_timedelta(lag_days, unit="D"),
+}).merge(disclosure_types, on="category")
+
+# Trailing four-quarter count of event and discretionary disclosures for each
+# firm-quarter, dated by posting, when investors could first act on the news.
+log["quarter"] = log["post_date"].dt.to_period("Q")
+quarters = pd.period_range("2016Q1", "2019Q4", freq="Q")
+by_quarter = (log.pivot_table(index=["ticker", "quarter"], columns="type",
+                              values="post_id", aggfunc="size", fill_value=0)
+              .reindex(pd.MultiIndex.from_product([tickers, quarters],
+                                                  names=["ticker", "quarter"]),
+                       fill_value=0))
+trailing = (by_quarter[["Event", "Discretionary"]]
+            .groupby(level="ticker").rolling(4).sum()
+            .droplevel(0).dropna().astype(int)
+            .rename(columns={"Event": "event_count",
+                             "Discretionary": "discretionary_count"}))
+trailing.columns.name = None
+print(trailing.head(4))
+
+# Confound screen: for each dividend resolution, count the firm's other event
+# disclosures posted within one day of it.
+def screen(focal_category, window_days=1):
+    focal = log.loc[log["category"] == focal_category,
+                    ["post_id", "ticker", "post_date"]]
+    other = log.loc[log["type"] == "Event", ["post_id", "ticker", "post_date"]]
+    pairs = focal.merge(other, on="ticker", suffixes=("", "_other"))
+    near = pairs[(pairs["post_id"] != pairs["post_id_other"])
+                 & ((pairs["post_date_other"] - pairs["post_date"]).abs()
+                    <= pd.Timedelta(days=window_days))]
+    return (near.groupby("post_id").size()
+            .reindex(focal["post_id"], fill_value=0))
+
+
+n_other = screen("Dividend resolution")
+print(f"{len(n_other)} dividend resolutions, "
+      f"{(n_other > 0).mean():.1%} with another firm event within one day")
+```
+
+The coding of each disclosure type is a judgment call, so write it down before looking at returns and show that the results survive moving the ambiguous types. Two uses follow. The trailing event count is a control for firm events in any regression of returns or other outcomes on a disclosure measure, such as the quality and timing measures of @sec-dis-qual-strategic-timing. The confound flag marks events whose window contains other firm news, which should be dropped or reported separately. The gap between the document date and the posting date is worth keeping too, because a long gap is a direct sign of disclosure discretion.
+
+### Designs That Borrow an Involuntary Component
+
+When the event of interest is a choice, the cleanest designs find a part of it that the firm did not choose. Sudden deaths of executives and directors separate the value of a person from the board's decision to replace them [@johnson1985analysis; @nguyen2010value]. Shareholder proposals that pass or fail by a few votes separate the effect of adopting a governance rule from the characteristics of firms where it is proposed [@cunatetal2012]. Index membership assigned by a mechanical cutoff supports a regression discontinuity [@chang2015regression], which committee decisions such as S&P 500 additions [@shleifer1986demand] do not. Brokerage closures end analyst coverage for reasons unrelated to the covered firm [@kelly2012testing], and mandated disclosure forces firms that had chosen silence to report [@greenstone2006mandated]. Vietnamese candidates include VN30 changes that the published selection rules predict (@sec-event-vnsi-discretion), mandatory delisting triggered by published thresholds, and rule changes by the SSC or the exchanges that apply to every firm on one side of a cutoff.
+
+### Checklist for Vietnamese Event Studies
+
+1.  Code each event twice, by who set it off and who controlled its disclosure, and report the number of events in each cell of @tbl-event-discretion.
+2.  Date day 0 by the first public revelation, whether on the firm's website, the exchange portal, the press, or a regulator's notice. Record the date on the underlying document as well.
+3.  For chosen events, describe the mean CAR as the reaction among firms that chose to act, and model the choice before interpreting cross-sectional slopes.
+4.  Do not read a difference between responses to the same kind of shock as the effect of the response. The responses differ because the shocks differ.
+5.  For imposed events, record who revealed each event and report firm-disclosed and outsider-revealed events separately.
+6.  For large imposed shocks, extend the window until the stock first trades off its price limit.
+7.  Control for concurrent firm events with a trailing count of event disclosures, and flag events whose window contains other firm news.
+
 ## Practical Recommendations
 
 Based on the literature and our implementation experience:
@@ -2343,3 +2530,5 @@ Based on the literature and our implementation experience:
 6.  **Thin trading**: For Vietnamese small-caps, consider @dimson1979risk with 1 lead/lag or increase `min_estimation_obs` to filter out illiquid stocks.
 
 7.  **Multiple testing**: If testing multiple event windows or subgroups, apply Bonferroni or Holm corrections to control family-wise error rate.
+
+8.  **Event selection**: Record who chose each event and who revealed it, and interpret the CAR accordingly (@sec-event-voluntary).
