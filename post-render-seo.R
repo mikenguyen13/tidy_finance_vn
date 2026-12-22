@@ -23,6 +23,9 @@ OUT <- "docs"
 # Remove a file from this list once the Vietnamese edition publishes it.
 ONLY_HERE <- c(
   "40_ml_earnings_forecasts.html",
+  "58_deposit_franchise_branching.html",
+  "59_esg_driven_flows.html",
+  "65_interest_deduction_caps.html",
   "66_reaction_tests.html"
 )
 
