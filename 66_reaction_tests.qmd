@@ -1,0 +1,518 @@
+# Overreaction or Underreaction? Testing How Markets Respond to News {#sec-reaction}
+
+Two recent findings about news narratives seem to disagree. @lee2026underreaction show that stocks exposed to economic narratives with rising media coverage keep outperforming, and conclude that investors underreact to narratives. @hirshleifer2025war show that heavy media coverage of war predicts high future market returns, a pattern that is often retold as investors overreacting to scary stories. A reader who needs one sentence for a literature review is stuck: do investors react too much or too little?
+
+This chapter shows that the two findings are compatible, and uses them to teach a more general skill: what evidence is needed before a paper can use the word overreaction or underreaction.
+
+1.  @sec-reaction-papers reads the three papers closely, including what they do not claim.
+2.  @sec-reaction-tests sets out the tests that top journals accept as evidence, and simulates markets in which the truth is known to see which test detects what.
+3.  @sec-reaction-reconcile reconciles the findings.
+4.  @sec-reaction-pipeline builds the narrative-momentum design from start to finish.
+5.  @sec-reaction-writing turns the lessons into a plan for writing either paper, with the objections referees raise.
+
+::: {.callout-note title="Sources used in this chapter"}
+The *Review of Financial Studies* paper [@hirshleifer2025war] was read in full in its published version, but not its Internet Appendix. Statements about results that appear only there rely on the paper's own summary of them. For the *Journal of Finance* paper [@hirshleifer2025warcross], the conclusions come from the published abstract and the estimates from the February 2023 working paper. For @lee2026underreaction, the published PDF sits behind a bot check, so the conclusions come from the published abstract, and the design details and magnitudes from selected sections of the July 2025 draft, circulated as "Narrative Momentum". That draft used 347 narratives over 2012 to 2023. The published version uses 55 evergreen narratives over nearly 30 years, so its magnitudes will differ. Check the published tables before quoting a number.
+:::
+
+## What the Papers Show {#sec-reaction-papers}
+
+### Lee, Lou, Ozik, and Sadka: Narrative Momentum {#sec-reaction-lee}
+
+The design has four steps, described here as in the 2025 draft.
+
+1.  **Intensity.** For each narrative, compute the share of all articles that discuss it with negative sentiment.
+2.  **Narrative beta.** Regress each stock's weekly return on the weekly change in intensity, controlling for the market, over the last 52 weeks. The beta tells us how the market itself reads the narrative for that stock.
+3.  **Mimicking portfolio.** For each narrative, buy the 25 stocks with the highest beta and sell the 25 with the lowest.
+4.  **Narrative spread.** Each month, buy the mimicking portfolios of the 10 narratives whose intensity rose most over six months, and sell those of the 10 whose intensity fell most.
+
+With a six-month look-back and a six-month holding period, the draft reports 8.42% a year ($t = 2.79$) and a six-factor alpha of 7.30% ($t = 2.42$). A return spread alone does not show underreaction, so the authors add tests of the mechanism:
+
+-   **Forecast errors.** Analysts' earnings forecasts are too low for stocks tied to rising narratives. The spread in forecast errors is positive and significant for about nine months.
+-   **Continuous information.** The spread is larger for narratives whose coverage changes smoothly (6.51%) than for those that move in jumps (4.59%). This is the frog-in-the-pan prediction of @da2014frog, that investors miss information arriving in small doses.
+-   **Persistence.** The spread is larger for long-lived narratives (7.01%) than for short-lived ones (4.13%).
+-   **Rival explanations.** Past returns of the mimicking portfolios do not predict their future returns, and the alpha survives controls for stock and factor momentum.
+
+### Hirshleifer, Mai, and Pukthuanthong: War Discourse {#sec-reaction-mai}
+
+The first paper [@hirshleifer2025war] applies a seeded topic model to 7 million *New York Times* articles over 160 years. The model is re-estimated on a rolling basis, so no future text enters the index. Of 14 topics, War is the strongest predictor of the market over the full sample. A one-standard-deviation increase in War predicts a 3.80% higher annualized excess return in the next month over 1871 to 2019, and 9.83% higher in the last 20 years. The out-of-sample $R^2$ is 0.17% over the full evaluation period and 1.35% in the last 20 years, but it is negative ($-0.10$%) from 1881 to 1949.
+
+The second paper [@hirshleifer2025warcross] moves to the cross-section. Stocks that do well when war discourse rises earn *lower* average returns, and a war factor helps price 138 anomalies and several other sets of test assets.
+
+**Neither paper concludes that investors overreact.** Both state two explanations and say the evidence is consistent with either:
+
+-   **Rational.** Disaster risk is high when War is high, so investors demand a higher premium [@hirshleifer2025war].
+-   **Behavioral.** War is salient, or investors overweight small probabilities, so they price disaster too pessimistically and earn high returns when it does not arrive.
+
+The first paper then runs tests that could separate them, and reports a mixed verdict:
+
+| Test in @hirshleifer2025war | Result | What it says |
+|:-----------------------|:-----------------------|:-----------------------|
+| War and future volatility | Negative | Against a premium for volatility risk |
+| War and future skewness | Negative, significant at 10% | Consistent with priced disaster risk or with overweighting it |
+| War and most financial-crisis indicators | Insignificant | Little sign that War forecasts crises |
+| War and sentiment or disagreement | Negative but modest | Weakly consistent with mispricing |
+| Predictability by sentiment regime | Stronger when sentiment is low | Against overpricing that short-sale constraints protect |
+| Same-month return on War innovations | Negative, $t = -1.61$ at best | Right sign for both stories, too little power |
+| Return decomposition | War predicts expected returns, discount-rate news, and above all cash-flow news | Mixed, see below |
+| High-yield and safe bonds | Risky bonds earn more, safe bonds less | Flight to quality, for either reason |
+
+: How the war-discourse paper separates risk from mispricing {#tbl-reaction-war-tests}
+
+The return decomposition deserves a closer look, because cash-flow news is where the two stories should part. If War only raised the required return, it would predict expected returns and not good surprises in cash flows. The paper finds that War mostly predicts positive cash-flow news, and the authors read this as War being good news for future cash flows. Investors who are too pessimistic about cash flows when War is high would produce the same pattern. A caution applies to either reading, and it is ours, not the paper's: War is not among the variables in the vector autoregression that defines expected returns, and cash-flow news is computed as the residual. A premium for war risk that the autoregression misses can therefore show up as cash-flow news. Survey or analyst forecasts would be a cleaner test.
+
+The accurate one-line citation is therefore that war discourse predicts high returns, which is consistent with a disaster risk premium or with investors overweighting rare disasters. Citing these papers as proof of overreaction misstates them.
+
+## What Counts as Evidence {#sec-reaction-tests}
+
+### Definitions {#sec-reaction-definitions}
+
+Over- and underreaction are statements about beliefs relative to a benchmark. News arrives, a rational investor with the same information would revise a forecast by some amount, and actual investors revise by more or by less. Returns show beliefs only indirectly, because a price also contains a risk premium. Most of the difficulty in this literature follows from that sentence, which is the joint-hypothesis problem of @fama1998market applied to one question.
+
+Four kinds of evidence are standard:
+
+| Test | Underreaction | Overreaction | Main weakness |
+|:-----------------|:-----------------|:-----------------|:-----------------|
+| **Impact and drift.** Does the later return continue or reverse the initial response? | Continuation, as in post-earnings drift [@bernard1989post] | Reversal, as in long-term losers beating winners [@debondt1985does] | A changing risk premium can produce either sign |
+| **Long horizon.** Does the continuation last? | It stops, with no reversal | It reverses after a year or more [@jegadeesh2001profitability] | Low power, sensitive to the benchmark |
+| **Forecast errors on forecast revisions.** Run on surveys or analysts | Positive slope [@coibion2015information] | Negative slope [@bordalo2020overreaction] | Whose forecast? Individual and consensus slopes can differ in sign |
+| **Mechanism.** Does the effect vary with attention or salience as theory says? | Stronger on distracted days [@hirshleifer2009driven; @dellavigna2009investor] or for continuous news [@da2014frog] | Stronger for stale news with more retail trading [@tetlock2011news] or extreme news categories [@kwon2026extreme] | Splits can be chosen after seeing the results |
+
+: Standard evidence for under- and overreaction {#tbl-reaction-tests}
+
+The sign rule in the first row is where most confusion starts. *High future returns are not evidence of underreaction or of overreaction until we know the sign of the initial response.* If good news raises the price and the price keeps rising, that is continuation. If bad news lowers the price and the price later rises, that is reversal. Both have high future returns.
+
+### Six Simulated Markets {#sec-reaction-simulation}
+
+To see what each test detects, we simulate markets in which beliefs are known. Cash-flow growth has a persistent component $s_t$, and investors form a belief $b_t$ about it:
+
+$$
+g_{t+1} = s_t + u_{t+1}, \qquad s_t = \rho s_{t-1} + \varepsilon_t, \qquad
+b_t = \sum_{j \ge 0} m_j\, \rho^j \varepsilon_{t-j}.
+$$ {#eq-reaction-belief}
+
+The multiplier $m_j$ is the share of a shock that investors have recognized after $j$ months. Rational beliefs have $m_j = 1$. Underreaction has $m_j$ rising to one from below, overreaction has it falling to one from above, and delayed overreaction starts below one and overshoots before settling. With the Campbell-Shiller approximation, the log price-dividend ratio is $b_t/(1-\kappa\rho)$ when the discount rate is constant.
+
+The last two markets are about war. Attention to disaster $x_t$ is persistent and lowers the price. In the *disaster premium* market, investors have correct beliefs and require an extra return $x_t$. In the *overweighted disaster* market, they require no extra return but expect growth to be lower by $x_t$, and it is not.
+
+```{python}
+#| label: reaction-setup
+#| code-summary: "Simulated markets with known beliefs"
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import statsmodels.api as sm
+from scipy.signal import lfilter
+
+KAPPA, RHO, PHI, BURN = 0.997, 0.90, 0.95, 240
+
+
+def belief_multiplier(kind, n=BURN):
+    """Share of a shock that investors have recognized j months later."""
+    j = np.arange(n)
+    return {
+        "Rational": np.ones(n),
+        "Underreaction": 1 - 0.8 ** (j + 1),
+        "Overreaction": 1 + 0.8 ** (j + 1),
+        "Delayed overreaction": 1 + (-0.6 + 0.35 * j) * 0.75 ** j,
+    }[kind]
+
+
+def simulate_cash_flow_news(kind, T, seed=1):
+    """Monthly returns (percent) when investors price growth news with belief b."""
+    rng = np.random.default_rng(seed)
+    n = T + BURN
+    eps, u = rng.normal(0, 0.3, n), rng.normal(0, 4.0, n)
+    s = lfilter([1], [1, -RHO], eps)
+    b = np.convolve(eps, belief_multiplier(kind) * RHO ** np.arange(BURN))[:n]
+    pd_ratio = b / (1 - KAPPA * RHO)
+    growth = np.r_[0, s[:-1]] + u
+    ret = growth + KAPPA * pd_ratio - np.r_[0, pd_ratio[:-1]]
+    # Forecast of growth two months ahead, made now and made last month
+    out = pd.DataFrame({"news": eps, "ret": ret, "growth": growth,
+                        "forecast": RHO * b,
+                        "forecast_prev": np.r_[0, RHO ** 2 * b[:-1]]})
+    return out.iloc[BURN:].reset_index(drop=True)
+
+
+def simulate_disaster_attention(kind, T, seed=1):
+    """Returns when attention to disaster (x) lowers the price for either reason."""
+    rng = np.random.default_rng(seed)
+    n = T + BURN
+    eta, growth = rng.normal(0, 0.12, n), rng.normal(0, 4.0, n)
+    x = lfilter([1], [1, -PHI], eta)
+    pd_ratio = -x / (1 - KAPPA * PHI)
+    ret = growth + KAPPA * pd_ratio - np.r_[0, pd_ratio[:-1]]
+    pessimism = 1.0 if kind == "Overweighted disaster" else 0.0
+    out = pd.DataFrame({"news": eta, "attention": x, "ret": ret, "growth": growth,
+                        "forecast": -pessimism * PHI * x,
+                        "forecast_prev": -pessimism * PHI ** 2 * np.r_[0, x[:-1]]})
+    return out.iloc[BURN:].reset_index(drop=True)
+```
+
+The battery below has the three regressions from @tbl-reaction-tests: impact, drift at short and long horizons, and forecast errors on forecast revisions. Overlapping returns need autocorrelation-robust standard errors with at least as many lags as the overlap.
+
+```{python}
+#| label: reaction-battery
+#| code-summary: "The test battery"
+def cumulative_return(ret, first, last):
+    """Sum of returns from month t+first to month t+last."""
+    c = np.r_[0, np.cumsum(ret)]
+    out = np.full(len(ret), np.nan)
+    t = np.arange(max(len(ret) - last, 0))
+    out[t] = c[t + last + 1] - c[t + first]
+    return out
+
+
+def hac_slope(y, x, lags):
+    """OLS slope and Newey-West t-statistic."""
+    d = pd.DataFrame({"y": np.asarray(y), "x": np.asarray(x)}).dropna()
+    fit = sm.OLS(d["y"], sm.add_constant(d["x"])).fit(
+        cov_type="HAC", cov_kwds={"maxlags": lags})
+    return fit.params["x"], fit.tvalues["x"]
+
+
+def reaction_battery(d):
+    z = d["news"] / d["news"].std()
+    ret = d["ret"].to_numpy()
+    error = d["growth"].shift(-2) - d["forecast"]
+    revision = d["forecast"] - d["forecast_prev"]
+    row = {
+        "Impact": hac_slope(ret, z, 1)[0],
+        "Months 1-6": hac_slope(cumulative_return(ret, 1, 6), z, 6)[0],
+        "Months 7-36": hac_slope(cumulative_return(ret, 7, 36), z, 36)[0],
+        # Forecasts never move in the disaster-premium market, so no slope exists
+        "Error on revision": (hac_slope(error, revision, 2)[0]
+                              if revision.std() > 0 else np.nan),
+    }
+    return row
+
+
+T_LONG = 200_000   # long enough that sampling error is negligible
+markets = {k: simulate_cash_flow_news(k, T_LONG)
+           for k in ["Rational", "Underreaction", "Overreaction",
+                     "Delayed overreaction"]}
+markets.update({k: simulate_disaster_attention(k, T_LONG)
+                for k in ["Disaster premium", "Overweighted disaster"]})
+signatures = pd.DataFrame({k: reaction_battery(d) for k, d in markets.items()}).T
+```
+
+```{python}
+#| label: tbl-reaction-signatures
+#| tbl-cap: "Test results in six simulated markets. Returns are percent per one-standard-deviation news shock. The first four markets receive good news about growth, the last two an increase in attention to disaster. Simulated data, not estimates."
+signatures.round(2).replace(-0.0, 0.0).fillna("no revisions")
+```
+
+Three lessons follow from @tbl-reaction-signatures.
+
+**Short-horizon continuation does not separate underreaction from delayed overreaction.** Both markets drift up in months 1 to 6, and both have a positive slope of forecast errors on revisions. Only the long horizon differs: the delayed-overreaction market gives part of the gain back. This is the argument @jegadeesh2001profitability made about price momentum.
+
+**Returns cannot separate a disaster premium from overweighted disasters.** The two rows have the same impact and the same drift. In fact, the two return series are identical month by month:
+
+```{python}
+#| label: reaction-equivalence
+gap = (markets["Disaster premium"]["ret"]
+       - markets["Overweighted disaster"]["ret"]).abs().max()
+print(f"Largest difference between the two return series: {gap:.1f}")
+```
+
+No portfolio sort, factor model, or out-of-sample $R^2$ can tell these markets apart, whatever the sample size. Forecasts can. In the overweighted market, forecasts are revised down when attention rises and are too pessimistic afterwards. This is why @hirshleifer2025war had to look beyond returns, and why the paper stops at "consistent with".
+
+**High future returns appear in both groups.** Underreaction to good news and overweighting of bad news both have positive drift. They differ in the sign of the impact.
+
+```{python}
+#| label: fig-reaction-paths
+#| fig-cap: "Cumulative price response to a one-standard-deviation shock in the simulated markets. Left: good news about growth. Right: an increase in attention to disaster, where the rational and behavioral markets have the same path. Simulated data."
+#| fig-alt: "Two line charts of cumulative response against months since the news. On the left, the rational path jumps and stays flat, underreaction rises gradually to the same level, overreaction starts above and declines, and delayed overreaction starts low, overshoots, and returns. On the right, a single path falls on impact and recovers slowly."
+horizon = np.arange(0, 37)
+
+
+def response_path(kind):
+    """Exact response of the cumulative return, net of the rational payout drift."""
+    m = belief_multiplier(kind)[:len(horizon) + 1]
+    price = m[:len(horizon)] * RHO ** horizon / (1 - KAPPA * RHO)
+    growth = np.r_[0, RHO ** np.arange(len(horizon) - 1)]
+    ret = growth + KAPPA * price - np.r_[0, price[:-1]]
+    return 0.3 * np.cumsum(ret)
+
+
+fig, axes = plt.subplots(1, 2, figsize=(11, 4.3))
+styles = {"Rational": ("#7F7F7F", "--"), "Underreaction": ("#2E5090", "-"),
+          "Overreaction": ("#C0392B", "-"), "Delayed overreaction": ("#E08E0B", "-")}
+for kind, (color, ls) in styles.items():
+    axes[0].plot(horizon, response_path(kind), color=color, ls=ls, lw=2, label=kind)
+axes[0].set_title("Good news about growth")
+axes[0].legend(frameon=False)
+
+price = -PHI ** horizon / (1 - KAPPA * PHI)
+war_ret = KAPPA * price - np.r_[0, price[:-1]]
+axes[1].plot(horizon, 0.12 * np.cumsum(war_ret), color="#2E5090", lw=2,
+             label="Disaster premium and\noverweighted disaster (identical)")
+axes[1].axhline(0, color="#7F7F7F", ls="--", lw=1)
+axes[1].set_title("More attention to disaster")
+axes[1].legend(frameon=False, loc="lower right")
+for ax in axes:
+    ax.set_xlabel("Months since the news")
+    ax.set_ylabel("Cumulative return (%)")
+plt.tight_layout()
+plt.show()
+```
+
+### How Much Data Does Each Test Need? {#sec-reaction-power}
+
+The table above used thousands of years of data. The next block repeats the key tests at realistic sample lengths: 11 years (close to the 2025 draft of the narrative paper), 30 years (close to the published version), and 149 years (the war paper).
+
+```{python}
+#| label: tbl-reaction-power
+#| tbl-cap: "Share of 400 simulated samples in which each test rejects at the 5% level (two-sided) with the sign shown. The third row has no true effect, so it should be 2.5%. Simulated data. Power depends on the calibration, so use the comparison across rows and columns, not the levels."
+def hac_t(y, x, lags):
+    """Newey-West t-statistic of the slope, without the statsmodels overhead."""
+    keep = ~(np.isnan(y) | np.isnan(x))
+    y, x = y[keep], x[keep]
+    X = np.c_[np.ones(len(x)), x]
+    bread = np.linalg.inv(X.T @ X)
+    beta = bread @ X.T @ y
+    score = X * (y - X @ beta)[:, None]
+    meat = score.T @ score
+    for lag in range(1, lags + 1):
+        gamma = score[lag:].T @ score[:-lag]
+        meat += (1 - lag / (lags + 1)) * (gamma + gamma.T)
+    return beta[1] / np.sqrt((bread @ meat @ bread)[1, 1])
+
+
+def power(simulate, kind, signal, first, last, sign, T, n_sims=400):
+    hits = 0
+    for seed in range(n_sims):
+        d = simulate(kind, T, seed)
+        y = cumulative_return(d["ret"].to_numpy(), first, last)
+        hits += sign * hac_t(y, d[signal].to_numpy(), last) > 1.96
+    return hits / n_sims
+
+
+tests = {
+    "Underreaction: drift, months 1-6":
+        (simulate_cash_flow_news, "Underreaction", "news", 1, 6, 1),
+    "Delayed overreaction: reversal, months 7-36":
+        (simulate_cash_flow_news, "Delayed overreaction", "news", 7, 36, -1),
+    "Rational: false reversal, months 7-36":
+        (simulate_cash_flow_news, "Rational", "news", 7, 36, -1),
+    "War: attention level and next-month return":
+        (simulate_disaster_attention, "Disaster premium", "attention", 1, 1, 1),
+}
+power_table = pd.DataFrame(
+    {f"{years} years": {name: power(*args, T=12 * years)
+                        for name, args in tests.items()}
+     for years in [11, 30, 149]})
+power_table.style.format("{:.0%}")
+```
+
+The drift is found quickly. The long-run reversal is rarely found, even with more than a century of data. The third row makes this worse. In 11 years of data the same test reports a reversal about 16% of the time when there is none, because Newey-West errors are too small when the overlap is long relative to the sample. Most of the apparent power at 11 years is therefore false positives. A paper that reports drift and then says "we find no reversal" has therefore not ruled out delayed overreaction. It should report the confidence interval for the long-horizon return and say how large a reversal the data can exclude. The last row shows why the war paper needed 160 years of text: predicting the aggregate market is a low-power exercise.
+
+## Reconciling the Findings {#sec-reaction-reconcile}
+
+The two sets of papers differ on every dimension that matters for the sign:
+
+| | Narrative momentum [@lee2026underreaction] | War discourse [@hirshleifer2025war] |
+|:-----------------|:-----------------------|:-----------------------|
+| **Return predicted** | Long-short portfolios across stocks | The aggregate market |
+| **Signal** | *Change* in coverage over months | *Level* of attention, although monthly innovations also predict |
+| **Content** | Evergreen economic topics, slow-moving | War, a rare and vivid disaster |
+| **Initial response** | In the direction of the narrative, by construction of the beta | Negative (imprecise) |
+| **Later return** | Same direction: continuation | Opposite direction: recovery |
+| **Belief evidence** | Analyst forecast errors | None direct, only proxies for risk and sentiment and a return decomposition |
+| **Authors' claim** | Underreaction | Disaster premium *or* overweighting |
+
+: Why the two findings do not contradict each other {#tbl-reaction-reconcile}
+
+There are three ways to put them together, from the least to the most ambitious.
+
+**1. There is no conflict, because the war papers do not claim overreaction.** If the war premium is compensation for risk, investors price war correctly and underreact to slow economic narratives. @lee2026underreaction place themselves in the literature this way: the 2025 draft describes the war papers as evidence on risk premia in an efficient-market framework and offers its own result as a behavioral alternative. This reading needs no further assumption and is the safe one for a literature review.
+
+**2. People overreact to some news and underreact to other news, predictably.** Suppose the behavioral reading of war is right. Then the evidence says that investors overweight vivid tail risks and miss slow trends, which is what several theories predict:
+
+-   **Strength and weight.** People respond to how striking evidence is and too little to how reliable it is [@griffin1992weighing]. @augenblick2025overinference find overinference from weak signals and underinference from strong ones, in experiments, betting markets, and financial markets.
+-   **Extreme categories.** @kwon2026extreme find more overreaction to corporate news from categories with more extreme outcomes. War is about as extreme as categories get.
+-   **Continuous information.** Information that arrives in small doses is missed [@da2014frog]. Steady coverage of an evergreen topic arrives this way.
+-   **Persistence.** In forecasting experiments, overreaction is stronger for *less* persistent processes [@afrouzi2023overreaction]. This fits the finding that underreaction is stronger for longer-lived narratives.
+
+**3. The level of analysis matters.** Individual forecasters typically overreact while the consensus underreacts, because each forecaster sees only part of the news [@bordalo2020overreaction]. An aggregate can also underreact when beliefs about every component overreact, as in @sec-event-belief-overreaction [@bianchi2026hundreds]. A claim about "investors" should therefore say which investors, and at what level of aggregation.
+
+The second reading is an open research question. No paper discussed here runs the test that would settle it: one text corpus, one sample period, and one set of assets, with narratives ranked in advance by extremeness and by smoothness of arrival. The prediction is an interaction. Continuation should be strongest for smooth, moderate narratives and turn to reversal for sudden, extreme ones, with forecast errors changing sign in the same places.
+
+## Building the Narrative-Momentum Design {#sec-reaction-pipeline}
+
+This section implements the design of @sec-reaction-lee on a simulated market of 600 stocks and 60 narratives. Simulated data are useful here because we can switch underreaction off and check that the pipeline then finds nothing. Three things are simplified: returns are monthly, betas use 60 months in place of 52 weeks, and the news shocks have no dividend counterpart.
+
+```{python}
+#| label: reaction-panel
+#| code-summary: "A market with sticky narrative pricing"
+def simulate_narrative_market(sticky, n_stocks=600, n_narr=60, T=360, seed=0):
+    """
+    Narrative intensities are AR(1). Each month investors price a fraction
+    (1 - sticky) of the narrative news not yet in prices. sticky=0 is immediate.
+    """
+    rng = np.random.default_rng(seed)
+    news = rng.normal(size=(T, n_narr))
+    rho = rng.uniform(0.5, 0.95, n_narr)
+    intensity, priced = np.zeros((T, n_narr)), np.zeros((T, n_narr))
+    for t in range(1, T):
+        intensity[t] = rho * intensity[t - 1] + news[t]
+        priced[t] = sticky * priced[t - 1] + (1 - sticky) * news[t]
+    exposure = (rng.normal(size=(n_stocks, n_narr))
+                * (rng.random((n_stocks, n_narr)) < 0.3))
+    market = rng.normal(0.6, 4.3, T)
+    returns = (market[:, None] + 2 * priced @ exposure.T
+               + rng.normal(0, 9, (T, n_stocks)))
+    return intensity, market, returns
+
+
+def mimicking_weights(intensity, market, returns, window=60, n_leg=30):
+    """
+    Weights held in month t: long the stocks with the highest narrative beta,
+    short the lowest. Betas use months t-window to t-1 only.
+    """
+    T, K = intensity.shape
+    change = np.vstack([np.zeros(K), np.diff(intensity, axis=0)])
+    weights = np.zeros((T, K, returns.shape[1]))
+    rows = np.arange(K)[:, None]
+    for t in range(window, T):
+        past = slice(t - window, t)
+        controls = np.c_[np.ones(window), market[past]]
+        # Residualize intensity changes on the market (Frisch-Waugh)
+        x = change[past] - controls @ np.linalg.lstsq(controls, change[past],
+                                                      rcond=None)[0]
+        beta = (x.T @ returns[past]) / (x ** 2).sum(axis=0)[:, None]
+        order = np.argsort(beta, axis=1)
+        weights[t][rows, order[:, -n_leg:]] = 1 / n_leg
+        weights[t][rows, order[:, :n_leg]] = -1 / n_leg
+    return weights
+
+
+def narrative_spread(intensity, returns, weights, J=6, K_hold=6, n_top=10,
+                     event_months=36, window=60):
+    """Calendar-time return of the J/K spread and its event-time path."""
+    T = len(returns)
+    start = window + 2 * J
+    cohorts = np.full((T, K_hold), np.nan)
+    event_paths = []
+    for t in range(start, T - 1):
+        signal = (intensity[t - J + 1:t + 1].mean(axis=0)
+                  - intensity[t - 2 * J + 1:t - J + 1].mean(axis=0))
+        rank = np.argsort(signal)
+        # Portfolio formed at the end of month t from betas known at t
+        w = (weights[t + 1][rank[-n_top:]].mean(axis=0)
+             - weights[t + 1][rank[:n_top]].mean(axis=0)) / 2
+        path = returns[t + 1:t + 1 + event_months] @ w
+        for k in range(min(K_hold, len(path))):
+            cohorts[t + 1 + k, k] = path[k]
+        if len(path) == event_months:
+            event_paths.append(path)
+    calendar = cohorts[start + K_hold:].mean(axis=1)   # K_hold cohorts each month
+    return calendar, np.array(event_paths)
+
+
+N_MARKETS = 24   # one market is noisy, so average over many
+results, paths = [], {}
+for label, sticky in [("Immediate pricing", 0.0), ("Sticky pricing", 0.7)]:
+    spreads, tstats, events = [], [], []
+    for seed in range(N_MARKETS):
+        intensity, market, returns = simulate_narrative_market(sticky, seed=seed)
+        weights = mimicking_weights(intensity, market, returns)
+        calendar, event_paths = narrative_spread(intensity, returns, weights)
+        fit = sm.OLS(calendar, np.ones(len(calendar))).fit(
+            cov_type="HAC", cov_kwds={"maxlags": 6})
+        spreads.append(12 * fit.params[0])
+        tstats.append(fit.tvalues[0])
+        events.append(event_paths.mean(axis=0).cumsum())
+    results.append({"Market": label,
+                    "Average annual spread (%)": f"{np.mean(spreads):.2f}",
+                    "Average t-statistic": f"{np.mean(tstats):.2f}",
+                    "Share with |t| > 1.96": f"{np.mean(np.abs(tstats) > 1.96):.0%}"})
+    paths[label] = np.array(events)
+```
+
+```{python}
+#| label: tbl-reaction-spread
+#| tbl-cap: "Narrative spread with six-month look-back and six-month holding period, with and without underreaction. Averages over 24 simulated markets of 30 years each."
+pd.DataFrame(results).set_index("Market")
+```
+
+```{python}
+#| label: fig-reaction-event-time
+#| fig-cap: "Event-time cumulative return of the narrative spread, averaged over 24 simulated markets. Bands are 95% confidence intervals for the average. With sticky pricing the gain accrues over the first months and is not given back."
+#| fig-alt: "Line chart of cumulative spread return over 36 months after formation. The sticky-pricing line rises in the first year and then stays roughly flat. The immediate-pricing line stays close to zero."
+fig, ax = plt.subplots(figsize=(8.5, 4))
+for (label, path), color in zip(paths.items(), ["#7F7F7F", "#2E5090"]):
+    months = np.arange(1, path.shape[1] + 1)
+    mean = path.mean(axis=0)
+    band = 1.96 * path.std(axis=0, ddof=1) / np.sqrt(len(path))
+    ax.plot(months, mean, color=color, lw=2, label=label)
+    ax.fill_between(months, mean - band, mean + band, color=color, alpha=0.15, lw=0)
+ax.axhline(0, color="black", lw=0.6)
+ax.axvline(12, color="#7F7F7F", ls=":", lw=1)
+ax.set_xlabel("Months after formation")
+ax.set_ylabel("Cumulative return (%)")
+ax.legend(frameon=False)
+plt.tight_layout()
+plt.show()
+```
+
+The spread appears only when pricing is sticky. With immediate pricing the average is close to zero and the test rejects about as often as a 5% test should. A single market can still mislead: two of the 24 markets without underreaction show a cumulative return above 1% after three years, which is why one event-time figure from one sample needs confidence bands. Three implementation points decide whether a result like this survives review:
+
+-   **Timing.** Betas, intensity changes, and the topic model itself may use only text available at formation. A topic model fitted on the full sample leaks future vocabulary into past intensities. @hirshleifer2025war re-estimate theirs on a rolling basis for this reason.
+-   **Narrative selection.** A list of narratives written today favors stories that turned out to matter. Fix the list from an outside source. The 2025 draft of @lee2026underreaction uses topics based on the *Journal of Economic Literature* classification.
+-   **Event time beyond 12 months.** The event-time figure in the 2025 draft stops at 12 months (dotted line). Extending it to 36 months is the direct check for delayed overreaction, subject to the power problem in @tbl-reaction-power.
+
+## Writing the Paper {#sec-reaction-writing}
+
+### Match the Claim to the Evidence {#sec-reaction-claims}
+
+Each step up this ladder needs the evidence of the steps below it.
+
+| Claim | Evidence required |
+|:--------------------------|:--------------------------------------------|
+| "$X$ predicts returns" | Predictive regression or sort, out-of-sample test, correction for the number of signals tried |
+| "The predictability is not explained by known factors" | Alphas, plus controls for price and factor momentum |
+| "Prices respond slowly to $X$" (or "overshoot") | Sign of the impact *and* sign of the drift, event-time path beyond one year |
+| "Investors underreact" (or "overreact") | Forecast errors with the predicted sign, from surveys or analysts |
+| "They underreact *because of* limited attention" | Variation in the mechanism that a risk story does not predict, stated in advance |
+
+: Claims and the evidence they need {#tbl-reaction-ladder}
+
+By this standard, @lee2026underreaction reach the fourth step and offer evidence for the fifth. @hirshleifer2025war reach the third step with an imprecise impact estimate, look for the fourth, and word the conclusion accordingly. Both were published in leading journals. The lesson is that the claim has to match the evidence, and it does not have to be behavioral.
+
+### An Argument for Each Side {#sec-reaction-argument}
+
+**To argue underreaction.** (1) Motivate why this information is easy to miss: gradual, spread over many sources, or hard to map to firms. (2) Show the initial response has the right sign but is incomplete. (3) Show drift in the same direction, and that it stops. (4) Show that analysts' errors have the same sign and fade over the same months. (5) Show that the effect is stronger where attention is lower. (6) Rule out price momentum, factor momentum, and a changing risk premium.
+
+**To argue overreaction.** (1) Motivate why this information is overweighted: vivid, extreme, recent, or repeated. (2) Show a clear initial response. A missing impact is the weakest link in the war evidence. (3) Show reversal, and that it is not a bid-ask bounce or a rebound from forced selling. (4) Show that forecasts move too far and that the errors reverse them, preferably for individual forecasters. (5) Show that the feared outcome occurs less often than prices or surveys implied. (6) Show that the pattern is not a risk premium: the signal should not forecast the risk it is supposed to compensate.
+
+### What Referees Will Ask {#sec-reaction-referees}
+
+| Objection | Response |
+|:-----------------------------|:-----------------------------------------|
+| "This is a time-varying risk premium." | Test whether the signal forecasts volatility, skewness, or crashes. Then turn to forecast errors, since a risk premium does not make cash-flow forecasts wrong on average |
+| "Your underreaction is the first half of an overreaction." | Event-time returns to 36 months with confidence bands, and the smallest reversal you could detect |
+| "The predictor is persistent, so the $t$-statistic is inflated." | Small-sample bias correction [@stambaugh1999predictive], results with innovations, non-overlapping returns. In the war paper, innovations predict about as well as levels over the full sample and less well in the last 20 years ($t = 1.90$) |
+| "You tried many narratives." | Report all of them, correct for multiple testing, and add placebo narratives. The war paper bootstraps with irrelevant seed words and applies a Bonferroni correction |
+| "Analysts are not investors." | Show that returns and forecast errors line up across narratives and horizons, and add retail or survey expectations if available |
+| "The beta is noisy." | Vary the leg size and the window, and sort on the beta's $t$-statistic. In the 2025 draft this last check cuts the return from 8.42% to 1.93% ($t = 1.22$), although some alphas stay significant |
+| "The data are proprietary." | Replicate with a public corpus or a seed-word count. The war paper reports that a simple count of seed words gives consistent results, with weaker out-of-sample performance |
+
+: Common referee objections {#tbl-reaction-referees}
+
+One further caution concerns the forecast-error regression. The current forecast appears on both sides, in the error with a minus sign and in the revision with a plus sign. Noise in a reported forecast therefore pushes the slope down and can look like overreaction. Use the consensus and individual versions side by side, and check the result with an instrument for the revision such as the news itself.
+
+### Applying the Design in Vietnam {#sec-reaction-vietnam}
+
+-   **Text.** Build intensities from the archives of Vietnamese financial news sites, using the topic methods of @sec-textual-lda with seed words in Vietnamese. Date each article by its original timestamp, since archives are edited.
+-   **Price limits create mechanical continuation.** A stock that hits its limit finishes adjusting on later days (@sec-price-limit-distortion). This looks like underreaction and is not a belief error. Skip the days after a limit hit, or measure impact over a window long enough for limits to clear.
+-   **Analyst forecasts are sparse.** Forecast-error tests are possible for large stocks only. For the others, use the reaction at the next earnings announcement: if investors underreacted, the later surprise should have the same sign as the narrative signal.
+-   **Short samples.** With roughly two decades of data, test the cross-section, where there are many stocks and narratives, and leave the aggregate market alone. @tbl-reaction-power shows why.
+
+## Key Takeaways {#sec-reaction-takeaways}
+
+-   Narrative momentum and the war return premium do not contradict each other. One is continuation across stocks after gradual changes in coverage. The other is recovery of the market after high attention to disaster.
+-   The war papers do not claim overreaction. They present a rational disaster premium and behavioral overweighting as explanations that their evidence does not separate.
+-   High future returns say nothing about over- or underreaction until the sign of the initial response is known.
+-   Returns alone cannot distinguish a risk premium from biased beliefs. Forecast errors can.
+-   Drift without long-horizon evidence is compatible with delayed overreaction, and long-horizon tests have little power. Report what the data can exclude.
