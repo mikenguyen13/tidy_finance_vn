@@ -2,7 +2,7 @@
 
 In the context of the Ho Chi Minh Stock Exchange (HOSE) and the Hanoi Stock Exchange (HNX), earnings announcements represent critical information events. Investors and quantitative analysts continuously monitor the deviation between reported earnings and market expectations. This deviation is quantified as the Standardized Earnings Surprise (SUE).
 
-This chapter details the methodology for calculating SUE using three distinct approaches frequently utilized in academic literature and institutional research. We apply these methods to a dataset of Vietnamese large-cap equities to illustrate the mechanics of the calculation. The goal is to isolate the "surprise" component of earnings, which is a known predictor of post-earnings announcement drift (PEAD) [@bernard1989post; @livnat2006comparing].
+This chapter details the methodology for calculating SUE using three distinct approaches frequently utilized in academic literature and institutional research. We apply these methods to a dataset of Vietnamese large-cap equities to illustrate the mechanics of the calculation. The goal is to isolate the "surprise" component of earnings, which is a known predictor of post-earnings announcement drift (PEAD) [@bernard1989post; @livnat2006comparing]. @sec-sue-sentiment then turns from the number to the news coverage of it, following @audrino2024post, who estimate the effect of the tone of that coverage with a causal forest.
 
 ## Methodology
 
@@ -244,6 +244,58 @@ plt.grid(True, linestyle=':', alpha=0.6)
 plt.xticks([1, 2, 3, 4])
 plt.show()
 ```
+
+## Beyond the Number: News Sentiment After the Announcement {#sec-sue-sentiment}
+
+SUE measures the surprise in the reported number. Investors also read what the press writes about it, and two announcements with the same SUE can be reported very differently. @audrino2024post ask how the tone of that coverage affects what happens to the stock next: returns, volatility, and trading volume. They treat sentiment as a treatment with three values and estimate its effects with a causal forest, which makes the study a useful template for questions where the "treatment" is a category of news rather than a policy.
+
+::: {.callout-note title="Source version"}
+The published version is @audrino2024post, *Journal of Financial Econometrics* 22(3), 2024 (online July 2022). The design and numbers below are from the December 2020 working paper deposited at the University of St. Gallen. The published abstract adds results on investor pessimism and liquidity regimes that the working paper does not report, so treat the magnitudes as indicative.
+:::
+
+### Data and Treatment {#sec-sue-sentiment-data}
+
+The sample is 807 firms that were in the S&P 500 at some point between 10 September 2003 and 31 December 2017. Announcement times come from IBES, news and sentiment from RavenPack News Analytics (Dow Jones edition), and realized volatility from intraday TAQ prices. The authors keep only announcements made outside trading hours, about 97% of all announcements, so that the first post-announcement trading day is known exactly.
+
+The treatment window runs from the announcement to the next market open. Within it, the authors keep RavenPack stories tagged to the earnings event group with a novelty score of 100, the first story about that event in 24 hours. Each story has an event sentiment score from 0 to 100, with 50 neutral. An announcement is
+
+-   **positive** if all its stories are non-negative,
+-   **negative** if all are non-positive, and
+-   **mixed** if it has both positive and negative stories.
+
+Announcements with only neutral stories are dropped. The final sample has 15,666 positive, 7,634 mixed, and 1,837 negative announcements. A break in 2009 and 2010, when the share of negative stories drops sharply, coincides with the sale of the Dow Jones Indexes business to CME Group, so every specification includes a dummy for it.
+
+Outcomes are the log return, realized volatility, and turnover over the first day and averaged over the week after the open. Controls are measured in the eight days before the announcement and include the lagged outcomes, sector, an NBER recession indicator, an FOMC meeting indicator, the lagged VIX, market beta, log total assets, the market-to-book ratio, GDP growth, and inflation.
+
+### Estimator {#sec-sue-sentiment-estimator}
+
+With three treatments $s \in \{n, m, p\}$, each announcement has three potential outcomes, and the target is the average effect of one tone relative to another,
+
+$$
+\text{ATE}_{s,s'} = E\left[Y(s) - Y(s')\right], \qquad \text{GATE}_{s,s'}(z) = E\left[Y(s) - Y(s') \mid Z = z\right],
+$$ {#eq-sue-sentiment-ate}
+
+where $Z$ is a grouping variable such as recession or the level of the VIX. Identification rests on unconfoundedness: given the controls, the tone of coverage is as good as random. The estimator is the modified causal forest of @lechner2018modified, which builds on the causal forest of @wager2018estimation in three ways. One forest is grown for all treatments jointly, so that the conditional means $\mu_s(x)$ and $\mu_{s'}(x)$ are estimated on the same splits and their errors partly cancel in the difference. The splitting rule minimizes the mean squared error of the effect directly. And a penalty favors splits whose daughter leaves differ in the probability of each treatment, which targets selection bias. The sample is split in half, the forest is grown on one half and its leaves are populated with outcomes from the other, and individual effects are averaged into the GATEs and the ATE. Standard errors come from the forest's representation as a weighted average of outcomes.
+
+### Results {#sec-sue-sentiment-results}
+
+-   **The drift is in the week, not the day.** The weekly log return after positive coverage exceeds that after negative coverage by 0.76 percentage points (standard error 0.24). On the first day, the difference is 0.11 points and not significant. Most of the return difference by tone arrives over the following days, which is the underreaction pattern behind PEAD.
+-   **Negative news moves more.** Expected levels are larger after negative coverage for all three outcomes. The weekly return after negative news is $-0.74\%$ against $+0.02\%$ after positive news.
+-   **Positive coverage lowers risk and trading.** Positive rather than negative coverage reduces average weekly volatility by 0.16 points and daily volatility by 0.21 points (on levels of about 2 to 3 points, in percent). It reduces weekly turnover by 0.21 points.
+-   **Mixed coverage sits in between.** For volatility and turnover, positive coverage differs significantly from both mixed and negative coverage, which differ little from each other. For returns, the effects of mixed coverage are smaller than those of uniformly negative news. Disagreement, once confounders are controlled, matters less than uniform pessimism.
+-   **Bad times amplify the effects.** In recessions, positive rather than negative coverage lowers daily volatility by 0.93 points, against 0.12 points in expansions. GATEs over 21 bins of the VIX show the volatility and turnover effects growing steadily larger as the VIX rises.
+-   **Attention does not.** Splitting at the median of five stories per announcement, the effects for high- and low-coverage announcements are not significantly different.
+
+Read these as effects of tone conditional on the controls. The working paper's control list does not include the earnings surprise itself, and tone is largely a response to the surprise. Part of what the forest attributes to sentiment may therefore be the effect of the SUE measured earlier in this chapter. A replication should include the SUE, and the analyst-based SUE in particular, among the confounders, so that the estimand becomes the effect of tone holding the numeric surprise fixed.
+
+### A Vietnam Design {#sec-sue-sentiment-vietnam}
+
+1.  **Sentiment has to be built.** There is no RavenPack for Vietnamese stocks. Collect stories from financial news sites such as CafeF, Vietstock, and VnExpress, link them to tickers, keep the first story per firm and announcement, and score tone with a dictionary or a fine-tuned PhoBERT classifier (@sec-textual-dict-sentiment, @sec-textual-bert-sentiment, @sec-textual-phobert). Validate the classifier against hand-labeled stories before using it as a treatment.
+2.  **Timing is less clean.** Vietnamese firms file quarterly statements through the exchanges' disclosure systems, whose timestamps are less standardized than IBES announcement times, and the press picks filings up with a lag. Use the disclosure timestamp to define the treatment window, and drop filings made during trading hours, as the paper does.
+3.  **Price limits censor the first day.** A strong reaction can hit the daily limit and spill into the following days (@sec-price-limit-regime). This makes the weekly window more informative than the daily one in Vietnam, and it can make a one-day effect look like underreaction when it is censoring.
+4.  **Volatility without TAQ.** Where intraday data are not available, use range-based volatility from daily high and low prices, with the same caution about limit hits.
+5.  **Confounders.** Include the SUE from the three methods in this chapter, lagged returns, volatility, and turnover, foreign ownership, firm size, and the VN-Index level and volatility.
+6.  **Estimation.** Causal forests with multiple treatments are available in Python, for example in Lechner's `mcf` package and in `econml`. With a few thousand announcements a year, honest splitting leaves small leaves, so report the ATE and a small number of GATEs (by market regime or firm size) rather than individual effects.
 
 ## Conclusion
 
