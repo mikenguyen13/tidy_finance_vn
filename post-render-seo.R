@@ -22,7 +22,8 @@ OUT <- "docs"
 # link but no hreflang pair, which would otherwise point at a missing page.
 # Remove a file from this list once the Vietnamese edition publishes it.
 ONLY_HERE <- c(
-  "40_ml_earnings_forecasts.html"
+  "40_ml_earnings_forecasts.html",
+  "66_reaction_tests.html"
 )
 
 page_url <- function(base, file) {

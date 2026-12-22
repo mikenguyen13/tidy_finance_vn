@@ -26,7 +26,7 @@ local VI_SITE = "https://mikenguyen13.github.io/tidy_finance_vn_vi/"
 local VI_TITLE = "Tài Chính Ứng Dụng với Python"
 -- Chapters the Vietnamese edition has not published yet (keep in step with
 -- ONLY_HERE in post-render-seo.R).
-local VI_MISSING = { ["40_ml_earnings_forecasts"] = true }
+local VI_MISSING = { ["40_ml_earnings_forecasts"] = true, ["66_reaction_tests"] = true }
 
 local ENDPOINT = "https://research-methods-mcp.vercel.app/mcp?src=book-tidy-finance-vn"
 local SERVER_SITE = "https://research-methods-mcp.vercel.app/"
